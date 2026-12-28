@@ -1,0 +1,32 @@
+[
+ {
+  "d": 16,
+  "capas": 1,
+  "parametros": 6576,
+  "prueba": 2.0128
+ },
+ {
+  "d": 32,
+  "capas": 1,
+  "parametros": 19296,
+  "prueba": 1.7993
+ },
+ {
+  "d": 32,
+  "capas": 2,
+  "parametros": 31648,
+  "prueba": 1.7533
+ },
+ {
+  "d": 64,
+  "capas": 2,
+  "parametros": 112448,
+  "prueba": 1.5963
+ },
+ {
+  "d": 96,
+  "capas": 3,
+  "parametros": 353184,
+  "prueba": 1.5735
+ }
+]

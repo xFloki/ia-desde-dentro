@@ -1,0 +1,34 @@
+.portada .ancho{padding-block:clamp(2.2rem,5vw,4.2rem)}
+.portada h1{max-width:13em}
+.visor{display:grid;gap:1rem 0;margin-top:clamp(2rem,4.5vw,3.6rem);--linea-visor:clamp(2.7rem,6vw,4.4rem)}
+.visor-frase{margin:0;font:600 clamp(1.55rem,4.4vw,3.3rem)/var(--linea-visor) var(--fuente-texto);white-space:pre;overflow:hidden;display:flex;justify-content:flex-end;border-bottom:3px solid currentColor}
+.candidatas{list-style:none;margin:0;padding:0;font-family:var(--fuente-titulo)}
+.candidatas li{margin:0}
+.candidatas button{display:grid;grid-template-columns:4rem 3.2rem minmax(0,1fr);align-items:center;gap:.9rem;width:100%;min-height:2.75rem;padding:0 .7rem;border:0;border-radius:var(--radio);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.candidatas button:hover{background:rgb(22 33 61/.12)}
+.candidatas .l{font:600 clamp(1.5rem,3vw,2.1rem)/1 var(--fuente-texto)}
+.candidatas .l.nombre{font:500 1.05rem/1 var(--fuente-titulo)}
+.candidatas .b{height:.7rem;background:currentColor;border-radius:0 4px 4px 0;min-width:2px;transition:width .2s}
+.candidatas .v{font:500 1rem/1 var(--fuente-codigo);text-align:right;font-variant-numeric:tabular-nums}
+.visor-lado p{max-width:27em;margin-bottom:1rem}
+.portada .boton{background:none;color:inherit;border-color:currentColor}
+.portada .boton[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.portada .todo{margin:1.8rem 0 0;font-size:1.15rem;max-width:44em;min-height:3.2em}
+.portada .todo mark{background:none;color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+@media (min-width:56rem){
+  .visor{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:var(--linea-visor) auto}
+  .visor-frase{grid-area:1/1}
+  .candidatas{grid-area:1/2/3/3}
+  .candidatas li:first-child button{min-height:var(--linea-visor)}
+  .visor-lado{grid-area:2/1;padding-top:1.4rem;padding-right:3rem}
+}
+.temario>h2{margin-top:5rem}
+.temario .entrada{max-width:36em}
+.ruta-lectura{margin:1.2rem 0 2rem;min-height:1.62em}
+.ejecutar{display:grid;gap:1rem 4rem;padding-block:3rem 6rem;align-items:center}
+.ejecutar h2{margin-top:2rem}
+.ejecutar p{max-width:32em}
+@media (min-width:64rem){.ejecutar{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+:root[data-theme=dark] .portada .candidatas .b{background:var(--marcador)}
+:root[data-theme=dark] .portada .candidatas button:hover{background:var(--panel-2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .portada .candidatas .b{background:var(--marcador)}:root:not([data-theme=light]) .portada .candidatas button:hover{background:var(--panel-2)}}

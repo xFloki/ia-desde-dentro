@@ -1,0 +1,42 @@
+/* ia-desde-dentro · tokens. Única fuente de colores, tipografías y medidas.
+   Los cinco --dato-N tienen significado fijo en toda la web:
+   1 datos · 2 modelo o cómputo · 3 memoria o almacén · 4 control o decisión · 5 resultado */
+@font-face{font-family:"Gabarito";src:url("fuentes/gabarito-latin-ext-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F}
+@font-face{font-family:"Gabarito";src:url("fuentes/gabarito-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Andada Pro";src:url("fuentes/andada-pro-latin-ext-wght-normal.woff2") format("woff2");font-weight:400 840;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F}
+@font-face{font-family:"Andada Pro";src:url("fuentes/andada-pro-latin-wght-normal.woff2") format("woff2");font-weight:400 840;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Andada Pro";src:url("fuentes/andada-pro-latin-wght-italic.woff2") format("woff2");font-weight:400 840;font-style:italic;font-display:swap}
+@font-face{font-family:"Spline Sans Mono";src:url("fuentes/spline-sans-mono-latin-ext-wght-normal.woff2") format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F}
+@font-face{font-family:"Spline Sans Mono";src:url("fuentes/spline-sans-mono-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+
+:root{
+  color-scheme:light;
+  --fondo:#FFFFFF; --panel:#EDF1FA; --panel-2:#DCE4F4;
+  --tinta:#16213D; --tinta-suave:#4C5876; --linea:#C3CDE2; --linea-fuerte:#76839F;
+  --acento:#1B2E6B; --acento-tinta:#FFFFFF;
+  --marcador:#FFCB1F; --marcador-tinta:#16213D;
+  --dato-1:#0072DB; --dato-2:#6C3B9C; --dato-3:#976606; --dato-4:#931B29; --dato-5:#008471;
+  --bien:#0A6B45; --mal:#B3261E;
+  --fuente-titulo:"Gabarito","Trebuchet MS",system-ui,sans-serif;
+  --fuente-texto:"Andada Pro",Georgia,"Times New Roman",serif;
+  --fuente-codigo:"Spline Sans Mono",ui-monospace,Consolas,Menlo,monospace;
+  --radio:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --fondo:#121A33; --panel:#1A2340; --panel-2:#26325A;
+  --tinta:#EEF2FC; --tinta-suave:#AEBAD6; --linea:#34426B; --linea-fuerte:#7F8DB3;
+  --acento:#C4D2FF; --acento-tinta:#121A33;
+  --marcador:#FFCB1F; --marcador-tinta:#16213D;
+  --dato-1:#4697F9; --dato-2:#B870C9; --dato-3:#B58116; --dato-4:#FB626C; --dato-5:#31A985;
+  --bien:#5CC795; --mal:#FF8A80;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fondo:#121A33; --panel:#1A2340; --panel-2:#26325A;
+  --tinta:#EEF2FC; --tinta-suave:#AEBAD6; --linea:#34426B; --linea-fuerte:#7F8DB3;
+  --acento:#C4D2FF; --acento-tinta:#121A33;
+  --marcador:#FFCB1F; --marcador-tinta:#16213D;
+  --dato-1:#4697F9; --dato-2:#B870C9; --dato-3:#B58116; --dato-4:#FB626C; --dato-5:#31A985;
+  --bien:#5CC795; --mal:#FF8A80;
+}

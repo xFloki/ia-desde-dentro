@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Animaciones didácticas de IA</title><link rel="stylesheet" href="../../estilo/tokens.css">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:var(--fondo);color:var(--tinta);font-family:var(--fuente-texto)}</style>
+<main></main><script type="module">
+import { CATALOGO } from '../animaciones.js';
+const q = new URLSearchParams(location.search), solo = q.get('solo');
+if (q.get('tema')) document.documentElement.dataset.theme = q.get('tema');
+for (const n of solo ? solo.split(',') : Object.keys(CATALOGO)) { const a = document.createElement('ia-animacion'); a.setAttribute('nombre', n); document.querySelector('main').append(a); }
+</script></html>

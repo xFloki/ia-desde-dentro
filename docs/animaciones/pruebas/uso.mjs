@@ -1,0 +1,25 @@
+// Prueba de uso real: botones, teclado, reproducción, movimiento reducido y nombre desconocido.
+import { chromium } from 'playwright';
+import { srv, base } from './servidor.mjs';
+import assert from 'node:assert/strict';
+const url = (n) => `${base}?solo=${n}`;
+const nav = await chromium.launch(), T = (p) => p.evaluate(() => document.querySelector('ia-animacion').T);
+const lista = (p) => p.waitForFunction(() => document.querySelector('ia-animacion')?.g?.W);
+const p = await nav.newPage();
+await p.goto(url('descenso-gradiente')); await lista(p);
+await p.waitForTimeout(300); assert.equal(await T(p), 1, 'nada arranca solo');
+await p.getByRole('button', { name: 'Siguiente paso' }).click();
+await p.waitForTimeout(500); const m = await T(p); assert(m > 1 && m < 2, 'el paso se anima');
+await p.waitForTimeout(2300); assert.equal(await T(p), 2, 'se detiene al acabar el paso');
+await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); assert.equal(await T(p), 3, 'segunda pulsación: salta al final del paso');
+await p.keyboard.press('ArrowLeft'); assert.equal(await T(p), 2, 'flecha izquierda');
+await p.getByRole('button', { name: 'Reproducir' }).click(); await p.waitForTimeout(300);
+await p.getByRole('button', { name: 'Pausar' }).click(); const a = await T(p); await p.waitForTimeout(200); assert.equal(await T(p), a, 'pausa');
+await p.getByLabel('Tasa de aprendizaje').selectOption('1.04'); assert.equal(await p.evaluate(() => document.querySelector('ia-animacion').datos.tasa), 1.04);
+await p.evaluate(() => { const e = document.querySelector('ia-animacion'), q = e.parentNode; e.remove(); q.append(e); }); await lista(p);
+await p.getByRole('button', { name: 'Siguiente paso' }).click(); await p.waitForTimeout(200); assert(await T(p) > 1, 'sigue viva al moverla de sitio');
+const q = await nav.newPage({ reducedMotion: 'reduce' }); await q.goto(url('difusion')); await lista(q);
+await q.getByRole('button', { name: 'Siguiente paso' }).click(); assert.equal(await T(q), 2, 'movimiento reducido: salto directo');
+assert.equal(await q.getByRole('button', { name: 'Reproducir' }).count(), 0);
+const r = await nav.newPage(); await r.goto(url('no-existe')); await r.getByText('No se ha podido cargar').waitFor({ timeout: 3000 });
+console.log('uso: todo bien'); await nav.close(); srv.close();
