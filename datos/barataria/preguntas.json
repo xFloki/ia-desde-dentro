@@ -1,0 +1,16 @@
+[
+{"pregunta": "¿Cuántos días de vacaciones tengo?", "respuesta": "26 días", "doc": "vacaciones", "clave": "26 días laborables"},
+{"pregunta": "He tenido un bebé, ¿cuánto tiempo puedo estar en casa?", "respuesta": "20 semanas", "doc": "vacaciones", "clave": "20 semanas"},
+{"pregunta": "Me cambio de piso, ¿me dan algún día?", "respuesta": "dos días, tres si es otra provincia", "doc": "vacaciones", "clave": "mudanza"},
+{"pregunta": "¿La empresa me paga la factura de la luz?", "respuesta": "45 euros al mes", "doc": "teletrabajo", "clave": "45 euros"},
+{"pregunta": "¿Puedo currar un mes desde Portugal?", "respuesta": "sí, máximo 30 días, con autorización", "doc": "teletrabajo", "clave": "otro país"},
+{"pregunta": "¿Cuánto puedo gastar en cenar durante un viaje?", "respuesta": "38 euros", "doc": "gastos", "clave": "38 euros"},
+{"pregunta": "¿Qué hago con el error E-417?", "respuesta": "corregir la dirección y reasignar", "doc": "clavileno", "clave": "E-417"},
+{"pregunta": "Sale E-520, ¿reinicio?", "respuesta": "no, esperar diez minutos", "doc": "clavileno", "clave": "E-520"},
+{"pregunta": "Me han robado el ordenador", "respuesta": "avisar a Yelmo en menos de una hora", "doc": "seguridad", "clave": "pierdes el portátil"},
+{"pregunta": "¿Puedo pegar datos de clientes en un chatbot?", "respuesta": "no en herramientas externas", "doc": "seguridad", "clave": "inteligencia artificial"},
+{"pregunta": "¿Cuándo me suben el sueldo?", "respuesta": "revisión en noviembre, efecto en enero", "doc": "formacion", "clave": "salario"},
+{"pregunta": "¿Cuánto tarda en volver el dinero al comprador?", "respuesta": "cinco días hábiles", "doc": "clientes", "clave": "cinco días hábiles"},
+{"pregunta": "¿Quién dirige el equipo Rucio?", "respuesta": "Dorotea Micomicona", "doc": "equipos", "clave": "Dorotea"},
+{"pregunta": "¿Se puede desplegar un viernes?", "respuesta": "solo arreglos urgentes", "doc": "clavileno", "clave": "Los viernes solo"}
+]

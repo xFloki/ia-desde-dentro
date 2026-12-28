@@ -1,0 +1,10 @@
+{
+"animales": ["perro","gato","caballo","vaca","tigre","león","águila","tiburón","ballena","ratón","gallina","serpiente"],
+"comida": ["pan","queso","manzana","naranja","tortilla","paella","chocolate","café","vino","ensalada","sopa","helado"],
+"ciudades": ["Madrid","Barcelona","Sevilla","París","Londres","Roma","Tokio","Buenos Aires","Berlín","Lima"],
+"oficios": ["médica","enfermero","profesora","ingeniero","abogada","cocinero","bombera","periodista","carpintero","pintora"],
+"emociones": ["alegría","tristeza","miedo","rabia","sorpresa","amor","celos","calma","orgullo","vergüenza"],
+"transporte": ["coche","tren","avión","barco","bicicleta","autobús","metro","helicóptero","camión","moto"],
+"tecnología": ["ordenador","teléfono","internet","robot","programa","pantalla","teclado","satélite","algoritmo","datos"],
+"deporte": ["fútbol","baloncesto","tenis","natación","ciclismo","atletismo","ajedrez","boxeo","esquí","gimnasia"]
+}
