@@ -24,6 +24,10 @@ El RAG básico hace una búsqueda y confía. El avanzado busca en varios pasos, 
 </details>
 <!-- /pregunta -->
 
+<!-- laboratorio: buscador -->
+**Laboratorio.** [Arma tu buscador y mira cuántas preguntas acierta](https://xfloki.github.io/ia-desde-dentro/modulos/14-rag-avanzado.html#laboratorio)
+<!-- /laboratorio -->
+
 ## Antes de nada: ¿hace falta?
 
 Si toda tu documentación cabe en el contexto del modelo, prueba primero a ponerla entera. Anthropic lo recomendaba en 2024 para menos de unos 200.000 tokens, unas 500 páginas. Es más simple y no se puede perder nada en la búsqueda. El RAG gana cuando hay mucho texto, cuando cambia a menudo o cuando no todo el mundo puede ver todo.

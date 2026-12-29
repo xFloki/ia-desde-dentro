@@ -156,7 +156,8 @@ def ver(partidas):
         tablero[y][x] = "o"
     tablero[j.cuerpo[0][1]][j.cuerpo[0][0]] = "@"
     print("\n".join(" ".join(f) for f in tablero))
-    print(f"\nHa comido {j.comidas} veces en {j.pasos} pasos y ha muerto {dict(pared="contra la pared", cuerpo="contra sí misma", hambre="de hambre").get(j.muerte, j.muerte)}.")
+    como = {"pared": "contra la pared", "cuerpo": "contra sí misma", "hambre": "de hambre"}.get(j.muerte, j.muerte)
+    print(f"\nHa comido {j.comidas} veces en {j.pasos} pasos y ha muerto {como}.")
 
 
 def main():

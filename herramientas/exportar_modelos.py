@@ -212,6 +212,42 @@ def exportar_documentos():
     (DESTINO / "barataria.json").write_text(json.dumps(carpeta, ensure_ascii=False), encoding="utf-8")
 
 
+def exportar_rag():
+    """Lo que encuentra el buscador del módulo 13 con cada pieza del 14 puesta o quitada. Los vectores son de E5 y no caben en la web."""
+    sys.path.insert(0, str(RAIZ / "modulos" / "13-rag"))
+    sys.path.insert(0, str(RAIZ / "modulos" / "14-rag-avanzado"))
+    from rag import BM25, Precalculados, cargar_documentos, cargar_preguntas, fusion_rrf, trocear
+    from reordenar import PorToken
+    docs, preguntas, emb, tokens = cargar_documentos(), cargar_preguntas(), Precalculados(), PorToken()
+    salida = {"preguntas": [[p["pregunta"], p["clave"]] for p in preguntas], "trozos": {}, "busquedas": {}}
+    for tipo in ("frase", "parrafo"):
+        ts = trocear(docs, tipo)
+        salida["trozos"][tipo] = [[t.titulo, t.texto] for t in ts]
+        lexico = BM25([f"{t.titulo}. {t.texto}" for t in ts])
+        for titulo in (False, True):
+            V = emb([f"{t.titulo}. {t.texto}" if titulo else t.texto for t in ts])
+            for modo in ("lexico", "semantico", "hibrido"):
+                for reordenar in (False, True):
+                    filas = []
+                    for p in preguntas:
+                        lex, sem = lexico.puntuar(p["pregunta"]), V @ emb([p["pregunta"]])[0]
+                        puntos = {"lexico": lex, "semantico": sem, "hibrido": fusion_rrf([lex, sem])}[modo]
+                        orden = [int(i) for i in np.argsort(-puntos, kind="stable")[:10]]
+                        if reordenar:
+                            try:
+                                orden.sort(key=lambda i: -tokens.maxsim(p["pregunta"], ts[i].texto))
+                            except KeyError:  # solo hay vectores por palabra de los párrafos
+                                filas = None
+                                break
+                        filas.append(orden[:3])
+                    if filas is not None:
+                        salida["busquedas"][f"{tipo}-{int(titulo)}-{modo}-{int(reordenar)}"] = filas
+    (DESTINO / "rag.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8")
+    for clave, filas in salida["busquedas"].items():
+        ts = salida["trozos"][clave.split("-")[0]]
+        print(clave, sum(p[1] in ts[f[0]][1] for p, f in zip(salida["preguntas"], filas)), sum(any(p[1] in ts[i][1] for i in f) for p, f in zip(salida["preguntas"], filas)))
+
+
 def exportar_tokenizador():
     bpe = BPE().entrenar(texto[:200_000], 800)
     (DESTINO / "bpe.json").write_text(json.dumps([list(par) for par in bpe.fusiones]), encoding="utf-8")
@@ -222,6 +258,6 @@ if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
                  textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
                  vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica, lora=exportar_lora, clip=exportar_clip,
-                 dibujos=exportar_dibujos)
+                 dibujos=exportar_dibujos, rag=exportar_rag)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

@@ -213,5 +213,10 @@
     "¿Cuántas conversaciones caben?",
     "Llena una GPU de 80 GB con un modelo abierto y la memoria de cada conversación larga.",
     "gqa kv cache memoria gpu contexto inferencia llama"
+  ],
+  "buscador": [
+    "Arma tu buscador",
+    "Trozos, título, palabras o significado: 14 preguntas dicen qué ayuda.",
+    "rag busqueda hibrida bm25 reordenar reranking trozos chunking contexto"
   ]
 }
