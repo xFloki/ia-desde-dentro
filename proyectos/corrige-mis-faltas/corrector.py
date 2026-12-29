@@ -122,7 +122,7 @@ def examen():
     comunes = [w for w, n in cuentas.most_common(3000) if len(w) > 3]
     fabricadas = []
     for w in rng.sample(comunes, 300):
-        i, mal = rng.randrange(len(w)), w
+        mal = w
         while mal == w or mal in cuentas:
             mal = rng.choice(sorted(a_un_cambio(w) | ({sin_tildes(w)} if sin_tildes(w) != w else set())))
         fabricadas.append((mal, w))

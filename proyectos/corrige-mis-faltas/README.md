@@ -43,8 +43,8 @@ Dos exámenes. En el primero se estropean 300 palabras comunes con un cambio al 
 |---|---|---|
 | Nadie: lo deja como está | 0 % | 0 % |
 | La palabra más parecida, sin contar nada | 88 % | 59 % |
-| La parecida que más veces ha leído | 95 % | 62 % |
-| Y además sabe qué letras suenan igual | 95 % | **79 %** |
+| La parecida que más veces ha leído | 94 % | 62 % |
+| Y además sabe qué letras suenan igual | 94 % | **79 %** |
 
 Contar palabras ayuda en los dos exámenes. Saber qué suena igual no cambia nada con las faltas fabricadas, porque el azar no se equivoca como las personas. Con las de verdad, sube del 62 al 79 %. Un modelo del error bien hecho vale tanto como un buen modelo del idioma.
 
