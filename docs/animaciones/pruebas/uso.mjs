@@ -18,6 +18,15 @@ await p.getByRole('button', { name: 'Pausar' }).click(); const a = await T(p); a
 await p.getByLabel('Tasa de aprendizaje').selectOption('1.04'); assert.equal(await p.evaluate(() => document.querySelector('ia-animacion').datos.tasa), 1.04);
 await p.evaluate(() => { const e = document.querySelector('ia-animacion'), q = e.parentNode; e.remove(); q.append(e); }); await lista(p);
 await p.getByRole('button', { name: 'Siguiente paso' }).click(); await p.waitForTimeout(200); assert(await T(p) > 1, 'sigue viva al moverla de sitio');
+// Manipulación directa: arrastrar un asa, moverla con el teclado, reto y restablecer.
+const k = await nav.newPage(), val = () => k.evaluate(() => JSON.stringify(document.querySelector('ia-animacion').valores.centros)); await k.goto(url('k-medias')); await lista(k);
+await k.evaluate(() => document.querySelector('ia-animacion').ir(4));
+const asa = k.getByRole('button', { name: 'Comienzo del centro 1' }), c = await asa.boundingBox();
+await k.mouse.move(c.x + 22, c.y + 22); await k.mouse.down(); await k.mouse.move(c.x + 90, c.y + 60, { steps: 4 }); await k.mouse.up();
+const c2 = await asa.boundingBox(); assert(Math.abs(c2.x - c.x - 68) < 2 && Math.abs(c2.y - c.y - 38) < 2, 'el asa sigue al ratón');
+await asa.focus(); const v1 = await val(); await k.keyboard.press('ArrowRight'); assert.notEqual(await val(), v1, 'el asa se mueve con las flechas'); assert.equal(await T(k), 4, 'y no cambia de paso');
+await k.getByRole('button', { name: 'Ver una solución' }).click(); await k.getByText('Conseguido.').waitFor({ timeout: 1000 });
+await k.getByRole('button', { name: 'Restablecer' }).click(); assert.equal(await val(), 'null', 'restablecer'); await k.getByText('Reto.').waitFor({ timeout: 1000 });
 const q = await nav.newPage({ reducedMotion: 'reduce' }); await q.goto(url('difusion')); await lista(q);
 await q.getByRole('button', { name: 'Siguiente paso' }).click(); assert.equal(await T(q), 2, 'movimiento reducido: salto directo');
 assert.equal(await q.getByRole('button', { name: 'Reproducir' }).count(), 0);

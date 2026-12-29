@@ -77,12 +77,15 @@ class IAAnimacion extends HTMLElement {
     this.reproduciendo = false;
 
     this.lienzoDom = h('canvas', { role: 'img', 'aria-label': e.descripcion });
-    this.marco = h('div', { className: 'marco' }, this.lienzoDom);
+    this.capa = h('div', { className: 'capa' });
+    this.globo = h('div', { className: 'globo', hidden: true });
+    this.marco = h('div', { className: 'marco' }, this.lienzoDom, this.capa, this.globo);
     this.g = new Lienzo(this.lienzoDom);
     this.numero = h('span', { className: 'numero' });
     this.titulo = h('h3', {});
     this.texto = h('p', {});
-    const explicacion = h('div', { className: 'explicacion', 'aria-live': 'polite' }, this.titulo, this.texto);
+    this.pista = h('p', { className: 'pista', hidden: true });
+    const explicacion = h('div', { className: 'explicacion', 'aria-live': 'polite' }, this.titulo, this.texto, this.pista);
 
     this.bAtras = h('button', { type: 'button', textContent: 'Anterior' });
     this.bPlay = h('button', { type: 'button', className: 'segundo' });
@@ -91,7 +94,7 @@ class IAAnimacion extends HTMLElement {
     this.marcas = h('div', { className: 'marcas' });
 
     const ajustes = h('div', { className: 'ajustes' });
-    for (const c of e.controles ?? []) ajustes.append(this.crearControl(c, `${id}-${c.id}`, senal));
+    for (const c of e.controles ?? []) if (c.tipo !== 'libre') ajustes.append(this.crearControl(c, `${id}-${c.id}`, senal));
 
     this.raiz = h('figure', { tabIndex: -1 },
       h('figcaption', {}, h('strong', { textContent: e.titulo }), h('span', { textContent: e.entradilla })),
@@ -99,7 +102,7 @@ class IAAnimacion extends HTMLElement {
       h('div', { className: 'tiempo' }, this.barra, this.marcas),
       explicacion,
       h('div', { className: 'mandos' }, this.bAtras, this.bSigue, this.numero, this.bPlay),
-      ...(ajustes.childElementCount ? [ajustes] : []));
+      ...(ajustes.childElementCount ? [ajustes] : []), ...this.crearReto(senal));
     this.shadowRoot.replaceChildren(h('style', { textContent: ESTILO }), this.raiz);
 
     this.bAtras.addEventListener('click', () => this.anterior(), senal);
@@ -111,12 +114,7 @@ class IAAnimacion extends HTMLElement {
       if (ev.key === 'ArrowRight') this.siguiente(); else if (ev.key === 'ArrowLeft') this.anterior(); else return;
       ev.preventDefault();
     }, senal);
-    const zona = (ev) => {
-      const r = this.lienzoDom.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-      return this.g.zonas.findLast((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
-    };
-    this.lienzoDom.addEventListener('click', (ev) => { const z = zona(ev); if (z) this.cambiar(z.id, z.valor); }, senal);
-    this.lienzoDom.addEventListener('pointermove', (ev) => { this.lienzoDom.style.cursor = zona(ev) ? 'pointer' : ''; }, senal);
+    this.escucharCapa(senal);
 
     this.vigiaTam?.disconnect();
     this.vigiaTam = new ResizeObserver(() => this.medir());
@@ -150,12 +148,152 @@ class IAAnimacion extends HTMLElement {
     return h('div', { className: 'ajuste' }, etiqueta, r, salida);
   }
 
-  cambiar(id, valor) {
+  cambiar(id, valor, arrastrando = false) {
+    if (!arrastrando) this.fundir();
     this.valores = { ...this.valores, [id]: valor };
     this.controles?.[id]?.(valor);
+    this.recalcular(arrastrando);
+  }
+
+  recalcular(arrastrando = false) {
     this.preparar();
-    this.medirPasos();
+    if (!arrastrando) this.medir();
     this.ir(this.T);
+    this.mirarReto();
+  }
+
+  /** El dibujo anterior se desvanece sobre el nuevo, para que se vea qué ha cambiado. */
+  fundir() {
+    if (this.quieto.matches || !this.g.W || !this.visible) return;
+    this.previa?.remove();
+    const p = this.previa = h('canvas', { className: 'previa', width: this.lienzoDom.width, height: this.lienzoDom.height });
+    p.style.cssText = `width:${this.g.W}px;height:${this.g.H}px`;
+    p.getContext('2d').drawImage(this.lienzoDom, 0, 0);
+    this.capa.before(p);
+    p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' }).finished.then(() => p.remove(), () => p.remove());
+  }
+
+  // ---- Reto: algo que conseguir tocando la animación. La escena dice cuándo está logrado y da una solución.
+  crearReto(senal) {
+    const reto = this.escena.reto;
+    this.bVolver = h('button', { type: 'button', textContent: 'Restablecer', hidden: true });
+    this.bVolver.addEventListener('click', () => { this.pausar(); this.raiz.focus({ preventScroll: true }); this.poner(Object.fromEntries(this.escena.controles.map((c) => [c.id, c.valor]))); }, senal);
+    this.retoDom = null;
+    if (!reto) return (this.escena.controles ?? []).some((c) => c.tipo === 'libre') ? [h('div', { className: 'reto' }, this.bVolver)] : [];
+    this.retoTexto = h('p', { 'aria-live': 'polite' });
+    this.bVer = h('button', { type: 'button', textContent: 'Ver una solución' });
+    this.bVer.addEventListener('click', () => { this.pausar(); this.poner({ ...this.valores, ...reto.solucion }, true); if (reto.paso) this.ir(reto.paso); }, senal);
+    this.retoDom = h('div', { className: 'reto' }, this.retoTexto, h('div', {}, this.bVer, this.bVolver));
+    this.escribirReto(false);
+    return [this.retoDom];
+  }
+  escribirReto(logrado) {
+    this.logrado = logrado;
+    const r = this.escena.reto;
+    this.retoTexto.replaceChildren(h('strong', { textContent: logrado ? 'Conseguido.' : 'Reto.' }), h('mark', { textContent: logrado ? r.bien : r.texto }));
+    this.bVer.hidden = logrado;
+    this.retoDom.classList.remove('logrado');
+    if (logrado) { this.retoDom.offsetWidth; this.retoDom.classList.add('logrado'); }
+  }
+  mirarReto() {
+    this.bVolver.hidden = !(this.escena.controles ?? []).some((c) => JSON.stringify(c.valor) !== JSON.stringify(this.valores[c.id]));
+    if (!this.retoDom) return;
+    const ya = !!this.escena.reto.logrado(this.valores, this.datos);
+    // Una vez conseguido se queda así hasta restablecer, aunque se siga probando.
+    if (ya && !this.logrado) this.escribirReto(true); else if (this.logrado && this.bVolver.hidden) this.escribirReto(false);
+  }
+  poner(valores) {
+    this.fundir();
+    this.valores = valores;
+    for (const [k, x] of Object.entries(valores)) this.controles?.[k]?.(x);
+    this.recalcular();
+  }
+
+  // ---- Manipulación directa: zonas y asas son botones transparentes encima del lienzo, así funcionan con ratón, dedo y teclado.
+  capas() {
+    const poner = (lista, clase, piezas) => {
+      const vistos = new Set();
+      lista.forEach((d, i) => {
+        let b = piezas[i];
+        if (!b) { b = piezas[i] = h('button', { type: 'button' }); this.capa.append(b); }
+        b.dato = d; b.hidden = false;
+        const nombre = d.etiqueta ?? d.nota ?? '', cls = clase === 'asa' ? `asa ${d.eje ?? ''}` : d.id ? 'zona' : 'zona nota';
+        if (b.className !== cls) b.className = cls;
+        if (b.getAttribute('aria-label') !== nombre) b.setAttribute('aria-label', nombre);
+        if (d.puesto !== undefined) b.setAttribute('aria-pressed', !!d.puesto); else b.removeAttribute('aria-pressed');
+        b.style.cssText = clase === 'asa' ? `left:${d.x}px;top:${d.y}px;--r:${d.r}px` : `left:${d.x}px;top:${d.y}px;width:${d.w}px;height:${d.h}px;${d.redonda ? 'border-radius:50%;' : ''}${d.pintar ? 'touch-action:none' : ''}`;
+        // Un solo tabulador por grupo de zonas; dentro se va con las flechas.
+        const grupo = clase === 'asa' ? `${i}` : d.id;
+        b.tabIndex = vistos.has(grupo) ? -1 : 0; vistos.add(grupo);
+      });
+      for (let i = lista.length; i < piezas.length; i++) if (!piezas[i].hidden) { piezas[i].hidden = true; piezas[i].dato = null; }
+    };
+    const hay = !this.reproduciendo;
+    poner(hay ? this.g.zonas : [], 'zona', this.pzZonas ??= []);
+    poner(hay ? this.g.asas : [], 'asa', this.pzAsas ??= []);
+    if (!hay) this.globo.hidden = true;
+  }
+
+  escucharCapa(senal) {
+    this.pzZonas = []; this.pzAsas = [];
+    const capa = this.capa, on = (t, f) => capa.addEventListener(t, f, senal);
+    const usar = (d, poner = !d.puesto) => { if (d.id) this.cambiar(d.id, typeof d.valor === 'function' ? d.valor(this.valores[d.id], poner) : d.valor, !!d.pintar); };
+    const mover = (d, x, y) => {
+      const v = d.mover(limitar(x, 0, this.g.W), limitar(y, 0, this.g.H));
+      if (v !== undefined && JSON.stringify(v) !== JSON.stringify(this.valores[d.id])) this.cambiar(d.id, v, true);
+    };
+    const pos = (ev) => { const r = this.lienzoDom.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+    let agarre = null;
+    on('pointerdown', (ev) => {
+      const b = ev.target.closest('button'), d = b?.dato;
+      if (!d || ev.button) return;
+      this.pausar();
+      if (d.mover) { const [x, y] = pos(ev); agarre = { b, dx: d.x - x, dy: d.y - y }; b.setPointerCapture(ev.pointerId); }
+      else if (d.pintar) { agarre = { pone: !d.puesto, hechas: new Set() }; capa.setPointerCapture(ev.pointerId); this.pintarZona(agarre, d, usar); }
+    });
+    on('pointermove', (ev) => {
+      if (!agarre) return;
+      const [x, y] = pos(ev);
+      if (agarre.b) { agarre.x = x + agarre.dx; agarre.y = y + agarre.dy; agarre.cuadro ??= requestAnimationFrame(() => { if (!agarre) return; agarre.cuadro = null; if (agarre.b.dato) mover(agarre.b.dato, agarre.x, agarre.y); }); }
+      else { const d = this.g.zonas.find((z) => z.pintar && x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h); if (d) this.pintarZona(agarre, d, usar); }
+    });
+    const soltar = () => {
+      if (!agarre) return;
+      if (agarre.cuadro) { cancelAnimationFrame(agarre.cuadro); if (agarre.b.dato) mover(agarre.b.dato, agarre.x, agarre.y); }
+      agarre = null; this.recalcular();
+    };
+    on('pointerup', soltar); on('pointercancel', soltar);
+    on('click', (ev) => {
+      const d = ev.target.closest('button')?.dato;
+      if (!d || d.mover || (d.pintar && ev.detail > 0)) return;
+      this.pausar(); usar(d); this.mostrarNota(ev.target.closest('button'));
+    });
+    on('keydown', (ev) => {
+      const b = ev.target, d = b.dato, dir = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[ev.key];
+      if (!d || !dir) return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (d.mover) { const k = d.paso * (ev.shiftKey ? 4 : 1); mover(d, d.x + dir[0] * k, d.y + dir[1] * k); return this.recalcular(); }
+      const cx = d.x + d.w / 2, cy = d.y + d.h / 2;
+      let mejor = null, m = Infinity;
+      for (const o of this.pzZonas) if (o.dato && o !== b && o.dato.id === d.id) {
+        const x = o.dato.x + o.dato.w / 2 - cx, y = o.dato.y + o.dato.h / 2 - cy, a = x * dir[0] + y * dir[1], l = Math.abs(x * dir[1]) + Math.abs(y * dir[0]);
+        if (a > 1 && a + 3 * l < m) { m = a + 3 * l; mejor = o; }
+      }
+      mejor?.focus();
+    });
+    const ver = (ev) => this.mostrarNota(ev.target.closest('button')), quitar = () => { this.globo.hidden = true; };
+    on('pointerover', ver); on('focusin', ver); on('pointerleave', quitar); on('focusout', quitar);
+  }
+  pintarZona(agarre, d, usar) { const k = `${d.x},${d.y}`; if (agarre.hechas.has(k)) return; agarre.hechas.add(k); if (d.puesto !== agarre.pone) usar(d, agarre.pone); }
+
+  /** Globo con la nota de una zona, siempre dentro del marco. */
+  mostrarNota(b) {
+    const d = b?.dato;
+    this.globo.hidden = !d?.nota;
+    if (!d?.nota) return;
+    this.globo.textContent = d.nota;
+    const w = this.globo.offsetWidth, alto = this.globo.offsetHeight, arriba = d.y - alto - 8;
+    this.globo.style.translate = `${limitar(d.x + (d.w ?? 0) / 2 - w / 2, 0, Math.max(0, this.g.W - w))}px ${arriba >= 0 ? arriba : Math.min(d.y + (d.h ?? 0) + 8, this.marco.clientHeight - alto)}px`;
   }
 
   preparar() {
@@ -181,8 +319,11 @@ class IAAnimacion extends HTMLElement {
   }
 
   medir() {
-    const ancho = Math.floor(this.lienzoDom.clientWidth);
-    if (!ancho || !this.pasos) return;
+    const sitio = Math.floor(this.barra.parentNode.clientWidth);
+    if (!sitio || !this.pasos) return;
+    // Las escenas tienen dos disposiciones: estrecha (menos de 560) y ancha. Entre 560 y 690 la ancha no cabe bien, así que se centra la estrecha.
+    const ancho = sitio >= 560 && sitio < 690 ? 559 : sitio;
+    this.marco.style.maxWidth = `${ancho}px`;
     const alto = Math.round(this.escena.alto(ancho, this.datos));
     if (ancho !== this.g.W || alto !== this.g.H) this.g.medida(ancho, alto);
     this.medirPasos();
@@ -212,6 +353,7 @@ class IAAnimacion extends HTMLElement {
       this.numero.textContent = `Paso ${this.paso + 1} de ${this.n}`;
       this.titulo.textContent = p.titulo;
       this.texto.textContent = p.texto.replaceAll(' %', '\u00a0%');
+      this.pista.hidden = !p.pista; this.pista.textContent = p.pista ?? '';
       this.escrito = this.paso;
     }
     const fin = this.T >= this.n;
@@ -225,6 +367,7 @@ class IAAnimacion extends HTMLElement {
   pintar() {
     if (!this.g.W) return;
     this.dibujar(this.T);
+    this.capas();
     // El marco crece al empezar el paso que necesita más sitio.
     const a = this.altos, k = this.paso;
     this.marco.style.height = a ? `${mezcla(a[Math.max(0, k - 1)], a[k], tramo(this.T - k, 0, 0.15))}px` : '';

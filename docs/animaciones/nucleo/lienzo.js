@@ -27,7 +27,7 @@ export const azar = (s) => () => {
 export const normal = (r) => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
 
 export class Lienzo {
-  W = 0; H = 0; zonas = []; textos = [];
+  W = 0; H = 0; zonas = []; asas = []; textos = [];
   constructor(dom) { this.dom = dom; this.c = dom.getContext('2d'); }
 
   medida(W, H, escala = Math.min(3, window.devicePixelRatio || 1)) {
@@ -39,13 +39,25 @@ export class Lienzo {
     this.c.setTransform(this.escala, 0, 0, this.escala, 0, 0);
     this.c.globalAlpha = 1;
     this.c.clearRect(0, 0, this.W, this.H);
-    this.zonas = []; this.textos = []; this.fondo = 0;
+    this.zonas = []; this.asas = []; this.textos = []; this.fondo = 0;
   }
   /** Anota hasta dónde llega lo visible, para recortar el alto en pantallas estrechas. */
   llega(y, o) { if ((o.alfa ?? 1) > 0.05 && y > this.fondo) this.fondo = y; }
   color(k) { return this.colores[k] ?? k; }
-  /** Zona del lienzo que, al pulsarla, da un valor a un control. */
-  zona(x, y, w, h, id, valor) { this.zonas.push({ x, y, w, h, id, valor }); }
+  /**
+   * Zona que se puede pulsar para cambiar el control `id`. `valor` es el valor nuevo o una función (actual, poner) => nuevo.
+   * o.etiqueta: qué hace, para lectores de pantalla. o.nota: texto que aparece al pasar por encima o enfocar.
+   * o.redonda: contorno circular. o.puesto: si está activa ahora. o.pintar: al arrastrar se aplica a todas las que se cruzan.
+   */
+  zona(x, y, w, h, id, valor, o = {}) { this.zonas.push({ x, y, w, h, id, valor, ...o }); }
+  /** Zona que solo explica: muestra `texto` al pasar por encima, tocarla o enfocarla. */
+  nota(x, y, w, h, texto, o = {}) { this.zonas.push({ x, y, w, h, id: '', nota: texto, ...o }); }
+  /**
+   * Asa: punto que se arrastra (o se mueve con las flechas) para cambiar el control `id`.
+   * `mover(px, py)` convierte píxeles del lienzo en el valor nuevo. o.etiqueta es obligatoria; o.r, radio del aro;
+   * o.eje: 'x' o 'y' si solo se mueve en una dirección; o.paso: píxeles por pulsación de flecha.
+   */
+  asa(x, y, id, mover, o = {}) { this.asas.push({ x, y, id, mover, r: 13, paso: 8, ...o }); }
 
   trazo(o) {
     const c = this.c;

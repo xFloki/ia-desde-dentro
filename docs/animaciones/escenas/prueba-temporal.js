@@ -1,4 +1,4 @@
-import { num, tramo, turno, mezcla, azar, normal } from '../nucleo/lienzo.js';
+import { num, tramo, turno, limitar, mezcla, azar, normal } from '../nucleo/lienzo.js';
 
 // Ventas mensuales inventadas: tendencia, estación y un ruido que se arrastra de un mes a otro.
 const N = 72, INICIO = 36, r = azar(21), SERIE = [];
@@ -7,31 +7,41 @@ let arr = 0; for (let t = 0; t < N; t++) { arr = 0.75 * arr + 4 * normal(r); SER
 const predecir = (t, sabe) => { const v = [...sabe].sort((a, b) => Math.abs(a - t) - Math.abs(b - t)).slice(0, 2); return { v, z: (SERIE[v[0]] + SERIE[v[1]]) / 2 }; };
 const prueba = (ts, sabe) => { const ps = ts.map((t) => ({ t, ...predecir(t, sabe) })); return { ps, e: ps.reduce((s, p) => s + Math.abs(p.z - SERIE[p.t]), 0) / ts.length }; };
 const TODOS = SERIE.map((_, t) => t), orden = TODOS.map((t) => [r(), t]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), OCULTOS = orden.slice(0, 14).sort((a, b) => a - b);
-const BARAJADA = prueba(OCULTOS, TODOS.filter((t) => !OCULTOS.includes(t)));
-const Z0 = Math.min(...SERIE) - 6, Z1 = Math.max(...SERIE) + 6;
+const Z0 = Math.min(...SERIE) - 6, Z1 = Math.max(...SERIE) + 6, CADA = [4, 6, 12], MESES = [...'EFMAMJJASOND'], NOMBRES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+const fecha = (t) => `${NOMBRES[t % 12]} del año ${Math.floor(t / 12) + 1}`;
 
 export default {
   titulo: 'Probar sin mirar el futuro',
   entradilla: 'Por qué no se puede barajar una serie temporal para examinar un modelo.',
   descripcion: 'Una serie de ventas mensuales. Al barajar, el modelo adivina cada mes usando meses posteriores y parece muy bueno. Con una ventana que avanza, solo conoce el pasado y se ve su error real.',
-  controles: [{ id: 'h', etiqueta: 'Meses que se predicen cada vez', tipo: 'opciones', valor: '6', opciones: [['4', '4'], ['6', '6'], ['12', '12']] }],
-  preparar: ({ h }) => { const H = +h, V = []; for (let c = INICIO; c + H <= N; c += H) V.push({ c, ...prueba(TODOS.slice(c, c + H), TODOS.slice(0, c)) }); return { h: H, V, e: V.reduce((s, v) => s + v.e, 0) / V.length }; },
-  pasos: (v, d) => [
-    { titulo: 'Una serie tiene orden', dur: 2.4, texto: `${N / 12} años de ventas mensuales, inventadas. Suben poco a poco y se repite un pico cada año. Queremos saber cuánto se equivocará un modelo al predecir los meses que vienen.` },
-    { titulo: 'Si barajas, hace trampa', dur: 3.2, texto: `Se esconden ${OCULTOS.length} meses al azar y el modelo los adivina con la media de los dos conocidos más cercanos. Se equivoca solo en ${num(BARAJADA.e, 1)} de media, porque casi siempre sabe qué pasó justo después.` },
-    { titulo: 'Entrenar con el pasado', dur: 3, texto: `Ahora el mismo modelo conoce los primeros ${INICIO} meses y predice los ${d.h} siguientes. Los dos más cercanos son los últimos que ha visto. El error sube a ${num(d.V[0].e, 1)}.` },
-    { titulo: 'La ventana avanza', dur: 5.5, texto: `Se añaden esos ${d.h} meses a lo conocido, se predicen los siguientes y se vuelve a medir. Son ${d.V.length} exámenes, y en ninguno se ha visto el futuro.` },
-    { titulo: 'El error de verdad', dur: 2.4, texto: `Es el mismo modelo con los mismos datos: ${num(BARAJADA.e, 1)} barajando y ${num(d.e, 1)} respetando el orden. El segundo es el que te encontrarás al usarlo. Predice en la prueba tantos meses como vayas a necesitar de verdad, porque el error cambia.` },
-  ],
-  alto: (W) => (W < 560 ? 400 : 410),
+  controles: [{ id: 'h', etiqueta: 'Meses que se predicen cada vez', tipo: 'opciones', valor: '6', opciones: CADA.map((x) => [String(x), String(x)]) }, { id: 'corte', tipo: 'libre', valor: INICIO }, { id: 'ocultos', tipo: 'libre', valor: OCULTOS }, { id: 'examen', tipo: 'libre', valor: null }],
+  reto: { texto: 'En el paso 2, esconde al menos seis meses sin que ninguna predicción pueda usar un mes posterior.', bien: 'Solo hay una forma: esconder el final de la serie. Así todo lo que el modelo conoce ocurrió antes de lo que tiene que adivinar, que es justo respetar el orden.',
+    solucion: { ocultos: [64, 65, 66, 67, 68, 69, 70, 71] }, paso: 2, logrado: (v, d) => d.B.ps.length >= 6 && !d.mira },
+  preparar({ h, corte: pedido, ocultos, examen }) {
+    const H = +h, corte = Math.min(pedido, N - H), V = []; for (let c = corte; c + H <= N; c += H) V.push({ c, ...prueba(TODOS.slice(c, c + H), TODOS.slice(0, c)) });
+    const B = prueba(ocultos, TODOS.filter((t) => !ocultos.includes(t)));
+    return { h: H, V, e: V.reduce((s, v) => s + v.e, 0) / V.length, corte, ocultos, B, mira: B.ps.filter((p) => p.v.some((j) => j > p.t)).length, azar: ocultos.join() === OCULTOS.join(), ver: Math.min(examen ?? V.length - 1, V.length - 1) };
+  },
+  pasos: (v, d) => {
+    const n = d.ocultos.length, b = num(d.B.e, 1), uno = d.V.length === 1;
+    return [
+      { titulo: 'Una serie tiene orden', dur: 2.4, texto: `${N / 12} años de ventas mensuales, inventadas. Suben poco a poco y se repite un pico cada año. Queremos saber cuánto se equivocará un modelo al predecir los meses que vienen.` },
+      { titulo: 'Si barajas, hace trampa', dur: 3.2, texto: `${d.azar ? `Se esconden ${n} meses al azar` : n === 1 ? 'Has escondido 1 mes' : `Has escondido ${n} meses`} y el modelo ${n === 1 ? 'lo adivina' : 'los adivina'} con la media de los dos conocidos más cercanos. ${d.azar ? `Se equivoca solo en ${b} de media, porque casi siempre sabe qué pasó justo después.` : `Se equivoca en ${b} de media, y ${d.mira ? (d.mira === n ? 'en todos ha usado algún mes posterior.' : `en ${d.mira} de ${n} ha usado algún mes posterior.`) : 'ninguna predicción ha visto un mes posterior.'}`}`, pista: 'Pinta en el calendario qué meses se esconden.' },
+      { titulo: 'Entrenar con el pasado', dur: 3, texto: `Ahora el mismo modelo conoce los primeros ${d.corte} meses y predice los ${d.h} siguientes. Los dos más cercanos son los últimos que ha visto. El error ${d.V[0].e > d.B.e + 0.05 ? 'sube a' : 'es de'} ${num(d.V[0].e, 1)}.`, pista: 'Arrastra el corte, o el final del tramo rojo para predecir más o menos meses.' },
+      { titulo: 'La ventana avanza', dur: 5.5, texto: `Se añaden esos ${d.h} meses a lo conocido, se predicen los siguientes y se vuelve a medir. ${uno ? 'Aquí solo cabe 1 examen, y en él' : `Son ${d.V.length} exámenes, y en ninguno`} ${uno ? 'no se ha visto' : 'se ha visto'} el futuro.`, pista: uno ? undefined : 'Arrastra la ventana para repasar cada examen.' },
+      { titulo: 'El error de verdad', dur: 2.4, texto: `Es el mismo modelo con los mismos datos: ${b} ${d.azar ? 'barajando' : 'con los meses que has escondido'} y ${num(d.e, 1)} respetando el orden. El segundo es el que te encontrarás al usarlo. Predice en la prueba tantos meses como vayas a necesitar de verdad, porque el error cambia.` },
+    ];
+  },
+  alto: (W) => (W < 560 ? 448 : 440),
   dibujar(g, { W, H, f, d }) {
-    const est = W < 560, x0 = 4, w = W - 8, yT = 26, yB = est ? 190 : 215, X = (t) => x0 + ((t + 0.5) / N) * w, Y = (z) => yB - ((z - Z0) / (Z1 - Z0)) * (yB - yT), c = w / N;
-    const bar = tramo(f(1), 0, 0.12) * (1 - tramo(f(2), 0, 0.12)), ven = tramo(f(2), 0, 0.12), fin = tramo(f(4), 0, 0.2);
-    const s = f(4) > 0 ? d.V.length - 1 : f(3) > 0 ? Math.min(d.V.length - 1, f(3) * (d.V.length - 1)) : 0, k = Math.min(d.V.length - 1, Math.ceil(s - 1e-9)), en = f(3) > 0 ? (s % 1 || 1) : 1, V = d.V[k];
+    const est = W < 560, x0 = 4, w = W - 8, yT = 30, yB = est ? 190 : mezcla(H - 40, 215, tramo(f(1), 0, 0.14)), X = (t) => x0 + ((t + 0.5) / N) * w, Y = (z) => yB - ((z - Z0) / (Z1 - Z0)) * (yB - yT), c = w / N, nV = d.V.length;
+    const bar = tramo(f(1), 0, 0.12) * (1 - tramo(f(2), 0, 0.12)), ven = tramo(f(2), 0, 0.12), fin = tramo(f(4), 0, 0.2), repaso = f(3) === 1;
+    const s = repaso ? d.ver : f(3) > 0 ? f(3) * (nV - 1) : 0, k = Math.min(nV - 1, Math.ceil(s - 1e-9)), en = f(3) > 0 ? (s % 1 || 1) : 1, V = d.V[k], paso = [0, 1, 2, 3, 4].find((q) => f(q) === 1 && f(q + 1) === 0);
     g.texto(est ? 'Ventas al mes, durante seis años' : 'Ventas al mes', x0, 8, { tam: 13, color: 'suave' }); g.linea(x0, yB, x0 + w, yB, { color: 'lineaFuerte' });
     for (let a = 0; a < N / 12; a++) { g.linea(x0 + a * 12 * c, yB, x0 + a * 12 * c, yB + 5, { color: 'lineaFuerte' }); g.texto(est ? `${a + 1}` : `año ${a + 1}`, x0 + (a * 12 + 6) * c, yB + 14, { alin: 'center', tam: 13, color: 'suave' }); }
     // Tramos conocido y por predecir
     if (ven > 0) { g.caja(x0, yT - 6, V.c * c, yB - yT + 6, { relleno: 'd1', alfaRelleno: 0.13, radio: 3, alfa: ven * (1 - fin) }); g.caja(x0 + V.c * c, yT - 6, d.h * c, yB - yT + 6, { relleno: 'd4', alfaRelleno: 0.16, radio: 3, alfa: ven * (1 - fin) }); }
+    if (bar > 0) d.ocultos.forEach((t, i) => g.caja(x0 + t * c, yT - 6, c, yB - yT + 6, { relleno: 'd4', alfaRelleno: 0.13, radio: 0, alfa: bar * turno((f(1) - 0.05) / 0.4, i, d.ocultos.length, 0.8) }));
     const n = Math.max(2, Math.ceil(N * tramo(f(0), 0, 0.9))), corte = ven > 0 ? V.c : N, L = (a, b, o) => g.camino(SERIE.slice(a, b).map((z, i) => [X(a + i), Y(z)]), o);
     if (ven > 0 && fin < 1) { L(0, corte, { color: 'd1', grosor: 2.5 }); L(corte - 1, N, { color: 'lineaFuerte', grosor: 2, alfa: 0.7 }); } else L(0, n, { color: 'd1', grosor: 2.5, alfa: 1 - 0.5 * bar });
     const punto = (p, a, conv) => {
@@ -39,27 +49,57 @@ export default {
       if (conv) p.v.forEach((j) => g.linea(X(j), Y(SERIE[j]), X(p.t), Y(p.z), { color: j > p.t ? 'mal' : 'd1', grosor: 2, alfa: a }));
       g.linea(X(p.t), Y(p.z), X(p.t), Y(SERIE[p.t]), { color: 'd4', grosor: 2, alfa: a * 0.7 });
       g.circulo(X(p.t), Y(SERIE[p.t]), est ? 3 : 4, { relleno: 'fondo', color: 'd1', grosor: 2, alfa: a }); g.circulo(X(p.t), Y(p.z), est ? 3.5 : 4.5, { relleno: 'd4', alfa: a });
+      if (a === 1 && !est && (paso === 1 || paso === 2)) g.nota(limitar(X(p.t) - 12, 0, W - 24), Math.min(Y(p.z), Y(SERIE[p.t])) - 10, 24, Math.abs(Y(p.z) - Y(SERIE[p.t])) + 20, `${fecha(p.t)}: predice ${num(p.z, 0)} y fue ${num(SERIE[p.t], 0)}.`);
     };
-    if (bar > 0) BARAJADA.ps.forEach((p, i) => punto(p, turno((f(1) - 0.12) / 0.75, i, OCULTOS.length, 0.6) * bar, true));
-    if (ven > 0) V.ps.forEach((p, i) => punto(p, turno(f(3) > 0 ? en * 1.6 : (f(2) - 0.3) / 0.5, i, d.h, 0.6) * ven * (1 - fin)));
+    if (bar > 0) d.B.ps.forEach((p, i) => punto(p, turno((f(1) - 0.12) / 0.75, i, d.ocultos.length, 0.6) * bar, true));
+    if (ven > 0) V.ps.forEach((p, i) => punto(p, turno(repaso ? 1 : f(3) > 0 ? en * 1.6 : (f(2) - 0.3) / 0.5, i, d.h, 0.6) * ven * (1 - fin)));
+    // Al final, todas las predicciones honradas a la vez
+    if (fin > 0) d.V.forEach((v, i) => { const q = turno((f(4) - 0.1) / 0.8, i, nV, 0.5) * fin; v.ps.forEach((p) => g.linea(X(p.t), Y(p.z), X(p.t), Y(SERIE[p.t]), { color: 'd4', grosor: est ? 1.5 : 2.5, alfa: 0.45 * q })); g.linea(X(v.c), Y(v.ps[0].z), X(v.c + d.h - 1), Y(v.ps[0].z), { color: 'd4', grosor: 4, alfa: q }); });
+    // Asas: el corte, cuántos meses se predicen y qué examen se mira
+    if (paso === 2) {
+      const xc = x0 + V.c * c, xf = Math.min(xc + d.h * c, W - 13);
+      g.linea(xc, yT - 6, xc, yB, { color: 'd4', grosor: 2.5 }); g.circulo(xc, yT + 6, 6, { relleno: 'd4', color: 'fondo', grosor: 2 }); g.circulo(xf, yB - 14, 6, { relleno: 'd4', color: 'fondo', grosor: 2 });
+      g.asa(xc, yT + 6, 'corte', (x) => limitar(Math.round((x - x0) / c), 30, N - d.h), { eje: 'x', r: 13, paso: c, etiqueta: `Corte: conoce ${V.c} meses` });
+      g.asa(xf, yB - 14, 'h', (x) => { const q = (x - xc) / c, L2 = CADA.filter((z) => d.corte + z <= N); return String(L2.reduce((a, z) => (Math.abs(z - q) < Math.abs(a - q) ? z : a), L2[0])); }, { eje: 'x', r: 13, paso: 4 * c, etiqueta: `Meses que se predicen: ${d.h}` });
+    }
+    if (paso === 3 && nV > 1) { const xc = x0 + (V.c + d.h / 2) * c, yy = yB - 14; g.circulo(xc, yy, 6, { relleno: 'd4', color: 'fondo', grosor: 2 }); g.asa(xc, yy, 'examen', (x) => limitar(Math.round(((x - x0) / c - d.corte - d.h / 2) / d.h), 0, nV - 1), { eje: 'x', r: 13, paso: d.h * c, etiqueta: `Examen ${k + 1} de ${nV}` }); }
     // Leyenda y filas
-    const y0 = yB + 44, ley = (x, col, t, a, y = y0) => { g.circulo(x + 6, y, 5, { relleno: col, alfa: a }); g.texto(t, x + 18, y, { tam: 14, alfa: a }); };
+    const y0 = yB + 44;
     if (bar > 0) {
-      const a = bar * tramo(f(1), 0.15, 0.3); ley(x0, 'd4', 'predicción', a); g.linea(x0 + (est ? 0 : 130), y0 + (est ? 28 : 0), x0 + (est ? 14 : 146), y0 + (est ? 28 : 0), { color: 'mal', grosor: 3, alfa: a }); g.texto('usa un mes posterior', x0 + (est ? 22 : 154), y0 + (est ? 28 : 0), { tam: 14, alfa: a });
-      g.texto(`Error medio: ${num(BARAJADA.e, 1)}`, est ? x0 : x0 + w, y0 + (est ? 62 : 0), { alin: est ? 'left' : 'right', tam: 18, peso: 700, alfa: bar * tramo(f(1), 0.85, 1) });
+      // Calendario: una fila por año y una casilla por mes
+      const a = bar * tramo(f(1), 0, 0.2), xk = est ? x0 : x0 + 46, cw = est ? w / 12 : 36, yk = est ? yB + 48 : yB + 52, al = est ? 25 : 27;
+      MESES.forEach((m, i) => g.texto(m, xk + (i + 0.5) * cw, yk - 10, { alin: 'center', tam: 12, color: 'suave', alfa: a }));
+      TODOS.forEach((t) => {
+        const i = d.ocultos.indexOf(t), x = xk + (t % 12) * cw, y = yk + Math.floor(t / 12) * al, on = i >= 0, q = on ? turno((f(1) - 0.05) / 0.4, i, d.ocultos.length, 0.8) : 0;
+        g.caja(x + 1, y + 1, cw - 2, al - 2, { relleno: 'd1', alfaRelleno: 0.35, radio: 3, alfa: a * (1 - q) }); if (on) { g.caja(x + 1, y + 1, cw - 2, al - 2, { relleno: 'd4', radio: 3, alfa: a * q }); g.texto('?', x + cw / 2, y + al / 2, { alin: 'center', tam: 15, peso: 700, color: 'fondo', alfa: a * q }); }
+        if (paso === 1) g.zona(x, y, cw, al, 'ocultos', (o, pon) => { const z = pon ? [...new Set([...o, t])].sort((p, q) => p - q) : o.filter((p) => p !== t); return z.length && z.length <= N - 2 ? z : o; }, { pintar: true, puesto: on, etiqueta: `${fecha(t)}: ${on ? 'escondido' : 'conocido'}` });
+      });
+      if (!est) {
+        for (let q = 0; q < N / 12; q++) g.texto(`año ${q + 1}`, xk - 8, yk + (q + 0.5) * al, { alin: 'right', tam: 13, color: 'suave', alfa: a });
+        const xl = xk + 12 * cw + 34, l = (i, col, t2) => { g.linea(xl, yk + 14 + i * 28, xl + 18, yk + 14 + i * 28, { color: col, grosor: 3, alfa: a }); g.texto(t2, xl + 28, yk + 14 + i * 28, { tam: 14, alfa: a }); };
+        g.circulo(xl + 9, yk + 14, 5.5, { relleno: 'd4', alfa: a }); g.texto('predicción', xl + 28, yk + 14, { tam: 14, alfa: a }); l(1, 'd1', 'usa un mes anterior'); l(2, 'mal', 'usa un mes posterior');
+        const b = bar * tramo(f(1), 0.85, 1); g.texto('Error medio', xl, yk + 104, { tam: 15, color: 'suave', alfa: b }); g.texto(num(d.B.e, 1), xl, yk + 134, { tam: 30, peso: 700, alfa: b });
+        g.texto(d.mira ? `${d.mira} ven el futuro` : 'ninguna ve el futuro', xl + 74, yk + 136, { tam: 14, peso: 600, color: d.mira ? 'mal' : 'd5', alfa: b });
+      } else {
+        const yl = yk + 6 * al + 16; g.linea(x0, yl, x0 + 14, yl, { color: 'mal', grosor: 3, alfa: a }); g.texto(`mes posterior: ${d.mira} de ${d.ocultos.length}`, x0 + 21, yl, { tam: 13, alfa: a }); g.texto(`Error: ${num(d.B.e, 1)}`, x0 + w, yl, { alin: 'right', tam: 17, peso: 700, alfa: bar * tramo(f(1), 0.85, 1) });
+      }
     }
     if (ven > 0 && fin < 1) {
-      const a = ven * (1 - fin), al = Math.min(24, (H - y0 - 22) / d.V.length);
-      g.texto('conoce', x0, y0 - 6, { tam: 14, peso: 600, alfa: a }); g.texto('predice', x0 + INICIO * c + 4, y0 - 6, { tam: 14, peso: 600, alfa: a });
+      const a = ven * (1 - fin), al = Math.min(26, (H - y0 - 14) / nV), xp = Math.max(x0 + d.corte * c + 4, x0 + 60);
+      g.texto('conoce', x0, y0 - 6, { tam: 14, peso: 600, alfa: a }); g.texto('predice', Math.min(xp, x0 + w - 54), y0 - 6, { tam: 14, peso: 600, alfa: a });
       d.V.forEach((v, i) => {
-        if (i > k) return; const y = y0 + 8 + i * al, q = i === k ? (f(3) > 0 ? tramo(en, 0, 0.3) : tramo(f(2), 0.05, 0.3)) : 1, z = i === k ? (f(3) > 0 ? tramo(en, 0.5, 0.9) : tramo(f(2), 0.8, 1)) : 1;
-        g.caja(x0, y, v.c * c - 1, al - 4, { relleno: 'd1', alfaRelleno: 0.55, radio: 3, alfa: q * a }); g.caja(x0 + v.c * c, y, d.h * c - 1, al - 4, { relleno: 'd4', radio: 3, alfa: q * a });
-        const der = v.c + d.h < N - (est ? 14 : 7), t = est ? num(v.e, 1) : `error ${num(v.e, 1)}`; g.texto(t, der ? x0 + (v.c + d.h) * c + 8 : x0 + v.c * c - 8, y + al / 2 - 2, { alin: der ? 'left' : 'right', tam: Math.min(15, al - 3), peso: 600, alfa: z * a });
+        if (i > k && !repaso) return; const y = y0 + 8 + i * al, ya = repaso || i !== k, q = ya ? 1 : f(3) > 0 ? tramo(en, 0, 0.3) : tramo(f(2), 0.05, 0.3), z = ya ? 1 : f(3) > 0 ? tramo(en, 0.5, 0.9) : tramo(f(2), 0.8, 1), luz = repaso && i !== k ? 0.55 : 1;
+        g.caja(x0, y, v.c * c - 1, al - 4, { relleno: 'd1', alfaRelleno: 0.55, radio: 3, alfa: q * a * luz }); g.caja(x0 + v.c * c, y, d.h * c - 1, al - 4, { relleno: 'd4', radio: 3, alfa: q * a * luz });
+        const der = v.c + d.h < N - (est ? 14 : 9), t = est ? num(v.e, 1) : `error ${num(v.e, 1)}`; g.texto(t, der ? x0 + (v.c + d.h) * c + 8 : x0 + v.c * c - 8, y + al / 2 - 2, { alin: der ? 'left' : 'right', tam: limitar(al - 3, 12, 15), peso: luz === 1 ? 700 : 500, alfa: z * a });
       });
     }
+    // Mientras solo hay un examen, se compara con el error de antes
+    const cmp = tramo(f(2), 0.8, 1) * (1 - tramo(f(3), 0, 0.06));
+    if (cmp > 0) { const m = Math.max(d.B.e, d.V[0].e) || 1, xb = est ? 122 : 170; [[d.azar ? 'Barajando' : 'Con tus meses', d.B.e, 'lineaFuerte'], ['Con el pasado', d.V[0].e, 'd4']].forEach(([t, e, col], i) => { const y = y0 + (est ? 66 : 74) + i * (est ? 32 : 38), wb = (e / m) * (W - xb - 56); g.texto(t, x0, y, { tam: est ? 14 : 15, peso: 600, alfa: cmp }); g.caja(xb, y - 10, wb * cmp, 20, { relleno: col, radio: 3, alfa: cmp }); g.texto(num(e, 1), xb + wb + 8, y, { tam: 15, peso: 700, alfa: cmp }); }); }
     if (fin > 0) {
-      const m = Math.max(BARAJADA.e, d.e), xb = est ? x0 : 200, wb = W - xb - 60;
-      [['Barajando', BARAJADA.e, 'lineaFuerte'], ['Respetando el orden', d.e, 'd4']].forEach(([t, e, col], i) => { const y = y0 + (est ? 22 : 12) + i * (est ? 62 : 50), q = tramo(f(4), 0.2 + i * 0.2, 0.7 + i * 0.3); g.texto(t, x0, est ? y - 26 : y, { tam: 16, peso: 600, alfa: fin }); g.caja(xb, y - 12, (e / m) * wb * q, 24, { relleno: col, radio: 4, alfa: fin }); g.texto(num(e, 1), xb + (e / m) * wb * q + 10, y, { tam: 17, peso: 700, alfa: q }); });
+      const m = Math.max(d.B.e, d.e) || 1, xb = est ? x0 : 200, wb = W - xb - 60;
+      [[d.azar ? 'Barajando' : 'Con tus meses', d.B.e, 'lineaFuerte'], ['Respetando el orden', d.e, 'd4']].forEach(([t, e, col], i) => { const y = y0 + (est ? 36 : 26) + i * (est ? 70 : 60), q = tramo(f(4), 0.2 + i * 0.2, 0.7 + i * 0.3); g.texto(t, x0, est ? y - 28 : y, { tam: 16, peso: 600, alfa: fin }); g.caja(xb, y - 15, (e / m) * wb * q, 30, { relleno: col, radio: 4, alfa: fin }); g.texto(num(e, 1), xb + (e / m) * wb * q + 10, y, { tam: 18, peso: 700, alfa: q }); });
+      g.texto('Error medio, en ventas al mes', xb, y0 + (est ? 142 : 124), { tam: 14, color: 'suave', alfa: fin });
     }
   },
 };

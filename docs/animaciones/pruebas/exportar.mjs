@@ -18,7 +18,7 @@ const exportar = async (nombre) => {
   const pasos = await pag.evaluate(async () => {
     await document.fonts.ready;
     const a = document.querySelector('ia-animacion'), e = document.createElement('style');
-    e.textContent = '.mandos, .ajustes { display: none !important; } figure { border-radius: 0; padding: 20px 24px 16px; } :host { margin: 0; }';
+    e.textContent = '.mandos, .ajustes, .reto, .pista, .capa { display: none !important; } figure { border-radius: 0; padding: 20px 12px 16px; } :host { margin: 0; }';
     a.shadowRoot.append(e);
     await new Promise((ok) => setTimeout(ok, 100));
     // El alto debe ser el mismo en todos los fotogramas.

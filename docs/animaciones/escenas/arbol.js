@@ -16,33 +16,46 @@ const crecer = (ps, caja = [0, 0, 1, 1], n = 0) => {
   return nodo;
 };
 const decir = (t, x, y) => { while (t.corte) t = (t.corte.e === 'x' ? x : y) < t.corte.z ? t.a : t.b; return t.p; };
-const RAIZ = crecer(PTS), CX = cortes(PTS, 'x'), CY = cortes(PTS, 'y'), MEJOR = RAIZ.corte, NODOS = [];
-for (let cola = [RAIZ]; cola.length;) { const n = cola.shift(); NODOS.push(n); if (n.corte) cola.push(n.a, n.b); }
-const DIV = NODOS.filter((n) => n.corte), HOJAS = NODOS.filter((n) => !n.corte), PROF = Math.max(...NODOS.map((n) => n.n)), PRIM = DIV.filter((n) => n.n < 2).length;
-HOJAS.sort((a, b) => a.orden - b.orden); (function poner(n, c) { if (n.corte) { poner(n.a, c); poner(n.b, c); n.u = (n.a.u + n.b.u) / 2; } else n.u = (c.i++ + 0.5) / HOJAS.length; })(RAIZ, { i: 0 });
-const rb = azar(10), BOSQUE = [...Array(100)].map(() => crecer(PTS.map(() => PTS[Math.floor(rb() * PTS.length)])));
 const rt = azar(99), EXAMEN = [...Array(1500)].map(() => { const x = rt(), y = rt(); return [x, y, cierto(x, y)]; }), acierto = (h) => EXAMEN.reduce((s, [x, y, c]) => s + ((h(x, y) > 0.5) === !!c), 0) / EXAMEN.length;
-const SOLO = acierto((x, y) => decir(RAIZ, x, y)), Q = 32, EJE = { x: 'riego', y: 'sol' };
+const rb = azar(10), SORTEOS = [...Array(100)].map(() => PTS.map(() => Math.floor(rb() * PTS.length))), Q = 32, EJE = { x: 'riego', y: 'sol' }, IR = PTS.indexOf(RARO);
+/** Árbol, bosque y medidas para unas clases dadas. `cambios` son los puntos a los que se les ha dado la vuelta. */
+const guardado = new Map(), entrenar = (cambios) => {
+  const clave = [...cambios].sort((a, b) => a - b).join(); if (guardado.has(clave)) return guardado.get(clave);
+  const P = PTS.map((p, i) => ({ ...p, c: cambios.includes(i) ? 1 - p.c : p.c })), raiz = crecer(P), nodos = [];
+  for (let cola = [raiz]; cola.length;) { const n = cola.shift(); nodos.push(n); if (n.corte) cola.push(n.a, n.b); }
+  const div = nodos.filter((n) => n.corte), hojas = nodos.filter((n) => !n.corte);
+  (function poner(n, c) { if (n.corte) { poner(n.a, c); poner(n.b, c); n.a.padre = n.b.padre = n; n.u = (n.a.u + n.b.u) / 2; } else n.u = (c.i++ + 0.5) / hojas.length; })(raiz, { i: 0 });
+  const r = { P, raiz, nodos, div, hojas, prof: Math.max(1, ...nodos.map((n) => n.n)), prim: div.filter((n) => n.n < 2).length, cx: cortes(P, 'x'), cy: cortes(P, 'y'), solo: acierto((x, y) => decir(raiz, x, y)), bosque: SORTEOS.map((s) => crecer(s.map((i) => P[i]))) };
+  if (guardado.size > 30) guardado.clear(); guardado.set(clave, r); return r;
+};
 
 export default {
   titulo: 'Un árbol de decisión',
   entradilla: 'Cómo aprende un modelo a base de preguntas de sí o no, y por qué un bosque acierta más.',
   descripcion: 'Puntos de dos clases en un plano. Se prueban cortes verticales y horizontales, se elige el que mejor separa y se repite en cada mitad hasta memorizar un punto raro. La media de muchos árboles suaviza la frontera.',
-  controles: [{ id: 'n', etiqueta: 'Árboles del bosque', tipo: 'opciones', valor: '100', opciones: [['3', '3'], ['20', '20'], ['100', '100']] }],
-  preparar: ({ n }) => { const B = BOSQUE.slice(0, +n), h = (x, y) => B.reduce((s, t) => s + decir(t, x, y), 0) / B.length; return { n: +n, mapa: [...Array(Q * Q)].map((_, i) => h(((i % Q) + 0.5) / Q, (Math.floor(i / Q) + 0.5) / Q)), ac: acierto(h) }; },
+  controles: [{ id: 'n', etiqueta: 'Árboles del bosque', tipo: 'opciones', valor: '100', opciones: [['3', '3'], ['20', '20'], ['100', '100']] },
+    { id: 'cambios', tipo: 'libre', valor: [] }, { id: 'corte', tipo: 'libre', valor: null }, { id: 'planta', tipo: 'libre', valor: [0.42, 0.5] }],
+  reto: { texto: 'Cambia la clase de una sola planta para que el árbol necesite menos de 9 trozos.', bien: 'Esa planta no encajaba con sus vecinas y obligaba a hacer cortes solo para ella. Un dato raro o mal apuntado complica todo el árbol.', solucion: { cambios: [IR] }, paso: 4, logrado: (v, d) => v.cambios.length === 1 && d.hojas.length < 9 },
+  preparar: ({ n, cambios, corte, planta }) => {
+    const t = entrenar(cambios), B = t.bosque.slice(0, +n), h = (x, y) => B.reduce((s, q) => s + decir(q, x, y), 0) / B.length, mejor = t.raiz.corte, mio = corte ?? { e: mejor?.e ?? 'x', z: mejor?.z ?? 0.5 };
+    const lado = (f) => t.P.filter((p) => f(p[mio.e] < mio.z)), A = lado((x) => x), C = lado((x) => !x), camino = [t.raiz];
+    for (let q = t.raiz; q.corte;) camino.push((q = planta[q.corte.e === 'x' ? 0 : 1] < q.corte.z ? q.a : q.b));
+    return { ...t, n: +n, mejor, mio: { ...mio, g: (A.length * gini(A) + C.length * gini(C)) / t.P.length }, planta, camino, votos: B.filter((q) => decir(q, ...planta) > 0.5).length, rara: t.P[IR].c === 1, mapa: [...Array(Q * Q)].map((_, i) => h(((i % Q) + 0.5) / Q, (Math.floor(i / Q) + 0.5) / Q)), ac: acierto(h) };
+  },
   pasos: (v, d) => [
-    { titulo: 'Dos clases mezcladas', dur: 2.2, texto: `Cada punto es una planta inventada, según cuánto riego y sol recibe. Las verdes florecen y las azules no. Hay una rara, abajo a la derecha, que florece contra todo pronóstico.` },
-    { titulo: 'Se prueban todos los cortes', dur: 6, texto: `Un corte es una pregunta: «¿tiene más ${EJE[MEJOR.e]} que esto?». Para cada uno se mide la mezcla de clases que queda a los lados. Gana el que la deja más baja: pasa de ${num(gini(PTS))} a ${num(MEJOR.g)}.` },
-    { titulo: 'Y se repite en cada trozo', dur: 3.4, texto: 'Cada lado se trata como un problema nuevo, con su propio mejor corte. Las preguntas encadenadas forman un árbol, y se puede leer de arriba abajo.' },
-    { titulo: 'Si no se frena, memoriza', dur: 5, texto: `Sigue hasta que no queda mezcla: ${HOJAS.length} trozos y ningún fallo con estos puntos. Pero le ha hecho un hueco a la planta rara. Con plantas nuevas acierta el ${num(100 * SOLO, 0)} %.` },
-    { titulo: 'Muchos árboles, una media', dur: 3.4, texto: `Se entrenan ${d.n} árboles, cada uno con un sorteo distinto de los mismos puntos, y se hace la media. ${d.ac > SOLO + 0.004 ? `La frontera se suaviza y con plantas nuevas acierta el ${num(100 * d.ac, 0)} %` : `Con tan pocos árboles aún no mejora: acierta el ${num(100 * d.ac, 0)} %`}. Un bosque aleatorio sortea además qué preguntas se pueden hacer.` },
+    { titulo: 'Dos clases mezcladas', dur: 2.2, texto: `Cada punto es una planta inventada, según cuánto riego y sol recibe. Las verdes florecen y las azules no. ${d.rara ? 'Hay una rara, abajo a la derecha, que florece contra todo pronóstico.' : 'Ya no queda ninguna rara abajo a la derecha.'}`, pista: 'Toca una planta para cambiarla de clase.' },
+    { titulo: 'Se prueban todos los cortes', dur: 6, texto: `Un corte es una pregunta: «¿tiene más ${EJE[d.mejor.e]} que esto?». Para cada uno se mide la mezcla de clases que queda a los lados. Gana el que la deja más baja: pasa de ${num(gini(d.P))} a ${num(d.mejor.g)}.`, pista: 'Arrastra los dos cortes e intenta mejorar la mezcla.' },
+    { titulo: 'Y se repite en cada trozo', dur: 3.4, texto: 'Cada lado se trata como un problema nuevo, con su propio mejor corte. Las preguntas encadenadas forman un árbol, y se puede leer de arriba abajo.', pista: 'Toca una planta para cambiarla de clase y el árbol se rehace.' },
+    { titulo: 'Si no se frena, memoriza', dur: 5, texto: `Sigue hasta que no queda mezcla: ${d.hojas.length} trozos y ningún fallo con estos puntos.${d.rara ? ' Pero le ha hecho un hueco a la planta rara.' : ''} Con plantas nuevas acierta el ${num(100 * d.solo, 0)} %.`, pista: 'Arrastra la planta nueva y sigue sus respuestas por el árbol. Toca las demás para cambiarlas.' },
+    { titulo: 'Muchos árboles, una media', dur: 3.4, texto: `Se entrenan ${d.n} árboles, cada uno con un sorteo distinto de los mismos puntos, y se hace la media. ${d.ac > d.solo + 0.004 ? `La frontera se suaviza y con plantas nuevas acierta el ${num(100 * d.ac, 0)} %` : `${d.n < 10 ? 'Con tan pocos árboles aún' : 'Aquí'} no mejora: acierta el ${num(100 * d.ac, 0)} %`}. Un bosque aleatorio sortea además qué preguntas se pueden hacer.`, pista: 'Arrastra la planta nueva y mira cuántos árboles votan que florece.' },
   ],
   alto: (W) => (W < 560 ? W + 130 : 390),
   dibujar(g, { W, H, f, d }) {
-    const est = W < 560, L = est ? W - 60 : 316, x0 = 26, y0 = 8, X = (z) => x0 + z * L, Y = (z) => y0 + (1 - z) * L, col = (c) => (c > 0.5 ? 'd5' : 'd1');
+    const { P: PTS, raiz: RAIZ, nodos: NODOS, div: DIV, hojas: HOJAS, prof: PROF, prim: PRIM, cx: CX, cy: CY, solo: SOLO, mejor: MEJOR } = d;
+    const est = W < 560, L = est ? W - 60 : Math.min(316, W * 0.47), x0 = 26, y0 = 8, X = (z) => x0 + z * L, Y = (z) => y0 + (1 - z) * L, col = (c) => (c > 0.5 ? 'd5' : 'd1');
     g.caja(x0, y0, L, L, { relleno: 'panel', color: 'lineaFuerte', grosor: 1.5, radio: 2 });
     const T3 = f(2) * PRIM, T4 = f(3) * (DIV.length - PRIM), hechos = f(3) > 0 ? PRIM + T4 : f(2) > 0 ? Math.max(1, T3) : 0, bos = tramo(f(4), 0, 0.5);
-    const listo = (n) => limitar(hechos - DIV.indexOf(n)), hay = (n) => { if (n === RAIZ) return true; const p = DIV.find((q) => q.a === n || q.b === n); return listo(p) >= 1; };
+    const listo = (n) => limitar(hechos - DIV.indexOf(n)), hay = (n) => { if (n === RAIZ) return true; return listo(n.padre) >= 1; };
     // Zonas
     if (hechos > 0 && bos < 1) for (const n of NODOS) { if (!hay(n) || (n.corte && listo(n) >= 1)) continue; const [a, b, c, e] = n.caja; g.caja(X(a), Y(e), (c - a) * L, (e - b) * L, { relleno: col(n.p), alfaRelleno: 0.05 + 0.5 * Math.abs(n.p - 0.5), radio: 0, alfa: 1 - bos }); }
     if (bos > 0) for (let i = 0; i < Q * Q; i++) { const p = d.mapa[i]; const R = Math.round, a = R(X((i % Q) / Q)), b = R(Y((Math.floor(i / Q) + 1) / Q)); g.caja(a, b, R(X((i % Q + 1) / Q)) - a, R(Y(Math.floor(i / Q) / Q)) - b, { relleno: col(p), alfaRelleno: 0.62 * Math.abs(p - 0.5), radio: 0, alfa: bos }); }
@@ -55,13 +68,13 @@ export default {
       if (gan > 0) { const z = MEJOR.z, o = { color: 'tinta', grosor: 3.5, alfa: gan * ba }; if (MEJOR.e === 'x') g.linea(X(z), Y(0), X(z), Y(1), o); else g.linea(X(0), Y(z), X(1), Y(z), o); }
     }
     PTS.forEach((p, i) => { const e = turno(f(0), i, PTS.length, 0.9); g.circulo(X(p.x), Y(p.y), est ? 5 : 6, { relleno: col(p.c), color: 'panel', grosor: 1.5, alfa: e }); });
-    const ra = Math.max(tramo(f(0), 0.8, 1) * (1 - tramo(f(1), 0, 0.1)), tramo(f(3), 0.85, 1)); if (ra > 0) g.circulo(X(RARO.x), Y(RARO.y), 13, { color: 'tinta', grosor: 2.5, alfa: ra });
+    const ra = Math.max(tramo(f(0), 0.8, 1) * (1 - tramo(f(1), 0, 0.1)), tramo(f(3), 0.85, 1)); if (ra > 0 && d.rara) g.circulo(X(RARO.x), Y(RARO.y), 13, { color: 'tinta', grosor: 2.5, alfa: ra });
     g.texto('riego', X(1), Y(0) + 14, { alin: 'right', tam: 14, color: 'suave' }); g.c.save(); g.c.translate(x0 - 14, Y(1)); g.c.rotate(-Math.PI / 2); g.texto('sol', 0, 0, { alin: 'right', tam: 14, color: 'suave', girado: true }); g.c.restore();
     // Panel
     const xp = est ? 4 : x0 + L + 44, wp = est ? W - 8 : W - xp - 6, yp = est ? y0 + L + 40 : 14;
     if (f(1) > 0 && ba > 0) {
       const hc = est ? 46 : 92;
-      [['x', CX, s1, est ? 'Cortes de riego' : 'Mezcla que deja cada corte de riego'], ['y', CY, s2, est ? 'Cortes de sol' : 'Mezcla que deja cada corte de sol']].forEach(([e, C, q, t], i) => {
+      [['x', CX, s1, est || wp < 280 ? 'Cortes de riego' : 'Mezcla que deja cada corte de riego'], ['y', CY, s2, est || wp < 280 ? 'Cortes de sol' : 'Mezcla que deja cada corte de sol']].forEach(([e, C, q, t], i) => {
         const w = est ? wp / 2 - 10 : wp, xx = est ? xp + i * (w + 20) : xp, yb = est ? yp + 26 + hc : yp + 24 + hc + i * (hc + 64), M = 0.46, gy = (z) => yb - ((z - 0.28) / (M - 0.28)) * hc, vis = C.filter((c) => c.z <= q);
         g.texto(t, xx, yb - hc - 16, { tam: 14, peso: 600, alfa: ba }); g.linea(xx, yb, xx + w, yb, { color: 'lineaFuerte', alfa: ba });
         g.camino(vis.map((c) => [xx + c.z * w, gy(c.g)]), { color: 'd4', grosor: 2.5, alfa: ba });
@@ -70,10 +83,25 @@ export default {
     }
     const ar = tramo(f(2), 0.05, 0.2) * (1 - tramo(f(4), 0, 0.15));
     if (ar > 0) {
-      const ha = est ? 78 : 230, dy = ha / PROF, P = (n) => [xp + n.u * wp, yp + 8 + n.n * dy], rr = est ? 4 : 6.5;
-      for (const n of DIV) if (hay(n) && listo(n) > 0) { const q = tramo(listo(n), 0.4, 1); for (const h of [n.a, n.b]) { const A = P(n), B = P(h); g.linea(...A, mezcla(A[0], B[0], q), mezcla(A[1], B[1], q), { color: 'lineaFuerte', grosor: 1.5, alfa: ar }); } }
-      for (const n of NODOS) if (hay(n)) { const [x, y] = P(n); if (n.corte) g.circulo(x, y, rr, { relleno: 'panel', color: 'tinta', grosor: 2, alfa: ar }); else g.caja(x - rr, y - rr, 2 * rr, 2 * rr, { relleno: col(n.p), radio: 2, alfa: ar }); if (!est && n.corte && n.n < 2 && hechos < PRIM + 0.5) g.texto(`¿${EJE[n.corte.e]} > ${num(n.corte.z)}?`, x + (n.u > 0.7 ? -12 : 12), y - 4, { alin: n.u > 0.7 ? 'right' : 'left', tam: 14, peso: 600, alfa: ar * tramo(listo(n), 0.3, 0.8), halo: true }); }
+      const ha = est ? 78 : 230, dy = ha / PROF, P = (n) => [xp + n.u * wp, yp + 8 + n.n * dy], cam = f(3) === 1 && f(4) === 0 ? d.camino : [], rr = est ? 4 : 6.5;
+      for (const n of DIV) if (hay(n) && listo(n) > 0) { const q = tramo(listo(n), 0.4, 1); for (const h of [n.a, n.b]) { const A = P(n), B = P(h); const va = cam.includes(h); g.linea(...A, mezcla(A[0], B[0], q), mezcla(A[1], B[1], q), { color: va ? 'tinta' : 'lineaFuerte', grosor: va ? 5 : 1.5, alfa: ar }); if (va) g.linea(...A, ...B, { color: 'marcador', grosor: 3 }); } }
+      for (const n of NODOS) if (hay(n)) { const [x, y] = P(n); if (n.corte) g.circulo(x, y, rr, { relleno: cam.includes(n) ? 'marcador' : 'panel', color: cam.includes(n) ? 'marcadorTinta' : 'tinta', grosor: 2, alfa: ar }); else g.caja(x - rr, y - rr, 2 * rr, 2 * rr, { relleno: col(n.p), radio: 2, alfa: ar }); if (!est && W > 690 && n.corte && n.n < 2 && hechos < PRIM + 0.5) g.texto(`¿${EJE[n.corte.e]} > ${num(n.corte.z)}?`, x + (n.u > 0.7 ? -12 : 12), y - 4, { alin: n.u > 0.7 ? 'right' : 'left', tam: 14, peso: 600, alfa: ar * tramo(listo(n), 0.3, 0.8), halo: true }); }
       const q = tramo(f(3), 0.85, 1) * ar; if (!est) { g.texto(`${HOJAS.length} trozos`, xp, yp + ha + 46, { tam: 22, peso: 700, alfa: q }); g.texto(`con plantas nuevas: ${num(100 * SOLO, 0)} %`, xp, yp + ha + 76, { tam: 16, alfa: q }); }
+    }
+    // Lo que se puede tocar
+    if ((f(0) === 1 && f(1) === 0) || (f(2) === 1 && f(4) === 0 && (f(3) === 0 || f(3) === 1))) { const z = est ? 24 : 22; PTS.forEach((p, i) => g.zona(limitar(X(p.x) - z / 2, 0, W), Y(p.y) - z / 2, z, z, 'cambios', (c) => (c.includes(i) ? c.filter((q) => q !== i) : [...c, i]), { redonda: true, etiqueta: `Planta con riego ${num(p.x)} y sol ${num(p.y)}: ${p.c ? 'florece' : 'no florece'}` })); }
+    if (f(1) === 1 && f(2) === 0) {
+      const m = d.mio, cx = m.e === 'x' ? m.z : CX.reduce((a, b) => (b.g < a.g ? b : a)).z, cy = m.e === 'y' ? m.z : CY.reduce((a, b) => (b.g < a.g ? b : a)).z;
+      const o = (e) => ({ color: m.e === e ? 'd4' : 'lineaFuerte', grosor: 3, raya: [7, 6] }); g.linea(X(cx), Y(0), X(cx), Y(1), o('x')); g.linea(X(0), Y(cy), X(1), Y(cy), o('y'));
+      const t = `tu corte: ${num(m.g)}`, w = g.ancho(t, { tam: 15, peso: 700 }) + 16; g.caja(X(0) + 6, Y(1) + 6, w, 26, { relleno: 'd4', radio: 4 }); g.texto(t, X(0) + 14, Y(1) + 19, { tam: 15, peso: 700, color: 'panel' });
+      const z = (q) => +limitar(q, 0.04, 0.96).toFixed(3);
+      g.circulo(X(cx), Y(0) - 16, 6, { relleno: 'd4' }); g.asa(X(cx), Y(0) - 16, 'corte', (px) => ({ e: 'x', z: z((px - x0) / L) }), { eje: 'x', r: 12, etiqueta: `Corte de riego en ${num(cx)}` });
+      g.circulo(X(1) - 16, Y(cy), 6, { relleno: 'd4' }); g.asa(X(1) - 16, Y(cy), 'corte', (_, py) => ({ e: 'y', z: z(1 - (py - y0) / L) }), { eje: 'y', r: 12, etiqueta: `Corte de sol en ${num(cy)}` });
+    }
+    if ((f(3) === 1 && f(4) === 0) || f(4) === 1) {
+      const [a, b] = d.planta, si = f(4) === 1 ? d.votos > d.n / 2 : d.camino.at(-1).p > 0.5; g.circulo(X(a), Y(b), 8, { relleno: col(+si), color: 'tinta', grosor: 2.5 });
+      g.asa(X(a), Y(b), 'planta', (px, py) => [(px - x0) / L, 1 - (py - y0) / L].map((q) => +limitar(q, 0.01, 0.99).toFixed(3)), { r: 15, etiqueta: `Planta nueva, con riego ${num(a)} y sol ${num(b)}: ${si ? 'florecerá' : 'no florecerá'}` });
+      if (f(4) === 1) { const y = est ? yp + 88 : yp + 214, w = wp - (est ? 0 : 58), k = d.votos / d.n; g.texto(est ? `Planta nueva: ${d.votos} de ${d.n} votan que florece` : 'Tu planta: votos de los árboles', xp, y, { tam: est ? 13 : 14, color: est ? 'tinta' : 'suave', peso: est ? 600 : 450 }); g.caja(xp, y + 14, w * k, 18, { relleno: 'd5', radio: 2 }); g.caja(xp + w * k, y + 14, w * (1 - k), 18, { relleno: 'd1', radio: 2 }); if (!est) { g.texto(`sí florece: ${d.votos}`, xp, y + 48, { tam: 15, peso: 600 }); g.texto(`no: ${d.n - d.votos}`, xp + w, y + 48, { alin: 'right', tam: 15, peso: 600 }); } }
     }
     if (bos > 0) [['Un árbol', SOLO, 'lineaFuerte'], [`${d.n} árboles`, d.ac, 'd5']].forEach(([t, z, c], i) => {
       const y = yp + (est ? 14 : 60) + i * (est ? 44 : 76), xb = est ? xp + 92 : xp, w = (est ? wp - 92 : wp) - 58, q = tramo(f(4), 0.35 + i * 0.2, 0.7 + i * 0.3); if (i === 0 && !est) g.texto('Aciertos con plantas nuevas', xp, y - 58, { tam: 14, color: 'suave', alfa: bos });
