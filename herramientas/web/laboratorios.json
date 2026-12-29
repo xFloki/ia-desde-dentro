@@ -218,5 +218,10 @@
     "Arma tu buscador",
     "Trozos, título, palabras o significado: 14 preguntas dicen qué ayuda.",
     "rag busqueda hibrida bm25 reordenar reranking trozos chunking contexto"
+  ],
+  "mcp": [
+    "Habla con un servidor MCP",
+    "Escribe tú la petición JSON-RPC y mira qué contesta.",
+    "mcp protocolo json-rpc herramientas servidor cliente tools"
   ]
 }

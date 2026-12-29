@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La serpiente que aprende | ia desde dentro</title>
-<meta name="description" content="Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando mejor que una regla escrita a mano.">
-<meta property="og:title" content="La serpiente que aprende | ia desde dentro"><meta property="og:description" content="Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando mejor que una regla escrita a mano.">
+<meta name="description" content="Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando tan bien como una regla escrita a mano.">
+<meta property="og:title" content="La serpiente que aprende | ia desde dentro"><meta property="og:description" content="Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando tan bien como una regla escrita a mano.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
@@ -21,7 +21,7 @@
 </div></header>
 <main id="contenido">
 <header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>La serpiente que aprende</h1>
-<p class="pregunta">Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando mejor que una regla escrita a mano.</p></div></header>
+<p class="pregunta">Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando tan bien como una regla escrita a mano.</p></div></header>
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#aprende-de-verdad">¿Aprende de verdad?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
@@ -95,13 +95,13 @@ python proyectos/serpiente-que-aprende/serpiente.py --ver 300   # la entrena 300
 </tr>
 </tbody>
 </table></div>
-<p>La regla a mano va hacia la comida y esquiva lo que tiene justo delante. La tabla aprende eso mismo sin que se lo digan, y algo más. Tras mil partidas, que tardan un par de segundos, ya come más que la regla.</p>
+<p>La regla a mano va hacia la comida y esquiva lo que tiene justo delante. La tabla aprende eso mismo sin que se lo digan, y algo más. Tras mil partidas, que tardan un par de segundos, ya come como la regla o algo más. A partir de ahí oscila: con otra semilla, o tras más partidas, a veces queda un poco por debajo.</p>
 <p><strong>Primero aprende a no chocar.</strong> Tras 10 partidas casi siempre muere contra la pared; tras 200, casi nunca. Lo que la mata entonces es su propia cola, que se hace larga.</p>
 <p><strong>Lo aprendido se puede leer.</strong> Por ejemplo, en la situación «pared delante y comida a la derecha» la tabla dice: seguir, −9,7; izquierda, +3,0; derecha, +12,0. Es decir: gira a la derecha. Nadie escribió esa regla.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Ve muy poco.</strong> Solo mira a un paso. No sabe si al girar se mete en un hueco cerrado por su propio cuerpo, y por eso casi todas sus muertes son contra sí misma. Para verlo haría falta enseñarle más del tablero.</p>
 <p><strong>Una tabla no da para más.</strong> Si le enseñas el tablero entero, las situaciones distintas son tantas que nunca verá la misma dos veces. Ahí la tabla se cambia por una red neuronal que se parece entre situaciones parecidas: es lo que hizo DeepMind en 2015 con los juegos de Atari.</p>
-<p><strong>El premio lo es todo.</strong> Aprende exactamente lo que el premio pide. Si das premio por sobrevivir y nada por comer, aprende a dar vueltas sin fin. Es el pirateo de la recompensa, que también les pasa a los modelos grandes (<a href="../modulos/19-refuerzo.html">módulo 19</a>).</p>
+<p><strong>El premio lo es todo.</strong> Aprende exactamente lo que el premio pide. Si das premio por seguir viva y nada por comer, aprende a no chocar y come solo de paso. Como no ve el hambre, casi siempre acaba muriendo de ella. En el laboratorio puedes probarlo. Es el pirateo de la recompensa, que también les pasa a los modelos grandes (<a href="../modulos/19-refuerzo.html">módulo 19</a>).</p>
 <h2 id="para-seguir">Para seguir</h2>
 <ul>
 <li><strong>Sin programar.</strong> En el laboratorio, pulsa «Aprender» y mira las barras: son los tres números de la situación en la que está. Al principio son cero; luego deciden por ella.</li>

@@ -4,6 +4,8 @@ Sigue la revisión 2026-07-28: sin saludo inicial ni sesiones. Cada petición ll
 versión en `_meta`. Para algo serio usa el SDK oficial; esto existe para ver los mensajes.
 """
 
+from __future__ import annotations
+
 import json
 import sys
 
@@ -49,23 +51,37 @@ def atender(metodo: str, params: dict) -> dict:
     raise ErrorRPC(-32601, f"Method not found: {metodo}")
 
 
+def responder(linea: str) -> dict | None:
+    """Un mensaje JSON-RPC entra, uno sale. Las notificaciones (sin id) no se contestan."""
+    try:
+        peticion = json.loads(linea)
+    except json.JSONDecodeError:
+        return {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
+    if not isinstance(peticion, dict) or not isinstance(peticion.get("method"), str):
+        return {"jsonrpc": "2.0", "id": peticion.get("id") if isinstance(peticion, dict) else None,
+                "error": {"code": -32600, "message": "Invalid Request"}}
+    if "id" not in peticion:
+        return None
+    respuesta = {"jsonrpc": "2.0", "id": peticion["id"]}
+    try:
+        params = peticion.get("params") if isinstance(peticion.get("params"), dict) else {}
+        resultado = atender(peticion["method"], params)
+        respuesta["result"] = {
+            "resultType": "complete", **resultado,
+            "_meta": {"io.modelcontextprotocol/serverInfo": IDENTIDAD}}
+    except ErrorRPC as e:
+        respuesta["error"] = e.error
+    return respuesta
+
+
 def main():
     # El protocolo pide UTF-8. En Windows, Python usaría la codificación del sistema.
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
     for linea in sys.stdin:  # un mensaje JSON-RPC por línea
-        peticion = json.loads(linea)
-        if "id" not in peticion:
-            continue  # las notificaciones no se contestan
-        respuesta = {"jsonrpc": "2.0", "id": peticion["id"]}
-        try:
-            resultado = atender(peticion["method"], peticion.get("params", {}))
-            respuesta["result"] = {
-                "resultType": "complete", **resultado,
-                "_meta": {"io.modelcontextprotocol/serverInfo": IDENTIDAD}}
-        except ErrorRPC as e:
-            respuesta["error"] = e.error
-        print(json.dumps(respuesta, ensure_ascii=False), flush=True)
+        respuesta = responder(linea)
+        if respuesta is not None:
+            print(json.dumps(respuesta, ensure_ascii=False), flush=True)
         # stdout es del protocolo: cualquier registro debe ir a stderr
 
 

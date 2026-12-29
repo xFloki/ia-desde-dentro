@@ -46,6 +46,10 @@ La aplicación que contiene el modelo es el **anfitrión**, y abre un **cliente*
 [Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/16-mcp-y-multiagente.html#animacion)
 <!-- /animacion -->
 
+<!-- laboratorio: mcp -->
+**Laboratorio.** [Escribe tú la petición y mira qué contesta el servidor](https://xfloki.github.io/ia-desde-dentro/modulos/16-mcp-y-multiagente.html#laboratorio)
+<!-- /laboratorio -->
+
 > [!IMPORTANT]
 > La revisión del 28 de julio de 2026 cambió bastante. Ya no hay saludo inicial (`initialize`) ni sesiones: cada petición lleva su versión y sus capacidades en `_meta`. Muchos tutoriales explican la forma antigua. El código de este módulo usa la nueva.
 

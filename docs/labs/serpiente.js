@@ -21,10 +21,10 @@ const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.75 : .5, maximo: 90
   g.fillStyle = T.tinta; g.textAlign = "left"; g.fillText(`Comidas en cada partida (${comidas.length} jugadas)`, bx, gy - 10);
   const n = Math.max(50, comidas.length), tope = Math.max(30, ...comidas), px = i => bx + 6 + i / n * (bw - 12), py = v => gy + gh - v / tope * gh;
   g.strokeStyle = T.linea; g.strokeRect(bx, gy, bw, gh); g.setLineDash([6, 5]); g.strokeStyle = T.d3; g.beginPath(); g.moveTo(bx, py(REGLA)); g.lineTo(bx + bw, py(REGLA)); g.stroke(); g.setLineDash([]);
-  g.fillStyle = T.suave; g.textAlign = "right"; g.fillText("la regla a mano", bx + bw - 6, py(REGLA) - 6);
   g.fillStyle = T.fuerte; const paso = Math.max(1, Math.floor(comidas.length / 600)); for (let i = 0; i < comidas.length; i += paso) g.fillRect(px(i), py(comidas[i]) - 1, 2, 2);
   const media = comidas.map((_, i) => { const t = comidas.slice(Math.max(0, i - 49), i + 1); return t.reduce((s, v) => s + v, 0) / t.length; });
   g.strokeStyle = T.marcador; g.lineWidth = 3; g.beginPath(); media.forEach((v, i) => g.lineTo(px(i), py(v))); g.stroke();
+  g.textAlign = "right"; const ancho = g.measureText("la regla a mano").width; g.fillStyle = T.panel; g.fillRect(bx + bw - 10 - ancho, py(REGLA) - 22, ancho + 8, 18); g.fillStyle = T.suave; g.fillText("la regla a mano", bx + bw - 6, py(REGLA) - 8);
 });
 L.vista.append(leyenda([["marcador", "La cabeza, lo que hará y la media de las últimas 50 partidas"], ["2", "La comida"], ["3", "Lo que come la regla escrita a mano"]]));
 
@@ -48,10 +48,10 @@ function pintar() {
   V.pintar();
   const ult = comidas.slice(-50), media = ult.length ? ult.reduce((s, v) => s + v, 0) / ult.length : 0, s = juego.vivo ? juego.estado() : ultimo?.s ?? 0;
   const peligro = VE.filter((_, i) => Math.floor(s / 9) >> i & 1), dir = s % 9, delante = ["detrás", "a su altura", "delante"][Math.floor(dir / 3)], lado = ["a la izquierda", "", "a la derecha"][dir % 3];
-  const ve = `Ahora ve: ${peligro.length ? "peligro " + peligro.join(", ").toLowerCase() : "ningún peligro"}, y la comida ${delante}${lado ? " y " + lado : ""}.`;
+  const ve = `Ahora ve: ${peligro.length ? "peligro " + peligro.join(" y ").toLowerCase() : "ningún peligro"}, y la comida ${delante}${lado ? " y " + lado : ""}.`;
   if (!comidas.length && !ultimo) return L.leer("La tabla tiene 216 números, todos a cero: no sabe nada. Pulsa «Aprender» y mira cómo cambian las barras.");
   const que = !aprende ? "Juega con lo que sabe, sin probar nada al azar." : ultimo?.azar ? "Este paso lo ha elegido al azar, para descubrir." : `Prueba al azar ${num(cerebro.explora() * 100, 0)} de cada 100 pasos.`;
-  const cuanto = comidas.length < 5 ? "" : premio.valor === "vivir" ? ` Come ${num(media, 1)} de media. Comer no le da nada, pero ha aprendido algo: si no come, se muere de hambre. El premio dice qué quieres, no cómo.` : ` Come ${num(media, 1)} de media en las últimas ${ult.length}${media > REGLA ? ": ya juega mejor que la regla escrita a mano." : `; la regla a mano come ${num(REGLA, 1)}.`}`;
+  const cuanto = comidas.length < 5 ? "" : premio.valor === "vivir" ? ` Come ${num(media, 1)} de media, y solo de paso. Comer no le da nada: aprende a no chocar, pero no ve el hambre, así que no puede aprender a evitarla. El premio dice qué quieres, no cómo.` : ` Come ${num(media, 1)} de media en las últimas ${ult.length}${media >= REGLA - 1 ? `: ya juega como la regla escrita a mano, que come ${num(REGLA, 1)}, o mejor. A partir de aquí oscila.` : `; la regla a mano come ${num(REGLA, 1)}.`}`;
   L.leer(`Partida ${comidas.length + 1}. ${ve} ${que}${cuanto}`);
 }
 pintar();

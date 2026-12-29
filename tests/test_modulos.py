@@ -327,3 +327,17 @@ def test_clip_igual_en_python_y_en_el_navegador(tmp_path):
     js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/clip.js').as_uri()}'), v = m.imagen(Float32Array.from(m.prueba.imagen));"
                  "console.log(JSON.stringify(['un triángulo amarillo', 'dibujo de un cuadrado azul'].map(t => m.parecido(v, m.frase(t).v))))")
     np.testing.assert_allclose(js, prueba["parecidos"], atol=1e-4)
+
+
+def test_mcp_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("modulos/16-mcp-y-multiagente/servidor_mcp.py")
+    from test_proyectos import en_node
+    meta = {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}}
+    mensajes = [json.dumps({"jsonrpc": "2.0", "id": i, "method": met, "params": {**meta, **par}}, ensure_ascii=False) for i, (met, par) in enumerate([
+        ("server/discover", {}), ("tools/list", {}), ("tools/call", {"name": "responsable_de", "arguments": {"equipo": "Rocinante"}}),
+        ("tools/call", {"name": "responsable_de", "arguments": {"equipo": "babieca"}}), ("tools/call", {"name": "otra"}), ("prompts/list", {})])]
+    mensajes += ['{"jsonrpc": "2.0", "id": 9, "method": "tools/list", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2025-06-18"}}}',
+                 '{"jsonrpc": "2.0", "id": 10, "method": "tools/list"}', '{"jsonrpc": "2.0", "method": "tools/list"}', '{"id": 3', '[1, 2]', '{"id": 4}']
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/mcp.js').as_uri()}');"
+                 f"console.log(JSON.stringify({json.dumps(mensajes)}.map(x => m.responder(x))))")
+    assert js == [m.responder(x) for x in mensajes]

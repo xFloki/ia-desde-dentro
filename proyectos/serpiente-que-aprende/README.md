@@ -1,6 +1,6 @@
 # La serpiente que aprende
 
-Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando mejor que una regla escrita a mano.
+Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando tan bien como una regla escrita a mano.
 
 ## Pruébalo
 
@@ -42,7 +42,7 @@ Así juega, en 200 partidas en un tablero de 12 × 12:
 | La tabla, tras 200 partidas | 16,4 | 35 | 1 % | 99 % |
 | La tabla, tras 1.000 partidas | **21,3** | **47** | 13 % | 87 % |
 
-La regla a mano va hacia la comida y esquiva lo que tiene justo delante. La tabla aprende eso mismo sin que se lo digan, y algo más. Tras mil partidas, que tardan un par de segundos, ya come más que la regla.
+La regla a mano va hacia la comida y esquiva lo que tiene justo delante. La tabla aprende eso mismo sin que se lo digan, y algo más. Tras mil partidas, que tardan un par de segundos, ya come como la regla o algo más. A partir de ahí oscila: con otra semilla, o tras más partidas, a veces queda un poco por debajo.
 
 **Primero aprende a no chocar.** Tras 10 partidas casi siempre muere contra la pared; tras 200, casi nunca. Lo que la mata entonces es su propia cola, que se hace larga.
 
@@ -54,7 +54,7 @@ La regla a mano va hacia la comida y esquiva lo que tiene justo delante. La tabl
 
 **Una tabla no da para más.** Si le enseñas el tablero entero, las situaciones distintas son tantas que nunca verá la misma dos veces. Ahí la tabla se cambia por una red neuronal que se parece entre situaciones parecidas: es lo que hizo DeepMind en 2015 con los juegos de Atari.
 
-**El premio lo es todo.** Aprende exactamente lo que el premio pide. Si das premio por sobrevivir y nada por comer, aprende a dar vueltas sin fin. Es el pirateo de la recompensa, que también les pasa a los modelos grandes ([módulo 19](../../modulos/19-refuerzo/README.md)).
+**El premio lo es todo.** Aprende exactamente lo que el premio pide. Si das premio por seguir viva y nada por comer, aprende a no chocar y come solo de paso. Como no ve el hambre, casi siempre acaba muriendo de ella. En el laboratorio puedes probarlo. Es el pirateo de la recompensa, que también les pasa a los modelos grandes ([módulo 19](../../modulos/19-refuerzo/README.md)).
 
 ## Para seguir
 
