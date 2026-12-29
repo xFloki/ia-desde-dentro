@@ -1,6 +1,7 @@
 """Antes de entrenar hay que limpiar: filtros de calidad y duplicados aproximados con MinHash."""
 
 import re
+import sys
 import zlib
 from itertools import combinations
 from pathlib import Path
@@ -91,4 +92,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

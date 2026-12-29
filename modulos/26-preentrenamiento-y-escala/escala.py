@@ -1,6 +1,7 @@
 """Leyes de escala: con un presupuesto fijo, ¿modelo más grande o más datos?"""
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -72,4 +73,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

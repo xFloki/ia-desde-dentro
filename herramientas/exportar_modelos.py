@@ -265,6 +265,8 @@ def exportar_tokenizador():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
                  textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
                  vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica, lora=exportar_lora, clip=exportar_clip,

@@ -3,6 +3,8 @@
 Modelo de juguete de Elhage y otros (2022): guardar 20 rasgos en 5 números y recuperarlos.
 """
 
+import sys
+
 import numpy as np
 
 from minia import Adam, Tensor
@@ -39,4 +41,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

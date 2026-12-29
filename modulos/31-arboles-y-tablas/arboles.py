@@ -1,5 +1,6 @@
 """Árboles, bosques y potenciación: lo primero que hay que probar con una tabla."""
 
+import sys
 import time
 
 import numpy as np
@@ -199,4 +200,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

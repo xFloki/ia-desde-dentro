@@ -1,5 +1,7 @@
 """Recomendar: rellenar los huecos de una tabla enorme sin caer en la propia trampa."""
 
+import sys
+
 import numpy as np
 
 GENTE, PELIS, GUSTOS = 500, 300, 6
@@ -133,4 +135,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

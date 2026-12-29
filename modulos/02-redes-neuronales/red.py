@@ -1,5 +1,7 @@
 """Una red neuronal aprende a separar dos espirales. Una recta jamás podría."""
 
+import sys
+
 import numpy as np
 
 from minia import MLP, Adam, Tensor, entropia_cruzada
@@ -73,4 +75,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

@@ -1,5 +1,7 @@
 """Cómo entra una imagen en un modelo de lenguaje: parches, proyector y una sola secuencia."""
 
+import sys
+
 import numpy as np
 from clip import COLORES, FORMAS, dibujar
 
@@ -75,4 +77,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

@@ -1,5 +1,6 @@
 """Defensas por diseño: la tríada peligrosa y separar el plan de los datos."""
 
+import sys
 from dataclasses import dataclass
 from itertools import product
 
@@ -89,4 +90,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

@@ -12,6 +12,7 @@ import json
 import math
 import random
 import re
+import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -181,4 +182,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

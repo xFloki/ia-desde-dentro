@@ -1,6 +1,8 @@
 """Flow matching: en vez de quitar ruido a pasitos, aprender una corriente que lleva del
 ruido al dato en línea casi recta. Es la formulación de muchos generadores de imágenes."""
 
+import sys
+
 import numpy as np
 from difusion import distancia_media, lunas
 
@@ -67,4 +69,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

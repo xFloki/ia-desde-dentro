@@ -5,6 +5,7 @@ acumulan los fallos.
 """
 
 import re
+import sys
 from pathlib import Path
 
 CARPETA = Path(__file__).with_name("habilidades")
@@ -85,4 +86,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

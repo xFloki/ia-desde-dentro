@@ -1,5 +1,7 @@
 """Las piezas que distinguen a un LLM actual del transformer de 2017."""
 
+import sys
+
 import numpy as np
 
 from minia import MLP, Adam, Lineal, Modulo, Tensor
@@ -120,4 +122,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

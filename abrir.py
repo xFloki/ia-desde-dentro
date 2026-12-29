@@ -2,6 +2,7 @@
 
 import functools
 import http.server
+import sys
 import threading
 import webbrowser
 from pathlib import Path
@@ -28,6 +29,8 @@ def servir(puerto=0):
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         servidor = servir(8000)
     except OSError:  # el 8000 está ocupado

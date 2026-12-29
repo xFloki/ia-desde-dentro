@@ -1,5 +1,7 @@
 """Redes de grafos: cada nodo aprende de sus vecinos."""
 
+import sys
+
 import numpy as np
 
 from minia import Adam, Lineal, Modulo, Tensor, concatenar, entropia_cruzada
@@ -142,4 +144,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

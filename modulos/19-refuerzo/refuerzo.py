@@ -1,5 +1,7 @@
 """Aprender por prueba y error: Q-learning en un laberinto y gradiente de política."""
 
+import sys
+
 import numpy as np
 
 MAPA = """
@@ -123,4 +125,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

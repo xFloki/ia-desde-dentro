@@ -5,6 +5,8 @@ La otra escribe el resultado parcial tras cada cifra y lo vuelve a leer, como un
 de pensamiento.
 """
 
+import sys
+
 import numpy as np
 
 from minia import MLP, Adam, Tensor, entropia_cruzada
@@ -70,4 +72,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

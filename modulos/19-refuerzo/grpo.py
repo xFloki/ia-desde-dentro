@@ -4,6 +4,8 @@ La política recibe una suma (a+b) y escribe una respuesta entre 0 y 18. Nadie l
 la solución: solo un verificador que dice si acertó.
 """
 
+import sys
+
 import numpy as np
 
 from minia import MLP, Adam, Tensor
@@ -66,4 +68,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

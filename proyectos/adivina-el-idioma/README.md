@@ -47,7 +47,7 @@ La columna de la derecha es el mismo método con palabras enteras en vez de troz
 
 ## Dónde falla
 
-**Solo ha leído leyes.** En el examen, con doce frases de todos los días en español («¿Dónde está el baño?», «Quiero un café con leche»…) acierta 8. Las otras cuatro las cree portugués, francés, catalán y gallego. En inglés acierta las doce. El español de una declaración de derechos tiene poca «y», poca «ñ» y ningún «hoy».
+**Solo ha leído leyes.** En el examen, con doce frases de todos los días en español («¿Dónde está el baño?», «Quiero un café con leche»…) acierta 8. Las otras cuatro las cree portugués, francés, catalán y gallego. En inglés acierta las doce. El español de una declaración de derechos tiene poca «y», poca «ñ» y ningún «hoy». Prueba «hola qué tal»: dice catalán al 95 %, y el español ni aparece. «Hola» no sale en toda la declaración, y «tal» y «qué» casi tampoco. Enséñale la frase en el laboratorio y mira cuánto le cuesta cambiar de idea.
 
 **Está seguro aunque falle.** Como trata cada trozo por separado, cuenta la misma pista varias veces: `_th`, `th` y `the` son casi lo mismo, y los suma como tres pruebas. Por eso dice 100 % a menudo, también cuando se equivoca. Ese exceso de confianza es típico de naive Bayes.
 

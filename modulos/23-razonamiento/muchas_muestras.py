@@ -1,5 +1,7 @@
 """Pensar más al responder: generar varias soluciones y elegir una, votando o verificando."""
 
+import sys
+
 import numpy as np
 
 
@@ -41,4 +43,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

@@ -1,6 +1,7 @@
 """Buscar entre millones de vectores sin mirarlos todos: exacta, IVF, HNSW y cuantización."""
 
 import heapq
+import sys
 import time
 
 import numpy as np
@@ -191,4 +192,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

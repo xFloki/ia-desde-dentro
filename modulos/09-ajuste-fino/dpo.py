@@ -1,5 +1,7 @@
 """Aprender de preferencias: 'esta respuesta me gusta más que esta otra' (DPO)."""
 
+import sys
+
 import numpy as np
 
 from minia import Adam, Tensor
@@ -54,4 +56,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout:  # en Windows, para que la salida se pueda guardar en un archivo con sus tildes y símbolos
+        sys.stdout.reconfigure(encoding="utf-8")
     main()
