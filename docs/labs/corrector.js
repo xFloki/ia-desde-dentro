@@ -5,7 +5,7 @@ const L = lamina("corrector", "Escribe con faltas y mira cómo las corrige");
 const cuentas = await (await fetch(new URL("../datos/palabras.json", import.meta.url))).json();
 const conOido = new Corrector(cuentas), sordo = new Corrector(cuentas, false);
 let mira = "", cache = new Map(), espera = 0;
-const escribe = el("textarea", { className: "correo-inyeccion texto-idiomas", rows: 3, value: "Nesecito aprobechar el tienpo: tambien quiero hechar una siesta asta las cinco" });
+const escribe = el("textarea", { className: "correo-inyeccion texto-idiomas", rows: 3, value: "Tambien quiero aprobechar el tienpo y hechar una siesta asta las cinco, que lo nesecito" });
 escribe.setAttribute("aria-label", "Escribe una frase con faltas");
 escribe.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(pintar, 200); });
 const salida = el("p", { className: "corregido" }), tabla = el("div", { className: "detalle-rag" });
@@ -22,7 +22,7 @@ function pintar() {
     partes.push(t.slice(ultimo, m.index)); ultimo = m.index + m[0].length;
     const p = m[0].toLowerCase(), ok = /^[a-záéíóúüñ]+$/.test(p), cs = ok ? candidatas(p) : [], nueva = cs[0]?.[0] ?? p;
     const b = el("button", { type: "button", className: "palabra-corregida" + (nueva !== p ? " cambia" : !cs.length ? " rara" : ""), textContent: nueva !== p ? (m[0][0] !== p[0] ? nueva[0].toUpperCase() + nueva.slice(1) : nueva) : m[0] });
-    b.setAttribute("aria-pressed", p === mira); b.addEventListener("click", () => { mira = p; pintar(); });
+    b.setAttribute("aria-pressed", p === mira); b.addEventListener("click", () => { mira = p; pintar(); salida.querySelector("[aria-pressed=true]")?.focus({ preventScroll: true }); });
     if (nueva !== p) { b.title = `Antes: ${m[0]}`; cambios.push([p, nueva]); } else if (!cs.length) raras.push(p);
     partes.push(b);
   }
