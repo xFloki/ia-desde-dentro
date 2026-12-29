@@ -6,7 +6,7 @@
 <meta name="description" content="¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.">
 <meta property="og:title" content="Preentrenamiento y escala | ia desde dentro"><meta property="og:description" content="¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="26-preentrenamiento-y-escala">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -26,7 +26,7 @@
   <p class="pregunta">¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>El GPT de este curso aprendió con un libro, en un cuarto de hora y en un procesador corriente. Un modelo grande hace lo mismo con billones de palabras y miles de GPU durante semanas. El código que aprende es casi igual. Lo que cambia es que una decisión equivocada cuesta millones y no se puede repetir.</p>
@@ -154,6 +154,10 @@ python modulos/26-preentrenamiento-y-escala/limpiar_datos.py</code></pre>
 </tbody>
 </table></div>
 <p>En la práctica se tarda más, por los fallos, las esperas y porque se entrena con muchos más tokens.</p>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Entrena un modelo grande con tu presupuesto.</p>
+<figure class="lamina" data-lab="escala"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>El laboratorio usa las constantes de Besiroglu y otros. El precio y el consumo son suposiciones redondas: 2,50 € por GPU y hora, y 1.000 vatios por GPU contando el resto de la máquina.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Las curvas no predicen habilidades.</strong> Sabes cuánto bajará la pérdida, no si aprenderá a sumar o a programar.</p>
 <p><strong>Extrapolar es apostar.</strong> Una recta ajustada con cinco puntos pequeños puede torcerse al multiplicar por mil. Mira la tabla de arriba.</p>
@@ -187,5 +191,5 @@ python modulos/26-preentrenamiento-y-escala/limpiar_datos.py</code></pre>
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="25-audio.html"><span>Anterior</span><b>Voz y audio</b></a><a href="27-redes-de-grafos.html"><span>Siguiente</span><b>Redes de grafos</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/escala.js"></script>
 </body></html>

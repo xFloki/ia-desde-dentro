@@ -118,3 +118,10 @@
 .gestos{margin-top:1.2rem;align-items:start}.gestos .detalle{margin-top:1.4rem}.gestos .juego-gestos{margin:0}
 @media(max-width:40rem){.jugando .ojo{max-width:11rem!important}}
 .piano{margin-top:.6rem;cursor:pointer;touch-action:manipulation;background:#3a4668}
+/* En móvil la figura y los tres botones «Enseñar» caben juntos en la pantalla */
+@media (max-width:40rem){.gestos:not(.jugando)>:first-child .lienzo{max-width:12.5rem!important}.tabla-gestos{gap:.3rem}}
+@media (max-width:21rem){.tabla-gestos li{grid-template-columns:1fr auto}.tabla-gestos canvas{display:none}}
+.papel-dibujo{cursor:crosshair;touch-action:none}.pide-dibujo{font:700 clamp(1.5rem,4vw,2.1rem)/1.1 var(--fuente-titulo);margin:0 0 1rem}.globo-dibujo{font:600 1.25rem/1.3 var(--fuente-titulo);min-height:2.6em;margin:0 0 .8rem}
+.album-dibujos{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}.album-dibujos:empty{display:none}.album-dibujos figure{margin:0;width:5.2rem}.album-dibujos canvas{width:100%;background:#fff;border:2px solid var(--linea-fuerte)}.album-dibujos .bien canvas{border-color:var(--marcador);outline:3px solid var(--marcador)}.album-dibujos figcaption{font-size:.9rem;line-height:1.2;margin-top:.4rem}
+[data-lab=adivina] .detalle{margin-top:1.4rem}[data-lab=adivina] .dos .fila{margin-top:1rem}
+.cuentas-escala{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem 1.4rem;margin:1.2rem 0 0}.cuentas-escala dt{color:var(--tinta-suave);font-size:.95rem}.cuentas-escala dd{margin:0;font:600 1.15rem/1.3 var(--fuente-titulo)}

@@ -111,6 +111,12 @@ Y unas cuentas gruesas con la regla de los 20 tokens, suponiendo 1.000 GPU a bue
 
 En la práctica se tarda más, por los fallos, las esperas y porque se entrena con muchos más tokens.
 
+<!-- laboratorio: escala -->
+**Laboratorio.** [Entrena un modelo grande con tu presupuesto](https://xfloki.github.io/ia-desde-dentro/modulos/26-preentrenamiento-y-escala.html#laboratorio)
+<!-- /laboratorio -->
+
+El laboratorio usa las constantes de Besiroglu y otros. El precio y el consumo son suposiciones redondas: 2,50 € por GPU y hora, y 1.000 vatios por GPU contando el resto de la máquina.
+
 ## Dónde falla
 
 **Las curvas no predicen habilidades.** Sabes cuánto bajará la pérdida, no si aprenderá a sumar o a programar.

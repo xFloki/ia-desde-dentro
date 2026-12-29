@@ -380,3 +380,59 @@ def test_gpt_separa_y_mide_copias(modulo):
     assert m.copia_mas_larga("xx en un lugar yy", "Fue en un lugar lejano") == " en un lugar "
     ids = np.array([0, 1, 2] * 400)
     assert m.Contador(ids[:900], 2, 3).perdida(ids[900:]) < 0.05
+
+
+def test_inventar_cifras_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/inventa-cifras/inventar.py")
+    red = m.Red.cargar(RAIZ / "proyectos/inventa-cifras/pesos.npz")
+    x = np.random.default_rng(0).normal(size=(1, 28, 28, 1)).astype(np.float32)
+    suelto, pedido = (red(x, np.array([1.0]), np.array([c])).datos for c in (m.CUALQUIERA, 7))
+    s, siguiente = m.senal(1.0), m.senal(0.9)
+    ruido = suelto + 2 * (pedido - suelto)
+    limpia = np.clip((x - np.sqrt(1 - s**2) * ruido) / s, -1, 1)
+    ruido = (x - s * limpia) / np.sqrt(1 - s**2)
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/inventar.js').as_uri()}');"
+                 f"const q = m.paso(Float32Array.from({json.dumps(x.ravel().tolist())}), 1, .9, [[7, 1]], 2); console.log(JSON.stringify([...q.x]));")
+    np.testing.assert_allclose(js, (siguiente * limpia + np.sqrt(1 - siguiente**2) * ruido).ravel(), atol=0.12)
+
+
+def test_inventar_cifras_se_leen(modulo):
+    m = modulo("proyectos/inventa-cifras/inventar.py")
+    red = m.Red.cargar(RAIZ / "proyectos/inventa-cifras/pesos.npz")
+    pedidas = np.arange(10)
+    hechas = m.inventar(red, pedidas, np.random.default_rng(0), pasos=10)
+    assert (m.lector()[1](hechas.astype(np.float32)) == pedidas).sum() >= 8
+
+
+ABC = """X:1
+T:Prueba
+M:3/4
+L:1/8
+K:G
+|"G"G2B2d2|"D7"c>B A2 ^G2|"Em"(3efg e2-e2|"Am"z2 G4|
+"""
+
+
+def test_componer_lee_partituras(modulo, tmp_path):
+    m = modulo("proyectos/compone-una-melodia/componer.py")
+    (_, pieza), = m.leer_abc(ABC.replace("|\n", "|" + '"G"GGGGGG|' * 4 + "\n") + "\n")
+    # De Sol a Do: todo sube cinco semitonos (o baja siete). Sol, Si, Re pasan a ser Do, Mi, Sol.
+    assert pieza[0] == "3/4" and pieza[-1] == "fin"
+    assert [int(f.split(":")[0]) % 12 for f in m.notas(pieza)[:3]] == [0, 4, 7]
+    assert m.notas(pieza)[3].endswith(":9") and m.notas(pieza)[4].endswith(":3")  # «c>B»
+    justos, total = m.compases_justos(pieza)
+    assert justos == total > 0
+    m.sonar(pieza, tmp_path / "a.wav")
+    assert (tmp_path / "a.wav").stat().st_size > 100_000
+
+
+def test_componer_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/compone-una-melodia/componer.py")
+    c = m.Compositor()
+    pieza = c.seguir(["6/8"], np.random.default_rng(0), tope=60)
+    ids = c.vocab.codificar(m.a_texto(pieza, c.fichas))[:60]
+    z = c.modelo(np.array([ids])).datos[0, -1]
+    js = en_node(tmp_path, f"const {{ abrirGPT }} = await import('{(RAIZ / 'docs/js/leer-gpt.js').as_uri()}'), m = await abrirGPT('musica');"
+                 f"console.log(JSON.stringify([...m.lectura({json.dumps(''.join(c.vocab.letras[i] for i in ids))}).logits]))")
+    p, q = (np.exp(v - np.max(v)) / np.exp(v - np.max(v)).sum() for v in (z, np.array(js)))
+    np.testing.assert_allclose(q, p, atol=0.05)  # allí, en 8 bits

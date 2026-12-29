@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventa cifras | ia desde dentro</title>
+<meta name="description" content="Pides un número y una red lo saca de una imagen de puro ruido. Es la idea que hay detrás de los programas que dibujan a partir de una frase, en pequeño y entera.">
+<meta property="og:title" content="Inventa cifras | ia desde dentro"><meta property="og:description" content="Pides un número y una red lo saca de una imagen de puro ruido. Es la idea que hay detrás de los programas que dibujan a partir de una frase, en pequeño y entera.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Inventa cifras</h1>
+<p class="pregunta">Pides un número y una red lo saca de una imagen de puro ruido. Es la idea que hay detrás de los programas que dibujan a partir de una frase, en pequeño y entera.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#es-bueno">¿Es bueno?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Pide un número y míralo salir del ruido.</p>
+<figure class="lamina" data-lab="inventar"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>En tu ordenador, sin instalar nada más:</p>
+<pre class="terminal" tabindex="0"><code>python proyectos/inventa-cifras/inventar.py 2026              # cuatro cifras que nadie ha escrito
+python proyectos/inventa-cifras/inventar.py 7 --pelicula      # cómo sale del ruido
+python proyectos/inventa-cifras/inventar.py --examen          # ¿se reconocen? ¿son copias?</code></pre>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p><strong>Aprende a limpiar, no a dibujar.</strong> Se coge una cifra de verdad, se le echa una cantidad cualquiera de ruido y se le pide a la red que diga qué parte es ruido. Nada más. Con 60.000 cifras hay ejemplos de sobra, y la respuesta correcta se conoce siempre, porque el ruido lo hemos puesto nosotros.</p>
+<p><strong>Para inventar se le hace trampa.</strong> Se le da una imagen que es <em>solo</em> ruido y se le dice que dentro hay un 7. Señala como ruido lo que menos se parece a un 7. Se quita un poco, se le vuelve a preguntar, y así treinta veces. Cada vez hay algo más de 7 y ella lo ve más claro. En el laboratorio, «Lo que cree que saldrá» enseña su apuesta en cada momento: al principio es una mancha, porque aún caben muchos sietes.</p>
+<p><strong>La red es una U-Net.</strong> Mira la imagen a tres tamaños (28×28, 14×14 y 7×7) para decidir a la vez la forma general y el borde del trazo. Es la misma del <a href="../modulos/29-deteccion-y-segmentacion.html">módulo 29</a>, con dos avisos más: cuánto ruido queda y qué cifra se ha pedido. El método está explicado desde cero en el <a href="../modulos/17-difusion.html">módulo 17</a>.</p>
+<p><strong>El empujón.</strong> A una de cada diez cifras, al entrenar, no se le dice cuál es. Así la red sabe responder a dos preguntas: «¿qué sobra si esto es un 7?» y «¿qué sobra si puede ser cualquier cosa?». Al inventar se hacen las dos y se exagera la diferencia. Se llama <em>classifier-free guidance</em>, y es el mando que en otros programas pone «cuánto caso le hace a tu frase».</p>
+<h2 id="es-bueno">¿Es bueno?</h2>
+<p>La red tiene 217.041 parámetros y se entrenó cincuenta minutos en un ordenador normal, sin tarjeta gráfica. De juez hace la red de <a href="../proyectos/lee-tu-letra.html">Lee tu letra</a>, que no sabe qué cifra se pidió. Son 300 cifras inventadas por fila. La variedad es la distancia media entre dos cifras iguales: si dibujara siempre el mismo 7, sería cero.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: ¿Es bueno?"><table>
+<thead>
+<tr>
+<th scope="col">Pasos</th>
+<th scope="col">Empujón</th>
+<th class="num" scope="col">Se lee la que se pidió</th>
+<th class="num" scope="col">Variedad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>ninguno (1)</td>
+<td class="num">77 %</td>
+<td class="num">9,21</td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>2</strong></td>
+<td class="num"><strong>97 %</strong></td>
+<td class="num">8,76</td>
+</tr>
+<tr>
+<td>30</td>
+<td>4</td>
+<td class="num">99 %</td>
+<td class="num">8,43</td>
+</tr>
+<tr>
+<td>30</td>
+<td>8</td>
+<td class="num">99 %</td>
+<td class="num">8,35</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2</td>
+<td class="num">95 %</td>
+<td class="num">8,41</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td class="num">94 %</td>
+<td class="num">7,95</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td class="num">89 %</td>
+<td class="num">7,12</td>
+</tr>
+<tr>
+<td>Escritas por personas</td>
+<td></td>
+<td class="num">99 %</td>
+<td class="num">8,73</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El empujón es lo que más cambia.</strong> Sin él, una de cada cuatro no es lo que habías pedido. Con 2 casi todas lo son, y siguen siendo tan variadas como las de las personas. A partir de ahí se gana poco y empiezan a parecerse entre ellas.</p>
+<p><strong>Con menos pasos se puede, pero salen más iguales.</strong> En tres pasos no le da tiempo a decidirse por un estilo y se queda con el más común.</p>
+<p><strong>¿Son copias?</strong> Para cada cifra inventada se busca la más parecida entre las 60.000 con las que aprendió. Queda a una distancia de 5,23 de mediana. Una cifra escrita por una persona nueva queda a 4,31. Las inventadas están <em>más</em> lejos de los ejemplos, no más cerca: no las copia. También significa que algunas pueden ser un poco más raras que las de verdad.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Solo sabe lo que ha visto.</strong> Conoce diez cifras en blanco y negro de 28×28 puntos. Los programas que dibujan cualquier cosa usan este mismo método con miles de millones de parámetros y cientos de millones de imágenes con su descripción.</p>
+<p><strong>No sabe que se ha equivocado.</strong> Si a mitad de camino la mancha tira hacia un 4 y tú habías pedido un 9, seguirá puliendo ese 4 hasta dejarlo precioso.</p>
+<p><strong>Es lento por naturaleza.</strong> Cada imagen cuesta treinta pasadas por la red, o sesenta con el empujón. Gran parte de la investigación reciente busca hacerlo en una o dos.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><strong>Sin programar.</strong> En «Mezclar dos cifras», busca una pareja que dé algo que no sea ninguna de las dos. Después dibuja un garabato en «Arreglar mi dibujo» y pide una cifra que no se le parezca.</li>
+<li>Entrénala tú: <code>--entrenar 10</code> tarda diez minutos. ¿Cuánto se nota la diferencia?</li>
+<li>Dale otras imágenes de 28×28, como las de Fashion-MNIST, y haz que invente zapatos.</li>
+</ul>
+<p>Cifras: <a href="https://huggingface.co/datasets/ylecun/mnist">MNIST</a>, de Yann LeCun y Corinna Cortes.</p>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/inventa-cifras">Ver el código de este proyecto</a></p></article></div>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 10 proyectos</b></a><a href="lee-tu-letra.html"><span>Siguiente proyecto</span><b>Lee tu letra</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/inventar.js"></script>
+</body></html>

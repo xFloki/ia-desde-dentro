@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compone una melodía | ia desde dentro</title>
+<meta name="description" content="Toca cuatro notas al piano y una red pequeña sigue la canción, con sus acordes. También compone sola. Es el mismo GPT que en este curso escribe letra a letra como el Quijote, sin cambiarle una línea.">
+<meta property="og:title" content="Compone una melodía | ia desde dentro"><meta property="og:description" content="Toca cuatro notas al piano y una red pequeña sigue la canción, con sus acordes. También compone sola. Es el mismo GPT que en este curso escribe letra a letra como el Quijote, sin cambiarle una línea.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Compone una melodía</h1>
+<p class="pregunta">Toca cuatro notas al piano y una red pequeña sigue la canción, con sus acordes. También compone sola. Es el mismo GPT que en este curso escribe letra a letra como el Quijote, sin cambiarle una línea.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#compone-o-repite-lo-que-ha-oido">¿Compone, o repite lo que ha oído?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Empieza una melodía y deja que la red la siga.</p>
+<figure class="lamina" data-lab="componer"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>En tu ordenador deja la canción en un archivo que se abre con cualquier reproductor:</p>
+<pre class="terminal" tabindex="0"><code>python proyectos/compone-una-melodia/componer.py                    # una giga, en melodia.wav
+python proyectos/compone-una-melodia/componer.py 3/4 --semilla 5    # un vals
+python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe música? ¿copia?</code></pre>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p><strong>La música se escribe como un texto.</strong> Cada nota es una palabra que dice su altura y lo que dura: <code>67:12</code> es un Sol que dura una negra. También son palabras los acordes, la barra que separa los compases y «fin». Una canción es una lista de esas palabras. Aquí son los tokens del <a href="../modulos/04-tokenizacion.html">módulo 4</a>, elegidos a mano.</p>
+<p><strong>Y un GPT aprende a seguir textos.</strong> Lee las últimas 96 fichas y reparte probabilidad entre las 183 que conoce. Se sortea una, se añade y se repite. La red es la del <a href="../modulos/07-transformer.html">módulo 7</a>: no sabe que lo que lee es música. En el laboratorio, el piano enseña cuánta probabilidad da a cada tecla antes de tocar.</p>
+<p><strong>Todo en la misma tonalidad.</strong> Antes de aprender, cada pieza se mueve entera a Do mayor o La menor. A nosotros nos suena igual, y a ella le ahorra aprender doce veces lo mismo. Con solo 915 piezas, ese ahorro cuenta.</p>
+<h2 id="compone-o-repite-lo-que-ha-oido">¿Compone, o repite lo que ha oído?</h2>
+<p>Tiene 376.800 parámetros y aprendió con 915 piezas durante doce minutos. Otras 48 se apartaron para el examen.</p>
+<p><strong>Adivina la siguiente ficha mucho mejor que contar.</strong> En piezas que no ha visto, duda como si eligiera entre 6,0 fichas igual de probables. Contar qué suele venir detrás de las tres fichas anteriores deja la duda en 11,7.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: ¿Compone, o repite lo que ha oído?"><table>
+<thead>
+<tr>
+<th scope="col">100 melodías de cada</th>
+<th class="num" scope="col">Compases justos</th>
+<th class="num" scope="col">Notas de la escala</th>
+<th scope="col">Copia más larga, mediana</th>
+<th scope="col">Copia más larga, máxima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personas, piezas que no ha visto</td>
+<td class="num">95 %</td>
+<td class="num">98 %</td>
+<td>9 notas</td>
+<td>37 notas</td>
+</tr>
+<tr>
+<td>La red, atrevimiento 0,6</td>
+<td class="num">40 %</td>
+<td class="num">100 %</td>
+<td>9</td>
+<td>14</td>
+</tr>
+<tr>
+<td>La red, atrevimiento 0,9</td>
+<td class="num">45 %</td>
+<td class="num">100 %</td>
+<td>8</td>
+<td>15</td>
+</tr>
+<tr>
+<td>La red, atrevimiento 1,2</td>
+<td class="num">30 %</td>
+<td class="num">99 %</td>
+<td>8</td>
+<td>14</td>
+</tr>
+<tr>
+<td>La red con la regla del compás</td>
+<td class="num"><strong>100 %</strong></td>
+<td class="num">100 %</td>
+<td>8</td>
+<td>14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No copia.</strong> La «copia más larga» es el trozo de notas seguidas más largo que también está, igual, en alguna de las piezas con las que aprendió. En sus melodías es de 8 notas, como en las de personas que no ha visto: ese es el tamaño de las frases típicas de esta música, que todo el mundo repite. Nunca pasa de 15.</p>
+<p><strong>Pero no sabe contar.</strong> Más de la mitad de sus compases duran de más o de menos. Lo que dura un compás depende de todas las notas desde la última barra, y doce minutos no le bastan para aprenderlo. Una regla de cuatro líneas lo arregla: no deja que una nota se pase del compás ni que la barra llegue antes de tiempo. En el laboratorio viene puesta, y puedes quitarla para oír la diferencia.</p>
+<p>Esa regla no es parte de la red. Es lo que se hace también con los modelos grandes cuando la salida tiene que cumplir una forma, por ejemplo un JSON válido: se prohíben a mano las fichas que la romperían (<a href="../modulos/11-prompting.html">módulo 11</a>).</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>No tiene plan.</strong> Ve 96 fichas, que son unos ocho compases. Una canción de verdad presenta una melodía, se va y vuelve a ella. Esta no puede volver a algo que ya no ve, y por eso parece que divaga.</p>
+<p><strong>Solo conoce un estilo.</strong> Ha leído danzas inglesas, escocesas e irlandesas. Si empiezas con algo que no se le parece, lo llevará a su terreno.</p>
+<p><strong>No sabe si es bonito.</strong> Sabe qué nota suele venir detrás. Las que nos gustan de verdad a menudo son las que no solían venir.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><strong>Sin programar.</strong> Pulsa «Empezar yo», toca el principio de una canción que te sepas y deja que siga ella. Luego sube el atrevimiento al máximo y repite.</li>
+<li>Quita la regla (<code>contar=False</code>) y entrénala una hora. ¿Aprende a contar sola?</li>
+<li>Deja las piezas en su tonalidad original (<code>mueve = 0</code>) y repite el examen. ¿Cuánto cuesta?</li>
+<li>Cambia el sonido: en <code>sonar</code>, cada nota es una suma de cuatro senos.</li>
+</ul>
+<p>Partituras: <a href="https://github.com/jukedeck/nottingham-dataset">Nottingham Music Database</a>, reunida por Eric Foxley y corregida por Jukedeck. El programa las descarga; no se incluyen en el repositorio. Los pesos de la red sí.</p>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/compone-una-melodia">Ver el código de este proyecto</a></p></article></div>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 10 proyectos</b></a><a href="ensena-tus-gestos.html"><span>Siguiente proyecto</span><b>Enséñale tus gestos</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/componer.js"></script>
+</body></html>

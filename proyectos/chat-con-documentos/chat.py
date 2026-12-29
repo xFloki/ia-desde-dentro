@@ -352,6 +352,8 @@ def main():
 
     indice = Indice(cargar(a.carpeta))
     modelo = Claude() if a.claude else Simulado(copista)
+    if a.claude:
+        print("Aviso: tus preguntas y los trozos encontrados en tus documentos se envían a la API.\n")
     # Un modelo real sabe decir que no está; el copista necesita que se lo digan.
     minimo = a.minimo if a.minimo is not None else (0.0 if a.claude else 0.3)
 

@@ -238,6 +238,8 @@ def main():
         return print("\n".join(taller.deshacer()))
 
     print(f"Carpeta: {taller.carpeta}\nObjetivo: {a.objetivo}\n")
+    if a.claude:
+        print("Aviso: los nombres de los archivos y los que abra para leerlos se envían a la API. Cada paso cuesta dinero.\n")
 
     def avisar(p):
         datos = ", ".join(f"{k}={str(v)[:60]!r}" for k, v in p["entrada"].items())

@@ -173,5 +173,15 @@
     "Cifras inventadas",
     "Pide un número y mira cómo la red lo saca del ruido.",
     "imagenes difusion generar mnist dibujar"
+  ],
+  "componer": [
+    "Compone una melodía",
+    "Toca unas notas al piano y deja que la red siga la canción.",
+    "musica piano sonido gpt juego"
+  ],
+  "escala": [
+    "Tu propio modelo grande",
+    "Reparte GPU, días y tamaño, y mira cuánto cuesta y cómo de bueno sale.",
+    "entrenar dinero coste energia chinchilla presupuesto reto juego"
   ]
 }

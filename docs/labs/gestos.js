@@ -38,7 +38,7 @@ function filas() {
   })); cuentas();
 }
 const cuentas = () => gestos.forEach(q => { q.cuantos.textContent = q.x.length ? plural(q.x.length, "ejemplo", "ejemplos") : "Sin ejemplos"; q.boton.classList.toggle("boton-principal", !q.x.length); });
-function ensenar(i) { if (fuente === "camara" && !flujo) return L.leer("Enciende antes la cámara."); acabaJuego(); ensenando = { i, n: 0, t: 0 }; L.leer(`Mirando «${gestos[i].nombre}»… Muévete un poco mientras tanto: así aprende el gesto y no una foto.`); }
+function ensenar(i) { if (fuente === "camara" && !flujo) return L.leer("Enciende antes la cámara."); acabaJuego(); ensenando = { i, n: 0, t: 0 }; V.c.scrollIntoView({ block: "nearest", behavior: quieto() ? "auto" : "smooth" }); L.leer(`Mirando «${gestos[i].nombre}»… Muévete un poco mientras tanto: así aprende el gesto y no una foto.`); }
 function aprender() { const e = gestos.flatMap((q, i) => q.x.map(v => [v, i])); cabeza = gestos.filter(q => q.x.length).length > 1 ? new Cabeza(e, gestos.length) : null; p = null; jugar.disabled = !gestos.slice(0, 3).every(q => q.x.length); }
 function estado() {
   const faltan = gestos.filter(q => !q.x.length); if (faltan.length === gestos.length) return L.leer(fuente === "muneco" ? "Arrastra el muñeco con el ratón o el dedo hasta ponerlo en una postura, y pulsa «Enseñar» en un gesto. Con doce ejemplos de cada uno le basta." : "Haz un gesto y pulsa «Enseñar» en su fila. Mira doce veces en segundo y medio.");
@@ -84,7 +84,7 @@ function acabaJuego(cuenta) { if (!juego) return; const n = juego.puntos, antes 
 // --- cámara ---
 const nota = el("p", { className: "rotulo", textContent: "La imagen no sale de tu navegador ni se guarda." });
 const luz = boton("Encender la cámara", () => flujo ? apagar() : encender());
-const de = segmentos("Qué mira", [["muneco", "Un muñeco que mueves tú"], ["camara", "Mi cámara"]], "muneco", v => { apagar(); fuente = v; olvidar(); luz.hidden = nota.hidden = v !== "camara"; V.c.classList.toggle("ojo", v === "muneco"); V.pintar(); if (v === "camara") encender(); });
+const de = segmentos("Qué mira", [["muneco", "Un muñeco"], ["camara", "Mi cámara"]], "muneco", v => { apagar(); fuente = v; olvidar(); luz.hidden = nota.hidden = v !== "camara"; V.c.classList.toggle("ojo", v === "muneco"); V.pintar(); if (v === "camara") encender(); });
 async function encender() {
   if (abriendo) return; abriendo = true; luz.disabled = true; L.leer("Tu navegador te pedirá permiso para usar la cámara.");
   try { const f = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: "user" }, audio: false }); if (fuente !== "camara") { f.getTracks().forEach(q => q.stop()); return; } flujo = f; video.srcObject = f; await video.play(); luz.textContent = "Apagar la cámara"; estado(); }

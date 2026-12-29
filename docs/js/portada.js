@@ -31,12 +31,16 @@ const pestanas = actos.map((acto, i) => {
   b.addEventListener("click", () => mostrar(i));
   return b;
 });
-lista.append(marca, ...pestanas); tablado.prepend(lista); tablado.classList.add("con-pestanas");
+// Donde la lista no cabe entera, dice cuántos proyectos hay y deja pasar de uno a otro.
+const cuantos = el("span", { textContent: "" }); cuantos.setAttribute("role", "status");
+const pasar = (texto, nombre, d) => { const b = el("button", { type: "button", className: "boton", textContent: texto }); b.setAttribute("aria-label", nombre); b.addEventListener("click", () => mostrar((actual + d + actos.length) % actos.length)); return b; };
+const paso = el("div", { className: "pasar-proyecto" }, pasar("Anterior", "Proyecto anterior", -1), cuantos, pasar("Siguiente", "Proyecto siguiente", 1));
+lista.append(marca, ...pestanas); tablado.prepend(lista, paso); tablado.classList.add("con-pestanas");
 function colocar() { const b = pestanas[actual]; marca.style.translate = `${b.offsetLeft}px ${b.offsetTop}px`; marca.style.width = b.offsetWidth + "px"; marca.style.height = b.offsetHeight + "px"; }
 function mostrar(i, cargar = true) {
   const antes = actual; actual = i;
   pestanas.forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; actos[k].hidden = k !== i; });
-  colocar();
+  cuantos.textContent = `${i + 1} de ${actos.length}`; colocar();
   const b = pestanas[i]; if (lista.scrollWidth > lista.clientWidth) lista.scrollTo({ left: b.offsetLeft - (lista.clientWidth - b.offsetWidth) / 2, behavior: quieto() ? "auto" : "smooth" });
   if (cargar) montar(actos[i]);
   if (antes >= 0 && antes !== i && !quieto()) { // entra desde el lado de la pestaña pulsada

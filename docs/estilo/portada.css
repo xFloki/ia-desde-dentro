@@ -37,7 +37,9 @@
 .pestanas button:focus-visible{outline-offset:-3px}
 .resalte{position:absolute;inset:0 auto auto 0;background:var(--marcador);border-radius:var(--radio)}
 .viva .resalte{transition:translate .28s cubic-bezier(.2,.8,.3,1),width .28s,height .28s}
+.pasar-proyecto{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:-.6rem;font:500 1.05rem/1.3 var(--fuente-titulo)}
 @media (min-width:64rem){
+  .pasar-proyecto{display:none}
   .con-pestanas{grid-template-columns:19rem minmax(0,1fr);gap:0 1.2rem;align-items:start}
   .pestanas{flex-direction:column;overflow:visible;margin:0;padding:0;position:sticky;top:5.5rem}
   .pestanas button{padding:.75rem 1.1rem}.pestanas b{display:block;font-size:1.25rem}
@@ -45,6 +47,8 @@
   .escena [data-lab=raya] .lamina-vista{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:end}
   .escena [data-lab=raya] .detalle{display:block;margin:0}.escena [data-lab=raya] .control.detalle{display:grid}.escena [data-lab=raya] .leyenda-lab{gap:.2rem 1rem}
 }
+/* En pantallas bajas, solo el proyecto elegido enseña su frase: así cabe la lista entera */
+@media (min-width:64rem) and (max-height:52rem){.pestanas button{padding-block:.6rem}.pestanas button:not([aria-selected=true]) span{display:none}}
 @media (forced-colors:active){.resalte{display:none}.pestanas [aria-selected=true]{outline:2px solid}}
 @media (prefers-reduced-motion:reduce){.viva .resalte{transition:none}}
 .temario>h2{margin-top:5rem}
