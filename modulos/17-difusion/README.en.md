@@ -27,8 +27,8 @@ The opposite seems impossible, but taking **a single** step back is not: with th
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/17-difusion-oscuro.svg">
-  <img alt="Four panels of points: a sharp spiral that gradually gets covered in noise until it is a shapeless cloud. Towards the right noise is added; towards the left the model removes it step by step to create new data." src="../../docs/diagramas/17-difusion-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/17-difusion-oscuro.svg">
+  <img alt="Four panels of points: a sharp spiral that gradually gets covered in noise until it is a shapeless cloud. Towards the right noise is added; towards the left the model removes it step by step to create new data." src="../../docs/en/diagramas/17-difusion-claro.svg" width="640">
 </picture>
 
 **Adding noise** is done in one go for any step $t$:
@@ -56,8 +56,8 @@ $$L = \lVert \varepsilon - \text{net}(x_t, t) \rVert^2$$
 ### Flow matching: the straight path
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/17-flow-matching-oscuro.svg">
-  <img alt="On the left, noise points; on the right, data points on a circle. Each pair is joined by a straight line and the model learns the velocity at each point along the path. To generate, you follow that velocity in a few steps." src="../../docs/diagramas/17-flow-matching-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/17-flow-matching-oscuro.svg">
+  <img alt="On the left, noise points; on the right, data points on a circle. Each pair is joined by a straight line and the model learns the velocity at each point along the path. To generate, you follow that velocity in a few steps." src="../../docs/en/diagramas/17-flow-matching-claro.svg" width="640">
 </picture>
 
 Many recent models use a more direct version. Each noise point is joined to a data point by a straight line, and the network learns the **velocity** at each point along the path:
@@ -79,15 +79,15 @@ The number $g$ is the **guidance**. It is the setting that many generators call 
 Two earlier families are still alive. A **VAE** compresses the image into a code you can sample from. Many image generators today work inside a code like that, which is much smaller than the pixels: this is called latent diffusion.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/17-vae-oscuro.svg">
-  <img alt="The image goes through the encoder, which gives a mean and a deviation. A code z is sampled with noise, and the decoder rebuilds it. The loss adds the reconstruction error and the KL divergence." src="../../docs/diagramas/17-vae-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/17-vae-oscuro.svg">
+  <img alt="The image goes through the encoder, which gives a mean and a deviation. A code z is sampled with noise, and the decoder rebuilds it. The loss adds the reconstruction error and the KL divergence." src="../../docs/en/diagramas/17-vae-claro.svg" width="640">
 </picture>
 
 A **GAN** pits a forger against a detective. It is extremely fast at generating, and hard to train.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/17-gan-oscuro.svg">
-  <img alt="The generator turns noise into fake samples. The discriminator receives real and fake samples and decides which is which. Its signal corrects both: the discriminator to get it right and the generator to fool it." src="../../docs/diagramas/17-gan-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/17-gan-oscuro.svg">
+  <img alt="The generator turns noise into fake samples. The discriminator receives real and fake samples and decides which is which. Its signal corrects both: the discriminator to get it right and the generator to fool it." src="../../docs/en/diagramas/17-gan-claro.svg" width="640">
 </picture>
 
 ## In the code

@@ -1,9 +1,19 @@
 """Lienzo mínimo para dibujar diagramas en SVG, solo con la biblioteca estándar."""
+import re
 from base64 import b64encode
 from html import escape
 from pathlib import Path
 
 from tokens import MONO, NOMBRES, RADIO, SANS, TEMAS
+
+
+TRADUCE: dict[str, str] = {}  # español: inglés. Lo llena generar.py cuando hace la versión inglesa
+
+
+def tr(txt):
+    if not TRADUCE or txt in TRADUCE: return TRADUCE.get(txt, txt)
+    # números y comillas sueltos: 0,5 y 45 % y «t» pasan a 0.5, 45% y "t"
+    return re.sub(r"(\d) %", r"\1%", re.sub(r"(\d),(\d\d?\b|\d{4}\b)", r"\1.\2", txt)).translate({171: '"', 187: '"'})
 
 
 class Caja:
@@ -43,6 +53,7 @@ def figura(T, papel, x, y, w, h, grosor=1.5):
 
 
 ANCHOS = {"datos": 34, "modelo": 104, "memoria": 53, "control": 110, "salida": 60, "riesgo": 41}  # de la leyenda
+ANCHOS_EN = {"datos": 34, "modelo": 146, "memoria": 38, "control": 126, "salida": 44, "riesgo": 30}
 FUENTE = b64encode((Path(__file__).parent / "gabarito-diagramas.woff2").read_bytes()).decode()
 
 
@@ -50,6 +61,7 @@ class Lienzo:
     """Un diagrama. Las órdenes se guardan y se pintan una vez por tema."""
 
     def __init__(s, titulo, idea, alto, desc, ancho=640):
+        titulo, idea, desc = tr(titulo), tr(idea), tr(desc)
         s.titulo, s.idea, s.W, s.H, s.desc = titulo, idea, ancho, alto, desc
         s.capas = {"grupo": [], "flecha": [], "caja": [], "texto": []}
         s.papeles = []
@@ -78,12 +90,13 @@ class Lienzo:
         return v[1] if isinstance(v, tuple) else v
 
     def texto(s, x, y, txt, tam=14, color="texto", peso=400, ancla="middle", mono=False):
-        for k, linea in enumerate(txt.split("\n")):
+        for k, linea in enumerate(tr(txt).split("\n")):
             s._pon("texto", s._t(x, y + k * tam * 1.38, linea, tam, color, peso, ancla, mono))
 
     def caja(s, x, y, w, h, titulo="", sub="", papel="modelo", mono=False, tam=16, leyenda=True):
         """Caja con la forma de su papel: hoja, bloque, cilindro, hexágono o cápsula."""
         if leyenda: s._usa(papel)
+        titulo, sub = tr(titulo), tr(sub)
         forma = lambda T: figura(T, papel, x, y, w, h)
         L1 = titulo.split("\n") if titulo else []
         L2 = sub.split("\n") if sub else []
@@ -107,14 +120,14 @@ class Lienzo:
 
     def marca(s, x, y, w, txt, h=28, tam=14):
         """Marcador amarillo: «mira aquí». Uno por diagrama como mucho."""
-        t = s._t(x + w / 2, y + h / 2 + tam * .35, txt, tam, "#16213D", 600, "middle", False)
+        t = s._t(x + w / 2, y + h / 2 + tam * .35, tr(txt), tam, "#16213D", 600, "middle", False)
         s._pon("caja", lambda T: f'<g class="c"><rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="4" '
                                  f'fill="{T["marcador"][0]}"/>{t(T)}</g>')
         return Caja(x, y, w, h)
 
     def circulo(s, x, y, r, txt="", papel="modelo", tam=13, mono=False, leyenda=True):
         if leyenda: s._usa(papel)
-        t = s._t(x, y + tam * .35, txt, tam, "texto", 600, "middle", mono) if txt else lambda T: ""
+        t = s._t(x, y + tam * .35, tr(txt), tam, "texto", 600, "middle", mono) if txt else lambda T: ""
         s._pon("caja", lambda T: f'<g class="c"><circle cx="{n(x)}" cy="{n(y)}" r="{n(r)}" fill="{T[papel][0]}" '
                                  f'stroke="{T[papel][1]}" stroke-width="1.5"/>{t(T)}</g>')
         return Caja(x - r, y - r, 2 * r, 2 * r)
@@ -155,6 +168,7 @@ class Lienzo:
         s._pon("flecha", lambda T: f'<path class="f" d="{d}" stroke="{s._c(T, color)}" stroke-width="1.6" fill="none"{g}/>'
                                    f'<path d="{punta}" fill="{s._c(T, color)}"/>')
         if txt:
+            txt = tr(txt)
             if en is None:
                 k = max(range(len(pts)-1), key=lambda k: abs(pts[k+1][0]-pts[k][0]) + abs(pts[k+1][1]-pts[k][1]))
                 (x1, y1), (x2, y2) = pts[k], pts[k+1]
@@ -233,9 +247,9 @@ class Lienzo:
         x, y = 28, s.H - 22
         for p in [p for p in NOMBRES if p in s.papeles]:
             o.append(figura(T, p, x, y - 11, 17, 13, 1.3)
-                     + f'<text x="{x+24}" y="{y}" font-size="13.5" fill="{T["tenue"]}">{NOMBRES[p]}</text>')
-            x += 24 + ANCHOS[p] + 18
+                     + f'<text x="{x+24}" y="{y}" font-size="13.5" fill="{T["tenue"]}">{tr(NOMBRES[p])}</text>')
+            x += 24 + (ANCHOS_EN if TRADUCE else ANCHOS)[p] + 18
         if s.discontinua:
             o.append(f'<path d="M{x} {y-4}h26" stroke="{T["flecha"]}" stroke-width="1.6" stroke-dasharray="5 4"/>'
-                     f'<text x="{x+33}" y="{y}" font-size="13.5" fill="{T["tenue"]}">{escape(s.discontinua)}</text>')
+                     f'<text x="{x+33}" y="{y}" font-size="13.5" fill="{T["tenue"]}">{escape(tr(s.discontinua))}</text>')
         return "\n".join(o) + "\n</svg>\n"

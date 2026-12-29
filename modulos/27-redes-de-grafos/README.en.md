@@ -31,8 +31,8 @@ The project [The most important page](../../proyectos/pagina-mas-importante/READ
 ### Message passing
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/27-paso-de-mensajes-oscuro.svg">
-  <img alt="Node A has three neighbours, B, C and D, with vectors 0.9 and 0.1; 0.6 and 0.4; 0.3 and 0.7. Their average is 0.6 and 0.4. It is mixed in equal parts with A's vector, 0.2 and 0.8, and A's new vector is 0.4 and 0.6." src="../../docs/diagramas/27-paso-de-mensajes-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/27-paso-de-mensajes-oscuro.svg">
+  <img alt="Node A has three neighbours, B, C and D, with vectors 0.9 and 0.1; 0.6 and 0.4; 0.3 and 0.7. Their average is 0.6 and 0.4. It is mixed in equal parts with A's vector, 0.2 and 0.8, and A's new vector is 0.4 and 0.6." src="../../docs/en/diagramas/27-paso-de-mensajes-claro.svg" width="640">
 </picture>
 
 Each node starts with a vector, for example its words. On each round it does three things: it receives its neighbours' vectors, sums them up, and updates its own. The best-known version, the GCN, boils down almost entirely to an average (the original weights things slightly differently, according to how many neighbours each end has):

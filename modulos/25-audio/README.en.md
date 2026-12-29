@@ -29,8 +29,8 @@ If you do that separation with a computer, bit by bit, you get a **spectrogram**
 ### From sound to drawing
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/25-del-sonido-al-espectrograma-oscuro.svg">
-  <img alt="At the top, the wave of five notes, with one window marked. The Fourier transform is applied to each window. At the bottom, the spectrogram: time runs across, frequency up the side, and each note leaves a band at its own height." src="../../docs/diagramas/25-del-sonido-al-espectrograma-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/25-del-sonido-al-espectrograma-oscuro.svg">
+  <img alt="At the top, the wave of five notes, with one window marked. The Fourier transform is applied to each window. At the bottom, the spectrogram: time runs across, frequency up the side, and each note leaves a band at its own height." src="../../docs/en/diagramas/25-del-sonido-al-espectrograma-claro.svg" width="640">
 </picture>
 
 The **Fourier transform** measures how much there is of each frequency $k$ in a piece of $N$ samples:
@@ -50,8 +50,8 @@ Between 200 and 300 Hz the ear hears a huge jump. Between 5,000 and 5,100, a ver
 For training you have the audio and its transcription, but nobody has noted down at what instant each letter starts. **CTC** solves this by letting the model say one symbol per instant, including a "nothing":
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/25-ctc-oscuro.svg">
-  <img alt="The model gives one symbol per instant: c, c, a, blank, l, blank, l, e, e. First the consecutive repeats are merged and then the blanks are removed. That leaves calle (street), with its two Ls, because there was a blank between them." src="../../docs/diagramas/25-ctc-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/25-ctc-oscuro.svg">
+  <img alt="The model gives one symbol per instant: c, c, a, blank, l, blank, l, e, e. First the consecutive repeats are merged and then the blanks are removed. That leaves calle (street), with its two Ls, because there was a blank between them." src="../../docs/en/diagramas/25-ctc-claro.svg" width="640">
 </picture>
 
 <!-- animacion: ctc -->
@@ -65,8 +65,8 @@ First the repeated symbols are merged, and then the blanks are removed. Many dif
 ### From speech to text, today
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/25-de-voz-a-texto-oscuro.svg">
-  <img alt="The wave is turned into a mel spectrogram, a transformer encoder summarises it and a decoder writes the text token by token, looking at the encoder with cross-attention. This is how Whisper is laid out." src="../../docs/diagramas/25-de-voz-a-texto-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/25-de-voz-a-texto-oscuro.svg">
+  <img alt="The wave is turned into a mel spectrogram, a transformer encoder summarises it and a decoder writes the text token by token, looking at the encoder with cross-attention. This is how Whisper is laid out." src="../../docs/en/diagramas/25-de-voz-a-texto-claro.svg" width="640">
 </picture>
 
 Whisper and other current models use one transformer that looks at the mel spectrogram and another that writes the text. In the opposite direction, to **generate** speech, the audio is usually turned into tokens with a neural codec and treated as if it were just another language.

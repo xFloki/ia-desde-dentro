@@ -29,8 +29,8 @@ Here we open up the *Don Quixote* GPT. We give it "el caballero de la Triste Fig
 ### The logit lens
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/24-lente-de-logits-oscuro.svg">
-  <img alt="A Spanish text goes through four layers. After each one the same output layer is applied and the most likely letter is read: space, d, t and t. The probability of t rises from 4 to 81 per cent. Example values." src="../../docs/diagramas/24-lente-de-logits-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/24-lente-de-logits-oscuro.svg">
+  <img alt="A Spanish text goes through four layers. After each one the same output layer is applied and the most likely letter is read: space, d, t and t. The probability of t rises from 4 to 81 per cent. Example values." src="../../docs/en/diagramas/24-lente-de-logits-claro.svg" width="640">
 </picture>
 
 Between one block and the next travels a vector to which each piece adds something. If you pass it through the output layer ahead of time, you see what the model would say **now**. It is like looking at the drafts.
@@ -46,8 +46,8 @@ A head looking at a place a lot does not prove that it matters. To find out, you
 ### Induction heads
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/24-cabeza-de-induccion-oscuro.svg">
-  <img alt="Sequence K, 7, M, 2, K. At the second K, the head looks for where K appeared before, looks at the symbol that followed it, the 7, and proposes it as the next one." src="../../docs/diagramas/24-cabeza-de-induccion-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/24-cabeza-de-induccion-oscuro.svg">
+  <img alt="Sequence K, 7, M, 2, K. At the second K, the head looks for where K appeared before, looks at the symbol that followed it, the 7, and proposes it as the next one." src="../../docs/en/diagramas/24-cabeza-de-induccion-claro.svg" width="640">
 </picture>
 
 <!-- animacion: induccion -->
@@ -61,8 +61,8 @@ A model can learn something from the conversation itself, without training. The 
 ### Superposition: more ideas than neurons
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/24-superposicion-oscuro.svg">
-  <img alt="Two planes with two neurons as axes. With frequent features only two fit, at right angles and without mixing. With rare features five fit, spread out in a pentagon, in exchange for some interference." src="../../docs/diagramas/24-superposicion-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/24-superposicion-oscuro.svg">
+  <img alt="Two planes with two neurons as axes. With frequent features only two fit, at right angles and without mixing. With rare features five fit, spread out in a pentagon, in exchange for some interference." src="../../docs/en/diagramas/24-superposicion-claro.svg" width="640">
 </picture>
 
 It would be convenient if each neuron meant one thing. That hardly ever happens. If there are 20 concepts that rarely coincide and only 5 numbers to store them in, it pays to squeeze them into directions that get in each other's way a little. That is why one neuron responds to things that have nothing to do with each other.
@@ -70,8 +70,8 @@ It would be convenient if each neuron meant one thing. That hardly ever happens.
 To undo the mixture you train a **sparse autoencoder**: a much wider layer, forced to use few slots at a time. Many slots correspond to something recognisable, and others do not.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/24-autoencoder-disperso-oscuro.svg">
-  <img alt="Six mixed activations from a model go through an encoder to a wider layer of sixteen slots, of which only two light up, and a decoder rebuilds them. Each slot that lights up can be studied as a feature." src="../../docs/diagramas/24-autoencoder-disperso-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/24-autoencoder-disperso-oscuro.svg">
+  <img alt="Six mixed activations from a model go through an encoder to a wider layer of sixteen slots, of which only two light up, and a decoder rebuilds them. Each slot that lights up can be studied as a feature." src="../../docs/en/diagramas/24-autoencoder-disperso-claro.svg" width="640">
 </picture>
 
 ## In the code

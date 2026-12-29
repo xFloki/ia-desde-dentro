@@ -31,8 +31,8 @@ An answer has two phases. First the model reads the whole prompt at once (*prefi
 ### KV cache
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/21-cache-kv-oscuro.svg">
-  <img alt="Generating four tokens without a cache recomputes all the previous ones at each step, ten computations. With a cache only the new one is computed, four computations, and the rest is read from memory." src="../../docs/diagramas/21-cache-kv-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/21-cache-kv-oscuro.svg">
+  <img alt="Generating four tokens without a cache recomputes all the previous ones at each step, ten computations. With a cache only the new one is computed, four computations, and the rest is read from memory." src="../../docs/en/diagramas/21-cache-kv-claro.svg" width="640">
 </picture>
 
 The attention's keys and values do not change for what has already been read. They are stored, and at each step only the new part is computed. In exchange this takes up memory, and with long contexts it can take up more than the model itself.
@@ -50,8 +50,8 @@ If two requests start the same way, the cache for that part serves both. This is
 ### Quantising
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/21-cuantizacion-oscuro.svg">
-  <img alt="Four real weights between minus one and one are rounded to the seven-level grid of symmetric 3-bit quantisation. Each is stored as an integer, and the error is the distance to the step." src="../../docs/diagramas/21-cuantizacion-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/21-cuantizacion-oscuro.svg">
+  <img alt="Four real weights between minus one and one are rounded to the seven-level grid of symmetric 3-bit quantisation. Each is stored as an integer, and the error is the distance to the step." src="../../docs/en/diagramas/21-cuantizacion-claro.svg" width="640">
 </picture>
 
 A weight is usually stored in 16 bits. Rounded to 8 or 4 it takes up half or a quarter of the space, and it also runs faster, because the bottleneck is usually reading memory, not computing.
@@ -63,8 +63,8 @@ A weight is usually stored in 16 bits. Rounded to 8 or 4 it takes up half or a q
 ### Speculative decoding
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/21-decodificacion-especulativa-oscuro.svg">
-  <img alt="The small model proposes four tokens. The large one verifies them in a single pass, accepts the first three, rejects the fourth and replaces it with its own. Four tokens are gained with one pass of the large model." src="../../docs/diagramas/21-decodificacion-especulativa-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/21-decodificacion-especulativa-oscuro.svg">
+  <img alt="The small model proposes four tokens. The large one verifies them in a single pass, accepts the first three, rejects the fourth and replaces it with its own. Four tokens are gained with one pass of the large model." src="../../docs/en/diagramas/21-decodificacion-especulativa-claro.svg" width="640">
 </picture>
 
 A small model proposes several letters. The large one checks them **all in a single pass**, which costs it almost the same as one letter. They are accepted up to the first mistake.

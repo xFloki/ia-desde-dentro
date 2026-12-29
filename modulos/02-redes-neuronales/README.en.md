@@ -27,8 +27,8 @@ A neuron does very little: it multiplies each input by a weight, adds them up, a
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/02-perceptron-multicapa-oscuro.svg">
-  <img alt="A network with two inputs, two hidden layers of four neurons and one output. Each neuron is connected to all those in the next layer. The number of neurons is just an example." src="../../docs/diagramas/02-perceptron-multicapa-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/02-perceptron-multicapa-oscuro.svg">
+  <img alt="A network with two inputs, two hidden layers of four neurons and one output. Each neuron is connected to all those in the next layer. The number of neurons is just an example." src="../../docs/en/diagramas/02-perceptron-multicapa-claro.svg" width="640">
 </picture>
 
 Each layer computes
@@ -46,8 +46,8 @@ $$\frac{\partial L}{\partial w} = \frac{\partial L}{\partial s}\cdot\frac{\parti
 It is clearer with numbers. Each node only needs to know two things: what gradient reaches it, and how its output depends on its inputs.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/02-retropropagacion-oscuro.svg">
-  <img alt="Computation graph with w=0.5, x=2 and b=1. Forward: the product gives 1, the sum 2 and the loss (s−5)² gives 9. Backward: the gradient of s is −6, of b −6, of w −12 and of x −3." src="../../docs/diagramas/02-retropropagacion-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/02-retropropagacion-oscuro.svg">
+  <img alt="Computation graph with w=0.5, x=2 and b=1. Forward: the product gives 1, the sum 2 and the loss (s−5)² gives 9. Backward: the gradient of s is −6, of b −6, of w −12 and of x −3." src="../../docs/en/diagramas/02-retropropagacion-claro.svg" width="640">
 </picture>
 
 <!-- animacion: retropropagacion -->

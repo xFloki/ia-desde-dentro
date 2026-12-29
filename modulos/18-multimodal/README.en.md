@@ -29,8 +29,8 @@ But if one network turns images into vectors, another turns sentences into vecto
 ### CLIP: the same map for images and text
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/18-clip-oscuro.svg">
-  <img alt="Four images and four texts go through separate encoders. A matrix compares all of them with all the others: training raises the values on the diagonal, which are the correct pairs, and lowers the rest." src="../../docs/diagramas/18-clip-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/18-clip-oscuro.svg">
+  <img alt="Four images and four texts go through separate encoders. A matrix compares all of them with all the others: training raises the values on the diagonal, which are the correct pairs, and lowers the rest." src="../../docs/en/diagramas/18-clip-claro.svg" width="640">
 </picture>
 
 At each step, $N$ pairs of image and text go in. The similarity of all with all is computed, which is an $N \times N$ table. The true pairs are on the diagonal, and the loss asks them to win in their row and in their column:
@@ -46,8 +46,8 @@ Here $I$ and $T$ are the matrices holding the vectors of the images and the text
 <!-- /animacion -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/18-zero-shot-oscuro.svg">
-  <img alt="An image of a dog is encoded and compared with three sentences: a photo of a cat, of a dog and of a car. The highest similarity is the dog one, and that is the class chosen. Example values." src="../../docs/diagramas/18-zero-shot-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/18-zero-shot-oscuro.svg">
+  <img alt="An image of a dog is encoded and compared with three sentences: a photo of a cat, of a dog and of a car. The highest similarity is the dog one, and that is the class chosen. Example values." src="../../docs/en/diagramas/18-zero-shot-claro.svg" width="640">
 </picture>
 
 ### An image inside a language model
@@ -55,8 +55,8 @@ Here $I$ and $T$ are the matrices holding the vectors of the images and the text
 CLIP compares, but it does not hold a conversation. For a language model to "see", you have to give it the image in its own language, which is tokens:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/18-imagen-en-un-llm-oscuro.svg">
-  <img alt="An image is cut into nine patches. A visual encoder and a projection turn them into tokens that are placed next to the tokens of the question. The LLM reads the full sequence and answers." src="../../docs/diagramas/18-imagen-en-un-llm-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/18-imagen-en-un-llm-oscuro.svg">
+  <img alt="An image is cut into nine patches. A visual encoder and a projection turn them into tokens that are placed next to the tokens of the question. The LLM reads the full sequence and answers." src="../../docs/en/diagramas/18-imagen-en-un-llm-claro.svg" width="640">
 </picture>
 
 1. The image is cut into square **patches**, like a mosaic.

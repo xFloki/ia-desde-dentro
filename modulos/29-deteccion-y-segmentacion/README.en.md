@@ -7,8 +7,8 @@ It helps to have read [Classic architectures](../03-arquitecturas-clasicas/READM
 ## The idea
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/29-tareas-de-vision-oscuro.svg">
-  <img alt="The same scene, two cats that overlap slightly and a dog, in four tasks. Classify: there is a cat and a dog. Detect: one box per animal. Segment by class: the pixels of both cats have the same colour. Segment by object: each cat has its own." src="../../docs/diagramas/29-tareas-de-vision-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/29-tareas-de-vision-oscuro.svg">
+  <img alt="The same scene, two cats that overlap slightly and a dog, in four tasks. Classify: there is a cat and a dog. Detect: one box per animal. Segment by class: the pixels of both cats have the same colour. Segment by object: each cat has its own." src="../../docs/en/diagramas/29-tareas-de-vision-claro.svg" width="640">
 </picture>
 
 The convolutional network in [module 3](../03-arquitecturas-clasicas/README.en.md) summed up the whole image in one number per class, and in doing so it forgot where each thing was. Counting cars, measuring a tumour or avoiding a pedestrian requires not forgetting it.
@@ -62,8 +62,8 @@ There is another way out: teaching the network to raise its hand only once per o
 ### Segmenting: going down and coming back up
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/29-u-net-oscuro.svg">
-  <img alt="The 64 by 64 image goes down to 32 by 32 and to 16 by 16 while the channels go from 16 to 32 and 64. Then it goes back up to 64 by 64. Two shortcuts copy the maps from the way down to the same-sized ones on the way up. The output gives one class per pixel." src="../../docs/diagramas/29-u-net-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/29-u-net-oscuro.svg">
+  <img alt="The 64 by 64 image goes down to 32 by 32 and to 16 by 16 while the channels go from 16 to 32 and 64. Then it goes back up to 64 by 64. Two shortcuts copy the maps from the way down to the same-sized ones on the way up. The output gives one class per pixel." src="../../docs/en/diagramas/29-u-net-claro.svg" width="640">
 </picture>
 
 There are two needs that clash. To know that a pixel belongs to a circle and not to a square you have to see the whole shape, and that is achieved by shrinking the image. But when you shrink it, the exact edge is lost.

@@ -29,8 +29,8 @@ Hence this field's obsession: **predicting** on a small scale what will happen o
 ### Data first
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/26-preparar-los-datos-oscuro.svg">
-  <img alt="Web pages go through text extraction, quality and language filters, removal of duplicates and tokenization before they reach pretraining." src="../../docs/diagramas/26-preparar-los-datos-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/26-preparar-los-datos-oscuro.svg">
+  <img alt="Web pages go through text extraction, quality and language filters, removal of duplicates and tokenization before they reach pretraining." src="../../docs/en/diagramas/26-preparar-los-datos-claro.svg" width="640">
 </picture>
 
 The web is full of menus, advertising and copies. Before training, anything that does not look like real text is filtered out, languages are separated, and **duplicates** are removed. That last step matters more than it seems: repeated text gets memorised, wastes compute and contaminates the exams.
@@ -40,8 +40,8 @@ Comparing every document with all the others is impossible. **MinHash** sums eac
 ### Splitting the compute
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/26-repartir-el-computo-oscuro.svg">
-  <img alt="Schematic curve of the error against model size with a fixed compute budget. With few parameters the model falls short; with too many, there is no compute for enough data. The minimum lies between the two extremes." src="../../docs/diagramas/26-repartir-el-computo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/26-repartir-el-computo-oscuro.svg">
+  <img alt="Schematic curve of the error against model size with a fixed compute budget. With few parameters the model falls short; with too many, there is no compute for enough data. The minimum lies between the two extremes." src="../../docs/en/diagramas/26-repartir-el-computo-claro.svg" width="640">
 </picture>
 
 <!-- animacion: escala -->
@@ -59,8 +59,8 @@ Here $L_\infty$ is what cannot be brought down, because language itself is partl
 ### Splitting the work
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/26-paralelismo-oscuro.svg">
-  <img alt="Data parallelism: each GPU has the whole model and sees different data. Pipeline parallelism: each GPU has some layers and passes the result on to the next. Tensor parallelism: each layer is split among the GPUs." src="../../docs/diagramas/26-paralelismo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/26-paralelismo-oscuro.svg">
+  <img alt="Data parallelism: each GPU has the whole model and sees different data. Pipeline parallelism: each GPU has some layers and passes the result on to the next. Tensor parallelism: each layer is split among the GPUs." src="../../docs/en/diagramas/26-paralelismo-claro.svg" width="640">
 </picture>
 
 No large model fits on one GPU, and training it on one would take decades or centuries. Three ways of splitting are combined: by data, by layers, and by pieces of each layer. A good part of the engineering consists of keeping the machines from spending their time waiting for each other.

@@ -29,8 +29,8 @@ The answer is in the remote working handbook: 45 euros a month for electricity a
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/13-rag-oscuro.svg">
-  <img alt="Preparation: the documents are split into chunks, turned into vectors and stored in an index. Query: the question is looked up in the index, the best chunks are added to the prompt, and the LLM answers citing its sources." src="../../docs/diagramas/13-rag-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/13-rag-oscuro.svg">
+  <img alt="Preparation: the documents are split into chunks, turned into vectors and stored in an index. Query: the question is looked up in the index, the best chunks are added to the prompt, and the LLM answers citing its sources." src="../../docs/en/diagramas/13-rag-claro.svg" width="640">
 </picture>
 
 <!-- animacion: rag -->
@@ -53,8 +53,8 @@ $$\text{RRF}(d) = \sum_{l} \frac{1}{k + \text{rank}_l(d)}$$
 The sum runs over the lists $l$, and $k$ (normally 60) stops first place from deciding everything.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/13-fusion-rrf-oscuro.svg">
-  <img alt="BM25 ranks A, B, C, D and vector search C, A, E, B. Each document adds one over sixty plus its rank in each list. The final order is A, C, B, E, D." src="../../docs/diagramas/13-fusion-rrf-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/13-fusion-rrf-oscuro.svg">
+  <img alt="BM25 ranks A, B, C, D and vector search C, A, E, B. Each document adds one over sixty plus its rank in each list. The final order is A, C, B, E, D." src="../../docs/en/diagramas/13-fusion-rrf-claro.svg" width="640">
 </picture>
 
 **4. Answer with citations.** The best chunks go into the prompt with three instructions: use only this, cite every claim and, if it is not there, say so.

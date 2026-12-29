@@ -42,8 +42,8 @@ What stays the same goes first, and what changes goes at the end. It is clearer 
 ### Validate and retry
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/11-validar-y-reintentar-oscuro.svg">
-  <img alt="The template with the data goes to the LLM. A validator checks the answer against a schema. If it is valid, the JSON comes out; if not, the error message goes back to the LLM; after several attempts a plan B is used." src="../../docs/diagramas/11-validar-y-reintentar-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/11-validar-y-reintentar-oscuro.svg">
+  <img alt="The template with the data goes to the LLM. A validator checks the answer against a schema. If it is valid, the JSON comes out; if not, the error message goes back to the LLM; after several attempts a plan B is used." src="../../docs/en/diagramas/11-validar-y-reintentar-claro.svg" width="640">
 </picture>
 
 The model proposes and the code decides. If the answer does not match the schema, the specific error is sent back. "The sentiment must be positive, neutral or negative" gets fixed first time. "That is wrong" does not.
@@ -51,8 +51,8 @@ The model proposes and the code decides. If the answer does not match the schema
 ### Constrained decoding
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/11-decodificacion-restringida-oscuro.svg">
-  <img alt="After writing the key for age in a JSON, the model proposes the word thirty, 30, a quotation mark and 3. The grammar only allows numbers: the other options drop to zero and the probability is shared between 30 and 3." src="../../docs/diagramas/11-decodificacion-restringida-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/11-decodificacion-restringida-oscuro.svg">
+  <img alt="After writing the key for age in a JSON, the model proposes the word thirty, 30, a quotation mark and 3. The grammar only allows numbers: the other options drop to zero and the probability is shared between 30 and 3." src="../../docs/en/diagramas/11-decodificacion-restringida-claro.svg" width="640">
 </picture>
 
 You can go further. At each step, the program knows which letters would keep the JSON valid. The probability of the others is set to zero and the draw is made among those that remain. The format cannot be broken, unless the answer is cut short by the length limit. This is what goes on inside the structured outputs that many providers offer.

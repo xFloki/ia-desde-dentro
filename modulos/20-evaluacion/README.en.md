@@ -37,8 +37,8 @@ You can hardly ever have both at their maximum. Which one matters more depends o
 ### How much the number wobbles
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/20-intervalos-oscuro.svg">
-  <img alt="95 per cent confidence intervals (Wilson) for an accuracy of 80 per cent with 20, 100 and 1000 examples. The more examples, the narrower the interval." src="../../docs/diagramas/20-intervalos-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/20-intervalos-oscuro.svg">
+  <img alt="95 per cent confidence intervals (Wilson) for an accuracy of 80 per cent with 20, 100 and 1000 examples. The more examples, the narrower the interval." src="../../docs/en/diagramas/20-intervalos-claro.svg" width="640">
 </picture>
 
 With another 100 questions of the same kind, the result would have been different. The **bootstrap** estimates this without formulas: it redraws your cases thousands of times, with repetition, and looks at the range the average moves in.
@@ -60,8 +60,8 @@ If you ask both systems the **same** questions and subtract case by case, the no
 ### A model as judge
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/20-juez-llm-oscuro.svg">
-  <img alt="Two answers A and B are presented to the judge in both orders. If the same one wins both times, the verdict stands; if it changes, it counts as a tie." src="../../docs/diagramas/20-juez-llm-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/20-juez-llm-oscuro.svg">
+  <img alt="Two answers A and B are presented to the judge in both orders. If the same one wins both times, the verdict stands; if it changes, it counts as a tie." src="../../docs/en/diagramas/20-juez-llm-claro.svg" width="640">
 </picture>
 
 For free text there is no exact answer, and another model is often asked to give a mark. It works, with two cautions: automatic judges tend to prefer the answer they read first, and the longest one. You have to ask in both orders and check against people.

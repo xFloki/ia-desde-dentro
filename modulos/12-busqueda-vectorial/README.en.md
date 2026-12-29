@@ -31,8 +31,8 @@ The search becomes **approximate**. Its quality is measured by **recall**: out o
 ### IVF: looking only in nearby neighbourhoods
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/12-ivf-oscuro.svg">
-  <img alt="Six groups of points, each with its centroid. The query is compared with the centroids first and searches only the two nearest cells; the other four are not looked at." src="../../docs/diagramas/12-ivf-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/12-ivf-oscuro.svg">
+  <img alt="Six groups of points, each with its centroid. The query is compared with the centroids first and searches only the two nearest cells; the other four are not looked at." src="../../docs/en/diagramas/12-ivf-claro.svg" width="640">
 </picture>
 
 The vectors are grouped into cells with k-means. To search, the question is compared with the centres, the nearest cells are chosen, and only those are searched. The number of cells visited, the **probes**, sets the balance between speed and accuracy.
@@ -44,8 +44,8 @@ The vectors are grouped into cells with k-means. To search, the question is comp
 ### HNSW: motorways and streets
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/12-hnsw-oscuro.svg">
-  <img alt="Three layers of a graph. The search enters through the top layer, which has few nodes, moves towards the one nearest the query, goes down a layer and repeats until it finds the neighbour in layer zero, which has them all." src="../../docs/diagramas/12-hnsw-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/12-hnsw-oscuro.svg">
+  <img alt="Three layers of a graph. The search enters through the top layer, which has few nodes, moves towards the one nearest the query, goes down a layer and repeats until it finds the neighbour in layer zero, which has them all." src="../../docs/en/diagramas/12-hnsw-claro.svg" width="640">
 </picture>
 
 Each vector is a node connected to its neighbours. You enter through a top layer with few nodes and long jumps, always move towards the most similar one, and work your way down to the bottom layer, which has them all. The `ef` setting says how many candidates are kept alive during the search.

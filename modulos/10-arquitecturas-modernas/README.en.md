@@ -37,8 +37,8 @@ Here $R_i$ is the rotation for position $i$, $q$ a query and $k$ a key. Two word
 ### GQA: sharing the memory
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/10-atencion-agrupada-oscuro.svg">
-  <img alt="Comparison with eight query heads. In multi-head attention there are eight K and V pairs; in grouped attention, GQA, two; in multi-query attention, MQA, one. The cache takes up 8, 2 and 1 parts respectively." src="../../docs/diagramas/10-atencion-agrupada-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/10-atencion-agrupada-oscuro.svg">
+  <img alt="Comparison with eight query heads. In multi-head attention there are eight K and V pairs; in grouped attention, GQA, two; in multi-query attention, MQA, one. The cache takes up 8, 2 and 1 parts respectively." src="../../docs/en/diagramas/10-atencion-agrupada-claro.svg" width="640">
 </picture>
 
 When generating, the keys and values of everything read so far are stored. **Grouped-query attention** makes several query heads share keys and values. With 8 groups instead of 32 heads you need four times less memory, with very little loss of quality.
@@ -46,8 +46,8 @@ When generating, the keys and values of everything read so far are stored. **Gro
 ### MoE: many experts, few at work
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/10-mezcla-de-expertos-oscuro.svg">
-  <img alt="A token enters a router that chooses two of four experts, with weights 0.7 and 0.3. The output is the weighted sum of the two; the rest are not computed." src="../../docs/diagramas/10-mezcla-de-expertos-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/10-mezcla-de-expertos-oscuro.svg">
+  <img alt="A token enters a router that chooses two of four experts, with weights 0.7 and 0.3. The output is the weighted sum of the two; the rest are not computed." src="../../docs/en/diagramas/10-mezcla-de-expertos-claro.svg" width="640">
 </picture>
 
 The dense network in each block is replaced by several, and a **router** decides which ones work on each token. The model knows more without computing more. In exchange, all the experts have to be held in memory, and you have to watch that the router does not send every token to the same one.

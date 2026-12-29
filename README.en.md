@@ -69,8 +69,8 @@ To see the website on your computer, without internet, double-click [`abrir.py`]
 ## Syllabus
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/00-mapa-del-curso-oscuro.svg">
-  <img alt="Map of the 33 modules in seven blocks: Foundations, Language, Building with LLMs, Beyond text, Taking it to production, Frontiers and Other data." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/en/diagramas/00-mapa-del-curso-oscuro.svg">
+  <img alt="Map of the 33 modules in seven blocks: Foundations, Language, Building with LLMs, Beyond text, Taking it to production, Frontiers and Other data." src="docs/en/diagramas/00-mapa-del-curso-claro.svg" width="640">
 </picture>
 
 <!-- temario -->

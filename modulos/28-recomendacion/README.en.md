@@ -49,8 +49,8 @@ Nobody says what each number means. Sometimes you can read one as "how much acti
 ### Two towers and a second phase
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/28-dos-torres-oscuro.svg">
-  <img alt="The person tower turns their history and the age of their account into a vector. The item tower does the same with its text and its category. The product of the two vectors picks a few hundred candidates from the whole catalogue, and a more accurate model ranks them to show ten." src="../../docs/diagramas/28-dos-torres-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/28-dos-torres-oscuro.svg">
+  <img alt="The person tower turns their history and the age of their account into a vector. The item tower does the same with its text and its category. The product of the two vectors picks a few hundred candidates from the whole catalogue, and a more accurate model ranks them to show ten." src="../../docs/en/diagramas/28-dos-torres-claro.svg" width="640">
 </picture>
 
 With millions of items you cannot score everything on every visit. It is done in two phases, just as in [advanced RAG](../14-rag-avanzado/README.en.md): first a vector search pulls out a few hundred candidates, and then a more expensive model ranks them.

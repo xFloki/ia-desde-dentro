@@ -49,8 +49,8 @@ $\alpha$ decides how much memory there is. Near 1 it chases every scare. Near 0 
 ### Testing without looking at the future
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/30-validacion-temporal-oscuro.svg">
-  <img alt="Twelve months in three splits. In each split the training window grows: five, seven and nine months. It is followed by a gap of one month and two months of testing. Below, crossed out, a random split that mixes test months in among the training ones." src="../../docs/diagramas/30-validacion-temporal-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/30-validacion-temporal-oscuro.svg">
+  <img alt="Twelve months in three splits. In each split the training window grows: five, seven and nine months. It is followed by a gap of one month and two months of testing. Below, crossed out, a random split that mixes test months in among the training ones." src="../../docs/en/diagramas/30-validacion-temporal-claro.svg" width="640">
 </picture>
 
 In the other modules the data is shuffled before the exam is set aside. Here that is cheating: if Tuesday is in the exam and Monday and Wednesday are in the training set, the answer has already been seen. You train on everything before a date, test on what comes after, move the date and repeat.

@@ -29,8 +29,8 @@ A **convolutional network** uses the same detector across the whole image, so wh
 ### Images: convolution
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/03-red-convolucional-oscuro.svg">
-  <img alt="An image goes through a convolution that produces feature maps, a pooling step that shrinks them and a dense layer that gives the class. The filter looks at a window of three by three pixels." src="../../docs/diagramas/03-red-convolucional-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/03-red-convolucional-oscuro.svg">
+  <img alt="An image goes through a convolution that produces feature maps, a pooling step that shrinks them and a dense layer that gives the class. The filter looks at a window of three by three pixels." src="../../docs/en/diagramas/03-red-convolucional-claro.svg" width="640">
 </picture>
 
 A **filter** is a small template, here 5×5 numbers. It slides over the image, and at each position it measures how closely that patch matches the template:
@@ -52,8 +52,8 @@ The indices $f$ and $c$ are the row and column of the window, and $w$ holds the 
 ### Sequences: memory
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/03-red-recurrente-oscuro.svg">
-  <img alt="The words the, cat and sleeps go one by one into the same cell. Each cell also receives the previous hidden state and produces the next state and an output." src="../../docs/diagramas/03-red-recurrente-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/03-red-recurrente-oscuro.svg">
+  <img alt="The words the, cat and sleeps go one by one into the same cell. Each cell also receives the previous hidden state and produces the next state and an output." src="../../docs/en/diagramas/03-red-recurrente-claro.svg" width="640">
 </picture>
 
 A **recurrent network** reads the sequence one element at a time and carries a memory $h$ that it updates at every step: $h_t = \tanh(x_t\,W + h_{t-1}\,U)$. The same weights work for any length.
@@ -65,15 +65,15 @@ $$h_t = (1 - z_t)\,h_{t-1} + z_t\,\tilde{h}_t$$
 With $z_t = 0$ the memory passes through untouched, and so does the gradient.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/03-puerta-recurrente-oscuro.svg">
-  <img alt="In a GRU, the gate z, between 0 and 1, weights the previous state by one minus z and the candidate state by z. The sum is the new state. If z is 0, the memory passes through untouched." src="../../docs/diagramas/03-puerta-recurrente-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/03-puerta-recurrente-oscuro.svg">
+  <img alt="In a GRU, the gate z, between 0 and 1, weights the previous state by one minus z and the candidate state by z. The sum is the new state. If z is 0, the memory passes through untouched." src="../../docs/en/diagramas/03-puerta-recurrente-claro.svg" width="640">
 </picture>
 
 ### Compressing: autoencoder
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/03-autoencoder-oscuro.svg">
-  <img alt="The input of eight values goes through an encoder down to a code of two values, and a decoder rebuilds it. The loss compares the reconstruction with the input." src="../../docs/diagramas/03-autoencoder-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/03-autoencoder-oscuro.svg">
+  <img alt="The input of eight values goes through an encoder down to a code of two values, and a decoder rebuilds it. The loss compares the reconstruction with the input." src="../../docs/en/diagramas/03-autoencoder-claro.svg" width="640">
 </picture>
 
 If you force a network to rebuild its input through a very narrow bottleneck, it has to discover what is essential. Here the data is white squares in a 256-pixel image. Two numbers are enough, because a square is fully described by its row and its column. This idea comes back in [embeddings](../05-embeddings/README.en.md) and in [latent diffusion](../17-difusion/README.en.md).

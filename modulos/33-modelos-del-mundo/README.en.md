@@ -29,8 +29,8 @@ A **world model** answers a single question: if I am like this and I do that, ho
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/33-modelo-del-mundo-oscuro.svg">
-  <img alt="The observation enters a model that predicts the next state. With it, three plans of three actions are imagined, with results 3, 8 and 5. Plan 2 is chosen, only its first action is carried out in the real world, and what really happens comes back as an observation and as data for improving the model." src="../../docs/diagramas/33-modelo-del-mundo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/33-modelo-del-mundo-oscuro.svg">
+  <img alt="The observation enters a model that predicts the next state. With it, three plans of three actions are imagined, with results 3, 8 and 5. Plan 2 is chosen, only its first action is carried out in the real world, and what really happens comes back as an observation and as data for improving the model." src="../../docs/en/diagramas/33-modelo-del-mundo-claro.svg" width="640">
 </picture>
 
 **Learning the model.** A network receives the state and the action, and predicts the change:

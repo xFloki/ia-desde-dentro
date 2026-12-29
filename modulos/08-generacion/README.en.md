@@ -29,8 +29,8 @@ Those probabilities also work the other way round: to judge whether a text sound
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/08-bucle-autorregresivo-oscuro.svg">
-  <img alt="The context goes into the model, which gives probabilities. A token is chosen, added to the context, and the process repeats until the end token comes out or the limit is reached." src="../../docs/diagramas/08-bucle-autorregresivo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/08-bucle-autorregresivo-oscuro.svg">
+  <img alt="The context goes into the model, which gives probabilities. A token is chosen, added to the context, and the process repeats until the end token comes out or the limit is reached." src="../../docs/en/diagramas/08-bucle-autorregresivo-claro.svg" width="640">
 </picture>
 
 Generating is a loop: give the text to the model, choose a token, add it to the end and start again.
@@ -58,8 +58,8 @@ There are many very unlikely letters, and together they add up. Every so often o
 - **Min-p** keeps the ones that reach at least a given fraction of the favourite.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/08-muestreo-oscuro.svg">
-  <img alt="Three steps: the model's probabilities; with temperature 0.7 they concentrate on the top options; with top-k equal to 3 the rest are discarded and the probability is shared out again. Finally a word is drawn." src="../../docs/diagramas/08-muestreo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/08-muestreo-oscuro.svg">
+  <img alt="Three steps: the model's probabilities; with temperature 0.7 they concentrate on the top options; with top-k equal to 3 the rest are discarded and the probability is shared out again. Finally a word is drawn." src="../../docs/en/diagramas/08-muestreo-claro.svg" width="640">
 </picture>
 
 <!-- laboratorio: generacion -->

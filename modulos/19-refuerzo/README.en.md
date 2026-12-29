@@ -29,8 +29,8 @@ The project [The snake that learns](../../proyectos/serpiente-que-aprende/README
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/19-bucle-de-refuerzo-oscuro.svg">
-  <img alt="The agent observes a state and chooses an action. The environment returns the new state and a reward, and the agent adjusts its policy to get more reward in the long run." src="../../docs/diagramas/19-bucle-de-refuerzo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/19-bucle-de-refuerzo-oscuro.svg">
+  <img alt="The agent observes a state and chooses an action. The environment returns the new state and a reward, and the agent adjusts its policy to get more reward in the long run." src="../../docs/en/diagramas/19-bucle-de-refuerzo-claro.svg" width="640">
 </picture>
 
 ### Q-learning: scoring each decision
@@ -44,8 +44,8 @@ Here $r$ is the reward received, $s'$ the new situation, $\eta$ the learning rat
 The information travels backwards. First the square next to the goal learns, then the one before it, and so on back to the start.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/19-valores-en-laberinto-oscuro.svg">
-  <img alt="Maze of four rows by five columns with walls. The value of each square is 0.9 to the power of the number of steps separating it from the square next to the goal, and the arrow shows the best action." src="../../docs/diagramas/19-valores-en-laberinto-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/19-valores-en-laberinto-oscuro.svg">
+  <img alt="Maze of four rows by five columns with walls. The value of each square is 0.9 to the power of the number of steps separating it from the square next to the goal, and the arrow shows the best action." src="../../docs/en/diagramas/19-valores-en-laberinto-claro.svg" width="640">
 </picture>
 
 <!-- animacion: refuerzo -->
@@ -71,8 +71,8 @@ The policy $\pi_\theta$ is the network, and $b$ is the **baseline**, what was ex
 Swap "maze" for "problem" and "move" for "answer". **GRPO** makes the model write several answers to the same question, scores them with a verifier and uses the group's average as the baseline. The ones above the average are reinforced.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/23-grpo-oscuro.svg">
-  <img alt="The model generates four answers to a problem. Two are right and receive a reward of 1, and two are wrong and receive 0. The average is 0.5, so the good ones are worth plus 0.5 and are reinforced, and the bad ones minus 0.5 and are weakened." src="../../docs/diagramas/23-grpo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/23-grpo-oscuro.svg">
+  <img alt="The model generates four answers to a problem. Two are right and receive a reward of 1, and two are wrong and receive 0. The average is 0.5, so the good ones are worth plus 0.5 and are reinforced, and the bad ones minus 0.5 and are weakened." src="../../docs/en/diagramas/23-grpo-claro.svg" width="640">
 </picture>
 
 This is how many of the models that [reason](../23-razonamiento/README.en.md) are trained.

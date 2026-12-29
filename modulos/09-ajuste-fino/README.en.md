@@ -31,8 +31,8 @@ That is "Dice the courgette, the aubergine, the pepper and the onion. Fry the on
 ### LoRA: adding instead of changing
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/09-lora-oscuro.svg">
-  <img alt="The input x goes through the frozen matrix W and, in parallel, through two small trainable matrices A and B of rank r. The two outputs are added. With d equal to 4096 and r equal to 8, W has 16.8 million numbers and A plus B 65,536." src="../../docs/diagramas/09-lora-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/09-lora-oscuro.svg">
+  <img alt="The input x goes through the frozen matrix W and, in parallel, through two small trainable matrices A and B of rank r. The two outputs are added. With d equal to 4096 and r equal to 8, W has 16.8 million numbers and A plus B 65,536." src="../../docs/en/diagramas/09-lora-claro.svg" width="640">
 </picture>
 
 Instead of touching the matrix $W$, you freeze it and add a correction made of two narrow matrices:
@@ -54,8 +54,8 @@ The advantage is practical. The correction takes up very little space, trains wi
 For many things there is no correct answer to copy, but it is easy to say which of two you like better. That is what **DPO** works with:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/09-dpo-oscuro.svg">
-  <img alt="Each example has a question, a preferred answer and a rejected one. The model being trained and a frozen reference copy score both, and the DPO loss updates only the model being trained." src="../../docs/diagramas/09-dpo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/09-dpo-oscuro.svg">
+  <img alt="Each example has a question, a preferred answer and a rejected one. The model being trained and a frozen reference copy score both, and the DPO loss updates only the model being trained." src="../../docs/en/diagramas/09-dpo-claro.svg" width="640">
 </picture>
 
 $$L = -\log\,\sigma\Big(\beta\,\big[\Delta(\text{preferred}) - \Delta(\text{rejected})\big]\Big)$$

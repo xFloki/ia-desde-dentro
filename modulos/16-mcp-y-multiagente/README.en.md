@@ -29,15 +29,15 @@ The other half of the module is about sharing out work. If there are eight docum
 ### MCP
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/16-mcp-arquitectura-oscuro.svg">
-  <img alt="A host application contains the LLM and two MCP clients. One client talks over stdio to a local file server and the other over Streamable HTTP to a remote server. Each server offers tools, resources and prompts." src="../../docs/diagramas/16-mcp-arquitectura-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/16-mcp-arquitectura-oscuro.svg">
+  <img alt="A host application contains the LLM and two MCP clients. One client talks over stdio to a local file server and the other over Streamable HTTP to a remote server. Each server offers tools, resources and prompts." src="../../docs/en/diagramas/16-mcp-arquitectura-claro.svg" width="640">
 </picture>
 
 The application that contains the model is the **host**, and it opens one **client** for each **server**. A server offers tools (actions), resources (data to read) and prompts (templates). They talk over standard input and output if the server is local, or over HTTP if it is remote. The messages are JSON-RPC: a method, some parameters and a number to match up the reply.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/16-mcp-llamada-oscuro.svg">
-  <img alt="Sequence between client and server: server/discover, optional; tools/list, which returns the list of tools; and tools/call, which returns the result. Each request carries its protocol version and the client's capabilities." src="../../docs/diagramas/16-mcp-llamada-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/16-mcp-llamada-oscuro.svg">
+  <img alt="Sequence between client and server: server/discover, optional; tools/list, which returns the list of tools; and tools/call, which returns the result. Each request carries its protocol version and the client's capabilities." src="../../docs/en/diagramas/16-mcp-llamada-claro.svg" width="640">
 </picture>
 
 <!-- animacion: mcp -->
@@ -56,8 +56,8 @@ The application that contains the model is the **host**, and it opens one **clie
 ### Several agents
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/16-orquestador-oscuro.svg">
-  <img alt="The orchestrator splits the task into three parts and assigns them to three workers that work in parallel, each with its own context. Then a synthesis step gathers their results into the answer." src="../../docs/diagramas/16-orquestador-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/16-orquestador-oscuro.svg">
+  <img alt="The orchestrator splits the task into three parts and assigns them to three workers that work in parallel, each with its own context. Then a synthesis step gathers their results into the answer." src="../../docs/en/diagramas/16-orquestador-claro.svg" width="640">
 </picture>
 
 A widely used pattern is **orchestrator and workers**. One splits the task; the others work in parallel with their own clean context and return a summary. They do not talk to each other.

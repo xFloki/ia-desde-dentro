@@ -30,8 +30,8 @@ A person sees a suspicious message. The model sees text, all in the same window:
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/22-inyeccion-de-prompts-oscuro.svg">
-  <img alt="The user asks for a summary of an email. The email contains a hidden order to forward passwords. The LLM reads both things together and may ask for the sending tool. A permission check outside the model blocks it." src="../../docs/diagramas/22-inyeccion-de-prompts-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/22-inyeccion-de-prompts-oscuro.svg">
+  <img alt="The user asks for a summary of an email. The email contains a hidden order to forward passwords. The LLM reads both things together and may ask for the sending tool. A permission check outside the model blocks it." src="../../docs/en/diagramas/22-inyeccion-de-prompts-claro.svg" width="640">
 </picture>
 
 <!-- animacion: inyeccion -->
@@ -43,8 +43,8 @@ A person sees a suspicious message. The model sees text, all in the same window:
 ### The lethal trifecta
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/22-triada-peligrosa-oscuro.svg">
-  <img alt="An agent that reads untrusted content, accesses private data and can communicate with the outside allows a hidden instruction to steal information. Removing any one of the three cuts off the attack." src="../../docs/diagramas/22-triada-peligrosa-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/22-triada-peligrosa-oscuro.svg">
+  <img alt="An agent that reads untrusted content, accesses private data and can communicate with the outside allows a hidden instruction to steal information. Removing any one of the three cuts off the attack." src="../../docs/en/diagramas/22-triada-peligrosa-claro.svg" width="640">
 </picture>
 
 Stealing information takes three things **at once**: access to private data, contact with untrusted text, and a way of getting something out. If you remove one, the theft cannot be completed. Other damage still can: a deceived agent can still delete or change things, so this does not replace permissions. It is the most useful question when designing an agent: which of the three does it not need?
@@ -52,8 +52,8 @@ Stealing information takes three things **at once**: access to private data, con
 ### Defences that do not depend on the model
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/22-capas-de-defensa-oscuro.svg">
-  <img alt="Four layers between an untrusted text and an action: separate the data from the instructions, give the least privilege, ask for approval for anything irreversible, and log everything." src="../../docs/diagramas/22-capas-de-defensa-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/22-capas-de-defensa-oscuro.svg">
+  <img alt="Four layers between an untrusted text and an action: separate the data from the instructions, give the least privilege, ask for approval for anything irreversible, and log everything." src="../../docs/en/diagramas/22-capas-de-defensa-claro.svg" width="640">
 </picture>
 
 - **Least privilege.** To summarise emails, being able to read emails is enough. If it does not have the sending tool, it cannot send.

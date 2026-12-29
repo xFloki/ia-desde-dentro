@@ -29,8 +29,8 @@ The examples in this module come from *Don Quixote* in Spanish, so the words app
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/05-de-texto-a-vectores-oscuro.svg">
-  <img alt="A corpus becomes a table of co-occurrences, which is weighted with PPMI and compressed with SVD, giving one vector per word that is compared using cosine similarity." src="../../docs/diagramas/05-de-texto-a-vectores-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/05-de-texto-a-vectores-oscuro.svg">
+  <img alt="A corpus becomes a table of co-occurrences, which is weighted with PPMI and compressed with SVD, giving one vector per word that is compared using cosine similarity." src="../../docs/en/diagramas/05-de-texto-a-vectores-claro.svg" width="640">
 </picture>
 
 Here they are made by counting, which is the most transparent version:
@@ -53,8 +53,8 @@ The usual measure is the **cosine** of the angle between the two vectors. It is 
 $$\cos(a, b) = \frac{a \cdot b}{\lVert a\rVert\,\lVert b\rVert}$$
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/05-similitud-coseno-oscuro.svg">
-  <img alt="Vectors in two dimensions. Cat and dog form a small angle and their cosine is high; cat and train form a large angle and their cosine is low. This is an illustrative example." src="../../docs/diagramas/05-similitud-coseno-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/05-similitud-coseno-oscuro.svg">
+  <img alt="Vectors in two dimensions. Cat and dog form a small angle and their cosine is high; cat and train form a large angle and their cosine is low. This is an illustrative example." src="../../docs/en/diagramas/05-similitud-coseno-claro.svg" width="640">
 </picture>
 
 <!-- animacion: embeddings -->

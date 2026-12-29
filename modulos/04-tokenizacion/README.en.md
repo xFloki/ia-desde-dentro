@@ -27,8 +27,8 @@ The middle ground is to use pieces. This module learns them from *Don Quixote* i
 The most widely used method is called **BPE** (*byte pair encoding*) and fits in one sentence: find the most frequent pair of neighbouring pieces, turn it into a new piece, and repeat.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/04-fusiones-bpe-oscuro.svg">
-  <img alt="An example with the Spanish text casa cama capa. First c is joined with a, which appears three times, giving ca. Then a is joined with the space, which appears twice. The vocabulary grows with each merge." src="../../docs/diagramas/04-fusiones-bpe-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/04-fusiones-bpe-oscuro.svg">
+  <img alt="An example with the Spanish text casa cama capa. First c is joined with a, which appears three times, giving ca. Then a is joined with the space, which appears twice. The vocabulary grows with each merge." src="../../docs/en/diagramas/04-fusiones-bpe-claro.svg" width="640">
 </picture>
 
 <!-- animacion: tokenizacion -->

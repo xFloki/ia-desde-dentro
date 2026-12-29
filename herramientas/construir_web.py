@@ -126,7 +126,7 @@ class Pagina:
         nombre = re.search(r"diagramas/([\w-]+)-claro\.svg", m[0])[1]
         alt = re.search(r'alt="([^"]*)"', m[0])[1]
         ruta = f"{self.base}diagramas/{nombre}"
-        ancho, alto = medidas(DOCS / "diagramas" / f"{nombre}-claro.svg")
+        ancho, alto = medidas(DOCS / ("en" if idiomas.actual == "en" else "") / "diagramas" / f"{nombre}-claro.svg")
         def imagen(tema):
             return (f'<img class="solo-{tema}" src="{ruta}-{tema}.svg" alt="{alt}" width="{ancho}" '
                     f'height="{alto}" loading="lazy">')

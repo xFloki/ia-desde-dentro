@@ -8,6 +8,8 @@ python herramientas/diagramas/generar.py
 
 Cada diagrama sale en dos versiones, `-claro.svg` y `-oscuro.svg`. También se regeneran `fragmentos.md`, con el bloque para pegar en cada README, e `indice.md`, con los textos alternativos.
 
+La versión inglesa sale en `docs/en/diagramas/` con los textos de `en.json`, un diccionario «español: inglés». Al añadir o cambiar un texto en un `parteN.py`, añade su traducción ahí: lo que falte sale en español. Comprueba que cabe, porque las cajas miden lo mismo en los dos idiomas.
+
 ## Guía de estilo
 
 | Papel | Forma | Ejemplos |

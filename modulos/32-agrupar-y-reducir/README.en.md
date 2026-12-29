@@ -45,8 +45,8 @@ The end depends on the beginning. With four very clear clouds, starting at rando
 ### PCA: keeping what varies most
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/32-pca-oscuro.svg">
-  <img alt="A cloud of points stretched out diagonally. The first axis follows the direction in which it varies most. Each point is projected onto that axis: its position along it is what is kept, and the distance to the axis, in a dashed line, is what is lost." src="../../docs/diagramas/32-pca-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/32-pca-oscuro.svg">
+  <img alt="A cloud of points stretched out diagonally. The first axis follows the direction in which it varies most. Each point is projected onto that axis: its position along it is what is kept, and the distance to the axis, in a dashed line, is what is lost." src="../../docs/en/diagramas/32-pca-claro.svg" width="640">
 </picture>
 
 If you measure the height and arm span of a lot of people, you hardly need one of the two, because they go together. **Principal component analysis** (PCA) finds the direction in which the data varies most, then the next one, and throws away the ones that hardly change. It comes straight out of the SVD:

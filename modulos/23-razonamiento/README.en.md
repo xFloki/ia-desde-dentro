@@ -29,8 +29,8 @@ The same goes for a network. Answering in one go forces it to solve everything i
 ### Writing the steps
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/23-cadena-de-pasos-oscuro.svg">
-  <img alt="Problem: three boxes of twelve eggs, five get broken. Answering in one go, the model says 36, which is wrong. Writing the steps, it computes 3 times 12 equals 36, and 36 minus 5 equals 31, which is correct." src="../../docs/diagramas/23-cadena-de-pasos-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/23-cadena-de-pasos-oscuro.svg">
+  <img alt="Problem: three boxes of twelve eggs, five get broken. Answering in one go, the model says 36, which is wrong. Writing the steps, it computes 3 times 12 equals 36, and 36 minus 5 equals 31, which is correct." src="../../docs/en/diagramas/23-cadena-de-pasos-claro.svg" width="640">
 </picture>
 
 <!-- animacion: razonamiento -->
@@ -44,8 +44,8 @@ The same goes for a network. Answering in one go forces it to solve everything i
 ### Trying several times
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/23-mejor-de-n-oscuro.svg">
-  <img alt="For the question 17 times 6 the model generates four attempts: 102, 96, 102 and 112. You can vote, and 102 wins because it is repeated, or score each attempt with a verifier. If the model always makes the same mistake, voting makes it worse." src="../../docs/diagramas/23-mejor-de-n-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/23-mejor-de-n-oscuro.svg">
+  <img alt="For the question 17 times 6 the model generates four attempts: 102, 96, 102 and 112. You can vote, and 102 wins because it is repeated, or score each attempt with a verifier. If the model always makes the same mistake, voting makes it worse." src="../../docs/en/diagramas/23-mejor-de-n-claro.svg" width="640">
 </picture>
 
 Another way of spending more computation is to generate several answers and keep one. There are two ways of choosing:
@@ -68,8 +68,8 @@ The problem is getting hold of the verifier. In mathematics and programming ther
 With an automatic verifier you can apply [reinforcement learning](../19-refuerzo/README.en.md): the model writes several solutions, and the ones that reach the right result are reinforced.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/23-grpo-oscuro.svg">
-  <img alt="The model generates four answers to a problem. Two are right and receive a reward of 1, and two are wrong and receive 0. The average is 0.5, so the good ones are worth plus 0.5 and are reinforced, and the bad ones minus 0.5 and are weakened." src="../../docs/diagramas/23-grpo-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/23-grpo-oscuro.svg">
+  <img alt="The model generates four answers to a problem. Two are right and receive a reward of 1, and two are wrong and receive 0. The average is 0.5, so the good ones are worth plus 0.5 and are reinforced, and the bad ones minus 0.5 and are weakened." src="../../docs/en/diagramas/23-grpo-claro.svg" width="640">
 </picture>
 
 Nobody teaches it how to think. In 2025 DeepSeek showed, with R1-Zero, that a model trained this way ends up writing longer reasoning and going back over it. There is debate about how much of that is due to the training: [another study](https://arxiv.org/abs/2503.20783) found those revisions already in the base model, and that GRPO lengthens the answers because of a bias of its own. Module 19 has the program that does this on a small scale, and also shows what happens if the verifier has a hole in it.

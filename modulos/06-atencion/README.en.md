@@ -27,8 +27,8 @@ It helps to have read [Embeddings](../05-embeddings/README.en.md) first.
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/06-atencion-qkv-oscuro.svg">
-  <img alt="The tokens X are projected into queries Q, keys K and values V. Q times K transposed is divided by the square root of d, then the causal mask and softmax are applied to get the weights, which multiply V and give the output." src="../../docs/diagramas/06-atencion-qkv-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/06-atencion-qkv-oscuro.svg">
+  <img alt="The tokens X are projected into queries Q, keys K and values V. Q times K transposed is divided by the square root of d, then the causal mask and softmax are applied to get the weights, which multiply V and give the output." src="../../docs/en/diagramas/06-atencion-qkv-claro.svg" width="640">
 </picture>
 
 From each vector, three others are computed using three matrices that are learned:
@@ -68,8 +68,8 @@ Multiplying long vectors gives large numbers, and a softmax over large numbers p
 A model that is learning to predict the next word cannot be allowed to see it. The **causal mask** covers everything to the right by putting in $-\infty$ before the softmax.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/06-mascara-causal-oscuro.svg">
-  <img alt="Matrix of attention weights for the black cat sleeps. The cells above the diagonal are covered. Each row adds up to one. The weights are an example." src="../../docs/diagramas/06-mascara-causal-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/06-mascara-causal-oscuro.svg">
+  <img alt="Matrix of attention weights for the cat also sleeps. The cells above the diagonal are covered. Each row adds up to one. The weights are an example." src="../../docs/en/diagramas/06-mascara-causal-claro.svg" width="640">
 </picture>
 
 ### Several heads

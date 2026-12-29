@@ -25,8 +25,8 @@ The second option is learning. It takes three pieces: a **model** with adjustabl
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/01-bucle-de-aprendizaje-oscuro.svg">
-  <img alt="Data goes into the model, which makes a prediction. The loss compares the prediction with the true value, the gradient says how to correct it, and the update changes the model's weights. The cycle repeats." src="../../docs/diagramas/01-bucle-de-aprendizaje-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/01-bucle-de-aprendizaje-oscuro.svg">
+  <img alt="Data goes into the model, which makes a prediction. The loss compares the prediction with the true value, the gradient says how to correct it, and the update changes the model's weights. The cycle repeats." src="../../docs/en/diagramas/01-bucle-de-aprendizaje-claro.svg" width="640">
 </picture>
 
 The model is a straight line: $\hat{y} = w\,x + b$. The numbers being adjusted are $w$ (the slope) and $b$ (the height). The loss is the average of the squared errors:
@@ -56,8 +56,8 @@ The letter $\eta$ is the **learning rate**, the size of the step. It is the sett
 The goal is never to do well on the training data. It is to **generalise**. A model that is too simple misses the pattern (underfitting), and one that is too flexible learns the noise as well (overfitting).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/01-sobreajuste-oscuro.svg">
-  <img alt="Schematic error curves against model complexity. Training error always goes down; validation error goes down and then back up. The lowest point of the validation curve is the best balance." src="../../docs/diagramas/01-sobreajuste-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/01-sobreajuste-oscuro.svg">
+  <img alt="Schematic error curves against model complexity. Training error always goes down; validation error goes down and then back up. The lowest point of the validation curve is the best balance." src="../../docs/en/diagramas/01-sobreajuste-claro.svg" width="640">
 </picture>
 
 That is why some data is set aside where the model cannot see it. The **validation** set is used to choose the settings. The **test** set is looked at once, at the end: if you use it to make decisions, it stops being a test.
@@ -67,8 +67,8 @@ That is why some data is set aside where the model cannot see it. The **validati
 For tabular data, like a spreadsheet, the first thing worth trying is **boosting**: many small decision trees in a row, where each one learns the error left by the ones before it.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/01-boosting-oscuro.svg">
-  <img alt="To predict the value 10, the first tree contributes 7 and 3 is left; the second contributes 2 and 1 is left; the third contributes 0.7 and 0.3 is left. The prediction is the sum: 9.7." src="../../docs/diagramas/01-boosting-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/01-boosting-oscuro.svg">
+  <img alt="To predict the value 10, the first tree contributes 7 and 3 is left; the second contributes 2 and 1 is left; the third contributes 0.7 and 0.3 is left. The prediction is the sum: 9.7." src="../../docs/en/diagramas/01-boosting-claro.svg" width="640">
 </picture>
 
 And when there are no correct answers to show, **unsupervised** learning looks for structure: k-means groups similar things together, and PCA finds the few directions in which the data really varies.

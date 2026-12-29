@@ -53,7 +53,8 @@ def mapa():
 def _ficha(L, x, y, w, h, txt, papel):
     """Caja rectangular simple, con el color de un papel pero sin su forma."""
     from tokens import RADIO
-    lineas = txt.split("\n")
+    from lienzo import tr
+    lineas = tr(txt).split("\n")
     L._pon("caja", lambda T: f'<g class="c"><rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{h}" rx="{RADIO}" fill="{T[papel][0]}" '
            f'stroke="{T[papel][1]}" stroke-width="1.5"/>' + "".join(
                L._t(x + w / 2, y + h / 2 + 5 + (k - (len(lineas) - 1) / 2) * 17, t, 14, "texto", 600, "middle", False)(T)

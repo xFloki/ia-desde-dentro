@@ -29,8 +29,8 @@ It means nothing, in Spanish either, and yet it has learned a huge amount. The w
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/07-transformer-oscuro.svg">
-  <img alt="From bottom to top: tokens, embedding with position, N blocks with normalisation, attention with a causal mask, residual sum, normalisation, dense network and residual sum; at the end, normalisation, a linear layer and softmax, which give the probability of the next token." src="../../docs/diagramas/07-transformer-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/07-transformer-oscuro.svg">
+  <img alt="From bottom to top: tokens, embedding with position, N blocks with normalisation, attention with a causal mask, residual sum, normalisation, dense network and residual sum; at the end, normalisation, a linear layer and softmax, which give the probability of the next token." src="../../docs/en/diagramas/07-transformer-claro.svg" width="640">
 </picture>
 
 From bottom to top:

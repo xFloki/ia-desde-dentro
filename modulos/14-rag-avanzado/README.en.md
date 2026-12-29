@@ -35,15 +35,15 @@ If all your documentation fits in the model's context, try putting it in whole f
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/14-rag-avanzado-oscuro.svg">
-  <img alt="The question is rewritten or expanded with HyDE, searched with words and vectors, reordered, diversified with MMR, and the answer is generated. If information is missing, it searches again." src="../../docs/diagramas/14-rag-avanzado-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/14-rag-avanzado-oscuro.svg">
+  <img alt="The question is rewritten or expanded with HyDE, searched with words and vectors, reordered, diversified with MMR, and the answer is generated. If information is missing, it searches again." src="../../docs/en/diagramas/14-rag-avanzado-claro.svg" width="640">
 </picture>
 
 ### Giving each chunk some context
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/14-contexto-en-trozos-oscuro.svg">
-  <img alt="The chunk says that revenue grew by 3 per cent, without saying whose. Once it is added that it comes from Acme's second-quarter report, the search can find it." src="../../docs/diagramas/14-contexto-en-trozos-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/14-contexto-en-trozos-oscuro.svg">
+  <img alt="The chunk says that revenue grew by 3 per cent, without saying whose. Once it is added that it comes from Acme's second-quarter report, the search can find it." src="../../docs/en/diagramas/14-contexto-en-trozos-claro.svg" width="640">
 </picture>
 
 Before indexing, you add to each chunk where it comes from. The least you can do is the title. The most elaborate version is a sentence written by a model that places the chunk within the document.
@@ -51,8 +51,8 @@ Before indexing, you add to each chunk where it comes from. The least you can do
 ### Reranking
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/14-reordenar-oscuro.svg">
-  <img alt="From a million chunks, a fast vector search leaves a hundred. A reranking model, which is slower, reads each one alongside the question and leaves five for the prompt." src="../../docs/diagramas/14-reordenar-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/14-reordenar-oscuro.svg">
+  <img alt="From a million chunks, a fast vector search leaves a hundred. A reranking model, which is slower, reads each one alongside the question and leaves five for the prompt." src="../../docs/en/diagramas/14-reordenar-claro.svg" width="640">
 </picture>
 
 The first search is fast because it squeezes each chunk into a single vector. A second stage, slower and finer, looks only at the finalists. One way to do it is ColBERT's **late interaction**: each word in the question looks for its best match in the chunk, and those scores are added up:
@@ -62,8 +62,8 @@ $$S(q, d) = \sum_{i} \max_{j}\; q_i \cdot d_j$$
 The $q_i$ are the vectors of each word in the question and the $d_j$ those of each word in the chunk.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/14-maxsim-oscuro.svg">
-  <img alt="Table of similarities between the words price, ticket, train and the words cost, of, passage, railway. The maximum of each row is 0.8, 0.9 and 0.7, and the chunk's score is their sum: 2.4. Example values." src="../../docs/diagramas/14-maxsim-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/14-maxsim-oscuro.svg">
+  <img alt="Table of similarities between the words price, ticket, train and the words cost, of, passage, railway. The maximum of each row is 0.8, 0.9 and 0.7, and the chunk's score is their sum: 2.4. Example values." src="../../docs/en/diagramas/14-maxsim-claro.svg" width="640">
 </picture>
 
 <!-- animacion: fusion-busquedas -->
@@ -79,8 +79,8 @@ If three chunks say the same thing, two are surplus. Each time, **MMR** picks th
 ### Several hops
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/14-multisalto-oscuro.svg">
-  <img alt="The answer is not in a single text. You have to follow three links in a graph: Frankenstein was written by Mary Shelley, who was born in London, which is in England." src="../../docs/diagramas/14-multisalto-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/14-multisalto-oscuro.svg">
+  <img alt="The answer is not in a single text. You have to follow three links in a graph: Frankenstein was written by Mary Shelley, who was born in London, which is in England." src="../../docs/en/diagramas/14-multisalto-claro.svg" width="640">
 </picture>
 
 A **graph** connects the chunks that mention the same entity. You find the first one, see that it talks about "Rocinante", and hop to the others that name it. Another option, widely used, is to give the search engine as a tool to an [agent](../15-agentes/README.en.md) and let it do whatever searches it needs.

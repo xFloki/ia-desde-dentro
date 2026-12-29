@@ -27,8 +27,8 @@ An **agent** is a model inside a loop. It reads the situation, chooses a tool, t
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/15-bucle-de-agente-oscuro.svg">
-  <img alt="The goal enters the context. The LLM decides between using a tool and answering. If it asks for a tool, the program validates the call, runs it and adds the result or the error to the context. There is a limit on the number of steps." src="../../docs/diagramas/15-bucle-de-agente-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/15-bucle-de-agente-oscuro.svg">
+  <img alt="The goal enters the context. The LLM decides between using a tool and answering. If it asks for a tool, the program validates the call, runs it and adds the result or the error to the context. There is a limit on the number of steps." src="../../docs/en/diagramas/15-bucle-de-agente-claro.svg" width="640">
 </picture>
 
 <!-- animacion: agente -->
@@ -63,8 +63,8 @@ Often you do not need an agent. If you know the steps in advance, write them dow
 On every turn the model rereads **everything** that came before. With twenty calls returning 1,500 tokens each, the total read is not 30,000 tokens but ten times more.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/15-compactar-contexto-oscuro.svg">
-  <img alt="Before, the context window is almost full of instructions, old steps and recent steps. Afterwards, the old steps are replaced by a short summary and there is free space." src="../../docs/diagramas/15-compactar-contexto-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/15-compactar-contexto-oscuro.svg">
+  <img alt="Before, the context window is almost full of instructions, old steps and recent steps. Afterwards, the old steps are replaced by a short summary and there is free space." src="../../docs/en/diagramas/15-compactar-contexto-claro.svg" width="640">
 </picture>
 
 To stop it overflowing, old results are trimmed, notes are taken outside the context, or the work done so far is summarised. Careful: changing the history invalidates the [prefix cache](../21-inferencia/README.en.md), so it is better to do it now and then rather than on every turn.
@@ -72,8 +72,8 @@ To stop it overflowing, old results are trimmed, notes are taken outside the con
 ### Skills
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/15-habilidades-oscuro.svg">
-  <img alt="Level 1: the name and description of each skill are always in the context. Level 2: the instructions are read if the task fits. Level 3: the files and scripts are opened only when needed." src="../../docs/diagramas/15-habilidades-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/15-habilidades-oscuro.svg">
+  <img alt="Level 1: the name and description of each skill are always in the context. Level 2: the instructions are read if the task fits. Level 3: the files and scripts are opened only when needed." src="../../docs/en/diagramas/15-habilidades-claro.svg" width="640">
 </picture>
 
 Instructions for specific tasks do not have to be there all the time either. In the open **Agent Skills** format, each skill is a folder with a `SKILL.md`. The model sees only the name and what it is for, and loads the rest if it needs it.

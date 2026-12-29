@@ -43,8 +43,8 @@ The project [Guess your animal](../../proyectos/adivina-tu-animal/README.en.md) 
 ### Choosing the question
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/31-arbol-de-decision-oscuro.svg">
-  <img alt="Of 200 people, 120 go four times a month or more. Of those, with six months of membership or more, 72 out of 80 stay, 90 per cent; with less, 26 out of 40, 65. Of the 80 who go less often, with twelve months or more 18 out of 30 stay, 60 per cent; with less, 10 out of 50, 20, and the tree predicts that they will leave. Example data." src="../../docs/diagramas/31-arbol-de-decision-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/31-arbol-de-decision-oscuro.svg">
+  <img alt="Of 200 people, 120 go four times a month or more. Of those, with six months of membership or more, 72 out of 80 stay, 90 per cent; with less, 26 out of 40, 65. Of the 80 who go less often, with twelve months or more 18 out of 30 stay, 60 per cent; with less, 10 out of 50, 20, and the tree predicts that they will leave. Example data." src="../../docs/en/diagramas/31-arbol-de-decision-claro.svg" width="640">
 </picture>
 
 The drawing uses 200 example people; the program, a different thousand.
@@ -68,8 +68,8 @@ It sounds like brute force, and it is, but it is enough to sort each column once
 ### Two ways of combining many
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/31-bosque-y-potenciacion-oscuro.svg">
-  <img alt="On the left, a forest: four independent trees, each with a different sample of the data, vote yes, no, yes and yes, and yes wins. On the right, boosting: the true value is 10; the first tree predicts 7, the second learns the error, 3, and contributes 2, and the third learns the remaining error, 1, and contributes 0.7. The sum is 9.7." src="../../docs/diagramas/31-bosque-y-potenciacion-claro.svg" width="640">
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/31-bosque-y-potenciacion-oscuro.svg">
+  <img alt="On the left, a forest: four independent trees, each with a different sample of the data, vote yes, no, yes and yes, and yes wins. On the right, boosting: the true value is 10; the first tree predicts 7, the second learns the error, 3, and contributes 2, and the third learns the remaining error, 1, and contributes 0.7. The sum is 9.7." src="../../docs/en/diagramas/31-bosque-y-potenciacion-claro.svg" width="640">
 </picture>
 
 A single tree is jumpy: change a few cases and a different one comes out. That is fixed by combining many.

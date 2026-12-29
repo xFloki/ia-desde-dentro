@@ -130,7 +130,7 @@ def traducir_html(texto: str) -> str:
 
 
 def compartir(pagina: str, texto: str, generados: set[str]) -> str:
-    """En docs/en/ solo está lo que cambia. Lo demás (estilos, diagramas, datos) se toma de docs/."""
+    """En docs/en/ solo está lo que cambia. Lo demás (estilos, datos) se toma de docs/."""
     carpeta = posixpath.dirname(pagina)
     base = "../" * pagina.count("/")
 
@@ -139,7 +139,7 @@ def compartir(pagina: str, texto: str, generados: set[str]) -> str:
         if not destino or re.match(r"[a-z]+:", destino):
             return m[0]
         ruta = posixpath.normpath(posixpath.join(carpeta, destino))
-        return m[0] if ruta in generados else f"{m[1]}{base}../{ruta}{m[2][len(destino):]}{m[3]}"
+        return m[0] if ruta in generados or ruta.startswith("diagramas/") else f"{m[1]}{base}../{ruta}{m[2][len(destino):]}{m[3]}"
     return re.sub(r'(\s(?:href|src)=")([^"]+)(")', url, texto)
 
 
