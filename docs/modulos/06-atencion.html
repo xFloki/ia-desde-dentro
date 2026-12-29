@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo decide una palabra a cuáles de las demás mirar? Hace una pregunta, compara con lo que ofrece cada una y mezcla las respuestas en proporción al parecido.">
 <meta property="og:title" content="Atención | ia desde dentro"><meta property="og:description" content="¿Cómo decide una palabra a cuáles de las demás mirar? Hace una pregunta, compara con lo que ofrece cada una y mezcla las respuestas en proporción al parecido.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="06-atencion">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,7 @@
   <p class="pregunta">¿Cómo decide una palabra a cuáles de las demás mirar? Hace una pregunta, compara con lo que ofrece cada una y mezcla las respuestas en proporción al parecido.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>«El caballero dejó la lanza junto al árbol porque <strong>pesaba</strong> mucho.» ¿Qué pesaba? Para entender «pesaba» hay que mirar atrás, a «lanza». No a la palabra de al lado, ni a todas por igual: a esa.</p>
@@ -43,6 +43,9 @@
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Atención</mtext><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mtext>softmax</mtext><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><mspace width="0.167em" /><msup><mi>K</mi><mo>&#x022A4;</mo></msup></mrow><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi></mrow></math></div>
 <p>De dentro hacia fuera: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><msup><mi>K</mi><mo>&#x022A4;</mo></msup></mrow></math> mide el parecido de cada consulta con cada clave. Se divide entre <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></math>, donde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> es el tamaño de las claves. El <strong>softmax</strong> convierte cada fila en porcentajes que suman 1. Y con ellos se hace una media ponderada de los valores.</p>
 <ia-animacion nombre="atencion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/atencion.gif" alt="La consulta de una palabra se compara con la clave de las anteriores, las puntuaciones se convierten en porcentajes y con ellos se mezclan los valores. Al final se ve la matriz de atención completa."></noscript>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Arrastra la consulta y mira cómo cambian los pesos.</p>
+<figure class="lamina" data-lab="atencion"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="por-que-se-divide-entre-d">Por qué se divide entre √d</h3>
 <p>Al multiplicar vectores largos salen números grandes, y un softmax con números grandes pone casi todo el peso en una sola opción. Entonces el gradiente desaparece y deja de aprender. Con la división, el peso máximo apenas depende del tamaño. Con vectores al azar:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
@@ -140,5 +143,5 @@
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="05-embeddings.html"><span>Anterior</span><b>Embeddings</b></a><a href="07-transformer.html"><span>Siguiente</span><b>Transformer</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/atencion.js"></script>
 </body></html>

@@ -39,6 +39,10 @@ Entre bloque y bloque circula un vector al que cada pieza va sumando. Si lo pasa
 
 Que una cabeza mire mucho a un sitio no prueba que importe. Para saberlo se apaga y se mide cuánto empeora. Es un experimento, no una impresión.
 
+<!-- laboratorio: cabezas -->
+**Laboratorio.** [Apaga cabezas de un GPT y mira qué se rompe](https://xfloki.github.io/ia-desde-dentro/modulos/24-interpretabilidad.html#laboratorio)
+<!-- /laboratorio -->
+
 ### Cabezas de inducción
 
 <picture>

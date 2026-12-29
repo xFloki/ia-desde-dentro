@@ -6,7 +6,7 @@
 <meta name="description" content="¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.">
 <meta property="og:title" content="Interpretabilidad | ia desde dentro"><meta property="og:description" content="¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="24-interpretabilidad">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,7 @@
   <p class="pregunta">¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Un programa normal se entiende leyendo su código. En una red el código son miles de millones de números que nadie escribió. Pero tenemos una ventaja que no tiene quien estudia un cerebro: podemos leer cualquier parte en cualquier momento, cambiarla y repetir el experimento.</p>
@@ -37,6 +37,9 @@
 <p>Entre bloque y bloque circula un vector al que cada pieza va sumando. Si lo pasas por la capa de salida antes de tiempo, ves lo que el modelo diría <strong>ya</strong>. Es como mirar los borradores.</p>
 <h3 id="ablacion-apagar-y-medir">Ablación: apagar y medir</h3>
 <p>Que una cabeza mire mucho a un sitio no prueba que importe. Para saberlo se apaga y se mide cuánto empeora. Es un experimento, no una impresión.</p>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Apaga cabezas de un GPT y mira qué se rompe.</p>
+<figure class="lamina" data-lab="cabezas"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="cabezas-de-induccion">Cabezas de inducción</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/24-cabeza-de-induccion-claro.svg" alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." width="640" height="296" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-cabeza-de-induccion-oscuro.svg" alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." width="640" height="296" loading="lazy"></div></figure>
 <ia-animacion nombre="induccion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/induccion.gif" alt="En una secuencia de símbolos, una primera capa anota junto a cada uno cuál lo precedía. La segunda busca la nota que coincide con el símbolo actual y copia el símbolo que la lleva."></noscript>
@@ -156,5 +159,5 @@ tras el bloque 3  · _ c a b · l l e r o _ · e _ l a _ T r i s t e _ F i g u r
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="23-razonamiento.html"><span>Anterior</span><b>Modelos que razonan</b></a><a href="25-audio.html"><span>Siguiente</span><b>Voz y audio</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/cabezas.js"></script>
 </body></html>

@@ -63,6 +63,10 @@ Se puede ir más lejos. En cada paso, el programa sabe qué letras mantendrían 
 [Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/11-prompting.html#animacion)
 <!-- /animacion -->
 
+<!-- laboratorio: restringida -->
+**Laboratorio.** [Obliga al GPT del Quijote a elegir entre tus opciones](https://xfloki.github.io/ia-desde-dentro/modulos/11-prompting.html#laboratorio)
+<!-- /laboratorio -->
+
 ### Pensar antes de responder
 
 Para tareas con varios pasos ayuda pedir el razonamiento antes del resultado, y no después: el modelo escribe de izquierda a derecha, y lo ya escrito le sirve de apoyo. Muchos modelos actuales lo hacen solos. El [módulo 23](../23-razonamiento/README.md) mide por qué funciona.

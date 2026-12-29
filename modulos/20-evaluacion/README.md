@@ -49,6 +49,10 @@ Con otras 100 preguntas del mismo tipo, el resultado habría sido otro. El **boo
 [Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/20-evaluacion.html#animacion)
 <!-- /animacion -->
 
+<!-- laboratorio: evaluacion -->
+**Laboratorio.** [Averigua si una mejora es real o ha sido suerte](https://xfloki.github.io/ia-desde-dentro/modulos/20-evaluacion.html#laboratorio)
+<!-- /laboratorio -->
+
 ### Comparar con las mismas preguntas
 
 Si haces a los dos sistemas las **mismas** preguntas y restas caso a caso, desaparece el ruido de que unas preguntas sean más difíciles que otras. Es gratis y, si los dos suelen fallar en las mismas preguntas, equivale a tener muchos más datos.

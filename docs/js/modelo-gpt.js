@@ -41,12 +41,13 @@ export function softmax(z) {
 
 const D = d / cabezas;
 export class Lectura {
-  constructor() { this.ids = []; this.cache = bloques.map(() => ({ k: [], v: [] })); this.atencion = []; }
+  // apagadas: conjunto de «capa,cabeza» que no aportan nada (módulo 24). lente: guardar lo que diría tras cada capa.
+  constructor({ apagadas = new Set(), lente = false } = {}) { this.apagadas = apagadas; this.lente = lente; this.ids = []; this.cache = bloques.map(() => ({ k: [], v: [] })); this.atencion = []; }
   leer(id) {                                 // añade una letra y devuelve los logits de la siguiente
     const t = this.ids.length;
     let x = tokens.slice(id * d, id * d + d).map((v, k) => v + posiciones[t * d + k]);
     this.ids.push(id);
-    const miradas = [];
+    const miradas = []; this.capas = [];
     bloques.forEach((b, n) => {
       const y = porMatriz(norma(x, b.n1), b.qkv, 3 * d), { k, v } = this.cache[n];
       k.push(y.slice(d, 2 * d)); v.push(y.slice(2 * d));
@@ -55,12 +56,13 @@ export class Lectura {
         const o = h * D, z = new Float32Array(t + 1);
         for (let s = 0; s <= t; s++) { let a = 0; for (let j = 0; j < D; j++) a += y[o + j] * k[s][o + j]; z[s] = a / Math.sqrt(D); }
         const p = softmax(z);
-        for (let s = 0; s <= t; s++) for (let j = 0; j < D; j++) mezcla[o + j] += p[s] * v[s][o + j];
+        if (!this.apagadas.has(`${n},${h}`)) for (let s = 0; s <= t; s++) for (let j = 0; j < D; j++) mezcla[o + j] += p[s] * v[s][o + j];
         porCabeza.push(p);
       }
       miradas.push(porCabeza);
       const a = porMatriz(mezcla, b.sale, d); x = x.map((e, j) => e + a[j]);
       const m = porMatriz(porMatriz(norma(x, b.n2), b.sube, 4 * d).map(e => Math.max(e, 0)), b.baja, d); x = x.map((e, j) => e + m[j]);
+      if (this.lente) this.capas.push(porMatriz(norma(x, normaFinal), cabeza, V));
     });
     this.atencion.push(miradas);             // [posición][capa][cabeza] → pesos sobre las anteriores
     this.logits = porMatriz(norma(x, normaFinal), cabeza, V);

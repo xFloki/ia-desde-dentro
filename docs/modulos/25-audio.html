@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.">
 <meta property="og:title" content="Voz y audio | ia desde dentro"><meta property="og:description" content="¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="25-audio">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,7 @@
   <p class="pregunta">¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Un segundo de audio son miles de números que suben y bajan. Mirándolos no hay forma de distinguir una «a» de una «o», y sin embargo tu oído lo hace al instante. Lo consigue separando los tonos: unos graves, otros agudos, y cuánto hay de cada uno.</p>
@@ -38,6 +38,9 @@
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mi>k</mi></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><msub><mi>x</mi><mi>n</mi></msub><mspace width="0.278em" /><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi><mspace width="0.167em" /><mi>k</mi><mi>n</mi><mo>&#x0002F;</mo><mi>N</mi></mrow></msup></mrow></math></div>
 <p>Hecha tal cual cuesta <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>N</mi><mn>2</mn></msup></mrow></math> operaciones. El truco de la <strong>FFT</strong> es que una transformada de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> puntos son dos de la mitad, más unas <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> operaciones para juntarlas, y así baja a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>log</mi><mi>N</mi></mrow></math>. Sin ella no serían prácticos ni el MP3 ni el reconocimiento de voz.</p>
 <p>Entre 200 y 300 Hz el oído nota un salto enorme. Entre 5.000 y 5.100, uno muy pequeño. La <strong>escala mel</strong> imita eso con franjas estrechas en los graves y anchas en los agudos. De paso, reduce los datos.</p>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Mira tu propia voz convertida en un dibujo.</p>
+<figure class="lamina" data-lab="audio"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="cuando-suena-cada-letra">Cuándo suena cada letra</h3>
 <p>Para entrenar tienes el audio y su transcripción, pero nadie ha apuntado en qué instante empieza cada letra. <strong>CTC</strong> lo resuelve dejando que el modelo diga un símbolo por instante, incluido un «nada»:</p>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/25-ctc-claro.svg" alt="El modelo da un símbolo por instante: c, c, a, vacío, l, vacío, l, e, e. Primero se unen los repetidos seguidos y después se quitan los vacíos. Queda calle, con sus dos eles, porque había un vacío entre ellas." width="640" height="332" loading="lazy"><img class="solo-oscuro" src="../diagramas/25-ctc-oscuro.svg" alt="El modelo da un símbolo por instante: c, c, a, vacío, l, vacío, l, e, e. Primero se unen los repetidos seguidos y después se quitan los vacíos. Queda calle, con sus dos eles, porque había un vacío entre ellas." width="640" height="332" loading="lazy"></div></figure>
@@ -114,5 +117,5 @@ python modulos/25-audio/ctc.py</code></pre>
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="24-interpretabilidad.html"><span>Anterior</span><b>Interpretabilidad</b></a><a href="26-preentrenamiento-y-escala.html"><span>Siguiente</span><b>Preentrenamiento y escala</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/audio.js"></script>
 </body></html>

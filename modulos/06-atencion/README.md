@@ -49,6 +49,10 @@ De dentro hacia fuera: $Q K^\top$ mide el parecido de cada consulta con cada cla
 [Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/06-atencion.html#animacion)
 <!-- /animacion -->
 
+<!-- laboratorio: atencion -->
+**Laboratorio.** [Arrastra la consulta y mira cómo cambian los pesos](https://xfloki.github.io/ia-desde-dentro/modulos/06-atencion.html#laboratorio)
+<!-- /laboratorio -->
+
 ### Por qué se divide entre √d
 
 Al multiplicar vectores largos salen números grandes, y un softmax con números grandes pone casi todo el peso en una sola opción. Entonces el gradiente desaparece y deja de aprender. Con la división, el peso máximo apenas depende del tamaño. Con vectores al azar:

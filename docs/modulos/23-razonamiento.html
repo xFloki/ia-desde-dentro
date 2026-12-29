@@ -6,7 +6,7 @@
 <meta name="description" content="¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.">
 <meta property="og:title" content="Modelos que razonan | ia desde dentro"><meta property="og:description" content="¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="23-razonamiento">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,7 @@
   <p class="pregunta">¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/11-prompting.html">Prompting</a> y <a href="../modulos/19-refuerzo.html">Aprendizaje por refuerzo</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Suma de cabeza y de un tirón: 8, 6, 5, 2, 3, 0. Ahora hazlo en voz alta: «8, 14, 19, 21, 24, 24». La segunda forma no te exige ser más listo. Te deja apoyarte en el resultado anterior.</p>
@@ -46,6 +46,9 @@
 <p>Con un verificador perfecto, si cada intento acierta con probabilidad <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>, la de que alguno de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> intentos independientes acierte es</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math></div>
 <p>El problema es conseguir el verificador. En matemáticas y programación existe: se comprueba el resultado o se ejecutan las pruebas. En casi todo lo demás, no.</p>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Compara votar con verificar.</p>
+<figure class="lamina" data-lab="muestras"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="entrenar-para-razonar">Entrenar para razonar</h3>
 <p>Con un verificador automático se puede aplicar <a href="../modulos/19-refuerzo.html">aprendizaje por refuerzo</a>: el modelo escribe varias soluciones y se refuerzan las que llegan al resultado correcto.</p>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/23-grpo-claro.svg" alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/23-grpo-oscuro.svg" alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." width="640" height="380" loading="lazy"></div></figure>
@@ -163,5 +166,5 @@ python modulos/23-razonamiento/muchas_muestras.py</code></pre>
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="22-seguridad.html"><span>Anterior</span><b>Seguridad</b></a><a href="24-interpretabilidad.html"><span>Siguiente</span><b>Interpretabilidad</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/muestras.js"></script>
 </body></html>

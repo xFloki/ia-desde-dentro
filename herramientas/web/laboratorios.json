@@ -46,5 +46,33 @@
   "generacion": [
     "Temperatura y recortes",
     "Cambia el sorteo y lee cómo se nota en el texto."
+  ],
+  "atencion": [
+    "Diccionario blando",
+    "Arrastra una pregunta y mira a qué claves hace caso."
+  ],
+  "restringida": [
+    "Elegir entre opciones",
+    "Prohíbele letras a un modelo hasta que solo pueda darte una respuesta válida."
+  ],
+  "evaluacion": [
+    "Mejora o suerte",
+    "Repite un examen seiscientas veces y mira cuánto baila la nota."
+  ],
+  "memoria": [
+    "Cabe o no cabe",
+    "Elige modelo, bits y equipo, y mira qué ocupa la memoria."
+  ],
+  "muestras": [
+    "Votar o verificar",
+    "Sube los intentos y descubre cuándo votar empeora el resultado."
+  ],
+  "cabezas": [
+    "Apagar cabezas",
+    "Desconecta piezas de un GPT real y mira qué letras deja de acertar."
+  ],
+  "audio": [
+    "Ver un sonido",
+    "Escucha una melodía, o tu voz, y mira de qué frecuencias está hecha."
   ]
 }

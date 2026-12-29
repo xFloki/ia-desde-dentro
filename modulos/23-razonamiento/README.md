@@ -59,6 +59,10 @@ $$1 - (1 - p)^n$$
 
 El problema es conseguir el verificador. En matemáticas y programación existe: se comprueba el resultado o se ejecutan las pruebas. En casi todo lo demás, no.
 
+<!-- laboratorio: muestras -->
+**Laboratorio.** [Compara votar con verificar](https://xfloki.github.io/ia-desde-dentro/modulos/23-razonamiento.html#laboratorio)
+<!-- /laboratorio -->
+
 ### Entrenar para razonar
 
 Con un verificador automático se puede aplicar [aprendizaje por refuerzo](../19-refuerzo/README.md): el modelo escribe varias soluciones y se refuerzan las que llegan al resultado correcto.

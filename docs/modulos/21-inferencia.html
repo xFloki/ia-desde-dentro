@@ -6,7 +6,7 @@
 <meta name="description" content="¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.">
 <meta property="og:title" content="Inferencia eficiente | ia desde dentro"><meta property="og:description" content="¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="21-inferencia">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,7 @@
   <p class="pregunta">¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a> y <a href="../modulos/08-generacion.html">Generación de texto</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Para escribir la letra número 100, el modelo mira las 99 anteriores. Para la 101, mira 100, de las que 99 son las mismas de antes. Si no guarda nada, está releyendo el texto entero en cada letra.</p>
@@ -42,6 +42,9 @@
 <h3 id="cuantizar">Cuantizar</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/21-cuantizacion-claro.svg" alt="Cuatro pesos reales entre menos uno y uno se redondean a la rejilla de siete niveles de 3 bits simétrica. Cada uno se guarda como un entero, y el error es la distancia al escalón." width="640" height="276" loading="lazy"><img class="solo-oscuro" src="../diagramas/21-cuantizacion-oscuro.svg" alt="Cuatro pesos reales entre menos uno y uno se redondean a la rejilla de siete niveles de 3 bits simétrica. Cada uno se guarda como un entero, y el error es la distancia al escalón." width="640" height="276" loading="lazy"></div></figure>
 <p>Un peso suele guardarse en 16 bits. Redondeándolo a 8 o a 4 ocupa la mitad o la cuarta parte, y además va más rápido, porque el cuello de botella suele ser leer la memoria y no calcular.</p>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Calcula si un modelo cabe en tu equipo.</p>
+<figure class="lamina" data-lab="memoria"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="decodificacion-especulativa">Decodificación especulativa</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/21-decodificacion-especulativa-claro.svg" alt="El modelo pequeño propone cuatro tokens: se, sentó, en, un. El grande los verifica en una sola pasada, acepta los tres primeros, rechaza el cuarto y lo sustituye por la. Se avanzan cuatro tokens con una pasada del grande." width="640" height="352" loading="lazy"><img class="solo-oscuro" src="../diagramas/21-decodificacion-especulativa-oscuro.svg" alt="El modelo pequeño propone cuatro tokens: se, sentó, en, un. El grande los verifica en una sola pasada, acepta los tres primeros, rechaza el cuarto y lo sustituye por la. Se avanzan cuatro tokens con una pasada del grande." width="640" height="352" loading="lazy"></div></figure>
 <p>Un modelo pequeño propone varias letras. El grande las comprueba <strong>todas en una sola pasada</strong>, que le cuesta casi lo mismo que una. Se aceptan hasta el primer fallo.</p>
@@ -180,5 +183,5 @@
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="20-evaluacion.html"><span>Anterior</span><b>Evaluación</b></a><a href="22-seguridad.html"><span>Siguiente</span><b>Seguridad</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/memoria.js"></script>
 </body></html>

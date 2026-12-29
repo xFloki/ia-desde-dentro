@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.">
 <meta property="og:title" content="Evaluación | ia desde dentro"><meta property="og:description" content="¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="20-evaluacion">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,7 @@
   <p class="pregunta">¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Cambias el prompt de tu asistente, pruebas tres preguntas, salen mejor y lo publicas. Al día siguiente hay quejas: mejoró en esas tres y empeoró en otras cuarenta que no miraste.</p>
@@ -40,6 +40,9 @@
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/20-intervalos-claro.svg" alt="Intervalos de confianza del 95 por ciento (Wilson) para una tasa de acierto del 80 por ciento con 20, 100 y 1000 ejemplos. Cuantos más ejemplos, más estrecho es el intervalo." width="640" height="294" loading="lazy"><img class="solo-oscuro" src="../diagramas/20-intervalos-oscuro.svg" alt="Intervalos de confianza del 95 por ciento (Wilson) para una tasa de acierto del 80 por ciento con 20, 100 y 1000 ejemplos. Cuantos más ejemplos, más estrecho es el intervalo." width="640" height="294" loading="lazy"></div></figure>
 <p>Con otras 100 preguntas del mismo tipo, el resultado habría sido otro. El <strong>bootstrap</strong> lo estima sin fórmulas: vuelve a sortear tus casos miles de veces, con repetición, y mira entre qué valores se mueve la media.</p>
 <ia-animacion nombre="evaluacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/evaluacion.gif" alt="Dos modelos responden al mismo examen. Se repite el examen con preguntas sorteadas y la diferencia de notas forma un histograma que dice si la ventaja es real."></noscript>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Averigua si una mejora es real o ha sido suerte.</p>
+<figure class="lamina" data-lab="evaluacion"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="comparar-con-las-mismas-preguntas">Comparar con las mismas preguntas</h3>
 <p>Si haces a los dos sistemas las <strong>mismas</strong> preguntas y restas caso a caso, desaparece el ruido de que unas preguntas sean más difíciles que otras. Es gratis y, si los dos suelen fallar en las mismas preguntas, equivale a tener muchos más datos.</p>
 <h3 id="un-modelo-como-juez">Un modelo como juez</h3>
@@ -164,5 +167,5 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="19-refuerzo.html"><span>Anterior</span><b>Aprendizaje por refuerzo</b></a><a href="21-inferencia.html"><span>Siguiente</span><b>Inferencia eficiente</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/evaluacion.js"></script>
 </body></html>

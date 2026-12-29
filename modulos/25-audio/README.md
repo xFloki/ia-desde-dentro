@@ -41,6 +41,10 @@ Hecha tal cual cuesta $N^2$ operaciones. El truco de la **FFT** es que una trans
 
 Entre 200 y 300 Hz el oído nota un salto enorme. Entre 5.000 y 5.100, uno muy pequeño. La **escala mel** imita eso con franjas estrechas en los graves y anchas en los agudos. De paso, reduce los datos.
 
+<!-- laboratorio: audio -->
+**Laboratorio.** [Mira tu propia voz convertida en un dibujo](https://xfloki.github.io/ia-desde-dentro/modulos/25-audio.html#laboratorio)
+<!-- /laboratorio -->
+
 ### Cuándo suena cada letra
 
 Para entrenar tienes el audio y su transcripción, pero nadie ha apuntado en qué instante empieza cada letra. **CTC** lo resuelve dejando que el modelo diga un símbolo por instante, incluido un «nada»:

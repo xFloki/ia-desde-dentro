@@ -56,6 +56,10 @@ Si dos peticiones empiezan igual, la caché de esa parte sirve para ambas. Es lo
 
 Un peso suele guardarse en 16 bits. Redondeándolo a 8 o a 4 ocupa la mitad o la cuarta parte, y además va más rápido, porque el cuello de botella suele ser leer la memoria y no calcular.
 
+<!-- laboratorio: memoria -->
+**Laboratorio.** [Calcula si un modelo cabe en tu equipo](https://xfloki.github.io/ia-desde-dentro/modulos/21-inferencia.html#laboratorio)
+<!-- /laboratorio -->
+
 ### Decodificación especulativa
 
 <picture>

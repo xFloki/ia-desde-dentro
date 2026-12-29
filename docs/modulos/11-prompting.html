@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.">
 <meta property="og:title" content="Prompting y salidas estructuradas | ia desde dentro"><meta property="og:description" content="¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="11-prompting">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -25,7 +25,7 @@
   <p class="pregunta">¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/08-generacion.html">Generación de texto</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Tienes miles de reseñas y quieres una tabla con producto, sentimiento y puntuación. Le pides JSON al modelo y contesta:</p>
@@ -51,6 +51,9 @@
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/11-decodificacion-restringida-claro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../diagramas/11-decodificacion-restringida-oscuro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"></div></figure>
 <p>Se puede ir más lejos. En cada paso, el programa sabe qué letras mantendrían un JSON válido. Se pone a cero la probabilidad de las demás y se sortea entre las que quedan. El formato no se puede romper, salvo que la respuesta se corte por llegar al límite de longitud. Es lo que hacen por dentro las salidas estructuradas que ofrecen muchos proveedores.</p>
 <ia-animacion nombre="salida-estructurada" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/salida-estructurada.gif" alt="Antes de cada elección del modelo, un esquema tacha las fichas que romperían el formato. El modelo elige entre las que quedan y el JSON se completa ficha a ficha."></noscript>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Obliga al GPT del Quijote a elegir entre tus opciones.</p>
+<figure class="lamina" data-lab="restringida"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="pensar-antes-de-responder">Pensar antes de responder</h3>
 <p>Para tareas con varios pasos ayuda pedir el razonamiento antes del resultado, y no después: el modelo escribe de izquierda a derecha, y lo ya escrito le sirve de apoyo. Muchos modelos actuales lo hacen solos. El <a href="../modulos/23-razonamiento.html">módulo 23</a> mide por qué funciona.</p>
 <h2 id="en-el-codigo">En el código</h2>
@@ -125,5 +128,5 @@ escrito += vocab.letras[int(np.argmax(logits + mascara))]</code></pre>
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="10-arquitecturas-modernas.html"><span>Anterior</span><b>Arquitecturas modernas</b></a><a href="12-busqueda-vectorial.html"><span>Siguiente</span><b>Búsqueda vectorial</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/restringida.js"></script>
 </body></html>
