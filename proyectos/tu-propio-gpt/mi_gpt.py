@@ -29,6 +29,16 @@ TAMANOS = {"mini": (48, 48, 4, 2), "normal": (96, 96, 4, 3), "grande": (128, 160
 
 
 # --- 1. el texto ------------------------------------------------------------------------
+def mil(n) -> str:
+    """600763 se escribe 600.763, como en español."""
+    return f"{n:,}".replace(",", ".")
+
+
+def dec(x, cifras: int) -> str:
+    """4.2 se escribe 4,20."""
+    return f"{x:.{cifras}f}".replace(".", ",")
+
+
 def leer(ruta: Path, minimo=20) -> str:
     """Quita las letras rarísimas: ocupan sitio en el vocabulario y no da tiempo a aprenderlas."""
     crudo = ruta.read_bytes()
@@ -43,7 +53,7 @@ def leer(ruta: Path, minimo=20) -> str:
         texto = "".join(c for c in texto if c not in raras)
         print(f"Quito {len(raras)} caracteres que salen menos de {minimo} veces: {''.join(sorted(raras))[:60]!r}")
     if len(texto) < 20_000:
-        raise SystemExit(f"Con {len(texto):,} letras no hay de dónde aprender. Junta al menos 20.000; mejor, 200.000.\n"
+        raise SystemExit(f"Con {mil(len(texto))} letras no hay de dónde aprender. Junta al menos 20.000; mejor, 200.000.\n"
                          "Para jugar con textos cortos, desde 3.000 letras, está la página: "
                          "https://xfloki.github.io/ia-desde-dentro/proyectos/tu-propio-gpt.html")
     return texto
@@ -98,7 +108,7 @@ def entrenar(modelo: GPT, ids, prueba, minutos: float, vocab, ruta=SALIDA, lr=3e
         if avance >= aviso:
             aviso += 0.1
             nota = perdida_media(modelo, prueba, np.random.default_rng(2), 5)
-            print(f"{avance:4.0%}  {paso:6d} pasos  pérdida {nota:.2f}  duda entre {np.exp(nota):4.1f} letras   "
+            print(f"{avance:4.0%}  {paso:6d} pasos  pérdida {dec(nota, 2)}  duda entre {dec(np.exp(nota), 1):>4} letras   "
                   f"{generar(modelo, vocab, ' ', 45, paso, temperatura=0.7).strip()!r}", flush=True)
             if nota < mejor:  # si empieza a memorizar, nos quedamos con el de antes
                 mejor = nota
@@ -125,12 +135,12 @@ def examinar(modelo, vocab, texto: str):
     ids, prueba = separar(vocab.codificar(texto))
     prueba = prueba[:20_000]
     print(f"{'':<34}pérdida   duda entre")
-    print(f"{'Al azar':<34}{np.log(len(vocab.letras)):>7.2f}{len(vocab.letras):>10.1f} letras")
+    print(f"{'Al azar':<34}{dec(np.log(len(vocab.letras)), 2):>7}{dec(len(vocab.letras), 1):>10} letras")
     for n in (1, 3, 5):
         p = Contador(ids, n, len(vocab.letras)).perdida(prueba)
-        print(f"{f'Contar las {n} letras anteriores' if n > 1 else 'Contar la letra anterior':<34}{p:>7.2f}{np.exp(p):>10.1f} letras")
+        print(f"{f'Contar las {n} letras anteriores' if n > 1 else 'Contar la letra anterior':<34}{dec(p, 2):>7}{dec(np.exp(p), 1):>10} letras")
     p = perdida_media(modelo, prueba, np.random.default_rng(0), 40)
-    print(f"{'Tu GPT':<34}{p:>7.2f}{np.exp(p):>10.1f} letras")
+    print(f"{'Tu GPT':<34}{dec(p, 2):>7}{dec(np.exp(p), 1):>10} letras")
 
     muestra = generar(modelo, vocab, "\n", 1500, 0, temperatura=0.8)[1:]
     existen, usadas = set(texto.lower().split()), muestra.lower().split()[1:-1]
@@ -162,7 +172,7 @@ def main():
         return print(generar(modelo, vocab, inicio if len(sin) < len(inicio) else " ", a.letras, a.semilla,
                              temperatura=a.temperatura, min_p=0.02).strip())
     if not Path(a.que).is_file():
-        ap.error("falta el archivo de texto")
+        ap.error(f"no encuentro el archivo de texto {a.que}" if a.que else "falta el archivo de texto")
     texto = leer(Path(a.que))
     if a.accion == "examinar":
         return examinar(modelo, vocab, texto)
@@ -173,7 +183,7 @@ def main():
         vocab = Vocabulario(texto)
         contexto, d, cabezas, capas = TAMANOS[a.tamano]
         modelo = GPT(len(vocab.letras), contexto=contexto, d=d, cabezas=cabezas, capas=capas)
-    print(f"{len(texto):,} letras, {len(vocab.letras)} distintas. Modelo de {modelo.n_parametros():,} parámetros.")
+    print(f"{mil(len(texto))} letras, {len(vocab.letras)} distintas. Modelo de {mil(modelo.n_parametros())} parámetros.")
     entrenar(modelo, *separar(vocab.codificar(texto)), a.minutos, vocab, a.modelo)
 
 

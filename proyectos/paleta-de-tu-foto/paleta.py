@@ -31,7 +31,19 @@ def azar(semilla: int):
 # --- leer y escribir PNG solo con la biblioteca estándar ---------------------------------------------
 def leer_png(ruta) -> np.ndarray:
     """PNG de 8 bits en color o gris, con o sin transparencia, sin entrelazar. Devuelve alto × ancho × 3."""
-    datos = Path(ruta).read_bytes()
+    ruta = Path(ruta)
+    if ruta.is_dir():
+        raise SystemExit(f"{ruta} es una carpeta. Dame una foto en PNG.")
+    if not ruta.is_file():
+        raise SystemExit(f"No encuentro el archivo {ruta}. Comprueba el nombre, o arrastra la foto a esta ventana para escribirlo.")
+    try:
+        return _leer_png(ruta)
+    except (struct.error, zlib.error, ValueError, NameError, UnboundLocalError):
+        raise SystemExit(f"{ruta} parece un PNG cortado o dañado. Prueba a guardarlo otra vez.") from None
+
+
+def _leer_png(ruta: Path) -> np.ndarray:
+    datos = ruta.read_bytes()
     if datos[:8] != b"\x89PNG\r\n\x1a\n":
         raise SystemExit(f"{ruta} no es un PNG. Ábrelo con cualquier programa de fotos y guárdalo como PNG.")
     i, comprimido = 8, b""
@@ -68,8 +80,12 @@ def leer_png(ruta) -> np.ndarray:
                     p = min((abs(e - a), 0, a), (abs(e - b), 1, b), (abs(e - c), 2, c))[2]
                 actual[x] = (linea[x] + p) & 255
         img[y], previa = actual, actual
-    img = img.reshape(alto, ancho, canales)
-    return np.repeat(img[..., :1], 3, 2) if canales < 3 else img[..., :3].copy()
+    img = img.reshape(alto, ancho, canales).astype(float)
+    if canales in (2, 4):  # lo transparente se ve sobre blanco, como en la web
+        opaco = img[..., -1:] / 255
+        img = img[..., :-1] * opaco + 255 * (1 - opaco)
+    img = np.repeat(img, 3, 2) if img.shape[2] == 1 else img
+    return img.round().astype(np.uint8)
 
 
 def escribir_png(ruta, img: np.ndarray):
@@ -179,7 +195,11 @@ def main():
     C, _, errores = kmedias(img[::paso, ::paso].reshape(-1, 3), a.k)
     grupo = np.concatenate([distancias(trozo.astype(float), C).argmin(1) for trozo in np.array_split(img.reshape(-1, 3), 64)])
     cuantos = np.bincount(grupo, minlength=a.k) / len(grupo)
-    print(f"Paleta de {a.k} colores, encontrada en {len(errores)} vueltas:")
+    distintos = len(np.unique(img.reshape(-1, 3), axis=0))
+    if distintos <= a.k:
+        print(f"Esta imagen solo tiene {distintos} {'color distinto' if distintos == 1 else 'colores distintos'}: con {a.k} no hay nada que resumir.")
+    n = len(errores)
+    print(f"Paleta de {a.k} colores, encontrada en {n} {'vuelta' if n == 1 else 'vueltas'}" + (" (paro ahí, aunque algún píxel aún cambiaba de grupo):" if n == 30 else ":"))
     for j in np.argsort(-cuantos):
         r, g, b = C[j].round().astype(int)
         print(f"   #{r:02x}{g:02x}{b:02x}  {cuantos[j]:>5.1%}")

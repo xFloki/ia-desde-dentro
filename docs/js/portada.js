@@ -28,7 +28,7 @@ const pestanas = actos.map((acto, i) => {
   const b = el("button", { type: "button", id: "pestana-" + acto.id }, el("b", { textContent: acto.dataset.nombre }), el("span", { textContent: acto.dataset.frase }));
   b.setAttribute("role", "tab"); b.setAttribute("aria-controls", acto.id);
   acto.setAttribute("role", "tabpanel"); acto.setAttribute("aria-labelledby", b.id);
-  b.addEventListener("click", () => mostrar(i));
+  b.addEventListener("click", () => { mostrar(i); if (tablado.getBoundingClientRect().top < 0) tablado.scrollIntoView({ block: "start", behavior: quieto() ? "auto" : "smooth" }); });
   return b;
 });
 // Donde la lista no cabe entera, dice cuántos proyectos hay y deja pasar de uno a otro.

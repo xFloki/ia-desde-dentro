@@ -25,7 +25,7 @@ python proyectos/paleta-de-tu-foto/paleta.py --examen            # ¿cuánto se 
 1. Cada píxel se va con el color de la paleta que más se le parece.
 2. Cada color de la paleta se mueve a la media de los píxeles que se han ido con él.
 
-Cuando nadie cambia de grupo, ha terminado. Suele bastar con menos de diez vueltas.
+Cuando nadie cambia de grupo, ha terminado. En el atardecer bastan 5 vueltas; en una foto de verdad, entre 8 y 30. Si llega a 30 se para igual: lo que queda por mover ya apenas cambia nada.
 
 **Cómo empezar importa.** Si los primeros colores salen de píxeles al azar, dos pueden caer en el mismo cielo y quedarse ahí. k-medias++ elige el primero al azar y cada uno de los siguientes, con más probabilidad cuanto más lejos esté de los que ya hay.
 
@@ -52,7 +52,7 @@ La columna del medio no aprende nada: redondea cada color a ocho niveles y se qu
 
 **Mide los colores como un cubo, y nuestros ojos no.** Para el cubo, dos verdes pueden estar tan lejos como un verde y un gris que vemos mucho más distintos. Se arregla pasando a un espacio de color hecho a la medida del ojo, como CIELAB, antes de agrupar.
 
-**Lo pequeño se pierde.** En el atardecer, con 6 colores el sol desaparece: son pocos píxeles, pesan poco en la media y su amarillo acaba mezclado con el naranja del horizonte. Con 7 ya tiene el suyo. Lo mismo le pasa a cualquier detalle pequeño, como unos ojos azules.
+**Lo pequeño se pierde.** El sol del atardecer son pocos píxeles: pesan poco en la media, y si no le toca un color propio su amarillo acaba mezclado con el naranja del horizonte. Con diez puntos de partida distintos, con 3 colores el sol desaparece en 9 de 10; con 4, en la mitad; con 6, solo en uno. Y ese uno es justo el que usa el programa por defecto, el peor de los diez: pulsa «Otra vez, empezando distinto» en el laboratorio y lo verás volver. Lo mismo le pasa a cualquier detalle pequeño, como unos ojos azules.
 
 **Hay que decirle k.** No sabe cuántos colores tiene la foto. El módulo 32 cuenta cómo elegirlo y por qué no hay una respuesta única.
 

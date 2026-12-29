@@ -25,7 +25,7 @@ async function usar(f) {
   if (!f?.type.startsWith("image/")) return vivo++, L.leer("Eso no es una imagen. Prueba con una foto en JPG o PNG.");
   try {
     const b = await createImageBitmap(f), e = Math.min(1, 120 / Math.max(b.width, b.height)); ancho = Math.max(1, Math.round(b.width * e)); alto = Math.max(1, Math.round(b.height * e));
-    const c = new OffscreenCanvas(ancho, alto), g = c.getContext("2d"); g.drawImage(b, 0, 0, ancho, alto); const d = g.getImageData(0, 0, ancho, alto).data;
+    const c = new OffscreenCanvas(ancho, alto), g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, ancho, alto); g.drawImage(b, 0, 0, ancho, alto); const d = g.getImageData(0, 0, ancho, alto).data;
     img = new Uint8Array(ancho * alto * 3); for (let i = 0; i < ancho * alto; i++) img.set(d.subarray(i * 4, i * 4 + 3), i * 3);
     nombre = "tu foto"; buscar();
   } catch { L.leer("No he podido abrir esa imagen. Prueba con otra en JPG o PNG."); }
@@ -38,7 +38,10 @@ function buscar(semilla = 1, seguido = false) {
   sigue();
 }
 function fin(n) {
-  const bits = Math.ceil(Math.log2(k.valor));
-  L.leer(`Listo en ${n} vueltas: ya nadie cambia de grupo. ${nombre[0].toUpperCase() + nombre.slice(1)} tenía ${miles(distintos)} colores distintos y ahora ${k.valor}. Cada píxel ya no necesita 24 bits, le bastan ${bits}: ocupa un ${pct(bits / 24)} de lo que ocupaba. Nadie le dijo qué colores buscar.`);
+  const bits = Math.ceil(Math.log2(k.valor)), quien = nombre[0].toUpperCase() + nombre.slice(1);
+  const parado = !paso.nuevo.every((x, i) => x === paso.colores[i]);
+  const cabecera = parado ? `Paro en ${n} vueltas, aunque algún píxel aún cambia de grupo: el resto ya casi no se mueve.` : `Listo en ${n} ${n === 1 ? "vuelta" : "vueltas"}: ya nadie cambia de grupo.`;
+  if (distintos <= k.valor) return L.leer(`${cabecera} ${quien} solo tenía ${distintos === 1 ? "un color" : `${distintos} colores distintos`}: con ${k.valor} no hay nada que resumir. Prueba con una foto de verdad.`);
+  L.leer(`${cabecera} ${quien} tenía ${miles(distintos)} colores distintos y ahora ${k.valor}. Cada píxel ya no necesita 24 bits, le bastan ${bits}: ocupa un ${pct(bits / 24)} de lo que ocupaba. Nadie le dijo qué colores buscar.
 }
 buscar(1, true); // al abrir se ve el resultado; las vueltas se ven al pedirlas

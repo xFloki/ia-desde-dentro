@@ -12,3 +12,5 @@ proyectos/adivina-mi-dibujo/datos/
 proyectos/adivina-el-idioma/datos/
 proyectos/paleta-de-tu-foto/*-colores.png
 atardecer-*-colores.png
+mi-gpt*.npz
+proyectos/tu-propio-gpt/*.npz
