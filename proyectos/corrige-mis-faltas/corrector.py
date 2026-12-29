@@ -45,7 +45,8 @@ FALTAS = [("tambien", "también"), ("nesecito", "necesito"), ("aprobechar", "apr
 
 def textos() -> str:
     """El Quijote, para el español de siempre, y los README del curso, para el de hoy."""
-    curso = [p.read_text(encoding="utf-8") for carpeta in ("modulos", "proyectos", "guias") for p in sorted((RAIZ / carpeta).glob("*/README.md"))
+    curso = [p.read_text(encoding="utf-8") for carpeta, patron in (("modulos", "*/README.md"), ("proyectos", "*/README.md"), ("guias", "*.md"))
+             for p in sorted((RAIZ / carpeta).glob(patron))
              if p.parent != AQUI]  # el README de este proyecto está lleno de faltas a propósito
     curso = [re.sub(r"```.*?```|`[^`]*`|\(http[^)]*\)|\$[^$]*\$|<[^>]*>", " ", t, flags=re.S) for t in curso]
     return (RAIZ / "datos" / "quijote.txt").read_text(encoding="utf-8") + "\n".join(curso)
@@ -132,7 +133,8 @@ def la_mas_parecida(corrector: Corrector, p: str) -> str:
 
 
 def examen():
-    cuentas = contar(textos())
+    # El mismo modelo que corrige, el de palabras.json: así las cifras no cambian cada vez que se escribe el curso.
+    cuentas = Counter(json.loads(MODELO.read_text(encoding="utf-8")))
     c, sordo = Corrector(cuentas), Corrector(cuentas, oido=False, nueva=0)
     print(f"Ha leído {c.total:,} palabras; {len(cuentas):,} distintas.\n".replace(",", "."))
     rng = random.Random(0)

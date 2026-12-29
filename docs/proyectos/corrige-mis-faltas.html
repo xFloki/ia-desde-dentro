@@ -73,7 +73,7 @@ python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arre
 <p>«Suena igual» quiere decir que, al leerlas en voz alta, no se distinguen: la h no suena, b y v son iguales, y también ll e y, c, z y s, o g y j delante de e o i. Son las faltas más típicas en español, y una regla de seis líneas las reconoce.</p>
 <p><strong>Gana la que da el producto más alto.</strong> Para «asta» hay muchas candidatas a una letra («esta», «basta») y una que suena igual («hasta»). «esta» se ha leído más veces, pero «hasta» sale casi tanto y su error es cinco veces más probable. Gana «hasta». En el laboratorio, al tocar una palabra, se ve esa cuenta.</p>
 <h2 id="acierta">¿Acierta?</h2>
-<p>Tres exámenes. En el primero se estropean 300 palabras comunes con un cambio al azar. En el segundo hay 29 faltas de verdad, de las que se ven a diario. En el tercero, doce frases corrientes sin ninguna falta: ahí solo puede estropear.</p>
+<p>Tres exámenes. En el primero se estropean 300 palabras comunes con un cambio al azar. En el segundo hay 29 faltas de verdad, de las que se ven a diario. En el tercero, doce frases corrientes sin ninguna falta: ahí solo puede estropear. Todos usan las mismas cuentas, las de <code>palabras.json</code>, que es lo que usa el corrector.</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla: ¿Acierta?"><table>
 <thead>
 <tr>
@@ -98,37 +98,37 @@ python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arre
 </tr>
 <tr>
 <td>La parecida que más veces ha leído</td>
-<td class="num">94 %</td>
+<td class="num">92 %</td>
 <td class="num">62 %</td>
 <td>16 de 91</td>
 </tr>
 <tr>
 <td>Y además sabe qué letras suenan igual</td>
-<td class="num">94 %</td>
+<td class="num">91 %</td>
 <td class="num">79 %</td>
 <td>16 de 91</td>
 </tr>
 <tr>
 <td>Y además se fía un poco de las palabras que no conoce</td>
-<td class="num"><strong>94 %</strong></td>
+<td class="num"><strong>91 %</strong></td>
 <td class="num"><strong>76 %</strong></td>
 <td><strong>8 de 91</strong></td>
 </tr>
 <tr>
 <td>Lo mismo, fiándose diez veces más</td>
-<td class="num">37 %</td>
+<td class="num">36 %</td>
 <td class="num">69 %</td>
 <td>4 de 91</td>
 </tr>
 <tr>
 <td>Lo mismo, fiándose cien veces más</td>
-<td class="num">3 %</td>
+<td class="num">2 %</td>
 <td class="num">38 %</td>
 <td>1 de 91</td>
 </tr>
 </tbody>
 </table></div>
-<p>Contar palabras ayuda. Saber qué suena igual no cambia nada con las faltas fabricadas, porque el azar no se equivoca como las personas, pero con las de verdad sube del 62 al 79 %. Un buen modelo del error vale tanto como un buen modelo del idioma.</p>
+<p>Contar palabras ayuda. Saber qué suena igual casi no cambia nada con las faltas fabricadas, porque el azar no se equivoca como las personas, pero con las de verdad sube del 62 al 79 %. Un buen modelo del error vale tanto como un buen modelo del idioma.</p>
 <p><strong>El tercer examen es el que más duele.</strong> Sin más, estropea 16 de 91 palabras bien escritas: «autobús» se convierte en «autores» y «huevos» en «nuevos», porque no las ha leído nunca. Por eso tiene una última pieza: la posibilidad de que una palabra desconocida esté bien escrita. Cuanto más se fía de eso, menos estropea, pero también menos corrige. No hay un punto que gane en todo: hay que elegir, y el laboratorio deja moverlo. El programa usa el de la fila en negrita.</p>
 <p>Una palabra que sí ha leído nunca la cambia, aunque otra parecida sea más frecuente. Si no, «sé» se convertiría en «se».</p>
 <h2 id="donde-falla">Dónde falla</h2>

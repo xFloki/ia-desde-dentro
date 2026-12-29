@@ -37,19 +37,19 @@ Es la idea con la que se hicieron los correctores durante décadas: un **canal c
 
 ## ¿Acierta?
 
-Tres exámenes. En el primero se estropean 300 palabras comunes con un cambio al azar. En el segundo hay 29 faltas de verdad, de las que se ven a diario. En el tercero, doce frases corrientes sin ninguna falta: ahí solo puede estropear.
+Tres exámenes. En el primero se estropean 300 palabras comunes con un cambio al azar. En el segundo hay 29 faltas de verdad, de las que se ven a diario. En el tercero, doce frases corrientes sin ninguna falta: ahí solo puede estropear. Todos usan las mismas cuentas, las de `palabras.json`, que es lo que usa el corrector.
 
 | Quién corrige | Faltas fabricadas | Faltas de verdad | Frases sin faltas: palabras que estropea |
 |---|---|---|---|
 | Nadie: lo deja como está | 0 % | 0 % | 0 de 91 |
 | La palabra más parecida, sin contar nada | 88 % | 59 % | 16 de 91 |
-| La parecida que más veces ha leído | 94 % | 62 % | 16 de 91 |
-| Y además sabe qué letras suenan igual | 94 % | 79 % | 16 de 91 |
-| Y además se fía un poco de las palabras que no conoce | **94 %** | **76 %** | **8 de 91** |
-| Lo mismo, fiándose diez veces más | 37 % | 69 % | 4 de 91 |
-| Lo mismo, fiándose cien veces más | 3 % | 38 % | 1 de 91 |
+| La parecida que más veces ha leído | 92 % | 62 % | 16 de 91 |
+| Y además sabe qué letras suenan igual | 91 % | 79 % | 16 de 91 |
+| Y además se fía un poco de las palabras que no conoce | **91 %** | **76 %** | **8 de 91** |
+| Lo mismo, fiándose diez veces más | 36 % | 69 % | 4 de 91 |
+| Lo mismo, fiándose cien veces más | 2 % | 38 % | 1 de 91 |
 
-Contar palabras ayuda. Saber qué suena igual no cambia nada con las faltas fabricadas, porque el azar no se equivoca como las personas, pero con las de verdad sube del 62 al 79 %. Un buen modelo del error vale tanto como un buen modelo del idioma.
+Contar palabras ayuda. Saber qué suena igual casi no cambia nada con las faltas fabricadas, porque el azar no se equivoca como las personas, pero con las de verdad sube del 62 al 79 %. Un buen modelo del error vale tanto como un buen modelo del idioma.
 
 **El tercer examen es el que más duele.** Sin más, estropea 16 de 91 palabras bien escritas: «autobús» se convierte en «autores» y «huevos» en «nuevos», porque no las ha leído nunca. Por eso tiene una última pieza: la posibilidad de que una palabra desconocida esté bien escrita. Cuanto más se fía de eso, menos estropea, pero también menos corrige. No hay un punto que gane en todo: hay que elegir, y el laboratorio deja moverlo. El programa usa el de la fila en negrita.
 
