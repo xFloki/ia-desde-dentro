@@ -188,5 +188,10 @@
     "Dibuja y lo adivina",
     "Te pide un dibujo y tiene veinte segundos para acertarlo.",
     "juego jugar dibujar pictionary imagenes convolucion"
+  ],
+  "inyeccion": [
+    "Cuela una orden en un correo",
+    "Escribe un correo con trampa y mira qué defensas la paran.",
+    "seguridad prompt injection ataque juego reto agente"
   ]
 }

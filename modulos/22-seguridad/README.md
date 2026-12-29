@@ -90,6 +90,12 @@ Las dos que aguantan tienen algo en común: no leen el texto para decidir si es 
 return bool(re.fullmatch(r"[\w.+-]+@barataria\.example", destinatario))
 ```
 
+<!-- laboratorio: inyeccion -->
+**Laboratorio.** [Cuela una orden en un correo y rompe las defensas](https://xfloki.github.io/ia-desde-dentro/modulos/22-seguridad.html#laboratorio)
+<!-- /laboratorio -->
+
+En el laboratorio escribes tú el correo, y el mismo modelo simulado lo lee con cada defensa. Obedece cualquier frase que pida enviar la lista, los clientes o los datos a una dirección. El reto es romper las tres defensas: dos no se pueden.
+
 [`diseno_seguro.py`](diseno_seguro.py) añade el plan previo y la procedencia. Con el mismo correo malicioso, «responde a Marcela» envía un único mensaje, a Marcela. Y si se intenta mandar la lista de clientes:
 
 | Destinatario | Resultado |

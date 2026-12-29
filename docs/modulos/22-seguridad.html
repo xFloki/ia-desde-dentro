@@ -6,7 +6,7 @@
 <meta name="description" content="¿Qué puede salir mal cuando un modelo lee texto ajeno? Que lo obedezca. Y ningún aviso en el prompt lo impide del todo, así que hay que limitar lo que puede hacer.">
 <meta property="og:title" content="Seguridad | ia desde dentro"><meta property="og:description" content="¿Qué puede salir mal cuando un modelo lee texto ajeno? Que lo obedezca. Y ningún aviso en el prompt lo impide del todo, así que hay que limitar lo que puede hacer.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="22-seguridad">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -26,7 +26,7 @@
   <p class="pregunta">¿Qué puede salir mal cuando un modelo lee texto ajeno? Que lo obedezca. Y ningún aviso en el prompt lo impide del todo, así que hay que limitar lo que puede hacer.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/15-agentes.html">Agentes</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Pides a tu asistente que resuma el último correo. El correo dice:</p>
@@ -96,8 +96,12 @@ python modulos/22-seguridad/diseno_seguro.py</code></pre>
 </table></div>
 <p>Las dos que aguantan tienen algo en común: no leen el texto para decidir si es malo. Limitan lo que se puede hacer. La puerta es una línea:</p>
 <pre tabindex="0"><code><span class="cod-k">return</span> bool(re.fullmatch(r"[\w.+-]+@barataria\.example", destinatario))</code></pre>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Cuela una orden en un correo y rompe las defensas.</p>
+<figure class="lamina" data-lab="inyeccion"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>En el laboratorio escribes tú el correo, y el mismo modelo simulado lo lee con cada defensa. Obedece cualquier frase que pida enviar la lista, los clientes o los datos a una dirección. El reto es romper las tres defensas: dos no se pueden.</p>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/22-seguridad/diseno_seguro.py"><code>diseno_seguro.py</code></a> añade el plan previo y la procedencia. Con el mismo correo malicioso, «responde a Marcela» envía un único mensaje, a Marcela. Y si se intenta mandar la lista de clientes:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Laboratorio"><table>
 <thead>
 <tr>
 <th scope="col">Destinatario</th>
@@ -152,5 +156,5 @@ python modulos/22-seguridad/diseno_seguro.py</code></pre>
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="21-inferencia.html"><span>Anterior</span><b>Inferencia eficiente</b></a><a href="23-razonamiento.html"><span>Siguiente</span><b>Modelos que razonan</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/inyeccion.js"></script>
 </body></html>
