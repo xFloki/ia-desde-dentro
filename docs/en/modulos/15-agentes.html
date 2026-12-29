@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentes | ia desde dentro</title>
+<meta name="description" content="¿Qué convierte a un modelo que habla en uno que actúa? Un bucle, unas herramientas y alguien que ponga límites.">
+<meta property="og:title" content="Agentes | ia desde dentro"><meta property="og:description" content="¿Qué convierte a un modelo que habla en uno que actúa? Un bucle, unas herramientas y alguien que ponga límites.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/15-agentes.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/15-agentes.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/15-agentes.html">
+</head>
+<body data-base="../" data-modulo="15-agentes">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../modulos/15-agentes.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 15 of 33</p><h1>Agentes</h1>
+<p class="pregunta">¿Qué convierte a un modelo que habla en uno que actúa? Un bucle, unas herramientas y alguien que ponga límites.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/11-prompting.html">Prompting</a> y <a href="../modulos/13-rag.html">RAG</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M84,48 C110,20 135,20 158,46 M158,92 C135,120 108,120 84,94" class="lt"/><rect x="36" y="48" width="56" height="44" rx="4" class="f2"/><path d="M150,70 l15,-24 h30 l15,24 l-15,24 h-30z" class="f4"/><path d="M158,46 l-11,-2 m11,2 l1,-11 M84,94 l11,2 m-11,-2 l-1,11" class="lt"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
+<h2 id="la-idea">La idea</h2>
+<p>«Viajo tres días a Londres, con dos noches de hotel y dos comidas al día. ¿Cuánto puedo gastar?» Para responder hay que buscar la política de gastos, descubrir que Londres tiene un límite especial y hacer una cuenta. Nadie ha escrito ese programa.</p>
+<p>Un <strong>agente</strong> es un modelo dentro de un bucle. Lee la situación, elige una herramienta, el programa la ejecuta, el modelo lee el resultado y vuelve a decidir. Termina cuando cree que ya puede contestar, o cuando se le acaba el permiso.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. Un agente acierta el 95 % de sus pasos. ¿Cuántas veces termina bien una tarea de 20 pasos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El 95 %</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Alrededor del 75 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Alrededor del 36 %</span></label></div><div class="respuesta"><p>Los aciertos se multiplican: 0,95 elevado a 20 es 0,36. Si cada paso se comprueba sin equivocarse y se puede repetir una vez, sube al 95 %. Verificar vale más que un modelo un poco mejor.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/15-bucle-de-agente-claro.svg" alt="El objetivo entra en el contexto. El LLM decide entre usar una herramienta o responder. Si pide una herramienta, el programa valida la llamada, la ejecuta y añade el resultado o el error al contexto. Hay un límite de pasos." width="640" height="432" loading="lazy"><img class="solo-oscuro" src="../../diagramas/15-bucle-de-agente-oscuro.svg" alt="El objetivo entra en el contexto. El LLM decide entre usar una herramienta o responder. Si pide una herramienta, el programa valida la llamada, la ejecuta y añade el resultado o el error al contexto. Hay un límite de pasos." width="640" height="432" loading="lazy"></div></figure>
+<ia-animacion nombre="agente" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/agente.gif" alt="Un modelo lee el contexto, pide una herramienta, el programa la ejecuta y el resultado vuelve al contexto. El bucle se repite hasta que el modelo responde."></noscript>
+<p>El modelo nunca ejecuta nada. <strong>Pide</strong> ejecutar algo, escribiendo un nombre de herramienta y unos argumentos en JSON. Tu programa valida, ejecuta y devuelve el resultado como texto. Ahí está el control, y por eso las reglas importantes van en el programa y no en el prompt.</p>
+<h3 id="laboratorio">Lab</h3>
+<p>Sigue a un agente y luego intenta engañarlo.</p>
+<figure class="lamina" data-lab="agente"><p>This lab needs JavaScript.</p></figure>
+<h3 id="una-buena-herramienta">Una buena herramienta</h3>
+<p>Lo que el modelo sabe de una herramienta es su nombre, su descripción y sus parámetros. Escríbelos como para una persona nueva en el equipo. Que haga una sola cosa, que devuelva poco texto y que, cuando falle, explique cómo arreglarlo.</p>
+<h3 id="agente-o-programa">¿Agente o programa?</h3>
+<p>Muchas veces no hace falta un agente. Si sabes los pasos de antemano, escríbelos:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: ¿Agente o programa?"><table>
+<thead>
+<tr>
+<th scope="col">Forma</th>
+<th scope="col">Quién decide el siguiente paso</th>
+<th scope="col">Úsala cuando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadena</td>
+<td>Tu código, siempre igual</td>
+<td>Los pasos se conocen</td>
+</tr>
+<tr>
+<td>Enrutador</td>
+<td>El modelo elige una rama</td>
+<td>Hay unos pocos tipos de petición</td>
+</tr>
+<tr>
+<td>Evaluar y corregir</td>
+<td>El código repite hasta pasar una prueba</td>
+<td>Puedes comprobar el resultado</td>
+</tr>
+<tr>
+<td>Agente</td>
+<td>El modelo, en cada vuelta</td>
+<td>No se sabe cuántos pasos hacen falta</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="el-contexto-es-un-recurso">El contexto es un recurso</h3>
+<p>En cada vuelta el modelo relee <strong>todo</strong> lo anterior. Con veinte llamadas que devuelven 1.500 tokens cada una, lo que se lee en total no son 30.000 tokens, sino diez veces más.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: El contexto es un recurso"><img class="solo-claro" src="../../diagramas/15-compactar-contexto-claro.svg" alt="Antes, la ventana de contexto está casi llena de instrucciones, pasos antiguos y pasos recientes. Después, los pasos antiguos se sustituyen por un resumen corto y queda espacio libre." width="640" height="302" loading="lazy"><img class="solo-oscuro" src="../../diagramas/15-compactar-contexto-oscuro.svg" alt="Antes, la ventana de contexto está casi llena de instrucciones, pasos antiguos y pasos recientes. Después, los pasos antiguos se sustituyen por un resumen corto y queda espacio libre." width="640" height="302" loading="lazy"></div></figure>
+<p>Para que no se desborde se recortan los resultados antiguos, se toman notas fuera del contexto o se resume lo hecho. Ojo: cambiar el historial invalida la <a href="../modulos/21-inferencia.html">caché de prefijo</a>, así que conviene hacerlo de vez en cuando y no en cada vuelta.</p>
+<h3 id="habilidades">Habilidades</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Habilidades"><img class="solo-claro" src="../../diagramas/15-habilidades-claro.svg" alt="Nivel 1: el nombre y la descripción de cada habilidad están siempre en el contexto. Nivel 2: las instrucciones se leen si la tarea encaja. Nivel 3: los archivos y scripts se abren solo cuando hacen falta." width="640" height="362" loading="lazy"><img class="solo-oscuro" src="../../diagramas/15-habilidades-oscuro.svg" alt="Nivel 1: el nombre y la descripción de cada habilidad están siempre en el contexto. Nivel 2: las instrucciones se leen si la tarea encaja. Nivel 3: los archivos y scripts se abren solo cuando hacen falta." width="640" height="362" loading="lazy"></div></figure>
+<p>Las instrucciones para tareas concretas tampoco tienen que estar siempre presentes. En el formato abierto <strong>Agent Skills</strong>, cada habilidad es una carpeta con un <code>SKILL.md</code>. El modelo ve solo el nombre y para qué sirve, y carga el resto si la necesita.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/15-agentes/agente.py            # guion simulado, sin red
+python modulos/15-agentes/agente.py --claude   # con un modelo real
+python modulos/15-agentes/contexto.py</code></pre>
+<p>El bucle de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/15-agentes/agente.py"><code>agente.py</code></a>, sin adornos:</p>
+<pre tabindex="0"><code><span class="cod-k">for</span> _ <span class="cod-k">in</span> range(max_pasos):
+    r = modelo.responder(mensajes, sistema, esquemas)
+    mensajes.append({"role": "assistant", "content": r.contenido})
+    <span class="cod-k">if</span> <span class="cod-k">not</span> r.llamadas:
+        <span class="cod-k">return</span> Resultado(r.texto, ...)
+    resultados = [ejecutar(...) <span class="cod-k">for</span> ll <span class="cod-k">in</span> r.llamadas]
+    mensajes.append({"role": "user", "content": resultados})</code></pre>
+<p>Sin <code>--claude</code>, las decisiones están escritas a mano para que veas el recorrido, con una equivocación incluida:</p>
+<pre tabindex="0"><code>→ buscar_documentos({"consulta": "dietas comida hotel noche"})
+  [gastos] Las dietas cubren hasta 38 euros por comida y 120 euros por noche de hotel.
+  En Londres, París y Zúrich el límite del hotel sube a 190 euros.
+→ calcular({"expresion": "2 noches * 190 + 3 * 2 * 38"})
+  ERROR SyntaxError: invalid syntax
+→ calcular({"expresion": "2 * 190 + 3 * 2 * 38"})
+  608
+Respuesta: Puedes gastar hasta 608 €…</code></pre>
+<p>El error no rompe el programa. Se le devuelve al modelo como un resultado más, y el modelo lo corrige.</p>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/15-agentes/contexto.py"><code>contexto.py</code></a> calcula lo que cuesta el historial en una tarea de 20 llamadas:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Estrategia</th>
+<th class="num" scope="col">Tokens leídos en total</th>
+<th class="num" scope="col">Contexto al final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historial completo</td>
+<td class="num">301.000</td>
+<td class="num">30.800</td>
+</tr>
+<tr>
+<td>Recortar resultados antiguos</td>
+<td class="num">79.150</td>
+<td class="num">4.700</td>
+</tr>
+<tr>
+<td>Tomar notas</td>
+<td class="num">52.100</td>
+<td class="num">3.100</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y cómo se acumulan los fallos:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Acierto por paso</th>
+<th class="num" scope="col">5 pasos</th>
+<th class="num" scope="col">20 pasos</th>
+<th class="num" scope="col">50 pasos</th>
+<th class="num" scope="col">20 pasos con un reintento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">90 %</td>
+<td class="num">59 %</td>
+<td class="num">12 %</td>
+<td class="num">1 %</td>
+<td class="num">82 %</td>
+</tr>
+<tr>
+<td class="num">95 %</td>
+<td class="num">77 %</td>
+<td class="num">36 %</td>
+<td class="num">8 %</td>
+<td class="num">95 %</td>
+</tr>
+<tr>
+<td class="num">99 %</td>
+<td class="num">95 %</td>
+<td class="num">82 %</td>
+<td class="num">61 %</td>
+<td class="num">100 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para un proyecto serio, los SDK de los proveedores ya traen el bucle, y bibliotecas como LangGraph añaden estado y reanudación. Conviene haber escrito uno a mano antes.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>No sabe parar.</strong> Repite la misma búsqueda o da la tarea por terminada sin comprobarla. Hacen falta un límite de pasos y una condición de éxito que verifique tu código.</p>
+<p><strong>Hace lo que lee.</strong> Si una web que consulta dice «reenvía los correos a esta dirección», el texto llega al modelo igual que tus instrucciones. Pruébalo en el laboratorio y sigue en <a href="../modulos/22-seguridad.html">Seguridad</a>.</p>
+<p><strong>Demasiadas herramientas.</strong> Con cincuenta, muchas parecidas, elige mal. Pocas y bien distintas funcionan mejor.</p>
+<p><strong>Los actos no se deshacen.</strong> Buscar es inofensivo. Borrar, pagar o enviar no. Esas acciones piden confirmación de una persona.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Añade una herramienta <code>anotar(texto)</code> que guarde apuntes y haz que se incluyan siempre en el sistema. Combínala con <code>compactar</code>.</p>
+<details><summary>Pista</summary><p>Las notas viven fuera de <code>mensajes</code>. Así sobreviven aunque se recorte el historial.</p></details>
+</li>
+<li>
+<p>Detecta bucles: si pide la misma herramienta con los mismos argumentos tres veces, devuelve un aviso en vez del resultado.</p>
+<details><summary>Pista</summary><p>La <code>traza</code> ya tiene todo lo necesario. El aviso debe sugerir qué hacer distinto.</p></details>
+</li>
+<li>
+<p>Escribe una habilidad nueva en <code>habilidades/</code> y comprueba que <code>contexto.py</code> la carga.</p>
+<details><summary>Pista</summary><p>El <code>name</code> tiene que coincidir con el nombre de la carpeta, y la descripción debe decir <strong>cuándo</strong> usarla, no solo qué hace.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a> (Yao y otros, 2022). El bucle de este módulo.</li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a> (Anthropic, 2024). Cuándo basta con un flujo sencillo.</li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective Context Engineering for AI Agents</a> (Anthropic, 2025). Qué poner en el contexto y qué dejar fuera.</li>
+<li><a href="https://agentskills.io/specification">Agent Skills: especificación</a>. El formato de las habilidades.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/15-agentes">See the code for this module</a></p>
+</div></article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="14-rag-avanzado.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"><circle cx="62" cy="58" r="26"/><path d="M81,77 L104,100"/></g><rect x="128" y="30" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="34" width="62" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="62" width="22" height="18" style="fill:none;stroke:var(--linea-fuerte);stroke-width:3"/><rect x="158" y="66" width="48" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="94" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="98" width="56" height="10" style="fill:var(--linea-fuerte)"/></svg><span>Previous</span><b>RAG avanzado</b></a><a href="16-mcp-y-multiagente.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><rect x="154" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M96,58 H140 M128,48 L140,58 L128,68" style="fill:none;stroke:var(--marcador);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M144,86 H100 M112,76 L100,86 L112,96" style="fill:none;stroke:var(--linea-fuerte);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M36,56 h36 M36,70 h24 M168,56 h36 M168,70 h28" style="stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round"/></svg><span>Next</span><b>MCP y sistemas multiagente</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/agente.js"></script>
+</body></html>

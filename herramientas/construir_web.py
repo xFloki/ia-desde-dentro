@@ -19,6 +19,7 @@ import textwrap
 import unicodedata
 from pathlib import Path
 
+import idiomas
 import markdown
 from latex2mathml.converter import convert as a_mathml
 
@@ -28,6 +29,11 @@ PLANTILLAS = RAIZ / "herramientas" / "web"
 GITHUB = "https://github.com/xFloki/ia-desde-dentro"
 WEB = "https://xfloki.github.io/ia-desde-dentro/"
 TEMARIO = json.loads((PLANTILLAS / "temario.json").read_text(encoding="utf-8"))
+
+
+def temario() -> dict:
+    """Bloques y rutas, en el idioma actual."""
+    return idiomas.traducir_todo(TEMARIO)
 
 
 def sin_tildes(texto: str) -> str:
@@ -79,7 +85,7 @@ class Pagina:
 
     def enlace(self, url: str) -> str:
         if url.startswith(WEB):
-            return self.base + url[len(WEB):]
+            return self.base + url[len(WEB):].removeprefix(f"{idiomas.actual}/")
         if re.match(r"[a-z]+:|#", url):
             return url
         ruta, _, ancla = url.partition("#")
@@ -87,11 +93,11 @@ class Pagina:
         if not (RAIZ / destino).exists():
             raise SystemExit(f"Enlace roto en {self.carpeta}: {url}")
         almohadilla = "#" + sin_tildes(ancla) if ancla else ""
-        if m := re.fullmatch(r"modulos/([^/]+)(/README\.md)?", destino):
+        if m := re.fullmatch(r"modulos/([^/]+)(/README(?:\.en)?\.md)?", destino):
             return f"{self.base}modulos/{m[1]}.html{almohadilla}"
-        if m := re.fullmatch(r"guias/([^/]+)\.md", destino):
+        if m := re.fullmatch(r"guias/([^/.]+)(?:\.en)?\.md", destino):
             return f"{self.base}guias/{m[1]}.html{almohadilla}"
-        if m := re.fullmatch(r"proyectos/([^/]+)(/README\.md)?", destino):
+        if m := re.fullmatch(r"proyectos/([^/]+)(/README(?:\.en)?\.md)?", destino):
             return f"{self.base}proyectos/{m[1]}.html{almohadilla}"
         if destino.startswith("docs/") and not destino.endswith(".md"):
             return self.base + destino[5:]
@@ -135,7 +141,7 @@ class Pagina:
 
     def laboratorio(self, m: re.Match) -> str:
         self.labs.append(m[1])
-        frase = re.search(r"\*\*Laboratorio\.\*\* \[([^\]]+)\]", m[2])[1]
+        frase = re.search(r"\*\*(?:Laboratorio|Lab)\.\*\* \[([^\]]+)\]", m[2])[1]
         return (f"\n\n### Laboratorio\n\n{frase}.\n\n" + self.guardar(
             f'<figure class="lamina" data-lab="{m[1]}"><p>Este laboratorio necesita JavaScript.</p></figure>')
             + "\n\n")
@@ -314,13 +320,13 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
 def leer_modulos() -> list[dict]:
     modulos = []
     for ruta in sorted((RAIZ / "modulos").glob("*/README.md")):
-        texto = ruta.read_text(encoding="utf-8")
+        texto = idiomas.fuente(ruta).read_text(encoding="utf-8")
         cabecera, resto = texto.split("\n## ", 1)
         partes = [p.strip() for p in cabecera.split("\n\n") if p.strip()]
         numero, titulo = re.match(r"# (\d+) · (.+)", partes[0]).groups()
         modulos.append(dict(
             slug=ruta.parent.name, n=int(numero), titulo=titulo, entradilla=partes[1],
-            pregunta=re.search(r"¿[^?]+\?", partes[1])[0], previo=partes[2] if len(partes) > 2 else "",
+            pregunta=re.search(r"¿[^?]+\?|^[^?]+\?", partes[1])[0], previo=partes[2] if len(partes) > 2 else "",
             cuerpo="## " + resto, lab=(re.findall(r"<!-- laboratorio: ([\w-]+)", resto) or [None])[0]))
     return modulos
 
@@ -349,7 +355,7 @@ def pagina_modulo(m: dict, modulos: list[dict]) -> str:
 
 
 def pagina_guia(ruta: Path) -> str:
-    titulo, resto = ruta.read_text(encoding="utf-8").split("\n", 1)
+    titulo, resto = idiomas.fuente(ruta).read_text(encoding="utf-8").split("\n", 1)
     titulo = titulo.removeprefix("# ").strip()
     p = Pagina("guias")
     entradilla, _, cuerpo = resto.strip().partition("\n\n")
@@ -365,7 +371,7 @@ def pagina_guia(ruta: Path) -> str:
 def leer_proyectos() -> list[dict]:
     proyectos = []
     for slug in TEMARIO["proyectos"]:
-        titulo, resto = (RAIZ / "proyectos" / slug / "README.md").read_text(encoding="utf-8").split("\n", 1)
+        titulo, resto = idiomas.fuente(RAIZ / "proyectos" / slug / "README.md").read_text(encoding="utf-8").split("\n", 1)
         entradilla, _, cuerpo = resto.strip().partition("\n\n")
         proyectos.append(dict(slug=slug, titulo=titulo.removeprefix("# ").strip(), entradilla=entradilla, cuerpo=cuerpo,
                               lab=(re.findall(r"<!-- laboratorio: ([\w-]+)", cuerpo) or [None])[0]))
@@ -393,7 +399,7 @@ def pagina_proyecto(q: dict, proyectos: list[dict]) -> str:
 
 def pagina_glosario(modulos: list[dict]) -> str:
     por_slug = {m["slug"]: m for m in modulos}
-    terminos = json.loads((PLANTILLAS / "glosario.json").read_text(encoding="utf-8"))
+    terminos = idiomas.traducir_todo(json.loads((PLANTILLAS / "glosario.json").read_text(encoding="utf-8")))
     grupos: dict[str, list] = {}
     for t in sorted(terminos, key=lambda t: sin_tildes(t["termino"])):
         grupos.setdefault(sin_tildes(t["termino"])[0].upper(), []).append(t)
@@ -422,11 +428,11 @@ def pagina_glosario(modulos: list[dict]) -> str:
 
 
 def pagina_laboratorios(modulos: list[dict], proyectos: list[dict]) -> str:
-    textos = json.loads((PLANTILLAS / "laboratorios.json").read_text(encoding="utf-8"))
+    textos = idiomas.traducir_todo(json.loads((PLANTILLAS / "laboratorios.json").read_text(encoding="utf-8")))
     filas, temas = [], {}
     for m in modulos + proyectos:
         if m["lab"]:
-            tema = next(b[0] for b in TEMARIO["bloques"] if b[2] <= m["n"] <= b[3]) if "n" in m else "Proyectos"
+            tema = next(b[0] for b in temario()["bloques"] if b[2] <= m["n"] <= b[3]) if "n" in m else idiomas.traducir("Proyectos")
             temas[tema] = temas.get(tema, 0) + 1
             tipo, de = ("modulos", f'Del módulo {m["n"]}, {m["titulo"]}') if "n" in m else ("proyectos", f'Del proyecto {m["titulo"]}')
             titulo, frase, otras = textos[m["lab"]]
@@ -446,7 +452,7 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
         f'<div class="bloque"><div><h3>{nombre}</h3><p>{resumen}</p></div><ul class="modulos">'
         + "".join(f'<li data-n="{m["n"]}" data-slug="{m["slug"]}"><a href="modulos/{m["slug"]}.html">{dibujo(m["lab"] or "")}<span class="t"><span class="n">{m["n"]}</span> {m["titulo"]}</span>'
                   f'<span class="q">{m["pregunta"]}</span></a></li>' for m in modulos[a - 1:b]) + "</ul></div>"
-        for nombre, resumen, a, b in TEMARIO["bloques"])
+        for nombre, resumen, a, b in temario()["bloques"])
     contenido = contenido.replace("{{modulos}}", str(len(modulos))).replace("{{bloques}}", bloques)
     contenido = re.sub(r"\{\{dibujo: ([\w-]+)\}\}", lambda x: dibujo(x[1]), contenido)
     # Cada proyecto lleva su dibujo, que portada.js pone en la pestaña.
@@ -458,39 +464,59 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
 
 def temario_js(modulos: list[dict]) -> str:
     bloques = [[nombre, resumen, [[m["slug"], m["titulo"], m["pregunta"]] for m in modulos[a - 1:b]]]
-               for nombre, resumen, a, b in TEMARIO["bloques"]]
+               for nombre, resumen, a, b in temario()["bloques"]]
     return ("// Lo escribe herramientas/construir_web.py a partir de los README.\n"
             f"export const BLOQUES = {json.dumps(bloques, ensure_ascii=False, indent=1)};\n"
-            f"export const RUTAS = {json.dumps(TEMARIO['rutas'], ensure_ascii=False, indent=1)};\n")
+            f"export const RUTAS = {json.dumps(temario()['rutas'], ensure_ascii=False, indent=1)};\n")
 
 
-def temario_readme(modulos: list[dict]) -> str:
+def paginas() -> dict[str, str]:
+    """Todos los archivos que se generan, en el idioma que diga `idiomas.usar`."""
+    modulos, proyectos = leer_modulos(), leer_proyectos()
+    todas = {f"modulos/{m['slug']}.html": pagina_modulo(m, modulos) for m in modulos}
+    todas |= {f"guias/{g.stem}.html": pagina_guia(g) for g in sorted((RAIZ / "guias").glob("*.md")) if ".en" not in g.name}
+    todas |= {f"proyectos/{q['slug']}.html": pagina_proyecto(q, proyectos) for q in proyectos}
+    todas |= {"index.html": pagina_portada(modulos, proyectos), "glosario.html": pagina_glosario(modulos),
+              "laboratorios.html": pagina_laboratorios(modulos, proyectos), "js/temario.js": temario_js(modulos)}
+    if idiomas.actual != "es":
+        todas |= idiomas.guiones()
+    return {nombre: idiomas.terminar(nombre, texto, set(todas)) for nombre, texto in todas.items()}
+
+
+def actualizar_readme(ruta: Path):
+    """Las tablas de módulos y proyectos del README de la portada de GitHub."""
+    modulos, proyectos = leer_modulos(), leer_proyectos()
+    def enlace(carpeta, slug):
+        return idiomas.fuente(RAIZ / carpeta / slug / "README.md").relative_to(RAIZ).as_posix()
     trozos = []
-    for nombre, resumen, a, b in TEMARIO["bloques"]:
-        filas = "\n".join(f'| {m["n"]} | [{m["titulo"]}](modulos/{m["slug"]}/README.md) | {m["pregunta"]} |' for m in modulos[a - 1:b])
-        trozos.append(f"### {nombre}\n\n{resumen}\n\n| | Módulo | Pregunta |\n|---|---|---|\n{filas}\n")
-    return "\n".join(trozos)
+    for nombre, resumen, a, b in temario()["bloques"]:
+        filas = "\n".join(f'| {m["n"]} | [{m["titulo"]}]({enlace("modulos", m["slug"])}) | {m["pregunta"]} |' for m in modulos[a - 1:b])
+        trozos.append(f"### {nombre}\n\n{resumen}\n\n{idiomas.traducir('| | Módulo | Pregunta |')}\n|---|---|---|\n{filas}\n")
+    tabla_modulos = "\n".join(trozos)
+    filas = "\n".join(f'| [{q["titulo"]}]({enlace("proyectos", q["slug"])}) | {q["entradilla"]} |' for q in proyectos)
+    tabla_proyectos = f"{idiomas.traducir('| Proyecto | Qué hace |')}\n|---|---|\n{filas}"
+    texto = ruta.read_text(encoding="utf-8")
+    texto = re.sub(r"(<!-- temario -->\n).*?(<!-- /temario -->)", lambda m: f"{m[1]}\n{tabla_modulos}\n{m[2]}", texto, flags=re.S)
+    texto = re.sub(r"(<!-- proyectos -->\n).*?(<!-- /proyectos -->)", lambda m: f"{m[1]}\n{tabla_proyectos}\n\n{m[2]}", texto, flags=re.S)
+    ruta.write_text(texto, encoding="utf-8", newline="\n")
 
 
 def main():
-    modulos, proyectos = leer_modulos(), leer_proyectos()
-    paginas = {f"modulos/{m['slug']}.html": pagina_modulo(m, modulos) for m in modulos}
-    paginas |= {f"guias/{g.stem}.html": pagina_guia(g) for g in sorted((RAIZ / "guias").glob("*.md"))}
-    paginas |= {f"proyectos/{q['slug']}.html": pagina_proyecto(q, proyectos) for q in proyectos}
-    paginas |= {"index.html": pagina_portada(modulos, proyectos), "glosario.html": pagina_glosario(modulos),
-                "laboratorios.html": pagina_laboratorios(modulos, proyectos), "js/temario.js": temario_js(modulos), ".nojekyll": ""}
-    for nombre, texto in paginas.items():
-        destino = DOCS / nombre
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(texto, encoding="utf-8", newline="\n")
-    readme = RAIZ / "README.md"
-    texto = re.sub(r"(<!-- temario -->\n).*?(<!-- /temario -->)",
-                   lambda m: f"{m[1]}\n{temario_readme(modulos)}\n{m[2]}", readme.read_text(encoding="utf-8"), flags=re.S)
-    filas = "\n".join(f'| [{q["titulo"]}](proyectos/{q["slug"]}/README.md) | {q["entradilla"]} |' for q in proyectos)
-    texto = re.sub(r"(<!-- proyectos -->\n).*?(<!-- /proyectos -->)",
-                   lambda m: f"{m[1]}\n| Proyecto | Qué hace |\n|---|---|\n{filas}\n\n{m[2]}", texto, flags=re.S)
-    readme.write_text(texto, encoding="utf-8", newline="\n")
-    print(f"{len(paginas) - 2} páginas en {DOCS.relative_to(RAIZ)}/")
+    for idioma, carpeta in (("es", DOCS), ("en", DOCS / "en")):
+        idiomas.usar(idioma)
+        todas = paginas()
+        if idioma == "en" and "--faltan" in sys.argv:
+            print("\n".join(idiomas.faltan(todas)))
+        for nombre, texto in todas.items():
+            destino = carpeta / nombre
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_text(texto, encoding="utf-8", newline="\n")
+        readme = idiomas.fuente(RAIZ / "README.md")
+        if idioma == "es" or readme.name != "README.md":
+            actualizar_readme(readme)
+        print(f"{sum(n.endswith('.html') for n in todas)} páginas en {carpeta.relative_to(RAIZ).as_posix()}/")
+    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    idiomas.usar("es")
 
 
 if __name__ == "__main__":

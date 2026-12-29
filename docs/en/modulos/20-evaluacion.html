@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluación | ia desde dentro</title>
+<meta name="description" content="¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.">
+<meta property="og:title" content="Evaluación | ia desde dentro"><meta property="og:description" content="¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/20-evaluacion.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/20-evaluacion.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/20-evaluacion.html">
+</head>
+<body data-base="../" data-modulo="20-evaluacion">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../modulos/20-evaluacion.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 20 of 33</p><h1>Evaluación</h1>
+<p class="pregunta">¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="108" width="15" height="8" class="f4"/><rect x="53" y="96" width="15" height="20" class="f4"/><rect x="72" y="74" width="15" height="42" class="f4"/><rect x="91" y="46" width="15" height="70" class="f5"/><rect x="110" y="28" width="15" height="88" class="f5"/><rect x="129" y="42" width="15" height="74" class="f5"/><rect x="148" y="70" width="15" height="46" class="f5"/><rect x="167" y="94" width="15" height="22" class="f5"/><rect x="186" y="107" width="15" height="9" class="f5"/><path d="M88,18 V118" class="lt"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
+<h2 id="la-idea">La idea</h2>
+<p>Cambias el prompt de tu asistente, pruebas tres preguntas, salen mejor y lo publicas. Al día siguiente hay quejas: mejoró en esas tres y empeoró en otras cuarenta que no miraste.</p>
+<p>Evaluar es tener preparada una lista de casos con su respuesta esperada y pasarla entera en cada cambio. Parece poco. Es, casi siempre, lo que separa un prototipo de un producto.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. El sistema A acierta el 71 % y el B el 76 %, los dos con las mismas 200 preguntas. ¿Es mejor el B?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, por cinco puntos</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Con esos datos no se puede afirmar</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>No, son iguales</span></label></div><div class="respuesta"><p>La diferencia real podría estar entre −1,5 y +12 puntos. Hay que decir «no lo sé» y conseguir más casos. Con 2.000, el intervalo es de +2,4 a +6,4 y ya se puede afirmar.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="elegir-que-se-mide">Elegir qué se mide</h3>
+<p>Un detector de fraude que diga siempre «no hay fraude» acierta el 99 % si solo hay un 1 % de casos. La <strong>exactitud</strong> engaña cuando una clase es rara. Hay que mirar dos cosas:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>precisión</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>fraudes&#x000A0;detectados</mtext></mrow><mrow><mtext>alarmas</mtext></mrow></mfrac><mspace width="2em" /><mtext>cobertura</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>fraudes&#x000A0;detectados</mtext></mrow><mrow><mtext>fraudes&#x000A0;que&#x000A0;había</mtext></mrow></mfrac></mrow></math></div>
+<p>Casi nunca puedes tener las dos al máximo. Cuál importa más depende de lo que cueste cada error.</p>
+<h3 id="cuanto-baila-el-numero">Cuánto baila el número</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cuánto baila el número"><img class="solo-claro" src="../../diagramas/20-intervalos-claro.svg" alt="Intervalos de confianza del 95 por ciento (Wilson) para una tasa de acierto del 80 por ciento con 20, 100 y 1000 ejemplos. Cuantos más ejemplos, más estrecho es el intervalo." width="640" height="294" loading="lazy"><img class="solo-oscuro" src="../../diagramas/20-intervalos-oscuro.svg" alt="Intervalos de confianza del 95 por ciento (Wilson) para una tasa de acierto del 80 por ciento con 20, 100 y 1000 ejemplos. Cuantos más ejemplos, más estrecho es el intervalo." width="640" height="294" loading="lazy"></div></figure>
+<p>Con otras 100 preguntas del mismo tipo, el resultado habría sido otro. El <strong>bootstrap</strong> lo estima sin fórmulas: vuelve a sortear tus casos miles de veces, con repetición, y mira entre qué valores se mueve la media.</p>
+<ia-animacion nombre="evaluacion" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/evaluacion.gif" alt="Dos modelos responden al mismo examen. Se repite el examen con preguntas sorteadas y la diferencia de notas forma un histograma que dice si la ventaja es real."></noscript>
+<h3 id="laboratorio">Lab</h3>
+<p>Averigua si una mejora es real o ha sido suerte.</p>
+<figure class="lamina" data-lab="evaluacion"><p>This lab needs JavaScript.</p></figure>
+<h3 id="comparar-con-las-mismas-preguntas">Comparar con las mismas preguntas</h3>
+<p>Si haces a los dos sistemas las <strong>mismas</strong> preguntas y restas caso a caso, desaparece el ruido de que unas preguntas sean más difíciles que otras. Es gratis y, si los dos suelen fallar en las mismas preguntas, equivale a tener muchos más datos.</p>
+<h3 id="un-modelo-como-juez">Un modelo como juez</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Un modelo como juez"><img class="solo-claro" src="../../diagramas/20-juez-llm-claro.svg" alt="Dos respuestas A y B se presentan al juez en los dos órdenes. Si gana la misma en ambos, el veredicto vale; si cambia, se cuenta como empate." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../../diagramas/20-juez-llm-oscuro.svg" alt="Dos respuestas A y B se presentan al juez en los dos órdenes. Si gana la misma en ambos, el veredicto vale; si cambia, se cuenta como empate." width="640" height="380" loading="lazy"></div></figure>
+<p>Para textos libres no hay respuesta exacta, y a menudo se pide a otro modelo que ponga nota. Funciona, con dos cautelas: los jueces automáticos tienden a preferir la respuesta que leen primero y la más larga. Hay que preguntar en los dos órdenes y comprobar contra personas.</p>
+<p>Para eso último, el porcentaje de acuerdo engaña. Si el 85 % de las respuestas son buenas, un juez que aprueba todo coincide el 85 % de las veces. La <strong>kappa</strong> de Cohen descuenta el acuerdo que saldría por azar:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>p</mi><mrow><mtext>observado</mtext></mrow></msub><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mtext>azar</mtext></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mtext>azar</mtext></mrow></msub></mrow></mfrac></mrow></math></div>
+<p>Vale 1 si coincide siempre, 0 si coincide lo mismo que por azar, y es negativa si coincide menos.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/20-evaluacion/evaluacion.py</code></pre>
+<p>El bootstrap entero son cuatro líneas (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/20-evaluacion/evaluacion.py"><code>evaluacion.py</code></a>):</p>
+<pre tabindex="0"><code>medias = valores[rng.integers(<span class="cod-n">0</span>, len(valores), (n, len(valores)))].mean(<span class="cod-n">1</span>)
+cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
+<span class="cod-k">return</span> tuple(float(q) <span class="cod-k">for</span> q <span class="cod-k">in</span> np.quantile(medias, [cola, <span class="cod-n">1</span> - cola]))</code></pre>
+<p><strong>La exactitud engaña.</strong> Con un 1 % de fraude:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Detector</th>
+<th class="num" scope="col">Exactitud</th>
+<th class="num" scope="col">Precisión</th>
+<th class="num" scope="col">Cobertura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decir siempre «no»</td>
+<td class="num">99,0 %</td>
+<td class="num">0 %</td>
+<td class="num">0 %</td>
+</tr>
+<tr>
+<td>Uno que funciona</td>
+<td class="num">97,8 %</td>
+<td class="num">27 %</td>
+<td class="num">73 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Emparejar multiplica los datos.</strong> Frecuencia con la que se detecta una mejora real del 76 % al 80 %:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Preguntas</th>
+<th class="num" scope="col">Las mismas para ambos</th>
+<th class="num" scope="col">Distintas para cada uno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">200</td>
+<td class="num">42 %</td>
+<td class="num">14 %</td>
+</tr>
+<tr>
+<td class="num">500</td>
+<td class="num">83 %</td>
+<td class="num">35 %</td>
+</tr>
+<tr>
+<td class="num">1.000</td>
+<td class="num">99 %</td>
+<td class="num">55 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El juez tiene manías.</strong> Dos sistemas de calidad idéntica, uno de ellos más hablador. Lo justo sería el 50 %:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Cómo se pregunta</th>
+<th class="num" scope="col">Gana A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A siempre primero</td>
+<td class="num">60 %</td>
+</tr>
+<tr>
+<td>Alternando el orden</td>
+<td class="num">44 %</td>
+</tr>
+<tr>
+<td>Alternando y con la misma longitud</td>
+<td class="num">49 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El juez que aprueba todo</strong> coincide con las personas el 84 % de las veces, con kappa 0. Uno cuidadoso coincide el 95 %, con kappa 0,84.</p>
+<p><strong>El examen filtrado.</strong> Un modelo que se sabe de memoria parte de las preguntas saca un 67 %. Con las mismas preguntas reformuladas, un 50 %.</p>
+<p>Estos experimentos usan sistemas y jueces simulados, para poder conocer la verdad. Herramientas como promptfoo, Inspect o Ragas ayudan a organizar evaluaciones reales, pero empezar con un archivo JSON y un bucle es perfectamente digno.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Los exámenes públicos caducan.</strong> En cuanto una prueba se hace famosa, sus respuestas acaban en los datos de entrenamiento. OpenAI dejó de publicar resultados de SWE-bench Verified en 2026 por eso y porque muchos de los problemas que auditó tenían fallos.</p>
+<p><strong>Lo que se mide se optimiza.</strong> Si premias respuestas cortas, serán cortas. Lleva siempre alguna medida que tire en sentido contrario.</p>
+<p><strong>La media esconde.</strong> Un 90 % global puede ser un 98 % en español y un 40 % en catalán. Separa los resultados por grupos.</p>
+<p><strong>En un agente, acertar una vez no basta.</strong> Si resuelve la tarea en tres de cada cuatro intentos, la probabilidad de que lo haga ocho veces seguidas es del 10 %.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>¿Cuántas preguntas necesitas para detectar una mejora de un solo punto, del 80 % al 81 %?</p>
+<details><summary>Pista</summary><p>Adapta <code>detectar_mejora</code>. Los casos necesarios crecen con el cuadrado: para una diferencia cuatro veces menor hacen falta unas dieciséis veces más.</p></details>
+</li>
+<li>
+<p>Escribe 20 casos para algo que uses de verdad. Incluye cinco en los que la respuesta correcta sea «no lo sé».</p>
+<details><summary>Pista</summary><p>Los mejores casos salen de fallos reales. Apúntalos en el momento en que ocurren.</p></details>
+</li>
+<li>
+<p>Añade al juez un tercer sesgo: prefiere las respuestas que se parecen a las suyas. ¿Lo arregla alternar el orden?</p>
+<details><summary>Pista</summary><p>Alternar solo cancela los sesgos de posición. Para este necesitas un juez de otra familia, o personas.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-judge</a> (Zheng y otros, 2023). Mide los sesgos de los jueces automáticos.</li>
+<li><a href="https://arxiv.org/abs/2411.00640">Adding Error Bars to Evals</a> (Miller, 2024). La estadística de este módulo, aplicada a modelos de lenguaje.</li>
+<li><a href="https://arxiv.org/abs/2404.12272">Who Validates the Validators?</a> (Shankar y otros, 2024). Cómo alinear al juez con las personas.</li>
+<li><a href="https://arxiv.org/abs/2406.12045">τ-bench</a> (Yao y otros, 2024). Agentes que tienen que acertar siempre, no alguna vez.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/20-evaluacion">See the code for this module</a></p>
+</div></article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="19-refuerzo.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="40" y="18" width="21" height="21" rx="2" class="g"/><rect x="40" y="41" width="21" height="21" rx="2" class="g"/><rect x="40" y="64" width="21" height="21" rx="2" class="g"/><rect x="40" y="87" width="21" height="21" rx="2" class="g"/><rect x="40" y="110" width="21" height="21" rx="2" class="g"/><rect x="63" y="18" width="21" height="21" rx="2" class="g"/><rect x="63" y="41" width="21" height="21" rx="2" class="ft"/><rect x="63" y="64" width="21" height="21" rx="2" class="ft"/><rect x="63" y="87" width="21" height="21" rx="2" class="ft"/><rect x="63" y="110" width="21" height="21" rx="2" class="g"/><rect x="86" y="18" width="21" height="21" rx="2" class="g"/><rect x="86" y="41" width="21" height="21" rx="2" class="g"/><rect x="86" y="64" width="21" height="21" rx="2" class="g"/><rect x="86" y="87" width="21" height="21" rx="2" class="g"/><rect x="86" y="110" width="21" height="21" rx="2" class="g"/><rect x="109" y="18" width="21" height="21" rx="2" class="ft"/><rect x="109" y="41" width="21" height="21" rx="2" class="g"/><rect x="109" y="64" width="21" height="21" rx="2" class="ft"/><rect x="109" y="87" width="21" height="21" rx="2" class="ft"/><rect x="109" y="110" width="21" height="21" rx="2" class="g"/><rect x="132" y="18" width="21" height="21" rx="2" class="g"/><rect x="132" y="41" width="21" height="21" rx="2" class="g"/><rect x="132" y="64" width="21" height="21" rx="2" class="g"/><rect x="132" y="87" width="21" height="21" rx="2" class="g"/><rect x="132" y="110" width="21" height="21" rx="2" class="g"/><rect x="155" y="18" width="21" height="21" rx="2" class="g"/><rect x="155" y="41" width="21" height="21" rx="2" class="ft"/><rect x="155" y="64" width="21" height="21" rx="2" class="ft"/><rect x="155" y="87" width="21" height="21" rx="2" class="g"/><rect x="155" y="110" width="21" height="21" rx="2" class="g"/><rect x="178" y="18" width="21" height="21" rx="2" class="g"/><rect x="178" y="41" width="21" height="21" rx="2" class="g"/><rect x="178" y="64" width="21" height="21" rx="2" class="g"/><rect x="178" y="87" width="21" height="21" rx="2" class="g"/><rect x="178" y="110" width="21" height="21" rx="2" class="g"/><path d="M50.5,120.5 H96.5 V51.5 H142.5 V97.5 H188.5 V74.5" class="l4"/><circle cx="51" cy="121" r="7" class="f4"/><circle cx="188" cy="75" r="8" class="f5"/></svg><span>Previous</span><b>Aprendizaje por refuerzo</b></a><a href="21-inferencia.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="50" width="188" height="40" rx="3" class="g"/><rect x="26" y="50" width="92" height="40" class="f2"/><rect x="118" y="50" width="46" height="40" class="f3"/><path d="M186,36 V104" class="lt"/></svg><span>Next</span><b>Inferencia eficiente</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/evaluacion.js"></script>
+</body></html>

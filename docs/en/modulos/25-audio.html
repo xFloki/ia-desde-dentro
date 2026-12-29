@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voz y audio | ia desde dentro</title>
+<meta name="description" content="¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.">
+<meta property="og:title" content="Voz y audio | ia desde dentro"><meta property="og:description" content="¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/25-audio.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/25-audio.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/25-audio.html">
+</head>
+<body data-base="../" data-modulo="25-audio">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../modulos/25-audio.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 25 of 33</p><h1>Voz y audio</h1>
+<p class="pregunta">¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="30" y="108" width="20" height="7" rx="2" class="f2"/><rect x="30" y="72" width="20" height="5" rx="2" class="f2 o2"/><rect x="53" y="98" width="20" height="7" rx="2" class="f2"/><rect x="53" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="76" y="90" width="20" height="7" rx="2" class="f2"/><rect x="76" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="99" y="76" width="20" height="7" rx="2" class="f2"/><rect x="99" y="41" width="20" height="5" rx="2" class="f2 o2"/><rect x="122" y="90" width="20" height="7" rx="2" class="f2"/><rect x="122" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="145" y="98" width="20" height="7" rx="2" class="f2"/><rect x="145" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="168" y="104" width="20" height="7" rx="2" class="f2"/><rect x="168" y="68" width="20" height="5" rx="2" class="f2 o2"/><rect x="191" y="108" width="20" height="7" rx="2" class="f2"/><rect x="191" y="73" width="20" height="5" rx="2" class="f2 o2"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
+<h2 id="la-idea">La idea</h2>
+<p>Un segundo de audio son miles de números que suben y bajan. Mirándolos no hay forma de distinguir una «a» de una «o», y sin embargo tu oído lo hace al instante. Lo consigue separando los tonos: unos graves, otros agudos, y cuánto hay de cada uno.</p>
+<p>Si haces esa separación con un ordenador, trocito a trocito, obtienes un <strong>espectrograma</strong>: un dibujo con el tiempo en horizontal y el tono en vertical. En él una melodía se ve como una escalera. Y con dibujos ya sabemos trabajar.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. Para reconocer notas musicales, ¿qué trozo de sonido conviene analizar cada vez?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Cuanto más corto, mejor</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Ni muy corto ni muy largo</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Cuanto más largo, mejor</span></label></div><div class="respuesta"><p>Un trozo corto dice cuándo suena algo, pero confunde notas próximas. Uno largo distingue bien las notas y no sabe en qué momento cambian. Con 32 milisegundos se reconocen 8 de 12 notas; con 128, las 12.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="del-sonido-al-dibujo">Del sonido al dibujo</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Del sonido al dibujo"><img class="solo-claro" src="../../diagramas/25-del-sonido-al-espectrograma-claro.svg" alt="Arriba, la onda de cinco notas, con una ventana marcada. A cada ventana se le aplica la transformada de Fourier. Abajo, el espectrograma: el tiempo va en horizontal, la frecuencia en vertical, y cada nota deja una franja a su altura." width="640" height="484" loading="lazy"><img class="solo-oscuro" src="../../diagramas/25-del-sonido-al-espectrograma-oscuro.svg" alt="Arriba, la onda de cinco notas, con una ventana marcada. A cada ventana se le aplica la transformada de Fourier. Abajo, el espectrograma: el tiempo va en horizontal, la frecuencia en vertical, y cada nota deja una franja a su altura." width="640" height="484" loading="lazy"></div></figure>
+<p>La <strong>transformada de Fourier</strong> mide cuánto hay de cada frecuencia <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> en un trozo de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> muestras:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>X</mi><mi>k</mi></msub><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>n</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><msub><mi>x</mi><mi>n</mi></msub><mspace width="0.278em" /><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi><mspace width="0.167em" /><mi>k</mi><mi>n</mi><mo>&#x0002F;</mo><mi>N</mi></mrow></msup></mrow></math></div>
+<p>Hecha tal cual cuesta <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>N</mi><mn>2</mn></msup></mrow></math> operaciones. El truco de la <strong>FFT</strong> es que una transformada de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> puntos son dos de la mitad, más unas <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> operaciones para juntarlas, y así baja a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mi>log</mi><mi>N</mi></mrow></math>. Sin ella no serían prácticos ni el MP3 ni el reconocimiento de voz.</p>
+<p>Entre 200 y 300 Hz el oído nota un salto enorme. Entre 5.000 y 5.100, uno muy pequeño. La <strong>escala mel</strong> imita eso con franjas estrechas en los graves y anchas en los agudos. De paso, reduce los datos.</p>
+<h3 id="laboratorio">Lab</h3>
+<p>Mira tu propia voz convertida en un dibujo.</p>
+<figure class="lamina" data-lab="audio"><p>This lab needs JavaScript.</p></figure>
+<h3 id="cuando-suena-cada-letra">Cuándo suena cada letra</h3>
+<p>Para entrenar tienes el audio y su transcripción, pero nadie ha apuntado en qué instante empieza cada letra. <strong>CTC</strong> lo resuelve dejando que el modelo diga un símbolo por instante, incluido un «nada»:</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cuándo suena cada letra"><img class="solo-claro" src="../../diagramas/25-ctc-claro.svg" alt="El modelo da un símbolo por instante: c, c, a, vacío, l, vacío, l, e, e. Primero se unen los repetidos seguidos y después se quitan los vacíos. Queda calle, con sus dos eles, porque había un vacío entre ellas." width="640" height="332" loading="lazy"><img class="solo-oscuro" src="../../diagramas/25-ctc-oscuro.svg" alt="El modelo da un símbolo por instante: c, c, a, vacío, l, vacío, l, e, e. Primero se unen los repetidos seguidos y después se quitan los vacíos. Queda calle, con sus dos eles, porque había un vacío entre ellas." width="640" height="332" loading="lazy"></div></figure>
+<ia-animacion nombre="ctc" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/ctc.gif" alt="El modelo da un símbolo por cada instante de audio, incluido un vacío. Se unen los repetidos seguidos, se quitan los vacíos y queda la palabra. Muchos caminos distintos dan el mismo texto y sus probabilidades se suman."></noscript>
+<p>Primero se unen los símbolos repetidos y luego se quitan los vacíos. Muchos caminos distintos dan el mismo texto, y la probabilidad del texto es la suma de todos ellos. Parecen demasiados para sumarlos, y lo son, pero comparten trozos: con programación dinámica se calcula en un momento.</p>
+<h3 id="de-voz-a-texto-hoy">De voz a texto, hoy</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: De voz a texto, hoy"><img class="solo-claro" src="../../diagramas/25-de-voz-a-texto-claro.svg" alt="La onda se transforma en un espectrograma mel, un codificador transformer lo resume y un decodificador escribe el texto token a token, mirando al codificador con atención cruzada. Es el esquema de Whisper." width="640" height="332" loading="lazy"><img class="solo-oscuro" src="../../diagramas/25-de-voz-a-texto-oscuro.svg" alt="La onda se transforma en un espectrograma mel, un codificador transformer lo resume y un decodificador escribe el texto token a token, mirando al codificador con atención cruzada. Es el esquema de Whisper." width="640" height="332" loading="lazy"></div></figure>
+<p>Whisper y otros modelos actuales usan un transformer que mira el espectrograma mel y otro que escribe el texto. En sentido contrario, para <strong>generar</strong> voz, se suele convertir el audio en tokens con un compresor neuronal y tratarlo como si fuera un idioma más.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/25-audio/espectrograma.py
+python modulos/25-audio/ctc.py</code></pre>
+<p>La FFT completa cabe en seis líneas (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/25-audio/espectrograma.py"><code>espectrograma.py</code></a>):</p>
+<pre tabindex="0"><code><span class="cod-k">def</span> fft(x):
+    n = len(x)
+    <span class="cod-k">if</span> n == <span class="cod-n">1</span>:
+        <span class="cod-k">return</span> x.astype(complex)
+    pares, impares = fft(x[::<span class="cod-n">2</span>]), fft(x[<span class="cod-n">1</span>::<span class="cod-n">2</span>])
+    giro = np.exp(-2j * np.pi * np.arange(n // <span class="cod-n">2</span>) / n) * impares
+    <span class="cod-k">return</span> np.concatenate([pares + giro, pares - giro])</code></pre>
+<p>Coincide con la de NumPy hasta el decimotercer decimal. Con ella se analiza una melodía de doce notas con mucho ruido:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Trozo analizado</th>
+<th scope="col">Distingue tonos separados por</th>
+<th scope="col">Notas acertadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">32 ms</td>
+<td>31 Hz</td>
+<td>8 de 12</td>
+</tr>
+<tr>
+<td class="num">128 ms</td>
+<td>7,8 Hz</td>
+<td>12 de 12</td>
+</tr>
+</tbody>
+</table></div>
+<p>El espectrograma mel resume las 24.000 muestras en 3.600 números, y el programa lo dibuja en la terminal.</p>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/25-audio/ctc.py"><code>ctc.py</code></a> comprueba la suma de los 19.683 caminos posibles de un ejemplo pequeño contra la versión rápida: 0,0041356467 en ambos casos. Y enseña una trampa. Con dos instantes, el camino más probable es «nada, nada» (0,36), pero el texto más probable es «h» (0,64), porque llega por tres caminos.</p>
+<p>Para transcribir de verdad, Whisper funciona en un portátil con <code>faster-whisper</code> o <code>whisper.cpp</code>.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Rellena los silencios.</strong> Un modelo que ha aprendido a escribir frases puede inventárselas cuando no hay voz. Detecta primero si alguien habla.</p>
+<p><strong>Los acentos y las lenguas pequeñas.</strong> El error se dispara con hablantes poco representados en los datos. Mídelo por separado antes de usarlo con tu público.</p>
+<p><strong>Todo a la vez.</strong> Dos personas que se pisan, música de fondo o una sala con eco siguen siendo difíciles.</p>
+<p><strong>Las voces se pueden copiar.</strong> Con unos segundos de audio basta para imitar a alguien. Usarlo para hacerse pasar por alguien puede ser delito, y en Europa el Reglamento de IA obliga, según el caso, a marcar el contenido sintético y a avisar de las ultrafalsificaciones. Mira la guía de <a href="../guias/impacto-y-regulacion.html">impacto y regulación</a>.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Sube el ruido de la melodía a 1, 2 y 4. ¿Cuándo empieza a fallar cada longitud de ventana?</p>
+<details><summary>Pista</summary><p>Es el argumento <code>ruido</code> de <code>tocar</code>. La ventana larga acumula más señal y aguanta mejor.</p></details>
+</li>
+<li>
+<p>Escribe la búsqueda en haz para CTC y encuentra «h» en el ejemplo donde la búsqueda voraz no encuentra nada.</p>
+<details><summary>Pista</summary><p>Para cada texto parcial guarda dos probabilidades: la de los caminos que acaban en vacío y la de los que acaban en letra. Hace falta para distinguir «l» repetida de «ll».</p></details>
+</li>
+<li>
+<p>Lee un archivo WAV tuyo con el módulo <code>wave</code> de Python y dibuja su espectrograma.</p>
+<details><summary>Pista</summary><p>Convierte los bytes con <code>np.frombuffer(..., dtype=np.int16)</code>, divide entre 32.768 y ajusta <code>HZ</code> a la frecuencia del archivo.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2212.04356">Robust Speech Recognition via Large-Scale Weak Supervision</a> (Radford y otros, 2022). Whisper.</li>
+<li><a href="https://mediatum.ub.tum.de/doc/1292048/341531.pdf">Connectionist Temporal Classification</a> (Graves y otros, 2006). El artículo de CTC.</li>
+<li><a href="https://arxiv.org/abs/2006.11477">wav2vec 2.0</a> (Baevski y otros, 2020). Aprender del audio sin transcripciones.</li>
+<li><a href="https://arxiv.org/abs/2210.13438">High Fidelity Neural Audio Compression</a> (Défossez y otros, 2022). Convertir el sonido en tokens.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/25-audio">See the code for this module</a></p>
+</div></article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="24-interpretabilidad.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="26" width="26" height="26" rx="4" class="f2"/><rect x="90" y="26" width="26" height="26" rx="4" class="f2"/><rect x="124" y="26" width="26" height="26" rx="4" class="g"/><rect x="158" y="26" width="26" height="26" rx="4" class="f2"/><rect x="56" y="60" width="26" height="26" rx="4" class="f2"/><rect x="90" y="60" width="26" height="26" rx="4" class="f2"/><rect x="124" y="60" width="26" height="26" rx="4" class="f2"/><rect x="158" y="60" width="26" height="26" rx="4" class="f2"/><rect x="56" y="94" width="26" height="26" rx="4" class="f2"/><rect x="90" y="94" width="26" height="26" rx="4" class="f2"/><rect x="124" y="94" width="26" height="26" rx="4" class="f2"/><rect x="158" y="94" width="26" height="26" rx="4" class="f2"/><path d="M120,22 l34,34 M154,22 l-34,34" class="l4"/></svg><span>Previous</span><b>Interpretabilidad</b></a><a href="26-preentrenamiento-y-escala.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M26,14 V120 H222" fill="none" stroke-width="3" style="stroke:var(--linea-fuerte)"/><path d="M40,22 C58,78 86,100 122,100 C160,100 188,70 208,24" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"/><circle cx="184" cy="68" r="10" stroke-width="4" style="fill:var(--marcador);stroke:var(--tinta)"/><circle cx="122" cy="100" r="6" stroke-width="3" style="fill:var(--fondo);stroke:var(--tinta)"/></svg><span>Next</span><b>Preentrenamiento y escala</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/audio.js"></script>
+</body></html>

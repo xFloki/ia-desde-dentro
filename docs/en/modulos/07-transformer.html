@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer | ia desde dentro</title>
+<meta name="description" content="¿Qué hace falta para que un GPT funcione de principio a fin? Las piezas de los módulos anteriores, dos trucos para poder apilarlas y mucho texto.">
+<meta property="og:title" content="Transformer | ia desde dentro"><meta property="og:description" content="¿Qué hace falta para que un GPT funcione de principio a fin? Las piezas de los módulos anteriores, dos trucos para poder apilarlas y mucho texto.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/07-transformer.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/07-transformer.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/07-transformer.html">
+</head>
+<body data-base="../" data-modulo="07-transformer">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../modulos/07-transformer.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 7 of 33</p><h1>Transformer</h1>
+<p class="pregunta">¿Qué hace falta para que un GPT funcione de principio a fin? Las piezas de los módulos anteriores, dos trucos para poder apilarlas y mucho texto.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/06-atencion.html">Atención</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="65" y="16" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="16" width="16" height="16" rx="2" class="g"/><rect x="101" y="16" width="16" height="16" rx="2" class="g"/><rect x="119" y="16" width="16" height="16" rx="2" class="g"/><rect x="137" y="16" width="16" height="16" rx="2" class="g"/><rect x="155" y="16" width="16" height="16" rx="2" class="g"/><rect x="65" y="34" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="34" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="34" width="16" height="16" rx="2" class="g"/><rect x="119" y="34" width="16" height="16" rx="2" class="g"/><rect x="137" y="34" width="16" height="16" rx="2" class="g"/><rect x="155" y="34" width="16" height="16" rx="2" class="g"/><rect x="65" y="52" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="52" width="16" height="16" rx="2" class="g"/><rect x="137" y="52" width="16" height="16" rx="2" class="g"/><rect x="155" y="52" width="16" height="16" rx="2" class="g"/><rect x="65" y="70" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="70" width="16" height="16" rx="2" class="f2 o1"/><rect x="101" y="70" width="16" height="16" rx="2" class="f2 o2"/><rect x="119" y="70" width="16" height="16" rx="2" class="f2 o4"/><rect x="137" y="70" width="16" height="16" rx="2" class="g"/><rect x="155" y="70" width="16" height="16" rx="2" class="g"/><rect x="65" y="88" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="88" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="88" width="16" height="16" rx="2" class="f2 o1"/><rect x="119" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="137" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="155" y="88" width="16" height="16" rx="2" class="g"/><rect x="65" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="137" y="106" width="16" height="16" rx="2" class="f2 o2"/><rect x="155" y="106" width="16" height="16" rx="2" class="f2 o4"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
+<h2 id="la-idea">La idea</h2>
+<p>Este módulo entrena un GPT de verdad. Es diminuto, con 356.256 parámetros, y solo ha leído el Quijote, pero su arquitectura es la misma familia que la de los grandes modelos. Al empezar escribe letras al azar. Un cuarto de hora después escribe esto:</p>
+<blockquote>
+<p>En un lugar de la Mancha, a quien salar pendencia y menester que fuese la señora de la ley mejor y determinación que sus vistasentes sobre lo que yo hubiera mejor…</p>
+</blockquote>
+<p>No dice nada, y a la vez ha aprendido muchísimo. Nadie le explicó qué es una palabra, una coma ni un verbo. Solo se le pidió, millones de veces, que adivinara la letra siguiente.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. ¿Qué parte del transformer combina la información de unas posiciones con otras?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Todas un poco</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Solo la atención</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>La red densa que hay en cada bloque</span></label></div><div class="respuesta"><p>La atención es el único sitio donde las posiciones se comunican. La red densa trabaja con cada posición por separado, como si las demás no existieran. Un bloque es eso: primero hablar, luego pensar.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/07-transformer-claro.svg" alt="De abajo arriba: tokens, embedding con posición, N bloques con normalización, atención con máscara causal, suma residual, normalización, red densa y suma residual; al final, normalización, capa lineal y softmax que dan la probabilidad del siguiente token." width="640" height="734" loading="lazy"><img class="solo-oscuro" src="../../diagramas/07-transformer-oscuro.svg" alt="De abajo arriba: tokens, embedding con posición, N bloques con normalización, atención con máscara causal, suma residual, normalización, red densa y suma residual; al final, normalización, capa lineal y softmax que dan la probabilidad del siguiente token." width="640" height="734" loading="lazy"></div></figure>
+<p>De abajo arriba:</p>
+<ol>
+<li><strong>Embedding.</strong> Cada letra se cambia por su vector, y se le suma otro que indica la posición, porque la atención no sabe de orden.</li>
+<li><strong>Bloque</strong>, repetido tres veces aquí y decenas de veces en un modelo grande:<ul>
+<li>La <strong>atención</strong> con máscara causal trae información de las posiciones anteriores.</li>
+<li>La <strong>red densa</strong> transforma cada posición por su cuenta. Ahí está la mayoría de los parámetros.</li>
+</ul>
+</li>
+<li><strong>Salida.</strong> Una capa lineal da una puntuación a cada letra del vocabulario y el softmax la convierte en probabilidad.</li>
+</ol>
+<p>En una fórmula, cada bloque hace</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>x</mi><mo>&#x02190;</mo><mi>x</mi><mo>&#x0002B;</mo><mtext>Atención</mtext><mo stretchy="false">&#x00028;</mo><mtext>norma</mtext><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mspace width="2em" /><mi>x</mi><mo>&#x02190;</mo><mi>x</mi><mo>&#x0002B;</mo><mtext>MLP</mtext><mo stretchy="false">&#x00028;</mo><mtext>norma</mtext><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<ia-animacion nombre="transformer" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/transformer.gif" alt="Cuatro palabras bajan en columnas por un bloque de transformer: se convierten en vectores, se mezclan en la atención, pasan por la red neuronal y cada una predice la palabra siguiente."></noscript>
+<h3 id="los-dos-trucos-que-permiten-apilar">Los dos trucos que permiten apilar</h3>
+<p><strong>La suma residual</strong> es el <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo></mrow></math> de la fórmula. Cada pieza no sustituye lo que había, le añade una corrección. Así el gradiente tiene un camino directo desde la salida hasta la primera capa.</p>
+<p><strong>La normalización</strong> reescala cada vector a un tamaño parecido antes de entrar en cada pieza. Sin ella, los números crecen o se apagan al pasar por muchas capas. Aquí se usa RMSNorm, la variante sencilla que llevan muchos modelos actuales.</p>
+<h3 id="un-ejemplo-vale-por-muchos">Un ejemplo vale por muchos</h3>
+<p>Con una ventana de 96 letras no se aprende una predicción, sino 96: la segunda letra a partir de la primera, la tercera a partir de las dos primeras, y así hasta el final. La máscara causal garantiza que ninguna hace trampa.</p>
+<h3 id="laboratorio">Lab</h3>
+<p>Mira dentro del GPT del Quijote.</p>
+<figure class="lamina" data-lab="gpt"><p>This lab needs JavaScript.</p></figure>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/07-transformer/transformer.py</code></pre>
+<p>La versión corta tarda un par de minutos y solo da para chapurrear: la pérdida se queda en 1,95 y casi ninguna palabra existe. Para llegar al modelo del curso hacen falta unos 16 minutos con <code>--pasos 5000 --d 96 --capas 3 --contexto 96</code>. Los pesos ya entrenados están en <code>datos/gpt-quijote.npz</code>, y los usan los módulos 8, 9, 11, 21 y 24, el laboratorio de arriba y la portada de la web.</p>
+<p>Un bloque entero es esto (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/07-transformer/transformer.py"><code>transformer.py</code></a>):</p>
+<pre tabindex="0"><code><span class="cod-k">def</span> __call__(self, x: Tensor) -&gt; Tensor:
+    x = x + self.atencion(self.norma1(x))
+    <span class="cod-k">return</span> x + self.baja(self.sube(self.norma2(x)).relu())</code></pre>
+<p>La pérdida mide la sorpresa: cuánto le extraña la letra que de verdad venía. Así baja en texto que no ha visto:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Momento</th>
+<th class="num" scope="col">Pérdida</th>
+<th scope="col">Equivale a dudar entre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin entrenar</td>
+<td class="num">4,33</td>
+<td>76 letras, todas</td>
+</tr>
+<tr>
+<td>Versión corta (600 pasos, 2 capas)</td>
+<td class="num">1,95</td>
+<td>unas 7 letras</td>
+</tr>
+<tr>
+<td>Final (5.000 pasos, 16 minutos de CPU)</td>
+<td class="num">1,40</td>
+<td>unas 4 letras</td>
+</tr>
+</tbody>
+</table></div>
+<p>La última columna es <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mtext>pérdida</mtext></mrow></msup></mrow></math> y se llama <strong>perplejidad</strong>. En producción se usa PyTorch o JAX, con GPU, pero las piezas son estas mismas.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Suena bien y no dice nada.</strong> Con 600 KB de texto y 96 letras de memoria aprende ortografía y ritmo, no argumento. Un modelo grande difiere en escala, y la escala cambia mucho lo que sabe hacer. Lo mide el <a href="../modulos/26-preentrenamiento-y-escala.html">módulo 26</a>.</p>
+<p><strong>Tiene la memoria que tiene.</strong> Lo que quede a más de 96 letras no existe para él. En los modelos grandes el límite es mucho mayor, pero sigue habiendo límite.</p>
+<p><strong>Aprende a continuar, no a responder.</strong> Un modelo recién preentrenado ante una pregunta puede escribir otra pregunta. Para que conteste hay que <a href="../modulos/09-ajuste-fino.html">ajustarlo</a>.</p>
+<p><strong>Empieza a memorizar.</strong> Al final, la pérdida de entrenamiento está en 1,10 y la de prueba en 1,40. Con más pasos esa distancia crece.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Quita las sumas residuales del bloque y entrena 600 pasos. Haz lo mismo quitando la normalización. ¿Cuál se nota más?</p>
+<details><summary>Pista</summary><p>Sin sumas residuales, ni dos capas aprenden: la pérdida se queda en 2,9 en lugar de 1,9 y el texto son letras al azar. Sin normalización apenas cambia con dos capas. Prueba con seis.</p></details>
+</li>
+<li>
+<p>Elimina la máscara causal. La pérdida cae casi a cero. ¿Por qué el texto generado es peor?</p>
+<details><summary>Pista</summary><p>Al entrenar puede copiar la letra que tiene que adivinar. Al generar esa letra no existe todavía.</p></details>
+</li>
+<li>
+<p>Usa la misma matriz para el embedding de entrada y para la capa de salida. ¿Cuántos parámetros ahorras?</p>
+<details><summary>Pista</summary><p>La capa de salida pasaría a ser <code>x @ self.tokens.transponer(1, 0)</code>. Con un vocabulario de 76 letras es poco; con uno de 100.000 tokens es una barbaridad.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> (Vaswani y otros, 2017). El transformer original, pensado para traducir.</li>
+<li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a> (Brown y otros, 2020). GPT-3 y lo que cambia al escalar.</li>
+<li><a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a> (He y otros, 2015). El origen de la suma residual.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/07-transformer">See the code for this module</a></p>
+</div></article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="06-atencion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,75 V22 M120,75 L74,101 M120,75 L166,101" class="lt"/><circle cx="120" cy="20" r="9" class="f1"/><circle cx="72" cy="102" r="7" class="f3"/><circle cx="168" cy="102" r="7" class="f5"/><path d="M120,75 L142,34" class="l4"/><circle cx="143" cy="32" r="9" class="fm"/></svg><span>Previous</span><b>Atención</b></a><a href="08-generacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="20" width="130" height="14" rx="3" class="f2"/><circle cx="38" cy="27" r="5" class="g"/><rect x="56" y="41" width="84" height="14" rx="3" class="f2"/><circle cx="38" cy="48" r="5" class="fm"/><rect x="56" y="62" width="56" height="14" rx="3" class="f2"/><circle cx="38" cy="69" r="5" class="g"/><rect x="56" y="83" width="34" height="14" rx="3" class="g"/><circle cx="38" cy="90" r="5" class="g"/><rect x="56" y="104" width="20" height="14" rx="3" class="g"/><circle cx="38" cy="111" r="5" class="g"/><path d="M30,83 H210" class="lh"/></svg><span>Next</span><b>Generación de texto</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/gpt.js"></script>
+</body></html>

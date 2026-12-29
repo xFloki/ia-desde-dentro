@@ -20,7 +20,7 @@ python herramientas/construir_web.py     # regenera docs/ a partir de los README
 - **Sin dependencias nuevas** en los módulos: NumPy y `minia`. Cada programa, por debajo de un minuto si es posible.
 - **Decir dónde falla.** Un módulo sin límites está incompleto.
 - **Fuentes originales**, con una frase que diga para qué sirve cada una.
-- Código, comentarios y textos, en español.
+- Código, comentarios y textos, en español. La versión inglesa se traduce aparte (abajo).
 
 ## Estructura de un README
 
@@ -38,5 +38,15 @@ python herramientas/construir_web.py     # regenera docs/ a partir de los README
 - **Un proyecto.** Carpeta `proyectos/nombre/` con su README (título, una frase de entrada y el resto) y su nombre en la lista `proyectos` de `temario.json`. Pruebas en `tests/test_proyectos.py`, sin red.
 - **Un laboratorio.** `docs/labs/nombre.js`, su entrada en `herramientas/web/laboratorios.json`, un dibujo en `herramientas/web/miniaturas/` y la marca en el README donde vaya.
 - **Un modelo para la web.** Una función en `herramientas/exportar_modelos.py`, que lo guarda en 8 bits y vuelve a medirlo. Si cambias los pesos de un proyecto, expórtalos otra vez: una prueba compara Python con el navegador.
+
+## La versión en inglés
+
+El original es el español: escribe ahí y no te preocupes del resto. `construir_web.py` genera también `docs/en/`, y lo que no esté traducido sale en español.
+
+- **README y guías.** La traducción va al lado: `README.en.md`, `guias/nombre.en.md`. Las marcas se dejan como están; `**Laboratorio.**` pasa a `**Lab.**`.
+- **Textos de la web y de JavaScript.** Diccionarios «texto en español: texto en inglés» en `herramientas/web/en/`. El código no se toca.
+- **Qué falta.** `python herramientas/construir_web.py --faltan`.
+
+Para que se pueda traducir, escribe frases enteras (con sus huecos `${}`), no trozos sumados, y no compares en el código con un texto que se ve.
 
 Los diagramas se explican en [`herramientas/diagramas`](herramientas/diagramas/README.md) y las animaciones en [`docs/animaciones`](docs/animaciones/README.md).

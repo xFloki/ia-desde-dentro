@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coches que aprenden a conducir | ia desde dentro</title>
+<meta name="description" content="Ochenta coches que empiezan estrellándose y en unas pocas generaciones dan la vuelta solos, sin que nadie les explique nada.">
+<meta property="og:title" content="Coches que aprenden a conducir | ia desde dentro"><meta property="og:description" content="Ochenta coches que empiezan estrellándose y en unas pocas generaciones dan la vuelta solos, sin que nadie les explique nada.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/coche-que-aprende.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/coche-que-aprende.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/coche-que-aprende.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../proyectos/coche-que-aprende.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Coches que aprenden a conducir</h1>
+<p class="pregunta">Ochenta coches que empiezan estrellándose y en unas pocas generaciones dan la vuelta solos, sin que nadie les explique nada.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M46,34 C90,12 170,14 200,40 S196,88 150,84 S110,96 122,116 S52,126 34,96 S24,46 46,34 Z" fill="none" style="stroke:var(--linea-fuerte);stroke-width:26"/><path d="M46,34 C90,12 170,14 200,40 S196,88 150,84 S110,96 122,116 S52,126 34,96 S24,46 46,34 Z" fill="none" style="stroke:var(--fondo);stroke-width:21"/><rect x="112" y="13" width="22" height="11" rx="3" class="gg"/><rect x="78" y="16" width="18" height="9" rx="2" class="f1" transform="rotate(-10 87 20)"/><rect x="56" y="24" width="18" height="9" rx="2" class="f1" transform="rotate(-22 65 28)"/><path d="M136,18 L176,22 M136,18 L172,32 M136,18 L166,12" class="l4"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#sabe-conducir-o-se-sabe-el-circuito">¿Sabe conducir, o se sabe el circuito?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
+<p id="laboratorio">Dibuja tu circuito y míralos aprender.</p>
+<figure class="lamina" data-lab="coches"><p>This lab needs JavaScript.</p></figure>
+<pre class="terminal" tabindex="0"><code>python proyectos/coche-que-aprende/coche.py                              # aprende en un circuito, unos 10 segundos
+python proyectos/coche-que-aprende/coche.py --circuitos ocho dientes     # aprende en dos a la vez
+python proyectos/coche-que-aprende/coche.py --examen                     # ¿sabe conducir, o se sabe el circuito? Unos 3 minutos</code></pre>
+<pre tabindex="0"><code>generación   0   el mejor da  0.63 vueltas   █████
+generación   5   el mejor da  0.71 vueltas   ██████
+generación  10   el mejor da  1.64 vueltas   █████████████</code></pre>
+<p>Entre la generación 5 y la 10 uno descubre cómo tomar la curva que los mataba a todos. En la siguiente, sus hijos ya la saben.</p>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p><strong>Qué ve.</strong> Siete sensores miden cuánta carretera queda en siete direcciones. El octavo dato es su velocidad. No ve el circuito desde arriba ni sabe por dónde va.</p>
+<p><strong>Qué decide.</strong> Una red de ocho neuronas convierte esos ocho números en dos: cuánto gira el volante y cuánto pisa el pedal. Son 90 números en total. Un coche es esos 90 números, y nada más.</p>
+<p><strong>Cómo aprende.</strong> Aquí no hay gradiente, a diferencia de <a href="../modulos/02-redes-neuronales.html">casi todo el curso</a>. Es evolución:</p>
+<ol>
+<li>Ochenta coches al azar conducen hasta que se estrellan o se acaba el tiempo.</li>
+<li>Los diez que más lejos llegan son los padres.</li>
+<li>Los dos mejores pasan tal cual. Los otros 78 son copias de un padre con un 30 % de sus números cambiados un poco.</li>
+<li>Vuelta a empezar.</li>
+</ol>
+<p>En <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/coche-que-aprende/coche.py"><code>coche.py</code></a>, criar una generación son cuatro líneas:</p>
+<pre tabindex="0"><code>mejores = genes[np.argsort(-notas)[:padres]]
+hijos = mejores[rng.integers(<span class="cod-n">0</span>, padres, len(genes) - elite)]
+toca = rng.random(hijos.shape) &lt; <span class="cod-n">0.3</span>
+<span class="cod-k">return</span> np.vstack([mejores[:elite], hijos + toca * cambio * rng.normal(size=hijos.shape)])</code></pre>
+<p>Sirve cuando no se puede calcular hacia dónde mejorar, solo quién lo ha hecho mejor. Estrellarse no tiene derivada. El precio es que cada mejora hay que encontrarla a ciegas: con 90 números va bien; con los millones de una red grande, suele salir mucho más caro que el gradiente.</p>
+<h2 id="sabe-conducir-o-se-sabe-el-circuito">¿Sabe conducir, o se sabe el circuito?</h2>
+<p>Cinco campeones de cada circuito, examinados en los cuatro («Curvas» es el circuito <code>ocho</code> del programa). La tabla cuenta cuántos completan una vuelta:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: ¿Sabe conducir, o se sabe el circuito?"><table>
+<thead>
+<tr>
+<th scope="col">Aprendió en</th>
+<th class="num" scope="col">Óvalo</th>
+<th class="num" scope="col">Habichuela</th>
+<th class="num" scope="col">Curvas</th>
+<th class="num" scope="col">Dientes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Óvalo</td>
+<td class="num">5</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Habichuela</td>
+<td class="num">5</td>
+<td class="num">3</td>
+<td class="num">2</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>Curvas</td>
+<td class="num">5</td>
+<td class="num">0</td>
+<td class="num">5</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td><strong>Dientes</strong></td>
+<td class="num">5</td>
+<td class="num">3</td>
+<td class="num">5</td>
+<td class="num"><strong>5</strong></td>
+</tr>
+<tr>
+<td>Curvas y dientes</td>
+<td class="num">5</td>
+<td class="num">4</td>
+<td class="num">4</td>
+<td class="num">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quien se cría en el óvalo no sabe conducir: sabe girar siempre hacia el mismo lado. Quien se cría en el circuito difícil se las arregla casi en cualquiera, sin haberlos visto. Es el <a href="../modulos/01-aprender-de-datos.html">sobreajuste</a> de siempre, y la solución también: <strong>la variedad con la que aprende importa más que las horas que le dedica</strong>.</p>
+<p>Son cinco campeones por fila. Un 3 y un 4 son lo mismo; un 0 y un 5, no.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>La suerte cuenta mucho.</strong> De cinco intentos en la habichuela, dos se quedaron atascados en la misma curva 40 generaciones. Todos descienden del que mejor lo hizo al principio, y si ese iba por mal camino, no hay variedad para salir. Subir «cuánto cambian los hijos» ayuda a escapar y estropea lo que ya funcionaba.</p>
+<p><strong>Premia lo que mide.</strong> Solo cuenta la distancia. Nadie le ha pedido que vaya suave, y por eso da volantazos (<a href="../modulos/19-refuerzo.html">módulo 19</a>).</p>
+<p><strong>No es un coche.</strong> No hay más coches, ni peatones, ni lluvia, ni derrapes. Los sensores nunca se equivocan. Pasar de un simulador al mundo es la parte difícil.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><strong>Sin programar.</strong> En la página, dibuja un circuito fácil y, cuando lo dominen, cámbialo por «Dientes de sierra». Hazlo después al revés.</li>
+<li>Quita sensores en <code>RAYOS</code>. ¿Con cuántos deja de aprender?</li>
+<li>Resta un poco de premio por cada volantazo y mira si conduce mejor o solo más despacio.</li>
+<li>Añade cruce: que cada hijo tome la mitad de los números de un padre y la mitad de otro. ¿Aprende antes?</li>
+</ul>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/coche-que-aprende">See the code for this project</a></p></div></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="adivina-mi-dibujo.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" style="stroke:var(--tinta)"><path d="M48,58 L44,24 L68,40 Q86,34 104,40 L128,24 L124,58 Q134,100 86,112 Q38,100 48,58"/><path d="M70,66 v5 M102,66 v5 M82,84 l4,4 l4,-4"/><path d="M34,82 L16,78 M34,92 L16,96 M138,82 L156,78"/></g><rect x="176" y="34" width="50" height="11" style="fill:var(--marcador)"/><rect x="176" y="58" width="16" height="11" style="fill:var(--linea-fuerte)"/><rect x="176" y="82" width="8" height="11" style="fill:var(--linea-fuerte)"/><rect x="172" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg><span>Next project</span><b>Dibuja y lo adivina</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/coches.js"></script>
+</body></html>

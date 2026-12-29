@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interpretabilidad | ia desde dentro</title>
+<meta name="description" content="¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.">
+<meta property="og:title" content="Interpretabilidad | ia desde dentro"><meta property="og:description" content="¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/24-interpretabilidad.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/24-interpretabilidad.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/24-interpretabilidad.html">
+</head>
+<body data-base="../" data-modulo="24-interpretabilidad">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../modulos/24-interpretabilidad.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 24 of 33</p><h1>Interpretabilidad</h1>
+<p class="pregunta">¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="26" width="26" height="26" rx="4" class="f2"/><rect x="90" y="26" width="26" height="26" rx="4" class="f2"/><rect x="124" y="26" width="26" height="26" rx="4" class="g"/><rect x="158" y="26" width="26" height="26" rx="4" class="f2"/><rect x="56" y="60" width="26" height="26" rx="4" class="f2"/><rect x="90" y="60" width="26" height="26" rx="4" class="f2"/><rect x="124" y="60" width="26" height="26" rx="4" class="f2"/><rect x="158" y="60" width="26" height="26" rx="4" class="f2"/><rect x="56" y="94" width="26" height="26" rx="4" class="f2"/><rect x="90" y="94" width="26" height="26" rx="4" class="f2"/><rect x="124" y="94" width="26" height="26" rx="4" class="f2"/><rect x="158" y="94" width="26" height="26" rx="4" class="f2"/><path d="M120,22 l34,34 M154,22 l-34,34" class="l4"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
+<h2 id="la-idea">La idea</h2>
+<p>Un programa normal se entiende leyendo su código. En una red el código son miles de millones de números que nadie escribió. Pero tenemos una ventaja que no tiene quien estudia un cerebro: podemos leer cualquier parte en cualquier momento, cambiarla y repetir el experimento.</p>
+<p>Aquí abrimos el GPT del Quijote. Le damos «el caballero de la Triste Figura» y miramos qué letra propondría si lo parásemos después de cada bloque.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. El modelo tiene 12 cabezas de atención, 4 por bloque. Las apagas de una en una. ¿Cuáles hacen más daño al faltar?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Las del último bloque, que están junto a la salida</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Las del primero</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Todas por igual</span></label></div><div class="respuesta"><p>Apagar una del primer bloque empeora la pérdida entre 0,6 y 1,5. Las de los otros dos bloques, menos de 0,06. Todo lo demás se construye sobre lo que hace el primero.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="la-lente-de-logits">La lente de logits</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: La lente de logits"><img class="solo-claro" src="../../diagramas/24-lente-de-logits-claro.svg" alt="El texto el caballero andan pasa por cuatro capas. Tras cada una se aplica la misma capa de salida y se lee la letra más probable: espacio, d, t y t. La probabilidad de t sube del 4 al 81 por ciento. Valores de ejemplo." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../../diagramas/24-lente-de-logits-oscuro.svg" alt="El texto el caballero andan pasa por cuatro capas. Tras cada una se aplica la misma capa de salida y se lee la letra más probable: espacio, d, t y t. La probabilidad de t sube del 4 al 81 por ciento. Valores de ejemplo." width="640" height="440" loading="lazy"></div></figure>
+<p>Entre bloque y bloque circula un vector al que cada pieza va sumando. Si lo pasas por la capa de salida antes de tiempo, ves lo que el modelo diría <strong>ya</strong>. Es como mirar los borradores.</p>
+<h3 id="ablacion-apagar-y-medir">Ablación: apagar y medir</h3>
+<p>Que una cabeza mire mucho a un sitio no prueba que importe. Para saberlo se apaga y se mide cuánto empeora. Es un experimento, no una impresión.</p>
+<h3 id="laboratorio">Lab</h3>
+<p>Apaga cabezas de un GPT y mira qué se rompe.</p>
+<figure class="lamina" data-lab="cabezas"><p>This lab needs JavaScript.</p></figure>
+<h3 id="cabezas-de-induccion">Cabezas de inducción</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cabezas de inducción"><img class="solo-claro" src="../../diagramas/24-cabeza-de-induccion-claro.svg" alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." width="640" height="296" loading="lazy"><img class="solo-oscuro" src="../../diagramas/24-cabeza-de-induccion-oscuro.svg" alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." width="640" height="296" loading="lazy"></div></figure>
+<ia-animacion nombre="induccion" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/induccion.gif" alt="En una secuencia de símbolos, una primera capa anota junto a cada uno cuál lo precedía. La segunda busca la nota que coincide con el símbolo actual y copia el símbolo que la lleva."></noscript>
+<p>Un modelo puede aprender algo de la propia conversación, sin entrenarse. El mecanismo más sencillo que lo permite son dos piezas encadenadas: la primera anota junto a cada letra cuál la precedía, y la segunda busca dónde apareció antes la letra actual y copia la que vino después. Con una sola capa no se puede montar este mecanismo, aunque sí aprovechar pistas parciales.</p>
+<h3 id="superposicion-mas-ideas-que-neuronas">Superposición: más ideas que neuronas</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Superposición: más ideas que neuronas"><img class="solo-claro" src="../../diagramas/24-superposicion-claro.svg" alt="Dos planos con dos neuronas como ejes. Con rasgos frecuentes solo caben dos, en ángulo recto y sin mezclarse. Con rasgos raros caben cinco, repartidos en un pentágono, a cambio de algo de interferencia." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../../diagramas/24-superposicion-oscuro.svg" alt="Dos planos con dos neuronas como ejes. Con rasgos frecuentes solo caben dos, en ángulo recto y sin mezclarse. Con rasgos raros caben cinco, repartidos en un pentágono, a cambio de algo de interferencia." width="640" height="374" loading="lazy"></div></figure>
+<p>Lo cómodo sería que cada neurona significara una cosa. Casi nunca pasa. Si hay 20 conceptos que rara vez coinciden y solo 5 números para guardarlos, compensa apretarlos en direcciones que se estorban un poco. Por eso una neurona se activa con cosas que no tienen nada que ver.</p>
+<p>Para deshacer la mezcla se entrena un <strong>autoencoder disperso</strong>: una capa mucho más ancha, obligada a usar pocas casillas a la vez. Muchas casillas corresponden a algo reconocible, y otras no.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Superposición: más ideas que neuronas"><img class="solo-claro" src="../../diagramas/24-autoencoder-disperso-claro.svg" alt="Seis activaciones mezcladas de un modelo pasan por un codificador a una capa más ancha de dieciséis casillas, de las que solo dos se encienden, y un decodificador las reconstruye. Cada casilla encendida se puede estudiar como un rasgo." width="640" height="372" loading="lazy"><img class="solo-oscuro" src="../../diagramas/24-autoencoder-disperso-oscuro.svg" alt="Seis activaciones mezcladas de un modelo pasan por un codificador a una capa más ancha de dieciséis casillas, de las que solo dos se encienden, y un decodificador las reconstruye. Cada casilla encendida se puede estudiar como un rasgo." width="640" height="372" loading="lazy"></div></figure>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/24-interpretabilidad/por_dentro.py
+python modulos/24-interpretabilidad/induccion.py      # algo menos de un minuto
+python modulos/24-interpretabilidad/superposicion.py</code></pre>
+<p>La lente de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/24-interpretabilidad/por_dentro.py"><code>por_dentro.py</code></a> reutiliza la salida del propio modelo:</p>
+<pre tabindex="0"><code><span class="cod-k">for</span> bloque <span class="cod-k">in</span> modelo.bloques:
+    x = bloque(x)
+    capas.append(modelo.cabeza(modelo.norma(x)).softmax().datos)</code></pre>
+<p>Las letras que ya acierta en cada punto (el guion bajo es un espacio y el punto, un fallo):</p>
+<pre tabindex="0"><code>siguiente letra   l _ c a b a l l e r o _ d e _ l a _ T r i s t e _ F i g u r a
+solo embeddings   · · · · b · · · · · · · · · · · · · · · i · · · · · · g · · ·
+tras el bloque 1  · _ c · b · · l e r · · d e _ · · · · r · · · · · · i · · · a
+tras el bloque 2  · _ c · · · l l e r o _ · e _ l a · · r i s t · · · i g · · a
+tras el bloque 3  · _ c a b · l l e r o _ · e _ l a _ T r i s t e _ F i g u r a</code></pre>
+<p>En texto que no ha visto, el acierto va subiendo: 5 %, 29 %, 40 % y 56 %.</p>
+<p>Al apagar cabezas, la más importante es la tercera del primer bloque. Dedica el 79 % de su atención a la letra inmediatamente anterior, y sin ella la pérdida sube 1,5. Con cada bloque se mira más lejos: 2 letras de media en el primero y más de 6 en el último.</p>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/24-interpretabilidad/induccion.py"><code>induccion.py</code></a> entrena con secuencias al azar que se repiten. Acierto en la parte repetida, a lo largo del entrenamiento:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Capas</th>
+<th class="num" scope="col">Empieza</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<th class="num" scope="col">Acaba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1</td>
+<td class="num">4 %</td>
+<td class="num">23 %</td>
+<td class="num">29 %</td>
+<td class="num">32 %</td>
+<td class="num">35 %</td>
+<td class="num">39 %</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td class="num">5 %</td>
+<td class="num">82 %</td>
+<td class="num">81 %</td>
+<td class="num">100 %</td>
+<td class="num">100 %</td>
+<td class="num">99 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/24-interpretabilidad/superposicion.py"><code>superposicion.py</code></a> mete 20 rasgos en 5 dimensiones:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Cada rasgo falta el…</th>
+<th class="num" scope="col">Rasgos que guarda</th>
+<th class="num" scope="col">Interferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 % de las veces</td>
+<td class="num">5</td>
+<td class="num">0,01</td>
+</tr>
+<tr>
+<td>90 %</td>
+<td class="num">12</td>
+<td class="num">0,09</td>
+</tr>
+<tr>
+<td>99 %</td>
+<td class="num">19</td>
+<td class="num">0,40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para modelos reales se usan TransformerLens, nnsight o SAELens.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Es fácil contarse un cuento.</strong> Ves una casilla que se activa con nombres de ciudades y la llamas «ciudades». Quizá se activa con mayúsculas. Busca siempre el ejemplo que te desmienta.</p>
+<p><strong>La lente engaña en las primeras capas.</strong> Supone que el vector intermedio ya habla el idioma de la salida, y al principio no tiene por qué.</p>
+<p><strong>Apagar no es lo mismo que no haber estado.</strong> Las demás piezas esperaban a la que falta. Parte del daño es de la sorpresa, no de la función perdida.</p>
+<p><strong>Lo que se entiende es poco.</strong> En un modelo grande se han descrito circuitos concretos, no el conjunto. Y para dirigir su comportamiento, a veces un simple prompt gana a las técnicas internas.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Apaga dos cabezas del tercer bloque a la vez. ¿El daño es la suma de los dos?</p>
+<details><summary>Pista</summary><p>Si es mayor que la suma, se estaban cubriendo la una a la otra. Puedes anidar dos <code>with Apagada(...)</code>.</p></details>
+</li>
+<li>
+<p>Pasa la lente por una frase que no sea del Quijote. ¿En qué bloque se decide ahora cada letra?</p>
+<details><summary>Pista</summary><p>Usa solo letras que estén en su vocabulario: <code>codificar</code> se salta las que no conoce.</p></details>
+</li>
+<li>
+<p>En <code>induccion.py</code>, fija la longitud de la secuencia repetida a 8. ¿Le basta ahora con una capa?</p>
+<details><summary>Pista</summary><p>Si la copia está siempre a la misma distancia, no hace falta buscar por contenido. Basta con mirar ocho posiciones atrás.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2209.11895">In-context Learning and Induction Heads</a> (Olsson y otros, 2022). El mecanismo de copia, de lo pequeño a lo grande.</li>
+<li><a href="https://arxiv.org/abs/2209.10652">Toy Models of Superposition</a> (Elhage y otros, 2022). El experimento de <code>superposicion.py</code>.</li>
+<li><a href="https://arxiv.org/abs/2309.08600">Sparse Autoencoders Find Highly Interpretable Features</a> (Cunningham y otros, 2023). Cómo deshacer la mezcla.</li>
+<li><a href="https://arxiv.org/abs/2501.17148">AxBench</a> (Wu y otros, 2025). Una comparación que baja los humos.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/24-interpretabilidad">See the code for this module</a></p>
+</div></article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="23-razonamiento.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M34,96 C60,40 90,26 210,22" class="lt"/><path d="M34,96 C70,86 120,70 210,62" class="l4"/><path d="M30,116 H212" class="lh"/><circle cx="118" cy="29" r="7" class="f5"/><circle cx="118" cy="76" r="7" class="f2"/></svg><span>Previous</span><b>Modelos que razonan</b></a><a href="25-audio.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="30" y="108" width="20" height="7" rx="2" class="f2"/><rect x="30" y="72" width="20" height="5" rx="2" class="f2 o2"/><rect x="53" y="98" width="20" height="7" rx="2" class="f2"/><rect x="53" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="76" y="90" width="20" height="7" rx="2" class="f2"/><rect x="76" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="99" y="76" width="20" height="7" rx="2" class="f2"/><rect x="99" y="41" width="20" height="5" rx="2" class="f2 o2"/><rect x="122" y="90" width="20" height="7" rx="2" class="f2"/><rect x="122" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="145" y="98" width="20" height="7" rx="2" class="f2"/><rect x="145" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="168" y="104" width="20" height="7" rx="2" class="f2"/><rect x="168" y="68" width="20" height="5" rx="2" class="f2 o2"/><rect x="191" y="108" width="20" height="7" rx="2" class="f2"/><rect x="191" y="73" width="20" height="5" rx="2" class="f2 o2"/></svg><span>Next</span><b>Voz y audio</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/cabezas.js"></script>
+</body></html>

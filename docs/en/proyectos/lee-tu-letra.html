@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lee tu letra | ia desde dentro</title>
+<meta name="description" content="Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso.">
+<meta property="og:title" content="Lee tu letra | ia desde dentro"><meta property="og:description" content="Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/lee-tu-letra.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/lee-tu-letra.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/lee-tu-letra.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../proyectos/lee-tu-letra.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Lee tu letra</h1>
+<p class="pregunta">Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="22" width="96" height="96" rx="4" class="g"/><path d="M58,46 C74,30 106,34 100,56 C96,70 78,70 78,70 C108,70 112,102 82,102 C68,102 60,96 56,90" class="lt"/><rect x="150" y="28" width="8" height="9" rx="2" class="g"/><rect x="150" y="44" width="14" height="9" rx="2" class="g"/><rect x="150" y="60" width="6" height="9" rx="2" class="g"/><rect x="150" y="76" width="62" height="9" rx="2" class="f5"/><rect x="150" y="92" width="10" height="9" rx="2" class="g"/><rect x="150" y="108" width="18" height="9" rx="2" class="g"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
+<p id="laboratorio">Dibuja una cifra y mira qué ve la red por dentro.</p>
+<figure class="lamina" data-lab="letra"><p>This lab needs JavaScript.</p></figure>
+<pre class="terminal" tabindex="0"><code>python proyectos/lee-tu-letra/cifras.py              # mide la red ya entrenada
+python proyectos/lee-tu-letra/cifras.py --ver        # enseña sus peores errores
+python proyectos/lee-tu-letra/cifras.py --entrenar   # empieza de cero, unos 4 minutos</code></pre>
+<p>La primera vez descarga MNIST, 70.000 cifras escritas a mano por empleados del censo y estudiantes de instituto de Estados Unidos (11 MB).</p>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p>Es una red convolucional (<a href="../modulos/03-arquitecturas-clasicas.html">módulo 3</a>) con 19.306 parámetros:</p>
+<ol>
+<li>Doce filtros de 5×5 recorren la imagen de 28×28 y dejan doce mapas de 14×14. En el laboratorio se ven: unos responden a bordes verticales, otros a curvas.</li>
+<li>Otros 24 filtros recorren esos mapas y los reducen a 7×7.</li>
+<li>Una capa final da una nota a cada cifra.</li>
+</ol>
+<p><code>minia</code> no trae convoluciones, así que aquí se construye una con lo que hay. Una convolución es multiplicar cada ventana por los mismos pesos, y basta con saber qué casillas mira cada ventana (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/lee-tu-letra/cifras.py"><code>cifras.py</code></a>):</p>
+<pre tabindex="0"><code>ventanas = concatenar([x, borde], eje=<span class="cod-n">1</span>)[:, self.indices]
+<span class="cod-k">return</span> self.filtro(ventanas.reshape(n, len(self.indices), -<span class="cod-n">1</span>)).relu()</code></pre>
+<p>Al entrenar, cada imagen se gira, se inclina y se estira un poco. La red no ve dos veces la misma, y aprende que un 7 torcido sigue siendo un 7.</p>
+<h2 id="que-tal-lo-hace">Qué tal lo hace</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Qué tal lo hace"><table>
+<thead>
+<tr>
+<th scope="col">Prueba, con 10.000 cifras que no ha visto</th>
+<th class="num" scope="col">Acierto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tal cual</td>
+<td class="num">99,2 %</td>
+</tr>
+<tr>
+<td>Movidas 4 píxeles a un lado</td>
+<td class="num">97,6 %</td>
+</tr>
+<tr>
+<td>Del revés</td>
+<td class="num">45,1 %</td>
+</tr>
+<tr>
+<td>En negativo (negro por blanco)</td>
+<td class="num">12,0 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las dos últimas filas son la lección. Para una persona, una cifra en negativo es igual de fácil. Para la red es algo que no ha visto nunca, y acierta poco más que al azar.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Tu dibujo no es MNIST.</strong> Aquellas cifras se encogieron a 20×20 y se centraron por su peso. Quita esa preparación en el laboratorio, dibuja pequeño en una esquina y mira cómo empeora. Es el fallo más común al llevar un modelo a la realidad: los datos de fuera no se parecen a los de dentro.</p>
+<p><strong>No sabe decir «esto no es una cifra».</strong> Dibuja una cara. Contestará con un número, a veces con mucha seguridad.</p>
+<p><strong>Se equivoca convencida.</strong> Entre sus errores hay varios con un 99 % de confianza.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><strong>Sin programar.</strong> En la página, dibuja un 7 que ella lea como un 1. ¿Qué trazo lo decide?</li>
+<li>Entrena sin <code>deformar</code> y compara el acierto con las cifras movidas.</li>
+<li>Añade una clase «nada de esto» con garabatos hechos por ti.</li>
+<li>Quita filtros hasta que baje del 98 %. ¿Cuántos parámetros hacen falta de verdad?</li>
+</ul>
+<p>Los datos son de <a href="https://en.wikipedia.org/wiki/MNIST_database">MNIST</a>, preparados por Yann LeCun, Corinna Cortes y Christopher Burges. No se incluyen en el repositorio: se descargan al usarlos.</p>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/lee-tu-letra">See the code for this project</a></p></div></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="cuatro-en-raya.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg><span>Next project</span><b>Cuatro en raya</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/letra.js"></script>
+</body></html>

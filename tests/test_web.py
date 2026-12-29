@@ -31,7 +31,7 @@ def test_enlaces_internos(pagina):
 
 
 def test_enlaces_de_los_markdown():
-    for md in [*RAIZ.glob("*.md"), *RAIZ.glob("modulos/*/README.md"), *RAIZ.glob("guias/*.md")]:
+    for md in [*RAIZ.glob("*.md"), *RAIZ.glob("modulos/*/*.md"), *RAIZ.glob("guias/*.md")]:
         texto = re.sub(r"```.*?```|`[^`]*`", "", md.read_text(encoding="utf-8"), flags=re.S)
         for url in re.findall(r"\]\(([^)\s]+)\)|(?:src|srcset)=\"([^\"]+)\"", texto):
             url = url[0] or url[1]
@@ -56,11 +56,15 @@ def test_la_web_esta_al_dia():
     import sys
     sys.path.insert(0, str(RAIZ / "herramientas"))
     import construir_web as w
-    modulos = w.leer_modulos()
-    for m in modulos:
-        actual = (DOCS / "modulos" / f"{m['slug']}.html").read_text(encoding="utf-8")
-        assert actual == w.pagina_modulo(m, modulos), f"{m['slug']}: ejecuta herramientas/construir_web.py"
-    assert (DOCS / "js" / "temario.js").read_text(encoding="utf-8") == w.temario_js(modulos)
+    for idioma, carpeta in (("es", DOCS), ("en", DOCS / "en")):
+        w.idiomas.usar(idioma)
+        try:
+            todas = w.paginas()
+        finally:
+            w.idiomas.usar("es")
+        for nombre, texto in todas.items():
+            actual = (carpeta / nombre).read_text(encoding="utf-8")
+            assert actual == texto, f"{idioma}, {nombre}: ejecuta herramientas/construir_web.py"
 
 
 def test_el_gpt_del_navegador_dice_lo_mismo(modulo, tmp_path):

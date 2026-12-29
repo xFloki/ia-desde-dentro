@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dibuja y lo adivina | ia desde dentro</title>
+<meta name="description" content="Te pide que dibujes un gato y tienes veinte segundos para que una red pequeña lo reconozca. Mira cada trazo mientras lo haces y va cambiando de opinión.">
+<meta property="og:title" content="Dibuja y lo adivina | ia desde dentro"><meta property="og:description" content="Te pide que dibujes un gato y tienes veinte segundos para que una red pequeña lo reconozca. Mira cada trazo mientras lo haces y va cambiando de opinión.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-mi-dibujo.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/adivina-mi-dibujo.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-mi-dibujo.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../proyectos/adivina-mi-dibujo.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Dibuja y lo adivina</h1>
+<p class="pregunta">Te pide que dibujes un gato y tienes veinte segundos para que una red pequeña lo reconozca. Mira cada trazo mientras lo haces y va cambiando de opinión.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" style="stroke:var(--tinta)"><path d="M48,58 L44,24 L68,40 Q86,34 104,40 L128,24 L124,58 Q134,100 86,112 Q38,100 48,58"/><path d="M70,66 v5 M102,66 v5 M82,84 l4,4 l4,-4"/><path d="M34,82 L16,78 M34,92 L16,96 M138,82 L156,78"/></g><rect x="176" y="34" width="50" height="11" style="fill:var(--marcador)"/><rect x="176" y="58" width="16" height="11" style="fill:var(--linea-fuerte)"/><rect x="176" y="82" width="8" height="11" style="fill:var(--linea-fuerte)"/><rect x="172" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#cuanto-acierta">Cuánto acierta</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
+<p id="laboratorio">Dibuja, y la red intenta adivinarlo.</p>
+<figure class="lamina" data-lab="adivina"><p>This lab needs JavaScript.</p></figure>
+<p>Tus dibujos no salen del navegador. En tu ordenador puedes ver los de otras personas y repetir el examen:</p>
+<pre class="terminal" tabindex="0"><code>python proyectos/adivina-mi-dibujo/adivinar.py --ver gato    # tres gatos, y qué ve la red
+python proyectos/adivina-mi-dibujo/adivinar.py               # cuánto acierta (descarga 25 MB la primera vez)</code></pre>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p><strong>Aprende de un juego.</strong> En 2016 Google publicó «Quick, Draw!», que pedía dibujar algo en veinte segundos. Lo jugaron millones de personas y los dibujos se publicaron. Esta red ha visto 290.000, de cincuenta cosas, durante 35 minutos de entrenamiento en un ordenador normal.</p>
+<p><strong>Del trazo a 28×28 números.</strong> El dibujo se encaja en un cuadrado pequeño, y a cada punto se le pone un valor según lo cerca que le pase la línea. Da igual que dibujes grande, pequeño o en una esquina.</p>
+<p><strong>Dos capas que buscan formas y dos que deciden.</strong> Es la convolución del <a href="../modulos/03-arquitecturas-clasicas.html">módulo 3</a>, la misma de <a href="../proyectos/lee-tu-letra.html">Lee tu letra</a> con más filtros. Tiene 241.778 parámetros.</p>
+<p><strong>Por qué acierta a medias.</strong> Cada dibujo se le enseñó dos veces: entero y cortado por un sitio al azar. Sin eso, ante medio gato no sabría qué decir, porque nunca habría visto ninguno.</p>
+<h2 id="cuanto-acierta">Cuánto acierta</h2>
+<p>Con 10.000 dibujos que no ha visto, 200 de cada cosa. Al azar acertaría el 2 %. «Parte del dibujo» es cuánto de cada uno le dejamos ver, en el orden en que se dibujó:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Cuánto acierta"><table>
+<thead>
+<tr>
+<th scope="col">Parte del dibujo</th>
+<th class="num" scope="col">Acierta</th>
+<th class="num" scope="col">Está entre sus 3 primeras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 %</td>
+<td class="num">20 %</td>
+<td class="num">41 %</td>
+</tr>
+<tr>
+<td>40 %</td>
+<td class="num">50 %</td>
+<td class="num">74 %</td>
+</tr>
+<tr>
+<td>60 %</td>
+<td class="num">71 %</td>
+<td class="num">89 %</td>
+</tr>
+<tr>
+<td>80 %</td>
+<td class="num">85 %</td>
+<td class="num">96 %</td>
+</tr>
+<tr>
+<td>Entero</td>
+<td class="num"><strong>90 %</strong></td>
+<td class="num">97 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con algo más de la mitad del dibujo ya acierta siete de cada diez. Por eso en el juego a menudo lo adivina antes de que termines.</p>
+<p><strong>Lo que más le cuesta son los animales.</strong> Acierta el 98 % de los sobres y el 97 % de las casas, pero solo el 72 % de los pájaros y el 74 % de los gatos. Sus líos más frecuentes son gato con conejo, luna con plátano y gato con perro. Son los mismos que tendría una persona: dibujados deprisa, se parecen.</p>
+<p><strong>¿Depende de dónde sea quien dibuja?</strong> El 44 % de los dibujos son de Estados Unidos. En los cinco países con más dibujos acierta el 89,6 %, y en los que tienen menos de cien, el 89,1 %. Aquí no se nota diferencia, pero solo hemos mirado el acierto total, no cosa por cosa.</p>
+<p>Al pasar la red a 8 bits para el navegador el acierto no cambia: 89,8 % en los dos casos, con otra muestra de 2.000.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Aprende cómo se dibuja, no qué es.</strong> No sabe que un gato maúlla ni que tiene cuatro patas. Sabe que «dos picos sobre un círculo con rayas» suele llamarse gato. Un gato dibujado de una forma poco habitual, aunque esté muy bien, puede no reconocerlo.</p>
+<p><strong>Siempre contesta una de las cincuenta.</strong> Dibújale una letra y dirá, tan tranquila, que es una escalera o una silla.</p>
+<p><strong>Solo aprendió de dibujos que otra red ya entendía.</strong> El juego marcaba cuáles había reconocido, y aquí se usan solo esos. Los raros no están ni en las lecciones ni en el examen, así que el examen sale mejor de lo que debería.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><strong>Sin programar.</strong> Elige «Dibujo lo que quiera» y busca el dibujo con menos trazos que reconozca con más del 90 %.</li>
+<li>Quita de <code>entrenar</code> los dibujos a medias y repite el examen. ¿Qué fila de la tabla se hunde?</li>
+<li>Hay 345 cosas para elegir. Cambia <code>cosas.json</code> y entrena la tuya.</li>
+</ul>
+<p>Dibujos: <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw!</a>, de Google, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. El programa los descarga; no se incluyen en el repositorio.</p>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-mi-dibujo">See the code for this project</a></p></div></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="serpiente-que-aprende.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g style="fill:var(--tinta)"><rect x="40" y="86" width="18" height="18" rx="4"/><rect x="62" y="86" width="18" height="18" rx="4"/><rect x="84" y="86" width="18" height="18" rx="4"/><rect x="84" y="64" width="18" height="18" rx="4"/><rect x="84" y="42" width="18" height="18" rx="4"/></g><rect x="106" y="42" width="18" height="18" rx="4" style="fill:var(--marcador)"/><rect x="152" y="44" width="14" height="14" rx="4" style="fill:var(--dato-2)"/><rect x="186" y="34" width="10" height="11" style="fill:var(--linea-fuerte)"/><rect x="186" y="58" width="40" height="11" style="fill:var(--marcador)"/><rect x="186" y="82" width="18" height="11" style="fill:var(--linea-fuerte)"/><rect x="183" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg><span>Next project</span><b>La serpiente que aprende</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/adivina.js"></script>
+</body></html>

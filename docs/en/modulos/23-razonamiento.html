@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelos que razonan | ia desde dentro</title>
+<meta name="description" content="¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.">
+<meta property="og:title" content="Modelos que razonan | ia desde dentro"><meta property="og:description" content="¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/23-razonamiento.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/23-razonamiento.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/23-razonamiento.html">
+</head>
+<body data-base="../" data-modulo="23-razonamiento">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../modulos/23-razonamiento.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 23 of 33</p><h1>Modelos que razonan</h1>
+<p class="pregunta">¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/11-prompting.html">Prompting</a> y <a href="../modulos/19-refuerzo.html">Aprendizaje por refuerzo</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M34,96 C60,40 90,26 210,22" class="lt"/><path d="M34,96 C70,86 120,70 210,62" class="l4"/><path d="M30,116 H212" class="lh"/><circle cx="118" cy="29" r="7" class="f5"/><circle cx="118" cy="76" r="7" class="f2"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
+<h2 id="la-idea">La idea</h2>
+<p>Suma de cabeza y de un tirón: 8, 6, 5, 2, 3, 0. Ahora hazlo en voz alta: «8, 14, 19, 21, 24, 24». La segunda forma no te exige ser más listo. Te deja apoyarte en el resultado anterior.</p>
+<p>A una red le pasa lo mismo. Responder de golpe la obliga a resolverlo todo en un número fijo de capas. Escribir los pasos le permite usar esas capas muchas veces, una por cada paso.</p>
+<fieldset class="pregunta-caja" data-correcta="a"><legend>Before you read on, place your bet. Dos redes de tamaño parecido aprenden a sumar seis cifras quedándose con la última del resultado. Una responde de golpe y la otra escribe los pasos. Con 30.000 ejemplos, ¿cuánto acierta la que responde de golpe? Al azar sería el 10 %.</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El 10 %</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>El 60 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>El 95 %</span></label></div><div class="respuesta"><p>No aprende nada. La que escribe los pasos acierta el 100 % con solo 300 ejemplos, y también con listas de 30 cifras, que nunca había visto.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="escribir-los-pasos">Escribir los pasos</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Escribir los pasos"><img class="solo-claro" src="../../diagramas/23-cadena-de-pasos-claro.svg" alt="Problema: tres cajas de doce huevos, se rompen cinco. Al responder de golpe el modelo dice 36, que está mal. Escribiendo los pasos calcula 3 por 12 igual a 36, y 36 menos 5 igual a 31, que es correcto." width="640" height="318" loading="lazy"><img class="solo-oscuro" src="../../diagramas/23-cadena-de-pasos-oscuro.svg" alt="Problema: tres cajas de doce huevos, se rompen cinco. Al responder de golpe el modelo dice 36, que está mal. Escribiendo los pasos calcula 3 por 12 igual a 36, y 36 menos 5 igual a 31, que es correcto." width="640" height="318" loading="lazy"></div></figure>
+<ia-animacion nombre="razonamiento" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/razonamiento.gif" alt="Una red suma seis cifras y da la última del resultado. De golpe acierta como al azar. Si escribe cada resultado parcial y se apoya en él, acierta siempre, aunque un error en un paso estropea todos los siguientes."></noscript>
+<p>La <strong>cadena de pensamiento</strong> parte un problema difícil en pasos fáciles. Al principio se conseguía pidiéndolo («piensa paso a paso»). Los modelos que razonan están entrenados para hacerlo solos, y pueden escribir miles de palabras antes de contestar.</p>
+<h3 id="probar-varias-veces">Probar varias veces</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Probar varias veces"><img class="solo-claro" src="../../diagramas/23-mejor-de-n-claro.svg" alt="A la pregunta 17 por 6 el modelo genera cuatro intentos: 102, 96, 102 y 112. Se puede votar, y gana 102 por repetirse, o puntuar cada intento con un verificador. Si el modelo se equivoca siempre igual, votar empeora." width="640" height="418" loading="lazy"><img class="solo-oscuro" src="../../diagramas/23-mejor-de-n-oscuro.svg" alt="A la pregunta 17 por 6 el modelo genera cuatro intentos: 102, 96, 102 y 112. Se puede votar, y gana 102 por repetirse, o puntuar cada intento con un verificador. Si el modelo se equivoca siempre igual, votar empeora." width="640" height="418" loading="lazy"></div></figure>
+<p>Otra forma de gastar más cómputo es generar varias respuestas y quedarse con una. Hay dos maneras de elegir:</p>
+<ul>
+<li><strong>Votar</strong>: gana la más repetida. Funciona si los errores son variados.</li>
+<li><strong>Verificar</strong>: un comprobador puntúa cada una. Funciona si el comprobador es bueno.</li>
+</ul>
+<p>Con un verificador perfecto, si cada intento acierta con probabilidad <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>, la de que alguno de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> intentos independientes acierte es</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math></div>
+<p>El problema es conseguir el verificador. En matemáticas y programación existe: se comprueba el resultado o se ejecutan las pruebas. En casi todo lo demás, no.</p>
+<h3 id="laboratorio">Lab</h3>
+<p>Compara votar con verificar.</p>
+<figure class="lamina" data-lab="muestras"><p>This lab needs JavaScript.</p></figure>
+<h3 id="entrenar-para-razonar">Entrenar para razonar</h3>
+<p>Con un verificador automático se puede aplicar <a href="../modulos/19-refuerzo.html">aprendizaje por refuerzo</a>: el modelo escribe varias soluciones y se refuerzan las que llegan al resultado correcto.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Entrenar para razonar"><img class="solo-claro" src="../../diagramas/23-grpo-claro.svg" alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../../diagramas/23-grpo-oscuro.svg" alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." width="640" height="380" loading="lazy"></div></figure>
+<p>Nadie le enseña cómo hay que pensar. DeepSeek mostró en 2025, con R1-Zero, que un modelo entrenado así acaba escribiendo razonamientos más largos y revisándose. Hay debate sobre cuánto se debe al entrenamiento: <a href="https://arxiv.org/abs/2503.20783">otro estudio</a> encontró esas revisiones ya en el modelo base, y que GRPO alarga las respuestas por un sesgo propio. En el módulo 19 está el programa que lo hace en pequeño, y también lo que ocurre si el verificador tiene un agujero.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/23-razonamiento/paso_a_paso.py
+python modulos/23-razonamiento/muchas_muestras.py</code></pre>
+<p>En <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/23-razonamiento/paso_a_paso.py"><code>paso_a_paso.py</code></a> la red que razona recibe el resultado parcial y una cifra, y escribe el siguiente parcial. El bucle es toda la diferencia:</p>
+<pre tabindex="0"><code><span class="cod-k">for</span> t <span class="cod-k">in</span> range(x.shape[<span class="cod-n">1</span>]):  <span class="cod-c"># funciona con listas de cualquier longitud</span>
+    p = red(Tensor(np.concatenate([uno_de(p), uno_de(x[:, t])], <span class="cod-n">1</span>))).datos.argmax(<span class="cod-n">1</span>)</code></pre>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Ejemplos vistos</th>
+<th class="num" scope="col">De golpe</th>
+<th class="num" scope="col">Paso a paso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">300</td>
+<td class="num">11 %</td>
+<td class="num">100 %</td>
+</tr>
+<tr>
+<td class="num">3.000</td>
+<td class="num">9 %</td>
+<td class="num">100 %</td>
+</tr>
+<tr>
+<td class="num">30.000</td>
+<td class="num">10 %</td>
+<td class="num">100 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dos avisos para leer bien la tabla. La que va paso a paso juega con ventaja, porque al entrenar ve los resultados parciales y la otra solo el final. Y las dos se entrenan durante el mismo número de iteraciones. Con muchísimo más entrenamiento la primera podría mejorar. Lo que se compara es cuánto cuesta aprender cada forma.</p>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/23-razonamiento/muchas_muestras.py"><code>muchas_muestras.py</code></a> simula miles de problemas de distinta dificultad:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Intentos</th>
+<th class="num" scope="col">Verificador perfecto</th>
+<th class="num" scope="col">Verificador algo ruidoso</th>
+<th class="num" scope="col">Verificador malo</th>
+<th class="num" scope="col">Votar, errores variados</th>
+<th class="num" scope="col">Votar, siempre el mismo error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1</td>
+<td class="num">38 %</td>
+<td class="num">38 %</td>
+<td class="num">38 %</td>
+<td class="num">38 %</td>
+<td class="num">38 %</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td class="num">72 %</td>
+<td class="num">55 %</td>
+<td class="num">44 %</td>
+<td class="num">57 %</td>
+<td class="num">35 %</td>
+</tr>
+<tr>
+<td class="num">16</td>
+<td class="num">93 %</td>
+<td class="num">68 %</td>
+<td class="num">48 %</td>
+<td class="num">75 %</td>
+<td class="num">31 %</td>
+</tr>
+<tr>
+<td class="num">64</td>
+<td class="num">98 %</td>
+<td class="num">77 %</td>
+<td class="num">51 %</td>
+<td class="num">86 %</td>
+<td class="num">30 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dos lecciones. Cuatro intentos con un buen verificador valen casi lo mismo que dieciséis votando. Y si el modelo cae siempre en la misma trampa, votar <strong>empeora</strong> el resultado.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Lo que escribe no siempre es lo que ha hecho.</strong> El razonamiento puede ser una justificación posterior. En varios estudios, los modelos usan una pista que no mencionan. No lo tomes como un registro fiel de su proceso.</p>
+<p><strong>Pensar cuesta.</strong> Más palabras son más tiempo y más dinero, y para preguntas fáciles suele aportar poco. Muchos modelos permiten regular el esfuerzo.</p>
+<p><strong>Un error temprano se arrastra.</strong> Si el segundo paso está mal, los veinte siguientes se construyen encima. Comprobar los pasos, y no solo el final, ayuda.</p>
+<p><strong>No inventa conocimiento.</strong> Pensar más saca partido a lo que el modelo sabe. Si no conoce un dato, razonará con mucha elegancia sobre uno inventado.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Haz que la red que va paso a paso se equivoque un 2 % de las veces en cada paso. ¿Cuánto acierta con 6 cifras? ¿Y con 30?</p>
+<details><summary>Pista</summary><p>Es la misma cuenta que en <a href="../modulos/15-agentes.html">Agentes</a>: 0,98 elevado al número de pasos.</p></details>
+</li>
+<li>
+<p>En <code>muchas_muestras.py</code>, combina las dos ideas: que cada voto pese según la nota del verificador ruidoso.</p>
+<details><summary>Pista</summary><p>Suma las notas de los intentos que dan la misma respuesta y elige la de mayor suma. Compáralo con la columna de ruido 1.</p></details>
+</li>
+<li>
+<p>Si tienes un modelo de lenguaje a mano, dale diez problemas de lógica pidiéndole solo la respuesta, y otra vez pidiendo los pasos. ¿Cuántos cambian?</p>
+<details><summary>Pista</summary><p>Usa uno sin razonamiento incorporado o con el esfuerzo al mínimo, o no verás la diferencia.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2203.11171">Self-Consistency Improves Chain of Thought Reasoning</a> (Wang y otros, 2022). Votar entre varios razonamientos.</li>
+<li><a href="https://arxiv.org/abs/2305.20050">Let's Verify Step by Step</a> (Lightman y otros, 2023). Comprobar cada paso frente a comprobar solo el resultado.</li>
+<li><a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a> (2025). Razonamiento aprendido por refuerzo.</li>
+<li><a href="https://arxiv.org/abs/2505.05410">Reasoning Models Don't Always Say What They Think</a> (Chen y otros, 2025). Hasta dónde te puedes fiar de lo que escriben.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/23-razonamiento">See the code for this module</a></p>
+</div></article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="22-seguridad.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="22" width="120" height="96" rx="4" fill="none" stroke-width="4" style="stroke:var(--tinta)"/><path d="M22,26 L82,72 L142,26" fill="none" stroke-width="4" style="stroke:var(--tinta)"/><rect x="40" y="86" width="84" height="10" style="fill:var(--marcador)"/><rect x="170" y="30" width="46" height="12" style="fill:var(--linea-fuerte)"/><rect x="170" y="58" width="46" height="12" style="fill:var(--linea-fuerte)"/><rect x="170" y="86" width="46" height="12" style="fill:var(--tinta)"/></svg><span>Previous</span><b>Seguridad</b></a><a href="24-interpretabilidad.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="26" width="26" height="26" rx="4" class="f2"/><rect x="90" y="26" width="26" height="26" rx="4" class="f2"/><rect x="124" y="26" width="26" height="26" rx="4" class="g"/><rect x="158" y="26" width="26" height="26" rx="4" class="f2"/><rect x="56" y="60" width="26" height="26" rx="4" class="f2"/><rect x="90" y="60" width="26" height="26" rx="4" class="f2"/><rect x="124" y="60" width="26" height="26" rx="4" class="f2"/><rect x="158" y="60" width="26" height="26" rx="4" class="f2"/><rect x="56" y="94" width="26" height="26" rx="4" class="f2"/><rect x="90" y="94" width="26" height="26" rx="4" class="f2"/><rect x="124" y="94" width="26" height="26" rx="4" class="f2"/><rect x="158" y="94" width="26" height="26" rx="4" class="f2"/><path d="M120,22 l34,34 M154,22 l-34,34" class="l4"/></svg><span>Next</span><b>Interpretabilidad</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/muestras.js"></script>
+</body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adivina el idioma | ia desde dentro</title>
+<meta name="description" content="Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.">
+<meta property="og:title" content="Adivina el idioma | ia desde dentro"><meta property="og:description" content="Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-el-idioma.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/adivina-el-idioma.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-el-idioma.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../proyectos/adivina-el-idioma.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Adivina el idioma</h1>
+<p class="pregunta">Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="28" width="96" height="40" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M36,92 L40,68 L58,68" style="fill:none;stroke:var(--tinta);stroke-width:5;stroke-linejoin:round"/><text x="68" y="56" text-anchor="middle" style="font:700 22px Gabarito,sans-serif;fill:var(--tinta)">ñ ß ç</text><rect x="140" y="34" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="58" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="82" width="14" height="12" style="fill:var(--linea-fuerte)"/><rect x="136" y="28" width="2.5" height="72" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
+<p id="laboratorio">Escribe y mira cómo cambia de idea letra a letra.</p>
+<figure class="lamina" data-lab="idiomas"><p>This lab needs JavaScript.</p></figure>
+<p>En tu ordenador:</p>
+<pre class="terminal" tabindex="0"><code>python proyectos/adivina-el-idioma/idiomas.py "Bon dia, com estàs?"   # catalán (84 %)
+python proyectos/adivina-el-idioma/idiomas.py --examen                 # ¿con cuántas letras acierta?</code></pre>
+<p>El examen descarga los textos la primera vez (1,2 MB) y tarda unos segundos.</p>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p><strong>Ha leído un solo texto por idioma:</strong> la Declaración Universal de los Derechos Humanos, que está traducida a casi todos. Son unas 1.700 palabras en cada uno.</p>
+<p><strong>Lo parte en trozos.</strong> Cada palabra, con un hueco a cada lado, se corta en trozos de una, dos y tres letras. «el» da <code>e</code>, <code>l</code>, <code>_e</code>, <code>el</code>, <code>l_</code>, <code>_el</code> y <code>el_</code>. El guion bajo marca el principio o el final de la palabra, que dice mucho: en español muchas palabras acaban en <code>os_</code>, y en inglés muchas empiezan por <code>_th</code>.</p>
+<p><strong>Y cuenta.</strong> Para cada idioma apunta cuántas veces sale cada trozo. Eso es todo el modelo: 6.636 trozos distintos y sus cuentas.</p>
+<p><strong>Para adivinar, multiplica.</strong> Para cada idioma, multiplica lo típico que es allí cada trozo de tu frase. Gana el idioma donde el producto es mayor. Para no multiplicar por cero cuando un trozo nunca salió, se suma medio a todas las cuentas. Es el clasificador <em>naive Bayes</em>, de los más antiguos del aprendizaje automático y aún hoy de los primeros que conviene probar. No aprende con pérdidas ni gradientes como las redes del <a href="../modulos/01-aprender-de-datos.html">módulo 1</a>: solo cuenta. Es ingenuo porque trata cada trozo como si no dependiera de los demás, y aun así funciona muy bien.</p>
+<p><strong>Las pistas se pueden leer.</strong> Para cada respuesta enseña los trozos que más empujan hacia el idioma ganador y en contra del segundo. Con «Where is the train station?», son <code>th</code>, <code>_th</code>, <code>the</code> y <code>wh</code>.</p>
+<h2 id="acierta">¿Acierta?</h2>
+<p>Aprende con tres cuartas partes de cada texto y se examina con frases del resto, que no ha visto. Cien frases por idioma y largo:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: ¿Acierta?"><table>
+<thead>
+<tr>
+<th scope="col">Largo de la frase</th>
+<th class="num" scope="col">Por trozos de letras</th>
+<th class="num" scope="col">Por palabras enteras</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unas 5 letras</td>
+<td class="num">77 %</td>
+<td class="num">57 %</td>
+</tr>
+<tr>
+<td>Unas 10 letras</td>
+<td class="num">86 %</td>
+<td class="num">67 %</td>
+</tr>
+<tr>
+<td>Unas 20 letras</td>
+<td class="num">95 %</td>
+<td class="num">84 %</td>
+</tr>
+<tr>
+<td>Unas 40 letras</td>
+<td class="num">98 %</td>
+<td class="num">94 %</td>
+</tr>
+<tr>
+<td>Unas 80 letras</td>
+<td class="num">100 %</td>
+<td class="num">98 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>La columna de la derecha es el mismo método con palabras enteras en vez de trozos. Pierde con frases cortas porque casi todas sus palabras son nuevas para él. Los trozos se repiten aunque la palabra no: si nunca ha visto «zapatillas», sí ha visto <code>_za</code>, <code>ill</code> y <code>as_</code>.</p>
+<p><strong>Lo que más confunde son los vecinos.</strong> Con unas 20 letras, de cada 100 frases en gallego cree que 15 son español y 9 portugués. Con el portugués pasa algo parecido, y el italiano a veces le parece latín.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Solo ha leído leyes.</strong> En el examen, con doce frases de todos los días en español («¿Dónde está el baño?», «Quiero un café con leche»…) acierta 8. Las otras cuatro las cree portugués, francés, catalán y gallego. En inglés acierta las doce. El español de una declaración de derechos tiene poca «y», poca «ñ» y ningún «hoy». Prueba «hola qué tal»: dice catalán al 95 %, y el español ni aparece. «Hola» no sale en toda la declaración, y «tal» y «qué» casi tampoco. Enséñale la frase en el laboratorio y mira cuánto le cuesta cambiar de idea.</p>
+<p><strong>Está seguro aunque falle.</strong> Como trata cada trozo por separado, cuenta la misma pista varias veces: <code>_th</code>, <code>th</code> y <code>the</code> son casi lo mismo, y los suma como tres pruebas. Por eso dice 100 % a menudo, también cuando se equivoca. Ese exceso de confianza es típico de naive Bayes.</p>
+<p><strong>Aprender de ti cuesta.</strong> Lo que le enseñas se suma a las cuentas como cualquier otro texto. Unas pocas frases apenas mueven nada.</p>
+<p><strong>Mezclas.</strong> Si escribes medio en español y medio en inglés, tiene que elegir uno.</p>
+<p><strong>Solo alfabeto latino.</strong> Con griego, ruso o japonés no tiene ni un trozo conocido, y lo dice.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><strong>Sin programar.</strong> Escribe «Quiero un café con leche», mira qué dice, elige «español» y pulsa «Enséñale esta frase». Esa frase la acierta ya, pero otras parecidas casi no mejoran: tres frases pesan poco al lado de un texto entero. Para arreglarlo de verdad haría falta leer mucho español de todos los días.</li>
+<li>Añade un idioma: en <code>IDIOMAS</code> pon el nombre de su archivo dentro del zip y ejecuta <code>--entrenar</code>.</li>
+<li>Usa solo trozos de tres letras, o añade de cuatro, y repite el examen.</li>
+<li>Cambia <code>SUAVIZADO</code> de 0,5 a 0,01 o a 5. ¿Qué pasa con las frases cortas?</li>
+</ul>
+<p>Textos: la Declaración Universal de los Derechos Humanos, del corpus UDHR de NLTK. El programa la descarga; no se incluye en el repositorio. Las cuentas, que son el modelo, sí.</p>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-el-idioma">See the code for this project</a></p></div></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="corrige-mis-faltas.html"><svg viewBox="0 0 240 140" aria-hidden="true"><text x="28" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta)">asta</text><path d="M28,74 q6,-6 12,0 t12,0 t12,0 t12,0" style="fill:none;stroke:var(--mal);stroke-width:3"/><path d="M104,52 H140 M128,42 L140,52 L128,62" style="fill:none;stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/><text x="150" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta)">hasta</text><rect x="150" y="72" width="72" height="5" style="fill:var(--marcador)"/><rect x="150" y="96" width="60" height="9" style="fill:var(--linea-fuerte)"/><rect x="150" y="112" width="20" height="9" style="fill:var(--linea-fuerte)"/></svg><span>Next project</span><b>Corrige mis faltas</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/idiomas.js"></script>
+</body></html>

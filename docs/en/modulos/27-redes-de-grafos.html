@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redes de grafos | ia desde dentro</title>
+<meta name="description" content="¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula? Dejando que cada punto pregunte a sus vecinos.">
+<meta property="og:title" content="Redes de grafos | ia desde dentro"><meta property="og:description" content="¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula? Dejando que cada punto pregunte a sus vecinos.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/27-redes-de-grafos.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/27-redes-de-grafos.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/27-redes-de-grafos.html">
+</head>
+<body data-base="../" data-modulo="27-redes-de-grafos">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../modulos/27-redes-de-grafos.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 27 of 33</p><h1>Redes de grafos</h1>
+<p class="pregunta">¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula? Dejando que cada punto pregunte a sus vecinos.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a> y <a href="../modulos/06-atencion.html">Atención</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M40,40 L78,84" class="lh"/><path d="M40,40 L98,34" class="lh"/><path d="M78,84 L36,108" class="lh"/><path d="M98,34 L128,72" class="lh"/><path d="M78,84 L128,72" class="lh"/><path d="M128,72 L164,36" class="lh"/><path d="M164,36 L204,58" class="lh"/><path d="M204,58 L170,104" class="lh"/><path d="M170,104 L210,112" class="lh"/><path d="M128,72 L170,104" class="lh"/><path d="M204,58 L210,112" class="lh"/><circle cx="40" cy="40" r="11" class="f1"/><circle cx="78" cy="84" r="11" class="f1"/><circle cx="36" cy="108" r="11" class="f1"/><circle cx="98" cy="34" r="11" class="f1"/><circle cx="128" cy="72" r="11" class="gg"/><circle cx="164" cy="36" r="11" class="f3"/><circle cx="204" cy="58" r="11" class="f3"/><circle cx="170" cy="104" r="11" class="f3"/><circle cx="210" cy="112" r="11" class="f3"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
+<h2 id="la-idea">La idea</h2>
+<p>Tienes 300 artículos científicos y quieres saber de qué tema es cada uno. Solo 15 llevan la etiqueta puesta, y el texto da pistas muy flojas. Pero hay algo más: sabes quién cita a quién. Un artículo citado por cinco de biología probablemente sea de biología.</p>
+<p>Eso es un <strong>grafo</strong>: puntos, que se llaman nodos, unidos por líneas, que se llaman aristas. Una <strong>red de grafos</strong> usa las dos cosas a la vez, lo que dice cada nodo y con quién se junta.</p>
+<p>El proyecto <a href="../proyectos/pagina-mas-importante.html">La página más importante</a> usa un grafo así, el de los enlaces de una web, para encontrar sus páginas clave.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. Leyendo solo las palabras se acierta el 43 % de los temas. ¿Cuánto acierta quien ignora las palabras y solo mira los enlaces?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Menos: sin leer no se puede saber de qué va algo</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Más o menos lo mismo</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Alrededor del doble</span></label></div><div class="respuesta"><p>El 92 %, sin leer una sola palabra. En estos datos cada artículo cita sobre todo a los de su tema, y eso es más informativo que un texto ambiguo. La red de grafos, que usa las dos cosas, llega al 93 %.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="paso-de-mensajes">Paso de mensajes</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Paso de mensajes"><img class="solo-claro" src="../../diagramas/27-paso-de-mensajes-claro.svg" alt="El nodo A tiene tres vecinos, B, C y D, con vectores 0,9 y 0,1; 0,6 y 0,4; 0,3 y 0,7. Su media es 0,6 y 0,4. Se mezcla a partes iguales con el vector de A, 0,2 y 0,8, y el nuevo vector de A es 0,4 y 0,6." width="640" height="420" loading="lazy"><img class="solo-oscuro" src="../../diagramas/27-paso-de-mensajes-oscuro.svg" alt="El nodo A tiene tres vecinos, B, C y D, con vectores 0,9 y 0,1; 0,6 y 0,4; 0,3 y 0,7. Su media es 0,6 y 0,4. Se mezcla a partes iguales con el vector de A, 0,2 y 0,8, y el nuevo vector de A es 0,4 y 0,6." width="640" height="420" loading="lazy"></div></figure>
+<p>Cada nodo empieza con un vector, por ejemplo sus palabras. En cada vuelta hace tres cosas: recibe los vectores de sus vecinos, los resume y actualiza el suyo. La versión más conocida, la GCN, lo resume casi todo en una media (la original pondera un poco distinto, según cuántos vecinos tiene cada extremo):</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>H</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mtext>relu</mtext><mo stretchy="false">&#x00028;</mo><mover accent="true"><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mspace width="0.167em" /><mi>H</mi><mspace width="0.167em" /><mi>W</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math> tiene una fila por nodo. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> es la tabla de enlaces, con cada nodo contado como vecino de sí mismo, y dividida para que cada fila sume 1. Multiplicar por ella es hacer la media de los vecinos. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> son los pesos que se aprenden, los mismos para todos los nodos.</p>
+<p>Con una vuelta, cada nodo sabe de sus vecinos. Con dos, de los vecinos de sus vecinos.</p>
+<ia-animacion nombre="mensajes-grafo" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/mensajes-grafo.gif" alt="Los nodos de un grafo reúnen lo que saben sus vecinos, lo mezclan con lo suyo y lo repiten. Tras muchas vueltas todos acaban casi iguales."></noscript>
+<h3 id="laboratorio">Lab</h3>
+<p>Etiqueta dos nodos y mira cómo se contagia.</p>
+<figure class="lamina" data-lab="grafo"><p>This lab needs JavaScript.</p></figure>
+<h3 id="lo-que-ya-conocias-era-un-grafo">Lo que ya conocías era un grafo</h3>
+<p>Una convolución es paso de mensajes en una rejilla, donde los vecinos de un píxel son los que tiene alrededor y cada posición tiene su propio peso. La atención lo es en un grafo donde todos están unidos con todos, y donde además se aprende a quién hacer caso. Lo que cambia entre arquitecturas es quién habla con quién.</p>
+<h3 id="tres-preguntas-distintas">Tres preguntas distintas</h3>
+<ul>
+<li><strong>Sobre un nodo.</strong> ¿De qué tema es este artículo? ¿Es falsa esta cuenta?</li>
+<li><strong>Sobre un enlace.</strong> ¿Se conocerán estas dos personas? ¿Le gustará esta película? El <a href="../modulos/28-recomendacion.html">módulo siguiente</a> va de eso.</li>
+<li><strong>Sobre el grafo entero.</strong> ¿Es tóxica esta molécula? Se juntan los vectores de todos los nodos en uno.</li>
+</ul>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/27-redes-de-grafos/grafos.py</code></pre>
+<p>En <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/27-redes-de-grafos/grafos.py"><code>grafos.py</code></a> la vuelta entera son dos multiplicaciones:</p>
+<pre tabindex="0"><code>h = Tensor(normalizar(A)) @ h  <span class="cod-c"># preguntar a los vecinos</span>
+h = capa(h)                    <span class="cod-c"># y sacar algo en claro</span></code></pre>
+<p>Se compara en dos mundos. En uno los artículos citan a los de su tema. En el otro, casi siempre a los de otros temas.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Acierto con 15 etiquetas</th>
+<th class="num" scope="col">Cita a los suyos</th>
+<th class="num" scope="col">Cita a los otros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo las palabras</td>
+<td class="num">43 %</td>
+<td class="num">43 %</td>
+</tr>
+<tr>
+<td>Solo los enlaces, sin red</td>
+<td class="num">92 %</td>
+<td class="num">31 %</td>
+</tr>
+<tr>
+<td>Red de grafos (media)</td>
+<td class="num"><strong>93 %</strong></td>
+<td class="num">39 %</td>
+</tr>
+<tr>
+<td>Red de grafos, con lo propio aparte</td>
+<td class="num">69 %</td>
+<td class="num"><strong>53 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>La última fila guarda lo propio y lo de los vecinos en sitios separados, en vez de hacer una sola media. Así puede aprender que tener vecinos de un tema es señal de <em>no</em> ser de ese tema. A cambio tiene el doble de pesos y, con 15 ejemplos, en el caso fácil le va peor.</p>
+<p>Fíjate también en la segunda fila: contagiar etiquetas por los enlaces, sin entrenar nada, casi empata con la red. Pruébalo siempre antes.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Más vueltas no es mejor.</strong> Hacer medias de medias acaba igualando a todo el mundo:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Dónde falla"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Vueltas</th>
+<th class="num" scope="col">Distancia entre dos artículos</th>
+<th class="num" scope="col">Acierto de la red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1</td>
+<td class="num">1,46</td>
+<td class="num">78 %</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td class="num">0,85</td>
+<td class="num">93 %</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td class="num">0,43</td>
+<td class="num"><strong>96 %</strong></td>
+</tr>
+<tr>
+<td class="num">8</td>
+<td class="num">0,18</td>
+<td class="num">86 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se llama sobresuavizado. Hay otro problema parecido que no es el mismo: lo que llega de miles de nodos lejanos tiene que caber en un vector de tamaño fijo, y se pierde.</p>
+<p><strong>Hay grafos que no distingue.</strong> Si los nodos empiezan todos iguales, un anillo de seis y dos anillos de tres le parecen idénticos: en los dos casos cada nodo ve dos vecinos iguales a él. El programa lo comprueba y salen los mismos números hasta el último decimal. En química eso importa, porque son moléculas distintas.</p>
+<p><strong>El examen se contamina con facilidad.</strong> Los nodos no son independientes. Si una cuenta del examen está unida a otra del entrenamiento, el modelo recibe una pista. Eso solo vale si al usarlo de verdad también tendrá esos enlaces.</p>
+<p><strong>No siempre hace falta el modelo de moda.</strong> Los transformers de grafos unen todos los nodos con todos y añaden pistas sobre la posición. Pero cuando a las redes clásicas de este módulo se les ajustan bien los detalles, igualan o ganan en <a href="https://arxiv.org/abs/2406.08993">17 de 18 conjuntos de nodos</a>.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Baja las etiquetas de 5 a 1 por tema. ¿Quién aguanta mejor, la red o el contagio de etiquetas?</p>
+<details><summary>Pista</summary><p>Es el argumento <code>por_tema</code> de <code>repartir</code>. La red gana por poco: 74 % contra 71 % con una, y 85 % contra 81 % con dos. Mira además las palabras de cada artículo, y el contagio solo los enlaces. Prueba varias semillas, porque con un ejemplo por tema importa mucho cuál toca.</p></details>
+</li>
+<li>
+<p>Cambia la media por una suma en <code>normalizar</code>. ¿Qué pasa con los nodos que tienen muchos vecinos?</p>
+<details><summary>Pista</summary><p>La suma distingue «tres vecinos» de «seis vecinos», y la media no. Pero los números crecen en cada vuelta.</p></details>
+</li>
+<li>
+<p>Consigue que la red distinga el anillo de seis de los dos de tres.</p>
+<details><summary>Pista</summary><p>El fallo viene de que todos los nodos empiezan iguales. Dales algo distinto al empezar, por ejemplo en cuántos triángulos participa cada uno: la diagonal de <code>A @ A @ A</code>.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1609.02907">Semi-Supervised Classification with Graph Convolutional Networks</a> (Kipf y Welling, 2016). La GCN, la que se programa aquí.</li>
+<li><a href="https://arxiv.org/abs/1704.01212">Neural Message Passing for Quantum Chemistry</a> (Gilmer y otros, 2017). Le puso nombre al paso de mensajes.</li>
+<li><a href="https://arxiv.org/abs/1810.00826">How Powerful are Graph Neural Networks?</a> (Xu y otros, 2018). Qué grafos no se pueden distinguir, y por qué.</li>
+<li><a href="https://arxiv.org/abs/2006.05205">On the Bottleneck of Graph Neural Networks</a> (Alon y Yahav, 2020). El embudo de la información lejana.</li>
+<li><a href="https://arxiv.org/abs/2406.08993">Classic GNNs are Strong Baselines</a> (Luo y otros, 2024). Lo clásico, bien ajustado, aguanta.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/27-redes-de-grafos">See the code for this module</a></p>
+</div></article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="26-preentrenamiento-y-escala.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M26,14 V120 H222" fill="none" stroke-width="3" style="stroke:var(--linea-fuerte)"/><path d="M40,22 C58,78 86,100 122,100 C160,100 188,70 208,24" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"/><circle cx="184" cy="68" r="10" stroke-width="4" style="fill:var(--marcador);stroke:var(--tinta)"/><circle cx="122" cy="100" r="6" stroke-width="3" style="fill:var(--fondo);stroke:var(--tinta)"/></svg><span>Previous</span><b>Preentrenamiento y escala</b></a><a href="28-recomendacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="52" y="18" width="24" height="22" class="f3"/><rect x="82" y="18" width="24" height="22" class="g"/><rect x="112" y="18" width="24" height="22" class="f4"/><rect x="142" y="18" width="24" height="22" class="g"/><rect x="172" y="18" width="24" height="22" class="f3"/><rect x="52" y="46" width="24" height="22" class="f3"/><rect x="82" y="46" width="24" height="22" class="g"/><rect x="112" y="46" width="24" height="22" class="g"/><rect x="142" y="46" width="24" height="22" class="f4"/><rect x="172" y="46" width="24" height="22" class="f3"/><rect x="52" y="74" width="24" height="22" class="g"/><rect x="82" y="74" width="24" height="22" class="f4"/><rect x="112" y="74" width="24" height="22" class="f3"/><rect x="142" y="74" width="24" height="22" class="g"/><rect x="172" y="74" width="24" height="22" class="g"/><rect x="52" y="102" width="24" height="22" class="f3"/><rect x="82" y="102" width="24" height="22" class="g"/><rect x="112" y="102" width="24" height="22" class="f4"/><rect x="142" y="102" width="24" height="22" class="fm"/><rect x="172" y="102" width="24" height="22" class="g"/></svg><span>Next</span><b>Sistemas de recomendación</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/grafo.js"></script>
+</body></html>

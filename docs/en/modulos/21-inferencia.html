@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inferencia eficiente | ia desde dentro</title>
+<meta name="description" content="¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.">
+<meta property="og:title" content="Inferencia eficiente | ia desde dentro"><meta property="og:description" content="¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/21-inferencia.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/21-inferencia.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/21-inferencia.html">
+</head>
+<body data-base="../" data-modulo="21-inferencia">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../modulos/21-inferencia.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 21 of 33</p><h1>Inferencia eficiente</h1>
+<p class="pregunta">¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a> y <a href="../modulos/08-generacion.html">Generación de texto</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="50" width="188" height="40" rx="3" class="g"/><rect x="26" y="50" width="92" height="40" class="f2"/><rect x="118" y="50" width="46" height="40" class="f3"/><path d="M186,36 V104" class="lt"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
+<h2 id="la-idea">La idea</h2>
+<p>Para escribir la letra número 100, el modelo mira las 99 anteriores. Para la 101, mira 100, de las que 99 son las mismas de antes. Si no guarda nada, está releyendo el texto entero en cada letra.</p>
+<p>Entrenar un modelo se hace una vez. Usarlo, millones. Por eso buena parte del ingenio de los últimos años está aquí: conseguir <strong>el mismo texto</strong>, letra por letra, en una fracción del tiempo.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. Un modelo pequeño escribe un borrador y el grande lo corrige. ¿Cómo queda el texto respecto al del grande solo?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Peor, a cambio de velocidad</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Idéntico</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Mejor, porque son dos</span></label></div><div class="respuesta"><p>Idéntico, si se elige siempre la letra más probable. El grande comprueba cada letra y descarta la primera que él no habría elegido. Si además hay sorteo, el texto puede ser otro, pero las probabilidades son exactamente las del grande. En la prueba de abajo hacen falta 22 pasadas en vez de 76 para el mismo texto exacto.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p>Una respuesta tiene dos fases. Primero el modelo lee todo el prompt de golpe (<em>prefill</em>), lo que determina cuánto tarda en salir la primera palabra. Después genera de una en una (<em>decodificación</em>), lo que marca el ritmo. Cada truco mejora una de las dos.</p>
+<h3 id="cache-kv">Caché KV</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Caché KV"><img class="solo-claro" src="../../diagramas/21-cache-kv-claro.svg" alt="Al generar cuatro tokens sin caché se recalculan todos los anteriores en cada paso, diez cálculos. Con caché solo se calcula el nuevo, cuatro cálculos, y el resto se lee de memoria." width="640" height="366" loading="lazy"><img class="solo-oscuro" src="../../diagramas/21-cache-kv-oscuro.svg" alt="Al generar cuatro tokens sin caché se recalculan todos los anteriores en cada paso, diez cálculos. Con caché solo se calcula el nuevo, cuatro cálculos, y el resto se lee de memoria." width="640" height="366" loading="lazy"></div></figure>
+<p>Las claves y los valores de la atención no cambian para lo ya leído. Se guardan, y en cada paso solo se calcula lo nuevo. A cambio ocupa memoria, y con contextos largos puede ocupar más que el propio modelo.</p>
+<ia-animacion nombre="cache-kv" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/cache-kv.gif" alt="Una escalera de casillas muestra el trabajo de generar cada token. Sin caché se recalcula todo en cada paso; con caché solo se calcula la casilla nueva."></noscript>
+<h3 id="reutilizar-el-principio">Reutilizar el principio</h3>
+<p>Si dos peticiones empiezan igual, la caché de esa parte sirve para ambas. Es lo que venden los proveedores como <em>prompt caching</em>. La condición es estricta: el principio tiene que ser <strong>idéntico</strong>. Por eso conviene poner primero las instrucciones y los documentos, y la fecha o el nombre del usuario al final.</p>
+<h3 id="cuantizar">Cuantizar</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cuantizar"><img class="solo-claro" src="../../diagramas/21-cuantizacion-claro.svg" alt="Cuatro pesos reales entre menos uno y uno se redondean a la rejilla de siete niveles de 3 bits simétrica. Cada uno se guarda como un entero, y el error es la distancia al escalón." width="640" height="276" loading="lazy"><img class="solo-oscuro" src="../../diagramas/21-cuantizacion-oscuro.svg" alt="Cuatro pesos reales entre menos uno y uno se redondean a la rejilla de siete niveles de 3 bits simétrica. Cada uno se guarda como un entero, y el error es la distancia al escalón." width="640" height="276" loading="lazy"></div></figure>
+<p>Un peso suele guardarse en 16 bits. Redondeándolo a 8 o a 4 ocupa la mitad o la cuarta parte, y además va más rápido, porque el cuello de botella suele ser leer la memoria y no calcular.</p>
+<h3 id="laboratorio">Lab</h3>
+<p>Calcula si un modelo cabe en tu equipo.</p>
+<figure class="lamina" data-lab="memoria"><p>This lab needs JavaScript.</p></figure>
+<h3 id="decodificacion-especulativa">Decodificación especulativa</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Decodificación especulativa"><img class="solo-claro" src="../../diagramas/21-decodificacion-especulativa-claro.svg" alt="El modelo pequeño propone cuatro tokens: se, sentó, en, un. El grande los verifica en una sola pasada, acepta los tres primeros, rechaza el cuarto y lo sustituye por la. Se avanzan cuatro tokens con una pasada del grande." width="640" height="352" loading="lazy"><img class="solo-oscuro" src="../../diagramas/21-decodificacion-especulativa-oscuro.svg" alt="El modelo pequeño propone cuatro tokens: se, sentó, en, un. El grande los verifica en una sola pasada, acepta los tres primeros, rechaza el cuarto y lo sustituye por la. Se avanzan cuatro tokens con una pasada del grande." width="640" height="352" loading="lazy"></div></figure>
+<p>Un modelo pequeño propone varias letras. El grande las comprueba <strong>todas en una sola pasada</strong>, que le cuesta casi lo mismo que una. Se aceptan hasta el primer fallo.</p>
+<p>Cuando además hay sorteo, comprobar no es tan simple. Se acepta la propuesta <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> con probabilidad</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>min</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mfrac><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<p>donde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> es la probabilidad que le da el modelo grande y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math> la del pequeño. Si se rechaza, se sortea entre lo que falta, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>q</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, reescalado para que sume 1, y se descarta el resto del borrador. Así el resultado sigue exactamente la distribución del grande.</p>
+<h3 id="muchas-peticiones-a-la-vez">Muchas peticiones a la vez</h3>
+<p>Un servidor atiende a mucha gente. Agrupar las peticiones aprovecha la GPU, y el <strong>batching continuo</strong> no espera a que acabe el grupo: en cuanto termina una respuesta, entra otra en su hueco.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/21-inferencia/inferencia.py</code></pre>
+<p>Todo con el GPT del Quijote (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/21-inferencia/inferencia.py"><code>inferencia.py</code></a>). El núcleo de la caché son dos concatenaciones:</p>
+<pre tabindex="0"><code><span class="cod-k">if</span> self.K[i] <span class="cod-k">is</span> <span class="cod-k">not</span> <span class="cod-k">None</span>:
+    k = np.concatenate([self.K[i], k], <span class="cod-n">1</span>)
+    v = np.concatenate([self.V[i], v], <span class="cod-n">1</span>)</code></pre>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Versión</th>
+<th class="num" scope="col">Tiempo por letra</th>
+<th scope="col">Texto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin caché</td>
+<td class="num">1,48 ms</td>
+<td>…no se le había de descar en el cura…</td>
+</tr>
+<tr>
+<td>Con caché</td>
+<td class="num">0,46 ms</td>
+<td>el mismo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los tiempos cambian según el equipo. La proporción crece con la longitud del texto.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Bits por peso</th>
+<th class="num" scope="col">Tamaño</th>
+<th class="num" scope="col">Pérdida en texto nuevo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">32</td>
+<td class="num">1.392 KB</td>
+<td class="num">1,406</td>
+</tr>
+<tr>
+<td class="num">8</td>
+<td class="num">348 KB</td>
+<td class="num">1,406</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td class="num">174 KB</td>
+<td class="num">1,528</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td class="num">130 KB</td>
+<td class="num">2,221</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td class="num">87 KB</td>
+<td class="num">5,849</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con 8 bits no se nota. Con 4 se nota un poco, y por debajo se rompe. Los métodos buenos de verdad, como GPTQ o AWQ, aguantan mejor los 4 bits que este redondeo simple.</p>
+<p>Para generar 76 letras con un borrador que solo mira las cuatro últimas:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Letras propuestas</th>
+<th class="num" scope="col">Pasadas del grande</th>
+<th scope="col">¿Mismo texto?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">0</td>
+<td class="num">76</td>
+<td>referencia</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td class="num">30</td>
+<td>sí</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td class="num">22</td>
+<td>sí</td>
+</tr>
+<tr>
+<td class="num">6</td>
+<td class="num">20</td>
+<td>sí</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y la comprobación del sorteo. El modelo grande quiere las proporciones 0,50 · 0,30 · 0,15 · 0,05. Si se acepta siempre el borrador salen 0,29 · 0,30 · 0,10 · 0,30, que son las del pequeño. Con la regla exacta salen 0,51 · 0,30 · 0,15 · 0,05.</p>
+<p>Para servir modelos se usan vLLM o SGLang en GPU, y llama.cpp u Ollama en un ordenador normal.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>La memoria manda.</strong> El límite de usuarios simultáneos no suele ser el cálculo, sino cuántas cachés caben.</p>
+<p><strong>El principio que cambia un poco.</strong> Una fecha con segundos en la primera línea invalida toda la caché de prefijo. Es un fallo muy común, y muy caro.</p>
+<p><strong>El borrador malo estorba.</strong> Si el pequeño casi nunca acierta, pagas sus propuestas para nada. La ganancia depende de lo previsible que sea el texto.</p>
+<p><strong>Media frente a cola.</strong> Que la respuesta media tarde un segundo no consuela a quien espera diez. Mide también el percentil 95.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Cuantiza por tensor (una sola escala por matriz) en vez de por columna. ¿Cuánto empeora con 4 bits?</p>
+<details><summary>Pista</summary><p>En <code>cuantizar</code>, cambia <code>np.abs(W).max(0, keepdims=True)</code> por <code>np.abs(W).max()</code>. Un solo valor extremo estropea la escala de todos.</p></details>
+</li>
+<li>
+<p>Mide el tiempo por letra con textos de 10, 40 y 90 letras, con y sin caché. ¿Qué forma tiene cada curva?</p>
+<details><summary>Pista</summary><p>Sin caché, el trabajo de cada letra crece con la longitud. Con caché crece mucho menos.</p></details>
+</li>
+<li>
+<p>Usa un borrador de dos letras y otro de seis. ¿Cuál da más letras por pasada?</p>
+<details><summary>Pista</summary><p>Con más contexto acierta más cuando conoce la secuencia, pero hay muchas que no ha visto nunca. Una mezcla de ambos funciona mejor que cualquiera de los dos.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for LLM Serving with PagedAttention</a> (Kwon y otros, 2023). La idea detrás de vLLM.</li>
+<li><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a> (Leviathan y otros, 2022). Con la demostración de que el resultado es exacto.</li>
+<li><a href="https://arxiv.org/abs/2210.17323">GPTQ</a> (Frantar y otros, 2022) y <a href="https://arxiv.org/abs/2306.00978">AWQ</a> (Lin y otros, 2023). Cuantizar a 4 bits sin destrozar el modelo.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/21-inferencia">See the code for this module</a></p>
+</div></article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="20-evaluacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="108" width="15" height="8" class="f4"/><rect x="53" y="96" width="15" height="20" class="f4"/><rect x="72" y="74" width="15" height="42" class="f4"/><rect x="91" y="46" width="15" height="70" class="f5"/><rect x="110" y="28" width="15" height="88" class="f5"/><rect x="129" y="42" width="15" height="74" class="f5"/><rect x="148" y="70" width="15" height="46" class="f5"/><rect x="167" y="94" width="15" height="22" class="f5"/><rect x="186" y="107" width="15" height="9" class="f5"/><path d="M88,18 V118" class="lt"/></svg><span>Previous</span><b>Evaluación</b></a><a href="22-seguridad.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="22" width="120" height="96" rx="4" fill="none" stroke-width="4" style="stroke:var(--tinta)"/><path d="M22,26 L82,72 L142,26" fill="none" stroke-width="4" style="stroke:var(--tinta)"/><rect x="40" y="86" width="84" height="10" style="fill:var(--marcador)"/><rect x="170" y="30" width="46" height="12" style="fill:var(--linea-fuerte)"/><rect x="170" y="58" width="46" height="12" style="fill:var(--linea-fuerte)"/><rect x="170" y="86" width="46" height="12" style="fill:var(--tinta)"/></svg><span>Next</span><b>Seguridad</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/memoria.js"></script>
+</body></html>

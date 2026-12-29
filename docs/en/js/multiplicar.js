@@ -1,0 +1,4 @@
+// La única pieza que no es JavaScript: C += A·B con cuatro números a la vez (herramientas/wasm/multiplicar.wat).
+// gemm(A, salto entre filas de A, salto entre columnas, B, C, filas de A, columnas de A, bytes de una fila de B).
+const WASM = "AGFzbQEAAAABDAFgCH9/f39/f39/AAMCAQAFAwEAAQcOAgNtZW0CAARnZW1tAAAKkQIBjgICCX8EewNAIAAhCCADIQkgBiEKA0AgCP0JAgAhESAIIAJqIQggCP0JAgAhEiAIIAJqIQggCP0JAgAhEyAIIAJqIQggCP0JAgAhFCAIIAJqIQggCSEMIAwgB2ohDSANIAdqIQ4gDiAHaiEPIA8gB2ohCSAEIRAgBCAHaiELA0AgECAQ/QAEACARIAz9AAQA/eYBIBIgDf0ABAD95gH95AEgEyAO/QAEAP3mASAUIA/9AAQA/eYB/eQB/eQB/eQB/QsEACAMQRBqIQwgDUEQaiENIA5BEGohDiAPQRBqIQ8gEEEQaiIQIAtJDQALIApBBGsiCg0ACyAAIAFqIQAgBCAHaiEEIAVBAWsiBQ0ACws=";
+export const multiplicador = async () => (await WebAssembly.instantiate(Uint8Array.from(atob(WASM), c => c.charCodeAt(0)))).instance.exports;
