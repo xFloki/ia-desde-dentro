@@ -1,23 +1,5 @@
-// Temario de la portada y rutas.
-import { RUTAS } from "./temario.js";
-import { el, hechos } from "./web.js";
+import { el } from "./web.js";
 const $ = id => document.getElementById(id);
-const temario = $("temario");
-const ya = hechos();
-temario.querySelectorAll("li[data-slug]").forEach(li => { if (ya.has(li.dataset.slug)) li.querySelector(".t").after(el("span", { className: "hecho", textContent: "✓ Hecho" })); });
-const botones = [["", ["Todo el temario"]], ...Object.entries(RUTAS)].map(([clave, [nombre]]) => {
-  const b = el("button", { type: "button", className: "boton", textContent: nombre });
-  b.setAttribute("aria-pressed", clave === "");
-  b.addEventListener("click", () => elegir(clave)); b.dataset.clave = clave; return b;
-});
-$("rutas").append(...botones);
-function elegir(clave) {
-  botones.forEach(b => b.setAttribute("aria-pressed", b.dataset.clave === clave));
-  const nums = RUTAS[clave]?.[1] ?? [];
-  if (clave) temario.dataset.ruta = clave; else delete temario.dataset.ruta;
-  temario.querySelectorAll("li[data-n]").forEach(li => { const k = nums.indexOf(+li.dataset.n); li.classList.toggle("en-ruta", k >= 0); li.style.setProperty("--orden", Math.max(k, 0)); });
-  $("ruta-lectura").textContent = clave ? `${nums.length} módulos: ${nums.slice(0, -1).join(", ")} y ${nums.at(-1)}. Los tienes marcados en la lista.` : "";
-}
 
 // Los proyectos: pestañas con un marcador que viaja y un laboratorio que se descarga al elegirlo.
 const quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches;

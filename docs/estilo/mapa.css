@@ -1,0 +1,66 @@
+/* El mapa del curso. Los caminos van detrás; cada módulo es un dibujo con su nombre. Lo que ya sabes se enciende. */
+.temario{position:relative}
+.mapa{position:relative;border-radius:var(--radio);padding:1.6rem 1rem 1.2rem;--col:3;--fil:14;--alto:7rem;--foto:3.1rem;max-width:34rem;margin-inline:auto}
+.nodos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--col),minmax(0,1fr));grid-template-rows:repeat(var(--fil),var(--alto));position:relative}
+.nodos li{margin:0;grid-area:var(--mf)/var(--mc);min-width:0}
+.nodos a{display:grid;justify-items:center;gap:.3rem;text-decoration:none;text-align:center;padding:.3rem .15rem 0;border-radius:var(--radio)}
+.foto{position:relative;display:grid;place-items:center;width:62%;height:var(--foto);background:var(--fondo);border-radius:var(--radio);outline:1.5px solid var(--linea);transition:background-color .35s,outline-color .35s}
+.foto svg{width:100%;max-height:100%;opacity:.55;transition:opacity .35s}
+.foto text{font:600 17px var(--fuente-codigo);fill:var(--tinta);text-anchor:middle}
+.nodos .t{font:500 .84rem/1.18 var(--fuente-titulo);color:var(--tinta-suave);--h:#111936;text-shadow:0 0 2px var(--h),0 0 2px var(--h),0 0 3px var(--h),0 0 3px var(--h),0 0 4px var(--h),0 0 5px var(--h);text-wrap:balance;transition:color .35s;overflow-wrap:break-word;max-width:100%}
+:root[data-theme="dark"] .nodos .t{--h:#0B1124}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nodos .t{--h:#0B1124}}
+.nodos a:hover .t,.nodos .mirado .t{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:3px;text-underline-offset:.2em}
+.nodos a:focus-visible{outline-color:var(--marcador);outline-offset:0}
+.nodos .marca{position:absolute;right:-.5rem;top:-.5rem;min-width:1.35rem;height:1.35rem;padding:0 .25rem;border-radius:.7rem;background:#EEF2FC;color:#111936;font:700 .85rem/1.35rem var(--fuente-titulo);text-align:center}
+/* Te toca: ya sabes lo que pide */
+.nodos .toca .foto{outline:2.5px solid var(--marcador)}.nodos .toca .foto svg{opacity:1}.nodos .toca .t{color:var(--tinta);font-weight:600}
+/* Hecho: encendido, con los colores de papel claro sobre el amarillo */
+.nodos .hecho .foto{background:var(--marcador);outline-color:var(--marcador);--tinta:#16213D;--linea-fuerte:#4C5876;--linea:#C99A00;--panel-2:#FFE68F;--marcador-tinta:#16213D;--dato-1:#0072DB;--dato-2:#6C3B9C;--dato-3:#7A5200;--dato-4:#931B29;--dato-5:#00705F}
+.nodos .hecho .foto svg{opacity:1;--marcador:#FFF}.nodos .hecho .t{color:var(--tinta);font-weight:600}
+.nodos .mirado .foto{box-shadow:0 0 0 5px var(--linea)}
+.caminos{position:absolute;inset:1.6rem 1rem auto;width:calc(100% - 2rem);height:calc(var(--fil)*var(--alto));fill:none;overflow:visible}
+.caminos.ancho{display:none;margin:0}
+.caminos path{stroke:var(--linea);stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .5s,stroke-width .5s}
+.caminos .viva{stroke:var(--marcador);stroke-width:3}
+/* Con una ruta elegida, lo demás se apaga */
+.mapa[data-ruta] .foto svg{opacity:.2}.mapa[data-ruta] .en-ruta .foto svg{opacity:1}
+.mapa[data-ruta] li:not(.en-ruta) .foto{outline-color:transparent;background:var(--panel)}
+.mapa[data-ruta] li:not(.en-ruta) .t{color:var(--tinta-suave);font-weight:400}
+.mapa[data-ruta] .en-ruta .t{color:var(--tinta);font-weight:600}
+.mapa[data-ruta] .en-ruta:not(.hecho) .foto{outline:2.5px solid var(--tinta)}
+.mapa[data-ruta] .en-ruta.toca .foto{outline-color:var(--marcador)}
+.mapa[data-ruta] .caminos .viva{stroke:var(--linea-fuerte);stroke-width:2}
+/* El panel: cuánto llevas y el módulo que miras */
+.mapa-panel{position:sticky;bottom:.6rem;z-index:2;background:var(--panel-2);border-radius:var(--radio);padding:1rem 1.1rem;margin-top:1rem}
+.mapa-panel[hidden]{display:none}
+.mapa-panel p{margin:0}
+.llevas{font:600 1rem/1.3 var(--fuente-titulo)}
+.mapa-panel progress{appearance:none;display:block;width:100%;height:.5rem;margin:.45rem 0 .9rem;border:0;border-radius:3px;background:var(--fondo);overflow:hidden}
+.mapa-panel progress::-webkit-progress-bar{background:var(--fondo)}
+.mapa-panel progress::-webkit-progress-value{background:var(--marcador);transition:width .4s}
+.mapa-panel progress::-moz-progress-bar{background:var(--marcador)}
+.mapa-panel .donde{font:500 .95rem/1.3 var(--fuente-titulo);color:var(--tinta-suave)}
+.mapa-panel h3{margin:.1rem 0 .3rem;font-size:1.35rem;line-height:1.15}
+.mapa-panel .pregunta{line-height:1.4;font-size:1.05rem}
+.mapa-panel .pide{font-size:1rem;line-height:1.4;color:var(--tinta-suave);margin-top:.4rem}
+.mapa-panel .fila{margin-top:.9rem}
+.mapa-panel .boton{border-color:var(--linea-fuerte)}.mapa-panel .boton-principal{border-color:var(--acento)}
+.mapa-panel .boton[aria-pressed=true]{border-color:var(--marcador)}
+.mapa-panel :focus-visible{outline-color:var(--marcador)}
+@media (max-width:63.99rem){.mapa-panel .pide{display:none}.mapa-panel .pregunta{font-size:1rem}.mapa-panel h3{font-size:1.2rem}}
+@media (max-width:40rem){.mapa{margin-inline:-1.25rem;border-radius:0;padding-inline:.6rem}.caminos{inset-inline:.6rem;width:calc(100% - 1.2rem)}}
+@media (min-width:64rem){
+  .mapa{max-width:none;--col:9;--fil:9;--alto:6.5rem;--foto:2.95rem;padding:2rem 1.2rem 1rem}
+  .nodos li{grid-area:var(--f)/var(--c)}
+  .foto{width:58%}
+  .caminos{inset:2rem 1.2rem auto;width:calc(100% - 2.4rem)}
+  .caminos.ancho{display:block}.caminos.movil{display:none}
+  .mapa-panel{position:absolute;bottom:1.4rem;right:1.4rem;left:69%;top:calc(2rem + 5*var(--alto));margin:0;padding:1.3rem 1.4rem;display:flex;flex-direction:column}
+  .mapa-panel .fila{margin-top:auto;padding-top:.8rem}
+}
+.ruta-lectura{margin-bottom:1.2rem}
+.entrada-historia{display:grid;gap:1rem 3rem;align-items:center;padding-block:1rem}
+.entrada-historia h2{margin-top:3rem}.entrada-historia p{max-width:34em}
+@media (min-width:64rem){.entrada-historia{grid-template-columns:minmax(0,1fr) auto}.entrada-historia .fila{margin-top:3rem}}
+@media (forced-colors:active){.nodos .hecho .foto{outline:4px solid Highlight}.nodos .toca .foto{outline:3px solid}.caminos path{stroke:CanvasText}}

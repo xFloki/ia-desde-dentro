@@ -110,11 +110,18 @@
 
 <section class="ancho temario" id="temario" aria-labelledby="t-temario">
   <h2 id="t-temario">{{modulos}} módulos, de una recta a un agente</h2>
-  <p class="entrada">Cada módulo responde a una pregunta con una explicación, una animación paso a paso y un programa que puedes ejecutar. La mayoría tiene además un laboratorio para tocar. Puedes ir en orden o elegir una ruta.</p>
+  <p class="entrada">Cada módulo responde a una pregunta con una explicación, una animación paso a paso y un programa que puedes ejecutar. Las líneas unen cada módulo con los que conviene leer antes. Marca los que ya sepas y verás hasta dónde llegas.</p>
   <div class="segmentos" role="group" aria-label="Rutas" id="rutas"></div>
   <p class="ruta-lectura" id="ruta-lectura" role="status"></p>
-  <div id="bloques">{{bloques}}</div>
+  <div class="mapa noche" id="mapa" data-historia="{{historia}}">{{mapa}}<div class="mapa-panel" id="mapa-panel" hidden></div></div>
 </section>
+<!-- historia -->
+<section class="ancho entrada-historia" aria-labelledby="t-historia">
+  <div><h2 id="t-historia">O apréndelo construyendo algo tuyo</h2>
+  <p>En el modo historia montas tu propio asistente en {{capitulos}} capítulos. Cada uno le añade una pieza y se apoya en los módulos del mapa.</p></div>
+  <p class="fila"><a class="boton boton-principal" href="historia/index.html">Empezar la historia</a><button class="boton" type="button" id="ver-historia" hidden>Ver su camino en el mapa</button></p>
+</section>
+<!-- /historia -->
 
 <section class="ancho" aria-labelledby="t-guias">
   <h2 id="t-guias">Para llevarlo más lejos</h2>

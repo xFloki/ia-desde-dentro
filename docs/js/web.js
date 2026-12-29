@@ -73,17 +73,21 @@ if (enlaces.length) {
 }
 
 // Preguntas: <fieldset class="pregunta-caja" data-correcta="b"> con radios y un .respuesta oculto.
+function dictaminar(opcion, bien) {
+  opcion.dataset.estado = bien ? "bien" : "mal"; opcion.querySelector(".veredicto")?.remove();
+  opcion.append(el("span", { className: "veredicto", textContent: bien ? "✓ Correcta" : "✗ No es esta" }));
+}
 for (const caja of document.querySelectorAll(".pregunta-caja[data-correcta]")) {
   const respuesta = caja.querySelector(".respuesta");
   respuesta.hidden = true; respuesta.setAttribute("role", "status");
   const boton = el("button", { type: "button", className: "boton", textContent: "Comprobar", disabled: true });
   respuesta.before(el("p", { className: "fila", style: "margin:1rem 0 0" }, boton));
-  caja.addEventListener("change", () => { boton.disabled = false; caja.querySelectorAll(".opcion").forEach(o => o.removeAttribute("data-estado")); });
+  caja.addEventListener("change", () => { boton.disabled = false; caja.querySelectorAll(".opcion").forEach(o => { o.removeAttribute("data-estado"); o.querySelector(".veredicto")?.remove(); }); });
   boton.addEventListener("click", () => {
     const r = caja.querySelector("input:checked"); if (!r) return;
-    r.closest(".opcion").dataset.estado = r.value === caja.dataset.correcta ? "bien" : "mal";
+    dictaminar(r.closest(".opcion"), r.value === caja.dataset.correcta);
     if (caja.dataset.revela !== "al-acertar" || r.value === caja.dataset.correcta) {
-      caja.querySelector(`input[value="${caja.dataset.correcta}"]`).closest(".opcion").dataset.estado = "bien";
+      dictaminar(caja.querySelector(`input[value="${caja.dataset.correcta}"]`).closest(".opcion"), true);
       respuesta.hidden = false;
       caja.dispatchEvent(new CustomEvent("respondida", { bubbles: true }));
     }

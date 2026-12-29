@@ -551,20 +551,58 @@ def pagina_laboratorios(modulos: list[dict], proyectos: list[dict]) -> str:
                    contenido, actual="laboratorios.html", estilos=["labs", "laboratorios"], guiones=["js/laboratorios.js"])
 
 
+def mapa(modulos: list[dict]) -> str:
+    """El mapa del curso: cada módulo en su sitio y un camino desde cada uno que conviene haber leído antes."""
+    sitios = json.loads((PLANTILLAS / "mapa.json").read_text(encoding="utf-8"))
+    antes = {m["n"]: [int(x) for x in re.findall(r"\]\(\.\./(\d+)-", m["previo"])] for m in modulos}
+    if faltan := [n for n in antes for forma in ("ancho", "movil") if str(n) not in sitios[forma]]:
+        raise SystemExit(f"Faltan módulos en herramientas/web/mapa.json: {faltan}")
+
+    def llega(a, b):
+        return a in antes[b] or any(llega(a, x) for x in antes[b])
+    # Un camino que ya se hace pasando por otro módulo no se dibuja.
+    caminos = [(a, b) for b in antes for a in antes[b] if not any(llega(a, x) for x in antes[b] if x != a)]
+
+    def trazo(forma, a, b):
+        (c1, f1), (c2, f2) = sitios[forma][str(a)], sitios[forma][str(b)]
+        if forma == "ancho":  # recto por su fila y, en la última columna, sube o baja
+            x1, y1, x2, y2 = c1 + .5, f1 + .28, c2 + .5, f2 + .28
+            recto = f"H{x2 - 1:g}" if c2 - c1 > 1 else ""
+            return f"M{x1:g},{y1:g}{recto}C{x2 - .4:g},{y1:g} {x2 - .6:g},{y2:g} {x2:g},{y2:g}"
+        x1, y1, x2, y2 = c1 + .5, f1 + .3, c2 + .5, f2 + .3
+        if carril := sitios["carriles"].get(f"{a}-{b}"):
+            return (f"M{x1:g},{y1:g}C{x1:g},{f1 + .95:g} {carril:g},{f1 + .8:g} {carril:g},{f1 + 1.15:g}V{f2 - .15:g}"
+                    f"C{carril:g},{f2 + .2:g} {carril:g},{y2:g} {x2:g},{y2:g}")
+        return f"M{x1:g},{y1:g}C{x1:g},{f1 + 1:g} {x2:g},{f2 - .25:g} {x2:g},{y2:g}"
+
+    dibujos = ""
+    for forma in ("ancho", "movil"):
+        columnas, filas = (1 + max(x[k] for x in sitios[forma].values()) for k in (0, 1))
+        trazos = "".join(f'<path data-de="{a}" data-a="{b}" d="{trazo(forma, a, b)}"/>' for a, b in caminos)
+        dibujos += f'<svg class="caminos {forma}" viewBox="0 0 {columnas} {filas}" preserveAspectRatio="none" aria-hidden="true">{trazos}</svg>'
+    nodos = "".join(
+        f'<li data-n="{m["n"]}" data-slug="{m["slug"]}" data-antes="{" ".join(map(str, antes[m["n"]]))}" '
+        f'style="--c:{sitios["ancho"][str(m["n"])][0] + 1};--f:{sitios["ancho"][str(m["n"])][1] + 1};--mc:{sitios["movil"][str(m["n"])][0] + 1};--mf:{sitios["movil"][str(m["n"])][1] + 1}">'
+        f'<a href="modulos/{m["slug"]}.html"><span class="foto">{dibujo(m["lab"] or "")}</span>'
+        f'<span class="t"><span class="n">{m["n"]}</span> {m["titulo"]}</span><span class="oculto">. {m["pregunta"]}</span></a></li>' for m in modulos)
+    return f'{dibujos}<ol class="nodos">{nodos}</ol>'
+
+
 def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
     contenido = (PLANTILLAS / "portada.html").read_text(encoding="utf-8")
-    bloques = "".join(
-        f'<div class="bloque"><div><h3>{nombre}</h3><p>{resumen}</p></div><ul class="modulos">'
-        + "".join(f'<li data-n="{m["n"]}" data-slug="{m["slug"]}"><a href="modulos/{m["slug"]}.html">{dibujo(m["lab"] or "")}<span class="t"><span class="n">{m["n"]}</span> {m["titulo"]}</span>'
-                  f'<span class="q">{m["pregunta"]}</span></a></li>' for m in modulos[a - 1:b]) + "</ul></div>"
-        for nombre, resumen, a, b in temario()["bloques"])
-    contenido = contenido.replace("{{modulos}}", str(len(modulos))).replace("{{bloques}}", bloques)
+    historia = PLANTILLAS / "historia.json"
+    capitulos = json.loads(historia.read_text(encoding="utf-8"))["capitulos"] if historia.exists() else []
+    if not capitulos:  # sin historia no hay entrada que enseñar
+        contenido = re.sub(r"<!-- historia -->.*?<!-- /historia -->\n", "", contenido, flags=re.S)
+    pasos = [[c["id"], [int(s[:2]) for s in c["modulos"]]] for c in capitulos]
+    contenido = (contenido.replace("{{modulos}}", str(len(modulos))).replace("{{mapa}}", mapa(modulos))
+                 .replace("{{capitulos}}", str(len(capitulos))).replace("{{historia}}", html.escape(json.dumps(pasos))))
     contenido = re.sub(r"\{\{dibujo: ([\w-]+)\}\}", lambda x: dibujo(x[1]), contenido)
     # Cada proyecto lleva su dibujo, que portada.js pone en la pestaña.
     contenido = re.sub(r'(<section class="acto"[^>]*>)(.*?data-lab="([\w-]+)")', lambda x: x[1] + dibujo(x[3]) + x[2], contenido, flags=re.S)
     return armazon("ia desde dentro: aprende inteligencia artificial construyéndola",
                    f"{len(modulos)} módulos en español con explicaciones, laboratorios interactivos y código que se ejecuta en tu ordenador, sin claves ni servicios externos.",
-                   contenido, actual="index.html", estilos=["labs", "portada"], guiones=["js/portada.js", "js/visor.js"])
+                   contenido, actual="index.html", estilos=["labs", "portada", "mapa"], guiones=["js/portada.js", "js/mapa.js", "js/visor.js"])
 
 
 def temario_js(modulos: list[dict]) -> str:

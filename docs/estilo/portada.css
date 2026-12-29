@@ -53,21 +53,18 @@
 @media (forced-colors:active){.resalte{display:none}.pestanas [aria-selected=true]{outline:2px solid}}
 @media (prefers-reduced-motion:reduce){.viva .resalte{transition:none}}
 .temario>h2{margin-top:5rem}
-/* Temario: cada módulo con su dibujo. Al elegir una ruta, los suyos se encienden */
-.portada~.ancho .modulos{display:grid;gap:1.7rem 2.2rem}
-.portada~.ancho .modulos li{border:0}
-.portada~.ancho .modulos a{grid-template-columns:8.6rem minmax(0,1fr);gap:.2rem 1.2rem;align-content:start;padding:0;border-radius:var(--radio)}
-.portada~.ancho .modulos svg{grid-row:1/4;width:100%;height:auto;align-self:start;background:var(--panel);border-radius:var(--radio);transition:background-color .2s}
-.portada~.ancho .modulos a:hover svg{background:var(--panel-2)}
-.portada~.ancho .modulos a>span{grid-column:2}
-.portada~.ancho .modulos .n{font:inherit;display:inline-block;padding-inline:.3rem;margin-left:-.3rem}
-.portada~.ancho .modulos .t{font-size:1.2rem}
-.portada~.ancho .modulos .q{font-size:1.05rem;line-height:1.4}
-.temario[data-ruta] li.en-ruta svg{background:var(--marcador);transition-delay:calc(var(--orden,0)*55ms)}
-.temario[data-ruta] li:not(.en-ruta) svg{opacity:.45}
-@media (min-width:56rem){.bloque{grid-template-columns:14rem minmax(0,1fr)}}
-@media (min-width:64rem){.portada~.ancho .modulos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:30rem){.portada~.ancho .modulos a{grid-template-columns:6.4rem minmax(0,1fr);column-gap:1rem}.portada~.ancho .bloque{row-gap:1.6rem}}
+/* Las guías, con su dibujo. El mapa del curso está en mapa.css */
+.guias{display:grid;gap:1.7rem 2.2rem}
+.guias li{border:0}
+.guias a{grid-template-columns:8.6rem minmax(0,1fr);gap:.2rem 1.2rem;align-content:start;padding:0;border-radius:var(--radio)}
+.guias svg{grid-row:1/4;width:100%;height:auto;align-self:start;background:var(--panel);border-radius:var(--radio);transition:background-color .2s}
+.guias a:hover svg{background:var(--panel-2)}
+.guias a>span{grid-column:2}
+.guias .n{font:inherit;display:inline-block;padding-inline:.3rem;margin-left:-.3rem}
+.guias .t{font-size:1.2rem}
+.guias .q{font-size:1.05rem;line-height:1.4}
+@media (min-width:64rem){.guias{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:30rem){.guias a{grid-template-columns:6.4rem minmax(0,1fr);column-gap:1rem}}
 .temario .entrada{max-width:36em}
 .ruta-lectura{margin:1.2rem 0 2rem;min-height:1.62em}
 .ejecutar{display:grid;gap:1rem 4rem;padding-block:3rem 6rem;align-items:center}
@@ -77,8 +74,6 @@
 :root[data-theme=dark] .portada .candidatas .b{background:var(--marcador)}
 :root[data-theme=dark] .portada .candidatas button:hover{background:var(--panel-2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .portada .candidatas .b{background:var(--marcador)}:root:not([data-theme=light]) .portada .candidatas button:hover{background:var(--panel-2)}}
-.temario .n{background:linear-gradient(var(--marcador),var(--marcador)) no-repeat 0/0 100%;transition:background-size .22s ease-out,color .1s}
-.temario[data-ruta] li.en-ruta .n{background:linear-gradient(var(--marcador),var(--marcador)) no-repeat 0/100% 100%;transition-delay:calc(var(--orden,0)*55ms)}
 
 /* La ventana del visor: lo que el modelo tiene dentro */
 .candidatas{border-radius:var(--radio);padding:.9rem .8rem}
