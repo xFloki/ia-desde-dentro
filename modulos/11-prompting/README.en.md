@@ -138,7 +138,7 @@ In production, use your provider's structured outputs or a library such as Outli
 
    <details><summary>Hint</summary>
 
-   Ten cases give you an idea, not a conclusion. [Module 20](../20-evaluacion/README.md) shows how far you can trust it.
+   Ten cases give you an idea, not a conclusion. [Module 20](../20-evaluacion/README.en.md) shows how far you can trust it.
 
    </details>
 

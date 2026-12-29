@@ -76,7 +76,7 @@ With $z_t = 0$ the memory passes through untouched, and so does the gradient.
   <img alt="The input of eight values goes through an encoder down to a code of two values, and a decoder rebuilds it. The loss compares the reconstruction with the input." src="../../docs/diagramas/03-autoencoder-claro.svg" width="640">
 </picture>
 
-If you force a network to rebuild its input through a very narrow bottleneck, it has to discover what is essential. Here the data is white squares in a 256-pixel image. Two numbers are enough, because a square is fully described by its row and its column. This idea comes back in [embeddings](../05-embeddings/README.en.md) and in [latent diffusion](../17-difusion/README.md).
+If you force a network to rebuild its input through a very narrow bottleneck, it has to discover what is essential. Here the data is white squares in a 256-pixel image. Two numbers are enough, because a square is fully described by its row and its column. This idea comes back in [embeddings](../05-embeddings/README.en.md) and in [latent diffusion](../17-difusion/README.en.md).
 
 ## In the code
 

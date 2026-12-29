@@ -67,7 +67,7 @@ Here $\Delta$ is how much the probability of an answer has risen (as a logarithm
 | You need… | Try first |
 |---|---|
 | It to follow instructions or a format | A good [prompt](../11-prompting/README.en.md) |
-| It to know your documents, which change | [RAG](../13-rag/README.md) |
+| It to know your documents, which change | [RAG](../13-rag/README.en.md) |
 | A tone, or a very repetitive task with hundreds of examples | Fine-tuning |
 | A small model that imitates a large one at one task | Distillation: fine-tuning on the large model's answers, if its licence allows it |
 

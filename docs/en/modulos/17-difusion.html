@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Difusión y modelos generativos | ia desde dentro</title>
-<meta name="description" content="¿Cómo sale una imagen del ruido? Enseñando a una red a limpiar un poquito, y dejándola limpiar muchas veces seguidas.">
-<meta property="og:title" content="Difusión y modelos generativos | ia desde dentro"><meta property="og:description" content="¿Cómo sale una imagen del ruido? Enseñando a una red a limpiar un poquito, y dejándola limpiar muchas veces seguidas.">
+<title>Diffusion and generative models | ia desde dentro</title>
+<meta name="description" content="How does an image come out of noise? By teaching a network to clean up a tiny bit, and letting it clean up many times in a row.">
+<meta property="og:title" content="Diffusion and generative models | ia desde dentro"><meta property="og:description" content="How does an image come out of noise? By teaching a network to clean up a tiny bit, and letting it clean up many times in a row.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/17-difusion.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/17-difusion.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/17-difusion.html">
@@ -22,74 +22,74 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 17 of 33</p><h1>Difusión y modelos generativos</h1>
-<p class="pregunta">¿Cómo sale una imagen del ruido? Enseñando a una red a limpiar un poquito, y dejándola limpiar muchas veces seguidas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/02-redes-neuronales.html">Redes neuronales</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="59" cy="55" r="2.8" class="f2"/><circle cx="74" cy="93" r="2.8" class="f2"/><circle cx="49" cy="68" r="2.8" class="f2"/><circle cx="67" cy="101" r="2.8" class="f2"/><circle cx="70" cy="66" r="2.8" class="f2"/><circle cx="50" cy="116" r="2.8" class="f2"/><circle cx="53" cy="87" r="2.8" class="f2"/><circle cx="53" cy="88" r="2.8" class="f2"/><circle cx="49" cy="95" r="2.8" class="f2"/><circle cx="63" cy="113" r="2.8" class="f2"/><circle cx="22" cy="112" r="2.8" class="f2"/><circle cx="18" cy="95" r="2.8" class="f2"/><circle cx="18" cy="85" r="2.8" class="f2"/><circle cx="5" cy="41" r="2.8" class="f2"/><circle cx="36" cy="44" r="2.8" class="f2"/><circle cx="41" cy="71" r="2.8" class="f2"/><circle cx="36" cy="45" r="2.8" class="f2"/><circle cx="31" cy="75" r="2.8" class="f2"/><circle cx="46" cy="67" r="2.8" class="f2"/><circle cx="32" cy="61" r="2.8" class="f2"/><circle cx="31" cy="71" r="2.8" class="f2"/><circle cx="72" cy="47" r="2.8" class="f2"/><circle cx="50" cy="55" r="2.8" class="f2"/><circle cx="69" cy="50" r="2.8" class="f2"/><circle cx="87" cy="70" r="2.8" class="f2"/><circle cx="38" cy="37" r="2.8" class="f2"/><circle cx="138" cy="64" r="2.8" class="f2"/><circle cx="139" cy="73" r="2.8" class="f2"/><circle cx="152" cy="84" r="2.8" class="f2"/><circle cx="133" cy="110" r="2.8" class="f2"/><circle cx="131" cy="86" r="2.8" class="f2"/><circle cx="130" cy="100" r="2.8" class="f2"/><circle cx="119" cy="94" r="2.8" class="f2"/><circle cx="110" cy="97" r="2.8" class="f2"/><circle cx="108" cy="95" r="2.8" class="f2"/><circle cx="107" cy="92" r="2.8" class="f2"/><circle cx="102" cy="95" r="2.8" class="f2"/><circle cx="100" cy="74" r="2.8" class="f2"/><circle cx="96" cy="82" r="2.8" class="f2"/><circle cx="100" cy="66" r="2.8" class="f2"/><circle cx="102" cy="71" r="2.8" class="f2"/><circle cx="107" cy="56" r="2.8" class="f2"/><circle cx="108" cy="46" r="2.8" class="f2"/><circle cx="112" cy="52" r="2.8" class="f2"/><circle cx="100" cy="55" r="2.8" class="f2"/><circle cx="105" cy="39" r="2.8" class="f2"/><circle cx="125" cy="51" r="2.8" class="f2"/><circle cx="117" cy="50" r="2.8" class="f2"/><circle cx="131" cy="57" r="2.8" class="f2"/><circle cx="140" cy="67" r="2.8" class="f2"/><circle cx="143" cy="53" r="2.8" class="f2"/><circle cx="138" cy="70" r="2.8" class="f2"/><circle cx="219" cy="70" r="2.8" class="f5"/><circle cx="218" cy="76" r="2.8" class="f5"/><circle cx="216" cy="81" r="2.8" class="f5"/><circle cx="213" cy="86" r="2.8" class="f5"/><circle cx="209" cy="90" r="2.8" class="f5"/><circle cx="204" cy="92" r="2.8" class="f5"/><circle cx="198" cy="94" r="2.8" class="f5"/><circle cx="192" cy="94" r="2.8" class="f5"/><circle cx="186" cy="92" r="2.8" class="f5"/><circle cx="181" cy="90" r="2.8" class="f5"/><circle cx="177" cy="86" r="2.8" class="f5"/><circle cx="174" cy="81" r="2.8" class="f5"/><circle cx="172" cy="76" r="2.8" class="f5"/><circle cx="171" cy="70" r="2.8" class="f5"/><circle cx="172" cy="64" r="2.8" class="f5"/><circle cx="174" cy="59" r="2.8" class="f5"/><circle cx="177" cy="54" r="2.8" class="f5"/><circle cx="181" cy="50" r="2.8" class="f5"/><circle cx="186" cy="48" r="2.8" class="f5"/><circle cx="192" cy="46" r="2.8" class="f5"/><circle cx="198" cy="46" r="2.8" class="f5"/><circle cx="204" cy="48" r="2.8" class="f5"/><circle cx="209" cy="50" r="2.8" class="f5"/><circle cx="213" cy="54" r="2.8" class="f5"/><circle cx="216" cy="59" r="2.8" class="f5"/><circle cx="218" cy="64" r="2.8" class="f5"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 17 of 33</p><h1>Diffusion and generative models</h1>
+<p class="pregunta">How does an image come out of noise? By teaching a network to clean up a tiny bit, and letting it clean up many times in a row.</p><p class="ficha">It helps to have read <a href="../modulos/02-redes-neuronales.html">Neural networks</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="59" cy="55" r="2.8" class="f2"/><circle cx="74" cy="93" r="2.8" class="f2"/><circle cx="49" cy="68" r="2.8" class="f2"/><circle cx="67" cy="101" r="2.8" class="f2"/><circle cx="70" cy="66" r="2.8" class="f2"/><circle cx="50" cy="116" r="2.8" class="f2"/><circle cx="53" cy="87" r="2.8" class="f2"/><circle cx="53" cy="88" r="2.8" class="f2"/><circle cx="49" cy="95" r="2.8" class="f2"/><circle cx="63" cy="113" r="2.8" class="f2"/><circle cx="22" cy="112" r="2.8" class="f2"/><circle cx="18" cy="95" r="2.8" class="f2"/><circle cx="18" cy="85" r="2.8" class="f2"/><circle cx="5" cy="41" r="2.8" class="f2"/><circle cx="36" cy="44" r="2.8" class="f2"/><circle cx="41" cy="71" r="2.8" class="f2"/><circle cx="36" cy="45" r="2.8" class="f2"/><circle cx="31" cy="75" r="2.8" class="f2"/><circle cx="46" cy="67" r="2.8" class="f2"/><circle cx="32" cy="61" r="2.8" class="f2"/><circle cx="31" cy="71" r="2.8" class="f2"/><circle cx="72" cy="47" r="2.8" class="f2"/><circle cx="50" cy="55" r="2.8" class="f2"/><circle cx="69" cy="50" r="2.8" class="f2"/><circle cx="87" cy="70" r="2.8" class="f2"/><circle cx="38" cy="37" r="2.8" class="f2"/><circle cx="138" cy="64" r="2.8" class="f2"/><circle cx="139" cy="73" r="2.8" class="f2"/><circle cx="152" cy="84" r="2.8" class="f2"/><circle cx="133" cy="110" r="2.8" class="f2"/><circle cx="131" cy="86" r="2.8" class="f2"/><circle cx="130" cy="100" r="2.8" class="f2"/><circle cx="119" cy="94" r="2.8" class="f2"/><circle cx="110" cy="97" r="2.8" class="f2"/><circle cx="108" cy="95" r="2.8" class="f2"/><circle cx="107" cy="92" r="2.8" class="f2"/><circle cx="102" cy="95" r="2.8" class="f2"/><circle cx="100" cy="74" r="2.8" class="f2"/><circle cx="96" cy="82" r="2.8" class="f2"/><circle cx="100" cy="66" r="2.8" class="f2"/><circle cx="102" cy="71" r="2.8" class="f2"/><circle cx="107" cy="56" r="2.8" class="f2"/><circle cx="108" cy="46" r="2.8" class="f2"/><circle cx="112" cy="52" r="2.8" class="f2"/><circle cx="100" cy="55" r="2.8" class="f2"/><circle cx="105" cy="39" r="2.8" class="f2"/><circle cx="125" cy="51" r="2.8" class="f2"/><circle cx="117" cy="50" r="2.8" class="f2"/><circle cx="131" cy="57" r="2.8" class="f2"/><circle cx="140" cy="67" r="2.8" class="f2"/><circle cx="143" cy="53" r="2.8" class="f2"/><circle cx="138" cy="70" r="2.8" class="f2"/><circle cx="219" cy="70" r="2.8" class="f5"/><circle cx="218" cy="76" r="2.8" class="f5"/><circle cx="216" cy="81" r="2.8" class="f5"/><circle cx="213" cy="86" r="2.8" class="f5"/><circle cx="209" cy="90" r="2.8" class="f5"/><circle cx="204" cy="92" r="2.8" class="f5"/><circle cx="198" cy="94" r="2.8" class="f5"/><circle cx="192" cy="94" r="2.8" class="f5"/><circle cx="186" cy="92" r="2.8" class="f5"/><circle cx="181" cy="90" r="2.8" class="f5"/><circle cx="177" cy="86" r="2.8" class="f5"/><circle cx="174" cy="81" r="2.8" class="f5"/><circle cx="172" cy="76" r="2.8" class="f5"/><circle cx="171" cy="70" r="2.8" class="f5"/><circle cx="172" cy="64" r="2.8" class="f5"/><circle cx="174" cy="59" r="2.8" class="f5"/><circle cx="177" cy="54" r="2.8" class="f5"/><circle cx="181" cy="50" r="2.8" class="f5"/><circle cx="186" cy="48" r="2.8" class="f5"/><circle cx="192" cy="46" r="2.8" class="f5"/><circle cx="198" cy="46" r="2.8" class="f5"/><circle cx="204" cy="48" r="2.8" class="f5"/><circle cx="209" cy="50" r="2.8" class="f5"/><circle cx="213" cy="54" r="2.8" class="f5"/><circle cx="216" cy="59" r="2.8" class="f5"/><circle cx="218" cy="64" r="2.8" class="f5"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>Coge una foto y añádele un poco de ruido. Se sigue viendo. Añade más, y más, hasta que solo quede nieve de televisor. Estropear es fácil y no hay que aprender nada.</p>
-<p>Lo contrario parece imposible, pero dar <strong>un solo</strong> paso atrás no lo es: con la foto apenas sucia, una red puede adivinar qué ruido sobra. Si aprende a hacerlo para cualquier nivel de suciedad, puedes darle nieve pura, pedirle que limpie un poco, y otro poco, y otro. Al final aparece una imagen que nunca existió.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. ¿Qué predice la red en cada paso?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>La imagen final</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>El ruido que hay que quitar</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Si la imagen es real o falsa</span></label></div><div class="respuesta"><p>En la versión clásica predice el ruido añadido. Decidir si algo es real o falso es lo que hace una GAN, la técnica que dominaba antes.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/17-difusion-claro.svg" alt="Cuatro paneles de puntos: una espiral nítida que se va cubriendo de ruido hasta ser una nube sin forma. Hacia la derecha se añade ruido; hacia la izquierda el modelo lo quita paso a paso para crear datos nuevos." width="640" height="332" loading="lazy"><img class="solo-oscuro" src="../../diagramas/17-difusion-oscuro.svg" alt="Cuatro paneles de puntos: una espiral nítida que se va cubriendo de ruido hasta ser una nube sin forma. Hacia la derecha se añade ruido; hacia la izquierda el modelo lo quita paso a paso para crear datos nuevos." width="640" height="332" loading="lazy"></div></figure>
-<p><strong>Ensuciar</strong> se hace de golpe para cualquier paso <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>Take a photo and add a little noise. You can still see it. Add more, and more, until only television snow is left. Ruining things is easy and there is nothing to learn.</p>
+<p>The opposite seems impossible, but taking <strong>a single</strong> step back is not: with the photo only slightly dirty, a network can guess which noise to remove. If it learns to do that for any level of dirt, you can give it pure snow and ask it to clean a little, and a little more, and more again. In the end an image appears that never existed.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. What does the network predict at each step?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>The final image</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>The noise to be removed</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Whether the image is real or fake</span></label></div><div class="respuesta"><p>In the classic version it predicts the noise that was added. Deciding whether something is real or fake is what a GAN does, the technique that dominated before.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: How it works"><img class="solo-claro" src="../../diagramas/17-difusion-claro.svg" alt="Four panels of points: a sharp spiral that gradually gets covered in noise until it is a shapeless cloud. Towards the right noise is added; towards the left the model removes it step by step to create new data." width="640" height="332" loading="lazy"><img class="solo-oscuro" src="../../diagramas/17-difusion-oscuro.svg" alt="Four panels of points: a sharp spiral that gradually gets covered in noise until it is a shapeless cloud. Towards the right noise is added; towards the left the model removes it step by step to create new data." width="640" height="332" loading="lazy"></div></figure>
+<p><strong>Adding noise</strong> is done in one go for any step <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mover><mi>&#x003B1;</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>t</mi></msub></mrow></msqrt><mspace width="0.278em" /><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msqrt><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mover><mi>&#x003B1;</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>t</mi></msub></mrow></msqrt><mspace width="0.278em" /><mi>&#x003B5;</mi></mrow></math></div>
-<p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> es el dato limpio, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math> ruido al azar y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>&#x003B1;</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>t</mi></msub></mrow></math> dice cuánta señal queda: casi 1 al principio, casi 0 al final.</p>
-<p><strong>Entrenar</strong> es pedir a la red que adivine ese ruido. La pérdida que se usa en la práctica es esta:</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mo>&#x02016;</mo><mi>&#x003B5;</mi><mo>&#x02212;</mo><mtext>red</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
-<p><strong>Generar</strong> es empezar en ruido puro y repetir: predecir el ruido, quitar una parte y reponer un poco de azar. Sin ese azar, cada paso iría hacia la media de lo que podría ser y todo acabaría encogido en el centro.</p>
-<ia-animacion nombre="difusion" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/difusion.gif" alt="Una nube de puntos con forma se deshace en ruido. Después, puntos nuevos que parten del ruido se ordenan poco a poco hasta recuperar la forma."></noscript>
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> is the clean data, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math> random noise, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>&#x003B1;</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>t</mi></msub></mrow></math> says how much signal is left: almost 1 at the start, almost 0 at the end.</p>
+<p><strong>Training</strong> means asking the network to guess that noise. The loss used in practice is this:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mo>&#x02016;</mo><mi>&#x003B5;</mi><mo>&#x02212;</mo><mtext>net</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
+<p><strong>Generating</strong> means starting from pure noise and repeating: predict the noise, remove some of it and put back a little randomness. Without that randomness, each step would head for the average of what it could be, and everything would end up shrunk into the middle.</p>
+<ia-animacion nombre="difusion" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/difusion.gif" alt="A cloud of points with a shape dissolves into noise. Then new points that start out as noise gradually arrange themselves until they recover the shape."></noscript>
 <h3 id="laboratorio">Lab</h3>
-<p>Saca formas del ruido.</p>
+<p>Draw shapes out of noise.</p>
 <figure class="lamina" data-lab="difusion"><p>This lab needs JavaScript.</p></figure>
-<h3 id="flow-matching-el-camino-recto">Flow matching: el camino recto</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Flow matching: el camino recto"><img class="solo-claro" src="../../diagramas/17-flow-matching-claro.svg" alt="A la izquierda, puntos de ruido; a la derecha, puntos de datos en un círculo. Cada pareja se une con una recta y el modelo aprende la velocidad en cada punto del camino. Para generar se sigue esa velocidad en unos pocos pasos." width="640" height="336" loading="lazy"><img class="solo-oscuro" src="../../diagramas/17-flow-matching-oscuro.svg" alt="A la izquierda, puntos de ruido; a la derecha, puntos de datos en un círculo. Cada pareja se une con una recta y el modelo aprende la velocidad en cada punto del camino. Para generar se sigue esa velocidad en unos pocos pasos." width="640" height="336" loading="lazy"></div></figure>
-<p>Muchos modelos recientes usan una versión más directa. Se une cada punto de ruido con un dato mediante una recta, y la red aprende la <strong>velocidad</strong> en cada punto del camino:</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>&#x003B5;</mi><mo>&#x0002B;</mo><mi>t</mi><mspace width="0.167em" /><msub><mi>x</mi><mn>0</mn></msub><mspace width="2em" /><mtext>objetivo</mtext><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x02212;</mo><mi>&#x003B5;</mi></mrow></math></div>
-<p>Generar es dejarse llevar por la corriente. Como los caminos son bastante rectos, suelen hacer falta menos pasos. No son rectas perfectas: donde se cruzan muchas parejas, la red aprende la velocidad media y el camino se curva.</p>
-<h3 id="guiar-con-un-texto">Guiar con un texto</h3>
-<p>Para pedir «un gato», la red recibe también la descripción. A veces, al entrenar, se le oculta. Así aprende las dos cosas, con y sin condición, y al generar se exagera la diferencia:</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>v</mi><mo>&#x0003D;</mo><msub><mi>v</mi><mrow><mtext>libre</mtext></mrow></msub><mo>&#x0002B;</mo><mi>g</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><msub><mi>v</mi><mrow><mtext>con&#x000A0;texto</mtext></mrow></msub><mo>&#x02212;</mo><msub><mi>v</mi><mrow><mtext>libre</mtext></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-<p>El número <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> es la <strong>guía</strong>. Es el ajuste que en muchos generadores se llama <em>CFG</em>.</p>
-<h3 id="antes-y-alrededor">Antes, y alrededor</h3>
-<p>Dos familias anteriores siguen vivas. Un <strong>VAE</strong> comprime la imagen en un código del que se puede sortear. Hoy muchos generadores de imágenes trabajan dentro de un código así, que es mucho más pequeño que los píxeles: se llama difusión latente.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Antes, y alrededor"><img class="solo-claro" src="../../diagramas/17-vae-claro.svg" alt="La imagen pasa por el codificador, que da una media y una desviación. Se sortea un código z con ruido, y el decodificador reconstruye. La pérdida suma el error de reconstrucción y la divergencia KL." width="640" height="318" loading="lazy"><img class="solo-oscuro" src="../../diagramas/17-vae-oscuro.svg" alt="La imagen pasa por el codificador, que da una media y una desviación. Se sortea un código z con ruido, y el decodificador reconstruye. La pérdida suma el error de reconstrucción y la divergencia KL." width="640" height="318" loading="lazy"></div></figure>
-<p>Una <strong>GAN</strong> enfrenta a un falsificador y a un detective. Es rapidísima al generar, y difícil de entrenar.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Antes, y alrededor"><img class="solo-claro" src="../../diagramas/17-gan-claro.svg" alt="El generador convierte ruido en muestras falsas. El discriminador recibe muestras reales y falsas y decide cuál es cuál. Su señal corrige a los dos: al discriminador para acertar y al generador para engañarlo." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../../diagramas/17-gan-oscuro.svg" alt="El generador convierte ruido en muestras falsas. El discriminador recibe muestras reales y falsas y decide cuál es cuál. Su señal corrige a los dos: al discriminador para acertar y al generador para engañarlo." width="640" height="346" loading="lazy"></div></figure>
-<h2 id="en-el-codigo">En el código</h2>
+<h3 id="flow-matching-the-straight-path">Flow matching: the straight path</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Flow matching: the straight path"><img class="solo-claro" src="../../diagramas/17-flow-matching-claro.svg" alt="On the left, noise points; on the right, data points on a circle. Each pair is joined by a straight line and the model learns the velocity at each point along the path. To generate, you follow that velocity in a few steps." width="640" height="336" loading="lazy"><img class="solo-oscuro" src="../../diagramas/17-flow-matching-oscuro.svg" alt="On the left, noise points; on the right, data points on a circle. Each pair is joined by a straight line and the model learns the velocity at each point along the path. To generate, you follow that velocity in a few steps." width="640" height="336" loading="lazy"></div></figure>
+<p>Many recent models use a more direct version. Each noise point is joined to a data point by a straight line, and the network learns the <strong>velocity</strong> at each point along the path:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>&#x003B5;</mi><mo>&#x0002B;</mo><mi>t</mi><mspace width="0.167em" /><msub><mi>x</mi><mn>0</mn></msub><mspace width="2em" /><mtext>target</mtext><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x02212;</mo><mi>&#x003B5;</mi></mrow></math></div>
+<p>Generating means letting the current carry you. Since the paths are fairly straight, it usually takes fewer steps. They are not perfect straight lines: where many pairs cross, the network learns the average velocity and the path bends.</p>
+<h3 id="guiding-with-text">Guiding with text</h3>
+<p>To ask for "a cat", the network also receives the description. Sometimes, during training, it is hidden. That way it learns both things, with and without the condition, and when generating the difference is exaggerated:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>v</mi><mo>&#x0003D;</mo><msub><mi>v</mi><mrow><mtext>free</mtext></mrow></msub><mo>&#x0002B;</mo><mi>g</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><msub><mi>v</mi><mrow><mtext>with&#x000A0;text</mtext></mrow></msub><mo>&#x02212;</mo><msub><mi>v</mi><mrow><mtext>free</mtext></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>The number <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> is the <strong>guidance</strong>. It is the setting that many generators call <em>CFG</em>.</p>
+<h3 id="before-and-all-around">Before, and all around</h3>
+<p>Two earlier families are still alive. A <strong>VAE</strong> compresses the image into a code you can sample from. Many image generators today work inside a code like that, which is much smaller than the pixels: this is called latent diffusion.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Before, and all around"><img class="solo-claro" src="../../diagramas/17-vae-claro.svg" alt="The image goes through the encoder, which gives a mean and a deviation. A code z is sampled with noise, and the decoder rebuilds it. The loss adds the reconstruction error and the KL divergence." width="640" height="318" loading="lazy"><img class="solo-oscuro" src="../../diagramas/17-vae-oscuro.svg" alt="The image goes through the encoder, which gives a mean and a deviation. A code z is sampled with noise, and the decoder rebuilds it. The loss adds the reconstruction error and the KL divergence." width="640" height="318" loading="lazy"></div></figure>
+<p>A <strong>GAN</strong> pits a forger against a detective. It is extremely fast at generating, and hard to train.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Before, and all around"><img class="solo-claro" src="../../diagramas/17-gan-claro.svg" alt="The generator turns noise into fake samples. The discriminator receives real and fake samples and decides which is which. Its signal corrects both: the discriminator to get it right and the generator to fool it." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../../diagramas/17-gan-oscuro.svg" alt="The generator turns noise into fake samples. The discriminator receives real and fake samples and decides which is which. Its signal corrects both: the discriminator to get it right and the generator to fool it." width="640" height="346" loading="lazy"></div></figure>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/17-difusion/difusion.py
 python modulos/17-difusion/flujo.py</code></pre>
-<p>En vez de imágenes se generan puntos en el plano con forma de dos medias lunas. Las cuentas son las mismas y se ve todo. El entrenamiento de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/17-difusion/difusion.py"><code>difusion.py</code></a> es una línea:</p>
+<p>Instead of images, it generates points on a plane in the shape of two half-moons. The arithmetic is the same and you can see everything. The training in <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/17-difusion/difusion.py"><code>difusion.py</code></a> is one line:</p>
 <pre tabindex="0"><code>perdida = ((red(con_tiempo(ensuciar(x0, t, ruido), t)) - ruido) ** <span class="cod-n">2</span>).mean()</code></pre>
-<p>La calidad se mide con la distancia de cada punto generado al dato real más próximo. Cuanto menor, mejor, aunque no lo dice todo: un modelo que repitiera siempre el mismo punto real sacaría un cero.</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>Quality is measured by the distance from each generated point to the nearest real data point. The smaller the better, although it does not tell the whole story: a model that always repeated the same real point would score zero.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Puntos</th>
-<th class="num" scope="col">Distancia</th>
+<th scope="col">Points</th>
+<th class="num" scope="col">Distance</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Ruido inicial</td>
-<td class="num">0,355</td>
+<td>Initial noise</td>
+<td class="num">0.355</td>
 </tr>
 <tr>
-<td>Generados con 50 pasos de difusión</td>
-<td class="num">0,054</td>
+<td>Generated with 50 diffusion steps</td>
+<td class="num">0.054</td>
 </tr>
 <tr>
-<td>Otros datos reales (lo mejor posible)</td>
-<td class="num">0,014</td>
+<td>Other real data (the best possible)</td>
+<td class="num">0.014</td>
 </tr>
 </tbody>
 </table></div>
-<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/17-difusion/flujo.py"><code>flujo.py</code></a> mide cuántos pasos hacen falta con flow matching:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/17-difusion/flujo.py"><code>flujo.py</code></a> measures how many steps flow matching needs:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Pasos</th>
+<th scope="col">Steps</th>
 <th class="num" scope="col">1</th>
 <th class="num" scope="col">2</th>
 <th class="num" scope="col">4</th>
@@ -99,74 +99,74 @@ python modulos/17-difusion/flujo.py</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Distancia</td>
-<td class="num">0,367</td>
-<td class="num">0,152</td>
-<td class="num">0,078</td>
-<td class="num">0,048</td>
-<td class="num">0,046</td>
+<td>Distance</td>
+<td class="num">0.367</td>
+<td class="num">0.152</td>
+<td class="num">0.078</td>
+<td class="num">0.048</td>
+<td class="num">0.046</td>
 </tr>
 </tbody>
 </table></div>
-<p>A partir de 16 casi no se gana nada. Y esto hace la guía cuando se pide «el lado derecho»:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>Beyond 16 there is hardly anything to gain. And this is what guidance does when you ask for "the right-hand side":</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th class="num" scope="col">Guide</th>
-<th class="num" scope="col">Cumple lo pedido</th>
-<th class="num" scope="col">Variedad</th>
+<th class="num" scope="col">Guidance</th>
+<th class="num" scope="col">Does what was asked</th>
+<th class="num" scope="col">Variety</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="num">0</td>
-<td class="num">45 %</td>
-<td class="num">0,86</td>
+<td class="num">45%</td>
+<td class="num">0.86</td>
 </tr>
 <tr>
 <td class="num">1</td>
-<td class="num">99 %</td>
-<td class="num">0,58</td>
+<td class="num">99%</td>
+<td class="num">0.58</td>
 </tr>
 <tr>
 <td class="num">3</td>
-<td class="num">100 %</td>
-<td class="num">0,38</td>
+<td class="num">100%</td>
+<td class="num">0.38</td>
 </tr>
 </tbody>
 </table></div>
-<p>Más obediencia, menos variedad. Por eso con la guía muy alta las imágenes salen todas parecidas.</p>
-<p>Para imágenes de verdad, la biblioteca habitual es <code>diffusers</code>, de Hugging Face, con una GPU.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Es lenta.</strong> Cada paso es una pasada entera por la red. Se acelera con caminos más rectos y con destilación, que enseña a un modelo a dar en un paso lo que otro daba en veinte.</p>
-<p><strong>Cuenta mal y escribe mal.</strong> Aprende qué aspecto tienen las cosas, no reglas. Los modelos actuales han mejorado mucho en manos y letras, pero el motivo de fondo sigue ahí.</p>
-<p><strong>Reproduce lo que vio.</strong> Si pides «una persona al mando de una empresa», saldrá lo que abundaba en sus datos. Y puede devolver <a href="https://arxiv.org/abs/2301.13188">casi copias</a> de imágenes repetidas en el entrenamiento, con lo que eso supone para los derechos de autor.</p>
-<p><strong>Medir la calidad es difícil.</strong> En dos dimensiones basta una distancia. Con imágenes, las métricas automáticas no siempre coinciden con lo que ve la gente.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>More obedience, less variety. That is why, with very high guidance, the images all look alike.</p>
+<p>For real images, the usual library is <code>diffusers</code>, from Hugging Face, with a GPU.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>It is slow.</strong> Each step is a whole pass through the network. It can be sped up with straighter paths and with distillation, which teaches a model to do in one step what another did in twenty.</p>
+<p><strong>It is bad at counting and at writing.</strong> It learns what things look like, not rules. Current models have improved a lot at hands and letters, but the underlying reason is still there.</p>
+<p><strong>It reproduces what it saw.</strong> If you ask for "a person in charge of a company", you get whatever was common in its data. And it can return <a href="https://arxiv.org/abs/2301.13188">near copies</a> of images that were repeated in training, with all that implies for copyright.</p>
+<p><strong>Measuring quality is hard.</strong> In two dimensions a distance is enough. With images, automatic metrics do not always agree with what people see.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>En <code>generar</code> de <code>difusion.py</code>, no repongas el ruido (<code>if t &gt; 0</code>). ¿Qué les pasa a las muestras?</p>
-<details><summary>Pista</summary><p>Los puntos se encogen hacia el centro y acaban en una mancha entre las dos lunas: la distancia sube de unos 0,05 a unos 0,3 (cambia un poco de una máquina a otra). Cada paso va hacia la media de lo que podría ser, y sin ruido nada los devuelve a un sitio concreto.</p></details>
+<p>In <code>generar</code> in <code>difusion.py</code>, do not put the noise back (<code>if t &gt; 0</code>). What happens to the samples?</p>
+<details><summary>Hint</summary><p>The points shrink towards the centre and end up in a blob between the two moons: the distance rises from about 0.05 to about 0.3 (it varies a little from one machine to another). Each step heads for the average of what it could be, and without noise nothing sends the points back to a specific place.</p></details>
 </li>
 <li>
-<p>Cambia las lunas por otra forma, por ejemplo un anillo o tu inicial.</p>
-<details><summary>Pista</summary><p>Solo hay que sustituir la función <code>lunas</code> por otra que devuelva puntos centrados y de tamaño parecido a 1.</p></details>
+<p>Swap the moons for another shape, for example a ring or your initial.</p>
+<details><summary>Hint</summary><p>You only need to replace the <code>lunas</code> function with another that returns centred points of a size close to 1.</p></details>
 </li>
 <li>
-<p>Prueba guías de 5 y de 10 en <code>flujo.py</code>. ¿Siguen cayendo los puntos sobre la forma?</p>
-<details><summary>Pista</summary><p>Sí, y hasta más cerca: la distancia baja de 0,039 a 0,012. Pero mira la variedad, que cae de 0,58 a 0,27. Los puntos se amontonan en lo más típico. Con imágenes pasa igual: con mucha guía salen fieles a la petición y muy parecidas entre sí.</p></details>
+<p>Try guidance of 5 and 10 in <code>flujo.py</code>. Do the points still land on the shape?</p>
+<details><summary>Hint</summary><p>Yes, and even closer: the distance drops from 0.039 to 0.012. But look at the variety, which falls from 0.58 to 0.27. The points crowd into the most typical area. The same happens with images: with a lot of guidance they are faithful to the request and very similar to each other.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a> (Ho y otros, 2020). La versión de <code>difusion.py</code>.</li>
-<li><a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a> (Lipman y otros, 2022). La de <code>flujo.py</code>.</li>
-<li><a href="https://arxiv.org/abs/2207.12598">Classifier-Free Diffusion Guidance</a> (Ho y Salimans, 2022). La guía.</li>
-<li><a href="https://arxiv.org/abs/1406.2661">Generative Adversarial Networks</a> (Goodfellow y otros, 2014) y <a href="https://arxiv.org/abs/1312.6114">Auto-Encoding Variational Bayes</a> (Kingma y Welling, 2013). Las dos familias anteriores.</li>
+<li><a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a> (Ho et al., 2020). The version in <code>difusion.py</code>.</li>
+<li><a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a> (Lipman et al., 2022). The one in <code>flujo.py</code>.</li>
+<li><a href="https://arxiv.org/abs/2207.12598">Classifier-Free Diffusion Guidance</a> (Ho and Salimans, 2022). Guidance.</li>
+<li><a href="https://arxiv.org/abs/1406.2661">Generative Adversarial Networks</a> (Goodfellow et al., 2014) and <a href="https://arxiv.org/abs/1312.6114">Auto-Encoding Variational Bayes</a> (Kingma and Welling, 2013). The two earlier families.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/17-difusion">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="16-mcp-y-multiagente.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><rect x="154" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M96,58 H140 M128,48 L140,58 L128,68" style="fill:none;stroke:var(--marcador);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M144,86 H100 M112,76 L100,86 L112,96" style="fill:none;stroke:var(--linea-fuerte);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M36,56 h36 M36,70 h24 M168,56 h36 M168,70 h28" style="stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round"/></svg><span>Previous</span><b>MCP y sistemas multiagente</b></a><a href="18-multimodal.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="96" height="96" style="fill:var(--tinta)"/><path d="M68,36 L98,96 L38,96 Z" style="fill:var(--marcador)"/><rect x="140" y="30" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="62" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="94" width="14" height="12" style="fill:var(--linea-fuerte)"/></svg><span>Next</span><b>Modelos multimodales</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="16-mcp-y-multiagente.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><rect x="154" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M96,58 H140 M128,48 L140,58 L128,68" style="fill:none;stroke:var(--marcador);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M144,86 H100 M112,76 L100,86 L112,96" style="fill:none;stroke:var(--linea-fuerte);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M36,56 h36 M36,70 h24 M168,56 h36 M168,70 h28" style="stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round"/></svg><span>Previous</span><b>MCP and multi-agent systems</b></a><a href="18-multimodal.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="96" height="96" style="fill:var(--tinta)"/><path d="M68,36 L98,96 L38,96 Z" style="fill:var(--marcador)"/><rect x="140" y="30" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="62" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="94" width="14" height="12" style="fill:var(--linea-fuerte)"/></svg><span>Next</span><b>Multimodal models</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

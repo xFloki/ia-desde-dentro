@@ -69,7 +69,7 @@ $$\cos(a, b) = \frac{a \cdot b}{\lVert a\rVert\,\lVert b\rVert}$$
 
 ### From words to sentences
 
-In these embeddings each word has a single vector, so the "bank" of a river and the "bank" that holds your money share the same spot. Today's models are **transformers** that read the whole sentence and give a vector that depends on the context. They are trained on pairs: a question and its answer should end up close together, and far from the answers to other questions. These are the ones used in modules [12](../12-busqueda-vectorial/README.en.md), [13](../13-rag/README.md) and [14](../14-rag-avanzado/README.md).
+In these embeddings each word has a single vector, so the "bank" of a river and the "bank" that holds your money share the same spot. Today's models are **transformers** that read the whole sentence and give a vector that depends on the context. They are trained on pairs: a question and its answer should end up close together, and far from the answers to other questions. These are the ones used in modules [12](../12-busqueda-vectorial/README.en.md), [13](../13-rag/README.en.md) and [14](../14-rag-avanzado/README.en.md).
 
 ## In the code
 

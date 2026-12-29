@@ -79,22 +79,22 @@ export const BLOQUES = [
    [
     "13-rag",
     "RAG",
-    "¿Cómo responde un modelo con documentos que nunca ha visto?"
+    "How does a model answer using documents it has never seen?"
    ],
    [
     "14-rag-avanzado",
-    "RAG avanzado",
-    "¿Qué hacer cuando la respuesta está repartida en varios sitios, o cuando el buscador trae lo que no es?"
+    "Advanced RAG",
+    "What do you do when the answer is spread over several places, or when the search engine brings back the wrong thing?"
    ],
    [
     "15-agentes",
-    "Agentes",
-    "¿Qué convierte a un modelo que habla en uno que actúa?"
+    "Agents",
+    "What turns a model that talks into one that acts?"
    ],
    [
     "16-mcp-y-multiagente",
-    "MCP y sistemas multiagente",
-    "¿Cómo se conectan los modelos con herramientas y entre sí?"
+    "MCP and multi-agent systems",
+    "How are models connected to tools and to each other?"
    ]
   ]
  ],
@@ -104,18 +104,18 @@ export const BLOQUES = [
   [
    [
     "17-difusion",
-    "Difusión y modelos generativos",
-    "¿Cómo sale una imagen del ruido?"
+    "Diffusion and generative models",
+    "How does an image come out of noise?"
    ],
    [
     "18-multimodal",
-    "Modelos multimodales",
-    "¿Cómo comparten espacio una foto y su descripción?"
+    "Multimodal models",
+    "How do a photo and its description share a space?"
    ],
    [
     "19-refuerzo",
-    "Aprendizaje por refuerzo",
-    "¿Cómo se aprende sin que nadie dé la respuesta correcta?"
+    "Reinforcement learning",
+    "How do you learn when nobody gives you the correct answer?"
    ]
   ]
  ],
@@ -125,8 +125,8 @@ export const BLOQUES = [
   [
    [
     "20-evaluacion",
-    "Evaluación",
-    "¿Cómo sabes si un cambio ha mejorado algo?"
+    "Evaluation",
+    "How do you know whether a change has improved anything?"
    ],
    [
     "21-inferencia",

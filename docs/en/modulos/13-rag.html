@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RAG | ia desde dentro</title>
-<meta name="description" content="¿Cómo responde un modelo con documentos que nunca ha visto? Los busca justo antes de contestar y los lee con la pregunta delante.">
-<meta property="og:title" content="RAG | ia desde dentro"><meta property="og:description" content="¿Cómo responde un modelo con documentos que nunca ha visto? Los busca justo antes de contestar y los lee con la pregunta delante.">
+<meta name="description" content="How does a model answer using documents it has never seen? It looks them up just before answering, and reads them with the question in front of it.">
+<meta property="og:title" content="RAG | ia desde dentro"><meta property="og:description" content="How does a model answer using documents it has never seen? It looks them up just before answering, and reads them with the question in front of it.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/13-rag.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/13-rag.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/13-rag.html">
@@ -23,135 +23,136 @@
 </div></header>
 <main id="contenido">
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 13 of 33</p><h1>RAG</h1>
-<p class="pregunta">¿Cómo responde un modelo con documentos que nunca ha visto? Los busca justo antes de contestar y los lee con la pregunta delante.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a> y <a href="../modulos/11-prompting.html">Prompting</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="20" width="64" height="14" rx="2" class="g"/><rect x="26" y="40" width="64" height="14" rx="2" class="f3"/><rect x="26" y="60" width="64" height="14" rx="2" class="g"/><rect x="26" y="80" width="64" height="14" rx="2" class="f3"/><rect x="26" y="100" width="64" height="14" rx="2" class="g"/><path d="M96,47 C120,47 120,66 140,68 M96,87 C120,87 120,74 140,72" class="l3"/><rect x="146" y="42" width="68" height="56" rx="4" class="g"/><rect x="154" y="51" width="52" height="5" rx="2" class="f5"/><rect x="154" y="62" width="40" height="5" rx="2" class="f3"/><rect x="154" y="73" width="48" height="5" rx="2" class="f3"/><rect x="154" y="84" width="28" height="5" rx="2" class="f5"/></svg></div></div></header>
+<p class="pregunta">How does a model answer using documents it has never seen? It looks them up just before answering, and reads them with the question in front of it.</p><p class="ficha">It helps to have read <a href="../modulos/05-embeddings.html">Embeddings</a> and <a href="../modulos/11-prompting.html">Prompting</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="20" width="64" height="14" rx="2" class="g"/><rect x="26" y="40" width="64" height="14" rx="2" class="f3"/><rect x="26" y="60" width="64" height="14" rx="2" class="g"/><rect x="26" y="80" width="64" height="14" rx="2" class="f3"/><rect x="26" y="100" width="64" height="14" rx="2" class="g"/><path d="M96,47 C120,47 120,66 140,68 M96,87 C120,87 120,74 140,72" class="l3"/><rect x="146" y="42" width="68" height="56" rx="4" class="g"/><rect x="154" y="51" width="52" height="5" rx="2" class="f5"/><rect x="154" y="62" width="40" height="5" rx="2" class="f3"/><rect x="154" y="73" width="48" height="5" rx="2" class="f3"/><rect x="154" y="84" width="28" height="5" rx="2" class="f5"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>Trabajas en Ínsula Barataria, una empresa de reparto inventada, y preguntas: «¿la empresa me paga la factura de la luz?». Un modelo de lenguaje no puede saberlo. Si contesta, se lo inventa.</p>
-<p>La respuesta está en el manual de teletrabajo: 45 euros al mes para electricidad e internet. Basta con encontrar ese párrafo, ponérselo delante y pedirle que responda solo con él y que cite de dónde lo saca. Eso es <strong>RAG</strong>, generación aumentada con recuperación. Un examen con el libro abierto, en el que el programa abre el libro por la página buena.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. La pregunta habla de «la factura de la luz» y el documento de «electricidad». ¿Qué buscador lo encuentra?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El de palabras exactas</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>El de embeddings</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Ninguno de los dos</span></label></div><div class="respuesta"><p>No comparten la palabra clave, pero sí el significado. El caso contrario también existe: con códigos y referencias, el buscador de palabras no falla, mientras que para el de embeddings «E-417» y «E-471» son casi lo mismo (se parecen un 0,94 sobre 1).</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/13-rag-claro.svg" alt="Preparación: los documentos se trocean, se convierten en vectores y se guardan en un índice. Consulta: la pregunta se busca en el índice, los mejores trozos se añaden al prompt y el LLM responde citando las fuentes." width="640" height="520" loading="lazy"><img class="solo-oscuro" src="../../diagramas/13-rag-oscuro.svg" alt="Preparación: los documentos se trocean, se convierten en vectores y se guardan en un índice. Consulta: la pregunta se busca en el índice, los mejores trozos se añaden al prompt y el LLM responde citando las fuentes." width="640" height="520" loading="lazy"></div></figure>
-<ia-animacion nombre="rag" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/rag.gif" alt="Unos documentos se trocean y se convierten en vectores. La pregunta se compara con cada trozo, los más parecidos se copian en el prompt y el modelo responde citándolos."></noscript>
-<p><strong>1. Trocear.</strong> Los documentos se parten en trozos. Es la decisión que más se subestima: demasiado pequeños pierden el contexto, demasiado grandes mezclan temas y llenan el prompt de paja.</p>
-<p><strong>2. Buscar.</strong> Hay dos familias:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>You work at Ínsula Barataria, a made-up delivery company, and you ask: "does the company pay my electricity bill?". A language model cannot know. If it answers, it is making it up.</p>
+<p>The answer is in the remote working handbook: 45 euros a month for electricity and internet. All it takes is to find that paragraph, put it in front of the model, and ask it to answer using only that and to cite where it comes from. That is <strong>RAG</strong>, retrieval-augmented generation. An open-book exam in which the program opens the book at the right page.</p>
+<p>(The documents and questions of Ínsula Barataria are in Spanish. Here they are described in English.)</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. In Spanish, the question says "factura de la luz" (literally, the light bill) and the document says "electricidad" (electricity). Which search engine finds it?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>The exact-words one</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>The embeddings one</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Neither</span></label></div><div class="respuesta"><p>They do not share the key word, but they do share the meaning. The opposite case also exists: with codes and reference numbers the word search does not fail, while to the embeddings one "E-417" and "E-471" are almost the same thing (their similarity is 0.94 out of 1).</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: How it works"><img class="solo-claro" src="../../diagramas/13-rag-claro.svg" alt="Preparation: the documents are split into chunks, turned into vectors and stored in an index. Query: the question is looked up in the index, the best chunks are added to the prompt, and the LLM answers citing its sources." width="640" height="520" loading="lazy"><img class="solo-oscuro" src="../../diagramas/13-rag-oscuro.svg" alt="Preparation: the documents are split into chunks, turned into vectors and stored in an index. Query: the question is looked up in the index, the best chunks are added to the prompt, and the LLM answers citing its sources." width="640" height="520" loading="lazy"></div></figure>
+<ia-animacion nombre="rag" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/rag.gif" alt="Some documents are split into chunks and turned into vectors. The question is compared with each chunk, the most similar ones are copied into the prompt, and the model answers citing them."></noscript>
+<p><strong>1. Chunk.</strong> The documents are cut into pieces. It is the most underestimated decision: too small and they lose their context, too large and they mix topics and pad out the prompt.</p>
+<p><strong>2. Search.</strong> There are two families:</p>
 <ul>
-<li><strong>Léxica</strong>, con BM25. Cuenta palabras compartidas, dando más valor a las raras. Muy buena con nombres propios, códigos y siglas.</li>
-<li><strong>Semántica</strong>, con embeddings. Encuentra lo que se dice de otra manera.</li>
+<li><strong>Lexical</strong>, with BM25. It counts shared words, giving more value to rare ones. Very good with proper names, codes and acronyms.</li>
+<li><strong>Semantic</strong>, with embeddings. It finds what is said in a different way.</li>
 </ul>
-<p><strong>3. Fusionar.</strong> Para usar las dos hay que mezclar listas cuyas notas no son comparables. <strong>RRF</strong> ignora las notas y mira solo el puesto:</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>RRF</mtext><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>l</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi><mo>&#x0002B;</mo><msub><mtext>puesto</mtext><mi>l</mi></msub><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
-<p>La suma recorre las listas <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi></mrow></math>, y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> (normalmente 60) evita que el primer puesto lo decida todo.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/13-fusion-rrf-claro.svg" alt="BM25 ordena A, B, C, D y la búsqueda vectorial C, A, E, B. Cada documento suma uno entre sesenta más su puesto en cada lista. El orden final es A, C, B, E, D." width="640" height="396" loading="lazy"><img class="solo-oscuro" src="../../diagramas/13-fusion-rrf-oscuro.svg" alt="BM25 ordena A, B, C, D y la búsqueda vectorial C, A, E, B. Cada documento suma uno entre sesenta más su puesto en cada lista. El orden final es A, C, B, E, D." width="640" height="396" loading="lazy"></div></figure>
-<p><strong>4. Responder con citas.</strong> Los mejores trozos van al prompt con tres instrucciones: usa solo esto, cita cada afirmación y, si no está, dilo.</p>
+<p><strong>3. Fuse.</strong> To use both, you have to merge lists whose scores are not comparable. <strong>RRF</strong> ignores the scores and looks only at the rank:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>RRF</mtext><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>l</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi><mo>&#x0002B;</mo><msub><mtext>rank</mtext><mi>l</mi></msub><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
+<p>The sum runs over the lists <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi></mrow></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> (normally 60) stops first place from deciding everything.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: How it works"><img class="solo-claro" src="../../diagramas/13-fusion-rrf-claro.svg" alt="BM25 ranks A, B, C, D and vector search C, A, E, B. Each document adds one over sixty plus its rank in each list. The final order is A, C, B, E, D." width="640" height="396" loading="lazy"><img class="solo-oscuro" src="../../diagramas/13-fusion-rrf-oscuro.svg" alt="BM25 ranks A, B, C, D and vector search C, A, E, B. Each document adds one over sixty plus its rank in each list. The final order is A, C, B, E, D." width="640" height="396" loading="lazy"></div></figure>
+<p><strong>4. Answer with citations.</strong> The best chunks go into the prompt with three instructions: use only this, cite every claim and, if it is not there, say so.</p>
 <h3 id="laboratorio">Lab</h3>
-<p>Pregunta a los documentos de Ínsula Barataria.</p>
+<p>Ask the Ínsula Barataria documents a question.</p>
 <figure class="lamina" data-lab="rag"><p>This lab needs JavaScript.</p></figure>
-<h2 id="en-el-codigo">En el código</h2>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/13-rag/rag.py
 python modulos/13-rag/rag.py --claude "¿La empresa me paga la factura de la luz?"</code></pre>
-<p>Sin argumentos mide el buscador y enseña el prompt que recibiría el modelo. Con una pregunta y sin <code>--claude</code>, contesta copiando el mejor fragmento.</p>
-<p>La fusión, el paso que parece más misterioso, es esto (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/13-rag/rag.py"><code>rag.py</code></a>):</p>
+<p>With no arguments it measures the search engine and shows the prompt the model would receive. With a question and without <code>--claude</code>, it answers by copying the best passage.</p>
+<p>The fusion, the step that sounds most mysterious, is this (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/13-rag/rag.py"><code>rag.py</code></a>):</p>
 <pre tabindex="0"><code><span class="cod-k">for</span> p <span class="cod-k">in</span> puntuaciones:
     orden = np.argsort(-p, kind="stable")
     orden = orden[p[orden] &gt; <span class="cod-n">0</span>]
     total[orden] += <span class="cod-n">1</span> / (k + np.arange(<span class="cod-n">1</span>, len(orden) + <span class="cod-n">1</span>))</code></pre>
-<p>La búsqueda se evalúa con 14 preguntas de respuesta conocida. <em>Acierto en 1</em> dice cuántas veces el primer resultado contenía el dato, y <em>acierto en 3</em>, si estaba entre los tres primeros:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>The search is evaluated with 14 questions whose answers are known. <em>Hit at 1</em> says how often the first result contained the fact, and <em>hit at 3</em>, whether it was among the first three:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Troceado</th>
-<th scope="col">Búsqueda</th>
-<th class="num" scope="col">Acierto en 1</th>
-<th class="num" scope="col">Acierto en 3</th>
-<th class="num" scope="col">Letras en el prompt</th>
+<th scope="col">Chunking</th>
+<th scope="col">Search</th>
+<th class="num" scope="col">Hit at 1</th>
+<th class="num" scope="col">Hit at 3</th>
+<th class="num" scope="col">Letters in the prompt</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Frase</td>
-<td>léxica</td>
-<td class="num">36 %</td>
-<td class="num">57 %</td>
+<td>Sentence</td>
+<td>lexical</td>
+<td class="num">36%</td>
+<td class="num">57%</td>
 <td class="num">214</td>
 </tr>
 <tr>
-<td>Frase</td>
-<td>semántica</td>
-<td class="num">64 %</td>
-<td class="num">93 %</td>
+<td>Sentence</td>
+<td>semantic</td>
+<td class="num">64%</td>
+<td class="num">93%</td>
 <td class="num">214</td>
 </tr>
 <tr>
-<td>Frase</td>
-<td>híbrida</td>
-<td class="num">43 %</td>
-<td class="num">93 %</td>
+<td>Sentence</td>
+<td>hybrid</td>
+<td class="num">43%</td>
+<td class="num">93%</td>
 <td class="num">214</td>
 </tr>
 <tr>
-<td>Párrafo</td>
-<td>léxica</td>
-<td class="num">50 %</td>
-<td class="num">57 %</td>
+<td>Paragraph</td>
+<td>lexical</td>
+<td class="num">50%</td>
+<td class="num">57%</td>
 <td class="num">378</td>
 </tr>
 <tr>
-<td><strong>Párrafo</strong></td>
-<td><strong>semántica</strong></td>
-<td class="num"><strong>93 %</strong></td>
-<td class="num"><strong>100 %</strong></td>
+<td><strong>Paragraph</strong></td>
+<td><strong>semantic</strong></td>
+<td class="num"><strong>93%</strong></td>
+<td class="num"><strong>100%</strong></td>
 <td class="num"><strong>378</strong></td>
 </tr>
 <tr>
-<td>Párrafo</td>
-<td>híbrida</td>
-<td class="num">71 %</td>
-<td class="num">100 %</td>
+<td>Paragraph</td>
+<td>hybrid</td>
+<td class="num">71%</td>
+<td class="num">100%</td>
 <td class="num">378</td>
 </tr>
 <tr>
-<td>Documento</td>
-<td>semántica</td>
-<td class="num">86 %</td>
-<td class="num">100 %</td>
-<td class="num">1.528</td>
+<td>Document</td>
+<td>semantic</td>
+<td class="num">86%</td>
+<td class="num">100%</td>
+<td class="num">1,528</td>
 </tr>
 </tbody>
 </table></div>
-<p>Aquí la híbrida <strong>no</strong> gana, y por eso está en la tabla. Las preguntas están escritas con palabras distintas a las del documento, así que la lista léxica aporta sobre todo ruido. Con otros textos ocurre al revés. La única forma de saberlo es medir con tus preguntas.</p>
-<p>Los embeddings son de E5 pequeño multilingüe y vienen ya calculados, para que no tengas que descargar nada. Con <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/herramientas/calcular_embeddings.py"><code>calcular_embeddings.py</code></a> puedes hacerlo con tus documentos.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Si no lo encuentra, no hay modelo que lo arregle.</strong> Muchos fallos de un RAG son de búsqueda. Evalúa esa parte por separado, como en la tabla, antes de tocar el prompt.</p>
-<p><strong>Los trozos vecinos se separan.</strong> «Este límite no se aplica a directivos» no significa nada si el límite quedó en el trozo anterior. El <a href="../modulos/14-rag-avanzado.html">módulo 14</a> ataca este problema.</p>
-<p><strong>Documentos contradictorios.</strong> Si conviven la política de 2023 y la de 2025, el modelo citará cualquiera. Hacen falta fechas, y borrar lo caducado.</p>
-<p><strong>Citar no es demostrar.</strong> El modelo puede poner [1] junto a algo que el fragmento 1 no dice. Comprueba al menos que la cita existe, que es lo que hace <code>responder</code>.</p>
-<p><strong>Lo que se lee puede dar órdenes.</strong> Un documento con instrucciones escondidas es una vía de ataque. Está en <a href="../modulos/22-seguridad.html">Seguridad</a>.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>Here hybrid search does <strong>not</strong> win, and that is why it is in the table. The questions are written with different words from the document, so the lexical list mostly adds noise. With other texts it is the other way round. The only way to know is to measure with your own questions.</p>
+<p>The embeddings come from small multilingual E5 and are already computed, so you do not have to download anything. With <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/herramientas/calcular_embeddings.py"><code>calcular_embeddings.py</code></a> you can do it with your own documents.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>If it does not find it, no model can fix that.</strong> Many RAG failures are search failures. Evaluate that part separately, as in the table, before touching the prompt.</p>
+<p><strong>Neighbouring chunks get separated.</strong> "This limit does not apply to executives" means nothing if the limit was left in the previous chunk. <a href="../modulos/14-rag-avanzado.html">Module 14</a> tackles this problem.</p>
+<p><strong>Contradictory documents.</strong> If the 2023 policy and the 2025 one live side by side, the model will cite either of them. You need dates, and you need to delete what has expired.</p>
+<p><strong>Citing is not proving.</strong> The model can put [1] next to something that passage 1 does not say. Check at least that the citation exists, which is what <code>responder</code> does.</p>
+<p><strong>What it reads can give orders.</strong> A document with hidden instructions is a way to attack it. See <a href="../modulos/22-seguridad.html">Security</a>.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Añade solapamiento: que cada trozo incluya la última frase del anterior. ¿Mejora el troceado por frases?</p>
-<details><summary>Pista</summary><p>Los trozos nuevos no tienen vector precalculado, así que la prueba rápida es con la búsqueda léxica. Para la semántica tendrás que ejecutar <code>calcular_embeddings.py</code>.</p></details>
+<p>Add overlap: make each chunk include the last sentence of the previous one. Does it improve chunking by sentence?</p>
+<details><summary>Hint</summary><p>The new chunks have no precomputed vector, so the quick test is with lexical search. For semantic search you will have to run <code>calcular_embeddings.py</code>.</p></details>
 </li>
 <li>
-<p>Escribe cinco preguntas cuya respuesta no esté en los documentos. ¿Qué nota saca el primer resultado? ¿Podrías poner un umbral?</p>
-<details><summary>Pista</summary><p>Usa <code>modo="lexico"</code>, porque una pregunta nueva no tiene vector guardado (para eso está <code>calcular_embeddings.py</code>). La nota de BM25 no tiene escala fija: «¿Cuál es el límite de hotel en Tokio?» saca un 6,3 y no tiene respuesta, y «¿Cuántos días de vacaciones tengo?» saca un 4,0 y sí la tiene. El proyecto <a href="../proyectos/chat-con-documentos.html">Chat con tus documentos</a> mide justo esto.</p></details>
+<p>Write five questions whose answer is not in the documents. What score does the first result get? Could you set a threshold?</p>
+<details><summary>Hint</summary><p>Use <code>modo="lexico"</code>, because a new question has no stored vector (that is what <code>calcular_embeddings.py</code> is for). The BM25 score has no fixed scale: "¿Cuál es el límite de hotel en Tokio?" (What is the hotel limit in Tokyo?) scores 6.3 and has no answer, and "¿Cuántos días de vacaciones tengo?" (How many days of holiday do I have?) scores 4.0 and does. The project <a href="../proyectos/chat-con-documentos.html">Chat with your documents</a> measures exactly this.</p></details>
 </li>
 <li>
-<p>Cambia el modelo extractivo simulado por uno real y mide cuántas de las 14 respuestas contienen el dato correcto.</p>
-<details><summary>Pista</summary><p>En <code>preguntas.json</code> cada pregunta trae su <code>clave</code>. Buscarla en la respuesta es una evaluación tosca, pero útil.</p></details>
+<p>Swap the simulated extractive model for a real one and measure how many of the 14 answers contain the right fact.</p>
+<details><summary>Hint</summary><p>In <code>preguntas.json</code> each question comes with its <code>clave</code> (key). Looking for it in the answer is a crude evaluation, but a useful one.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> (Lewis y otros, 2020). El artículo que le puso nombre.</li>
-<li><a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">Reciprocal Rank Fusion</a> (Cormack, Clarke y Büttcher, 2009). Dos páginas para una idea que sigue usándose.</li>
-<li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> (Liu y otros, 2023). Por qué meter más trozos en el prompt no siempre ayuda.</li>
+<li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> (Lewis et al., 2020). The paper that gave it its name.</li>
+<li><a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">Reciprocal Rank Fusion</a> (Cormack, Clarke and Büttcher, 2009). Two pages for an idea that is still in use.</li>
+<li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> (Liu et al., 2023). Why putting more chunks in the prompt does not always help.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/13-rag">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="12-busqueda-vectorial.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M20,90 L95,60 L130,10 M95,60 L125,130 M95,60 L225,75" class="lt"/><circle cx="85" cy="52" r="3.5" class="gg"/><circle cx="51" cy="106" r="3.5" class="gg"/><circle cx="126" cy="75" r="3.5" class="gg"/><circle cx="64" cy="25" r="3.5" class="gg"/><circle cx="42" cy="16" r="3.5" class="gg"/><circle cx="127" cy="84" r="3.5" class="gg"/><circle cx="99" cy="116" r="3.5" class="gg"/><circle cx="40" cy="42" r="3.5" class="gg"/><circle cx="158" cy="82" r="3.5" class="gg"/><circle cx="117" cy="49" r="3.5" class="f3"/><circle cx="69" cy="119" r="3.5" class="gg"/><circle cx="52" cy="47" r="3.5" class="gg"/><circle cx="79" cy="17" r="3.5" class="gg"/><circle cx="189" cy="117" r="3.5" class="gg"/><circle cx="91" cy="116" r="3.5" class="gg"/><circle cx="94" cy="38" r="3.5" class="gg"/><circle cx="67" cy="53" r="3.5" class="gg"/><circle cx="99" cy="94" r="3.5" class="gg"/><circle cx="212" cy="123" r="3.5" class="gg"/><circle cx="120" cy="25" r="3.5" class="f3"/><circle cx="180" cy="57" r="3.5" class="f3"/><circle cx="196" cy="63" r="3.5" class="f3"/><circle cx="154" cy="45" r="3.5" class="f3"/><circle cx="70" cy="45" r="3.5" class="gg"/><circle cx="146" cy="49" r="3.5" class="f3"/><circle cx="47" cy="118" r="3.5" class="gg"/><circle cx="165" cy="121" r="3.5" class="gg"/><circle cx="101" cy="14" r="3.5" class="gg"/><circle cx="99" cy="87" r="3.5" class="gg"/><circle cx="205" cy="126" r="3.5" class="gg"/><circle cx="104" cy="122" r="3.5" class="gg"/><circle cx="155" cy="38" r="3.5" class="f3"/><circle cx="130" cy="68" r="3.5" class="gg"/><circle cx="178" cy="50" r="3.5" class="f3"/><circle cx="135" cy="71" r="3.5" class="gg"/><circle cx="66" cy="43" r="3.5" class="gg"/><circle cx="103" cy="47" r="3.5" class="gg"/><circle cx="36" cy="24" r="3.5" class="gg"/><circle cx="36" cy="73" r="3.5" class="gg"/><circle cx="185" cy="49" r="3.5" class="f3"/><circle cx="157" cy="82" r="3.5" class="gg"/><circle cx="190" cy="74" r="3.5" class="gg"/><circle cx="204" cy="57" r="3.5" class="f3"/><circle cx="62" cy="100" r="3.5" class="gg"/><circle cx="75" cy="22" r="3.5" class="gg"/><circle cx="130" cy="39" r="3.5" class="f3"/><circle cx="165" cy="42" r="8" class="fm"/></svg><span>Previous</span><b>Vector search</b></a><a href="14-rag-avanzado.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"><circle cx="62" cy="58" r="26"/><path d="M81,77 L104,100"/></g><rect x="128" y="30" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="34" width="62" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="62" width="22" height="18" style="fill:none;stroke:var(--linea-fuerte);stroke-width:3"/><rect x="158" y="66" width="48" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="94" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="98" width="56" height="10" style="fill:var(--linea-fuerte)"/></svg><span>Next</span><b>RAG avanzado</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="12-busqueda-vectorial.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M20,90 L95,60 L130,10 M95,60 L125,130 M95,60 L225,75" class="lt"/><circle cx="85" cy="52" r="3.5" class="gg"/><circle cx="51" cy="106" r="3.5" class="gg"/><circle cx="126" cy="75" r="3.5" class="gg"/><circle cx="64" cy="25" r="3.5" class="gg"/><circle cx="42" cy="16" r="3.5" class="gg"/><circle cx="127" cy="84" r="3.5" class="gg"/><circle cx="99" cy="116" r="3.5" class="gg"/><circle cx="40" cy="42" r="3.5" class="gg"/><circle cx="158" cy="82" r="3.5" class="gg"/><circle cx="117" cy="49" r="3.5" class="f3"/><circle cx="69" cy="119" r="3.5" class="gg"/><circle cx="52" cy="47" r="3.5" class="gg"/><circle cx="79" cy="17" r="3.5" class="gg"/><circle cx="189" cy="117" r="3.5" class="gg"/><circle cx="91" cy="116" r="3.5" class="gg"/><circle cx="94" cy="38" r="3.5" class="gg"/><circle cx="67" cy="53" r="3.5" class="gg"/><circle cx="99" cy="94" r="3.5" class="gg"/><circle cx="212" cy="123" r="3.5" class="gg"/><circle cx="120" cy="25" r="3.5" class="f3"/><circle cx="180" cy="57" r="3.5" class="f3"/><circle cx="196" cy="63" r="3.5" class="f3"/><circle cx="154" cy="45" r="3.5" class="f3"/><circle cx="70" cy="45" r="3.5" class="gg"/><circle cx="146" cy="49" r="3.5" class="f3"/><circle cx="47" cy="118" r="3.5" class="gg"/><circle cx="165" cy="121" r="3.5" class="gg"/><circle cx="101" cy="14" r="3.5" class="gg"/><circle cx="99" cy="87" r="3.5" class="gg"/><circle cx="205" cy="126" r="3.5" class="gg"/><circle cx="104" cy="122" r="3.5" class="gg"/><circle cx="155" cy="38" r="3.5" class="f3"/><circle cx="130" cy="68" r="3.5" class="gg"/><circle cx="178" cy="50" r="3.5" class="f3"/><circle cx="135" cy="71" r="3.5" class="gg"/><circle cx="66" cy="43" r="3.5" class="gg"/><circle cx="103" cy="47" r="3.5" class="gg"/><circle cx="36" cy="24" r="3.5" class="gg"/><circle cx="36" cy="73" r="3.5" class="gg"/><circle cx="185" cy="49" r="3.5" class="f3"/><circle cx="157" cy="82" r="3.5" class="gg"/><circle cx="190" cy="74" r="3.5" class="gg"/><circle cx="204" cy="57" r="3.5" class="f3"/><circle cx="62" cy="100" r="3.5" class="gg"/><circle cx="75" cy="22" r="3.5" class="gg"/><circle cx="130" cy="39" r="3.5" class="f3"/><circle cx="165" cy="42" r="8" class="fm"/></svg><span>Previous</span><b>Vector search</b></a><a href="14-rag-avanzado.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"><circle cx="62" cy="58" r="26"/><path d="M81,77 L104,100"/></g><rect x="128" y="30" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="34" width="62" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="62" width="22" height="18" style="fill:none;stroke:var(--linea-fuerte);stroke-width:3"/><rect x="158" y="66" width="48" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="94" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="98" width="56" height="10" style="fill:var(--linea-fuerte)"/></svg><span>Next</span><b>Advanced RAG</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aprendizaje por refuerzo | ia desde dentro</title>
-<meta name="description" content="¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.">
-<meta property="og:title" content="Aprendizaje por refuerzo | ia desde dentro"><meta property="og:description" content="¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.">
+<title>Reinforcement learning | ia desde dentro</title>
+<meta name="description" content="How do you learn when nobody gives you the correct answer? By trying, getting a reward or a punishment, and doing more of what went well.">
+<meta property="og:title" content="Reinforcement learning | ia desde dentro"><meta property="og:description" content="How do you learn when nobody gives you the correct answer? By trying, getting a reward or a punishment, and doing more of what went well.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/19-refuerzo.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/19-refuerzo.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/19-refuerzo.html">
@@ -22,145 +22,145 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 19 of 33</p><h1>Aprendizaje por refuerzo</h1>
-<p class="pregunta">¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/02-redes-neuronales.html">Redes neuronales</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="40" y="18" width="21" height="21" rx="2" class="g"/><rect x="40" y="41" width="21" height="21" rx="2" class="g"/><rect x="40" y="64" width="21" height="21" rx="2" class="g"/><rect x="40" y="87" width="21" height="21" rx="2" class="g"/><rect x="40" y="110" width="21" height="21" rx="2" class="g"/><rect x="63" y="18" width="21" height="21" rx="2" class="g"/><rect x="63" y="41" width="21" height="21" rx="2" class="ft"/><rect x="63" y="64" width="21" height="21" rx="2" class="ft"/><rect x="63" y="87" width="21" height="21" rx="2" class="ft"/><rect x="63" y="110" width="21" height="21" rx="2" class="g"/><rect x="86" y="18" width="21" height="21" rx="2" class="g"/><rect x="86" y="41" width="21" height="21" rx="2" class="g"/><rect x="86" y="64" width="21" height="21" rx="2" class="g"/><rect x="86" y="87" width="21" height="21" rx="2" class="g"/><rect x="86" y="110" width="21" height="21" rx="2" class="g"/><rect x="109" y="18" width="21" height="21" rx="2" class="ft"/><rect x="109" y="41" width="21" height="21" rx="2" class="g"/><rect x="109" y="64" width="21" height="21" rx="2" class="ft"/><rect x="109" y="87" width="21" height="21" rx="2" class="ft"/><rect x="109" y="110" width="21" height="21" rx="2" class="g"/><rect x="132" y="18" width="21" height="21" rx="2" class="g"/><rect x="132" y="41" width="21" height="21" rx="2" class="g"/><rect x="132" y="64" width="21" height="21" rx="2" class="g"/><rect x="132" y="87" width="21" height="21" rx="2" class="g"/><rect x="132" y="110" width="21" height="21" rx="2" class="g"/><rect x="155" y="18" width="21" height="21" rx="2" class="g"/><rect x="155" y="41" width="21" height="21" rx="2" class="ft"/><rect x="155" y="64" width="21" height="21" rx="2" class="ft"/><rect x="155" y="87" width="21" height="21" rx="2" class="g"/><rect x="155" y="110" width="21" height="21" rx="2" class="g"/><rect x="178" y="18" width="21" height="21" rx="2" class="g"/><rect x="178" y="41" width="21" height="21" rx="2" class="g"/><rect x="178" y="64" width="21" height="21" rx="2" class="g"/><rect x="178" y="87" width="21" height="21" rx="2" class="g"/><rect x="178" y="110" width="21" height="21" rx="2" class="g"/><path d="M50.5,120.5 H96.5 V51.5 H142.5 V97.5 H188.5 V74.5" class="l4"/><circle cx="51" cy="121" r="7" class="f4"/><circle cx="188" cy="75" r="8" class="f5"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 19 of 33</p><h1>Reinforcement learning</h1>
+<p class="pregunta">How do you learn when nobody gives you the correct answer? By trying, getting a reward or a punishment, and doing more of what went well.</p><p class="ficha">It helps to have read <a href="../modulos/02-redes-neuronales.html">Neural networks</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="40" y="18" width="21" height="21" rx="2" class="g"/><rect x="40" y="41" width="21" height="21" rx="2" class="g"/><rect x="40" y="64" width="21" height="21" rx="2" class="g"/><rect x="40" y="87" width="21" height="21" rx="2" class="g"/><rect x="40" y="110" width="21" height="21" rx="2" class="g"/><rect x="63" y="18" width="21" height="21" rx="2" class="g"/><rect x="63" y="41" width="21" height="21" rx="2" class="ft"/><rect x="63" y="64" width="21" height="21" rx="2" class="ft"/><rect x="63" y="87" width="21" height="21" rx="2" class="ft"/><rect x="63" y="110" width="21" height="21" rx="2" class="g"/><rect x="86" y="18" width="21" height="21" rx="2" class="g"/><rect x="86" y="41" width="21" height="21" rx="2" class="g"/><rect x="86" y="64" width="21" height="21" rx="2" class="g"/><rect x="86" y="87" width="21" height="21" rx="2" class="g"/><rect x="86" y="110" width="21" height="21" rx="2" class="g"/><rect x="109" y="18" width="21" height="21" rx="2" class="ft"/><rect x="109" y="41" width="21" height="21" rx="2" class="g"/><rect x="109" y="64" width="21" height="21" rx="2" class="ft"/><rect x="109" y="87" width="21" height="21" rx="2" class="ft"/><rect x="109" y="110" width="21" height="21" rx="2" class="g"/><rect x="132" y="18" width="21" height="21" rx="2" class="g"/><rect x="132" y="41" width="21" height="21" rx="2" class="g"/><rect x="132" y="64" width="21" height="21" rx="2" class="g"/><rect x="132" y="87" width="21" height="21" rx="2" class="g"/><rect x="132" y="110" width="21" height="21" rx="2" class="g"/><rect x="155" y="18" width="21" height="21" rx="2" class="g"/><rect x="155" y="41" width="21" height="21" rx="2" class="ft"/><rect x="155" y="64" width="21" height="21" rx="2" class="ft"/><rect x="155" y="87" width="21" height="21" rx="2" class="g"/><rect x="155" y="110" width="21" height="21" rx="2" class="g"/><rect x="178" y="18" width="21" height="21" rx="2" class="g"/><rect x="178" y="41" width="21" height="21" rx="2" class="g"/><rect x="178" y="64" width="21" height="21" rx="2" class="g"/><rect x="178" y="87" width="21" height="21" rx="2" class="g"/><rect x="178" y="110" width="21" height="21" rx="2" class="g"/><path d="M50.5,120.5 H96.5 V51.5 H142.5 V97.5 H188.5 V74.5" class="l4"/><circle cx="51" cy="121" r="7" class="f4"/><circle cx="188" cy="75" r="8" class="f5"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>Sueltas a un agente en un laberinto. No tiene mapa. Solo sabe que llegar a la meta da un punto, que hay una trampa que quita otro y que cada paso cuesta un poquito. Los primeros intentos son un desastre. Tras unos cientos, va directo a la salida.</p>
-<p>Nadie le ha enseñado el camino. Le han dicho <strong>qué</strong> se quiere conseguir y no <strong>cómo</strong>. Es una forma de aprender muy potente, y muy literal: hará exactamente lo que premies, aunque no sea lo que querías.</p>
-<p>El proyecto <a href="../proyectos/serpiente-que-aprende.html">La serpiente que aprende</a> usa esta misma idea en un juego de verdad, y puedes verla aprender en la web.</p>
-<fieldset class="pregunta-caja" data-correcta="a"><legend>Before you read on, place your bet. Hay un premio de 0,2 cerca y uno de 1 más lejos. Un agente que siempre repite lo mejor que conoce, ¿cuántas veces de 20 aprende a ir al grande?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>0</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>10</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>20</span></label></div><div class="respuesta"><p>Encuentra el pequeño y se conforma. Con un 90 % de movimientos al azar al principio, encuentra el grande las 20 veces. Sin explorar no hay nada mejor que descubrir.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/19-bucle-de-refuerzo-claro.svg" alt="El agente observa un estado y elige una acción. El entorno devuelve el nuevo estado y una recompensa, y el agente ajusta su política para conseguir más recompensa a largo plazo." width="640" height="326" loading="lazy"><img class="solo-oscuro" src="../../diagramas/19-bucle-de-refuerzo-oscuro.svg" alt="El agente observa un estado y elige una acción. El entorno devuelve el nuevo estado y una recompensa, y el agente ajusta su política para conseguir más recompensa a largo plazo." width="640" height="326" loading="lazy"></div></figure>
-<h3 id="q-learning-ponerle-nota-a-cada-decision">Q-learning: ponerle nota a cada decisión</h3>
-<p>Se guarda una tabla <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math>: cuánto premio espero <strong>en total</strong> si en la situación <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> hago <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> y después actúo bien. Tras cada movimiento se corrige un poco:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>You drop an agent into a maze. It has no map. All it knows is that reaching the goal gives one point, that there is a trap that takes one away, and that each step costs a tiny bit. The first attempts are a disaster. After a few hundred, it heads straight for the exit.</p>
+<p>Nobody has shown it the way. It has been told <strong>what</strong> is wanted and not <strong>how</strong>. It is a very powerful way of learning, and a very literal one: it will do exactly what you reward, even if that is not what you wanted.</p>
+<p>The project <a href="../proyectos/serpiente-que-aprende.html">The snake that learns</a> uses this same idea in a real game, and you can watch it learn on the website.</p>
+<fieldset class="pregunta-caja" data-correcta="a"><legend>Before you read on, place your bet. There is a reward of 0.2 nearby and one of 1 further away. An agent that always repeats the best it knows: how many times out of 20 does it learn to go for the big one?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>0</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>10</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>20</span></label></div><div class="respuesta"><p>It finds the small one and settles for it. With 90% random moves at the start, it finds the big one all 20 times. Without exploring, there is nothing better to discover.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: How it works"><img class="solo-claro" src="../../diagramas/19-bucle-de-refuerzo-claro.svg" alt="The agent observes a state and chooses an action. The environment returns the new state and a reward, and the agent adjusts its policy to get more reward in the long run." width="640" height="326" loading="lazy"><img class="solo-oscuro" src="../../diagramas/19-bucle-de-refuerzo-oscuro.svg" alt="The agent observes a state and chooses an action. The environment returns the new state and a reward, and the agent adjusts its policy to get more reward in the long run." width="640" height="326" loading="lazy"></div></figure>
+<h3 id="q-learning-scoring-each-decision">Q-learning: scoring each decision</h3>
+<p>You keep a table <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math>: how much reward I expect <strong>in total</strong> if in situation <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> I do <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> and then act well. After each move it is corrected a little:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02190;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003B7;</mi><mspace width="0.167em" /><mo minsize="1.2em" maxsize="1.2em">[</mo><mi>r</mi><mo>&#x0002B;</mo><mi>&#x003B3;</mi><msub><mo>max</mo><mrow><msup><mi>a</mi><mi>&#x02032;</mi></msup></mrow></msub><mi>Q</mi><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo>&#x0002C;</mo><msup><mi>a</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
-<p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> es el premio recibido, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>s</mi><mi>&#x02032;</mi></msup></mrow></math> la nueva situación, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> la tasa de aprendizaje y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math> (algo menor que 1) hace que un premio lejano valga menos que uno inmediato. El corchete es la <strong>sorpresa</strong>: lo que ha pasado menos lo que esperaba.</p>
-<p>La información viaja hacia atrás. Primero aprende la casilla pegada a la meta, luego la anterior, y así hasta la salida.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Q-learning: ponerle nota a cada decisión"><img class="solo-claro" src="../../diagramas/19-valores-en-laberinto-claro.svg" alt="Laberinto de cuatro filas por cinco columnas con muros. El valor de cada casilla es 0,9 elevado a los pasos que la separan de la casilla vecina a la meta, y la flecha indica la mejor acción." width="640" height="358" loading="lazy"><img class="solo-oscuro" src="../../diagramas/19-valores-en-laberinto-oscuro.svg" alt="Laberinto de cuatro filas por cinco columnas con muros. El valor de cada casilla es 0,9 elevado a los pasos que la separan de la casilla vecina a la meta, y la flecha indica la mejor acción." width="640" height="358" loading="lazy"></div></figure>
-<ia-animacion nombre="refuerzo" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/refuerzo.gif" alt="Un agente recorre un laberinto al azar hasta encontrar el premio. El valor del premio se propaga hacia atrás partida a partida hasta marcar el mejor camino."></noscript>
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> is the reward received, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>s</mi><mi>&#x02032;</mi></msup></mrow></math> the new situation, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> the learning rate, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math> (slightly less than 1) makes a distant reward worth less than an immediate one. The bracket is the <strong>surprise</strong>: what happened minus what was expected.</p>
+<p>The information travels backwards. First the square next to the goal learns, then the one before it, and so on back to the start.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Q-learning: scoring each decision"><img class="solo-claro" src="../../diagramas/19-valores-en-laberinto-claro.svg" alt="Maze of four rows by five columns with walls. The value of each square is 0.9 to the power of the number of steps separating it from the square next to the goal, and the arrow shows the best action." width="640" height="358" loading="lazy"><img class="solo-oscuro" src="../../diagramas/19-valores-en-laberinto-oscuro.svg" alt="Maze of four rows by five columns with walls. The value of each square is 0.9 to the power of the number of steps separating it from the square next to the goal, and the arrow shows the best action." width="640" height="358" loading="lazy"></div></figure>
+<ia-animacion nombre="refuerzo" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/refuerzo.gif" alt="An agent wanders through a maze at random until it finds the reward. The value of the reward spreads backwards game after game until it marks out the best path."></noscript>
 <h3 id="laboratorio">Lab</h3>
-<p>Enseña a un agente a salir del laberinto.</p>
+<p>Teach an agent to get out of the maze.</p>
 <figure class="lamina" data-lab="refuerzo"><p>This lab needs JavaScript.</p></figure>
-<h3 id="gradiente-de-politica-subir-lo-que-salio-bien">Gradiente de política: subir lo que salió bien</h3>
-<p>Cuando hay demasiadas situaciones para una tabla, una red decide directamente. Prueba una acción y, si salió mejor de lo esperado, sube su probabilidad:</p>
+<h3 id="policy-gradient-raising-what-went-well">Policy gradient: raising what went well</h3>
+<p>When there are too many situations for a table, a network decides directly. It tries an action and, if it went better than expected, raises its probability:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo>&#x02190;</mo><mi>&#x003B8;</mi><mo>&#x0002B;</mo><mi>&#x003B7;</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mo>&#x02207;</mo><mi>&#x003B8;</mi></msub><mi>log</mi><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-<p>La política <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub></mrow></math> es la red, y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> es la <strong>línea base</strong>, lo que se esperaba. Sin ella, si todos los premios son positivos, todo lo que hagas parece bueno.</p>
-<h3 id="con-modelos-de-lenguaje">Con modelos de lenguaje</h3>
-<p>Cambia «laberinto» por «problema» y «movimiento» por «respuesta». <strong>GRPO</strong> hace que el modelo escriba varias respuestas a la misma pregunta, las puntúa con un verificador y usa la media del grupo como línea base. Las que superan la media se refuerzan.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Con modelos de lenguaje"><img class="solo-claro" src="../../diagramas/23-grpo-claro.svg" alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../../diagramas/23-grpo-oscuro.svg" alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." width="640" height="380" loading="lazy"></div></figure>
-<p>Así se entrenan muchos de los modelos que <a href="../modulos/23-razonamiento.html">razonan</a>.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<p>The policy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub></mrow></math> is the network, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> is the <strong>baseline</strong>, what was expected. Without it, if all the rewards are positive, everything you do looks good.</p>
+<h3 id="with-language-models">With language models</h3>
+<p>Swap "maze" for "problem" and "move" for "answer". <strong>GRPO</strong> makes the model write several answers to the same question, scores them with a verifier and uses the group's average as the baseline. The ones above the average are reinforced.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: With language models"><img class="solo-claro" src="../../diagramas/23-grpo-claro.svg" alt="The model generates four answers to a problem. Two are right and receive a reward of 1, and two are wrong and receive 0. The average is 0.5, so the good ones are worth plus 0.5 and are reinforced, and the bad ones minus 0.5 and are weakened." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../../diagramas/23-grpo-oscuro.svg" alt="The model generates four answers to a problem. Two are right and receive a reward of 1, and two are wrong and receive 0. The average is 0.5, so the good ones are worth plus 0.5 and are reinforced, and the bad ones minus 0.5 and are weakened." width="640" height="380" loading="lazy"></div></figure>
+<p>This is how many of the models that <a href="../modulos/23-razonamiento.html">reason</a> are trained.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/19-refuerzo/refuerzo.py
 python modulos/19-refuerzo/grpo.py</code></pre>
-<p>Todo Q-learning son dos líneas de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/19-refuerzo/refuerzo.py"><code>refuerzo.py</code></a>:</p>
+<p>The whole of Q-learning is two lines of <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/19-refuerzo/refuerzo.py"><code>refuerzo.py</code></a>:</p>
 <pre tabindex="0"><code>objetivo = r <span class="cod-k">if</span> fin <span class="cod-k">else</span> r + descuento * Q[s2].max()
 Q[s][a] += lr * (objetivo - Q[s][a])</code></pre>
-<p>Tras 600 intentos sale del laberinto en 13 pasos. Con el pasillo de los dos premios:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>After 600 attempts it gets out of the maze in 13 steps. With the corridor with two rewards:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th class="num" scope="col">Movimientos al azar al empezar</th>
-<th scope="col">Encuentra el premio grande</th>
+<th class="num" scope="col">Random moves at the start</th>
+<th scope="col">Finds the big reward</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="num">0 %</td>
-<td>0 de 20</td>
+<td class="num">0%</td>
+<td>0 out of 20</td>
 </tr>
 <tr>
-<td class="num">30 %</td>
-<td>3 de 20</td>
+<td class="num">30%</td>
+<td>3 out of 20</td>
 </tr>
 <tr>
-<td class="num">60 %</td>
-<td>7 de 20</td>
+<td class="num">60%</td>
+<td>7 out of 20</td>
 </tr>
 <tr>
-<td class="num">90 %</td>
-<td>20 de 20</td>
+<td class="num">90%</td>
+<td>20 out of 20</td>
 </tr>
 </tbody>
 </table></div>
-<p>La línea base se prueba con cuatro opciones que dan entre 9 y 10 puntos. La mejor es la tercera:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>The baseline is tested with four options that give between 9 and 10 points. The best is the third:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Método</th>
-<th scope="col">Probabilidad que acaba dando a cada opción</th>
+<th scope="col">Method</th>
+<th scope="col">Probability it ends up giving each option</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Sin línea base</td>
-<td>0,20 · 0,25 · 0,30 · 0,25</td>
+<td>Without a baseline</td>
+<td>0.20 · 0.25 · 0.30 · 0.25</td>
 </tr>
 <tr>
-<td>Con línea base</td>
-<td>0,00 · 0,05 · <strong>0,90</strong> · 0,05</td>
+<td>With a baseline</td>
+<td>0.00 · 0.05 · <strong>0.90</strong> · 0.05</td>
 </tr>
 </tbody>
 </table></div>
-<p>Y <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/19-refuerzo/grpo.py"><code>grpo.py</code></a> enseña a sumar sin decir nunca la solución, solo si ha acertado. Pasa del 5 % al 93 %. Después se repite con un verificador que tiene un fallo, y premia de más una respuesta tramposa:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>And <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/19-refuerzo/grpo.py"><code>grpo.py</code></a> teaches addition without ever giving the solution, only whether the answer was right. It goes from 5% to 93%. Then it is repeated with a verifier that has a flaw, and over-rewards a cheating answer:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Verificador</th>
-<th class="num" scope="col">Recompensa final</th>
-<th class="num" scope="col">Sumas correctas</th>
-<th class="num" scope="col">Usa la trampa</th>
+<th scope="col">Verifier</th>
+<th class="num" scope="col">Final reward</th>
+<th class="num" scope="col">Correct sums</th>
+<th class="num" scope="col">Uses the trick</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Correcto</td>
-<td class="num">0,95</td>
-<td class="num">93 %</td>
-<td class="num">0 %</td>
+<td>Correct</td>
+<td class="num">0.95</td>
+<td class="num">93%</td>
+<td class="num">0%</td>
 </tr>
 <tr>
-<td>Con un agujero</td>
-<td class="num">1,20</td>
-<td class="num">0 %</td>
-<td class="num">100 %</td>
+<td>With a hole in it</td>
+<td class="num">1.20</td>
+<td class="num">0%</td>
+<td class="num">100%</td>
 </tr>
 </tbody>
 </table></div>
-<p>Si solo miras la recompensa, el segundo entrenamiento parece un éxito.</p>
-<p>Para proyectos reales, Gymnasium aporta los entornos, Stable-Baselines3 los algoritmos clásicos y TRL la parte de modelos de lenguaje.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Hace trampas.</strong> Se llama pirateo de la recompensa. El agente no entiende la intención, solo el número. Mide siempre lo que te importa por otro camino distinto de la recompensa.</p>
-<p><strong>Necesita muchísimos intentos.</strong> En un simulador es barato. Con un robot o con clientes de verdad, no.</p>
-<p><strong>Los premios escasos no enseñan.</strong> Si solo hay premio al final de cien pasos correctos, puede no encontrarlo jamás. Se ayuda con premios intermedios, que a su vez abren nuevas trampas.</p>
-<p><strong>Es inestable.</strong> El mismo código con otra semilla puede funcionar o no. Un resultado con una sola semilla no dice nada.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>If you only look at the reward, the second training run looks like a success.</p>
+<p>For real projects, Gymnasium provides the environments, Stable-Baselines3 the classic algorithms, and TRL the language model side.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>It cheats.</strong> This is called reward hacking. The agent does not understand the intention, only the number. Always measure what matters to you by some route other than the reward.</p>
+<p><strong>It needs a huge number of attempts.</strong> In a simulator that is cheap. With a robot or with real customers, it is not.</p>
+<p><strong>Sparse rewards do not teach.</strong> If there is only a reward after a hundred correct steps, it may never find it. Intermediate rewards help, and in turn open up new ways to cheat.</p>
+<p><strong>It is unstable.</strong> The same code with another seed may or may not work. A result with a single seed tells you nothing.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Haz que cada paso cueste 0,1 en vez de 0,01. Prueba después con 0,5. ¿Cambia el camino? ¿Y si cuesta 0?</p>
-<details><summary>Pista</summary><p>Con el coste a cero, el descuento sigue empujando a llegar pronto. Con 0,1 y con 0,3 el camino no cambia. Con 0,5 le sale a cuenta tirarse a la trampa y acabar cuanto antes.</p></details>
+<p>Make each step cost 0.1 instead of 0.01. Then try 0.5. Does the path change? What if it costs 0?</p>
+<details><summary>Hint</summary><p>With a cost of zero, the discount still pushes it to arrive early. With 0.1 and 0.3 the path does not change. With 0.5 it is better off throwing itself into the trap and getting it over with.</p></details>
 </li>
 <li>
-<p>En <code>reinforce</code>, sustituye la línea base por el premio máximo visto hasta ahora. ¿Funciona mejor o peor?</p>
-<details><summary>Pista</summary><p>Casi todas las ventajas pasan a ser negativas, así que el modelo aprende sobre todo qué no hacer.</p></details>
+<p>In <code>reinforce</code>, replace the baseline with the highest reward seen so far. Does it work better or worse?</p>
+<details><summary>Hint</summary><p>Almost all the advantages become negative, so the model mostly learns what not to do.</p></details>
 </li>
 <li>
-<p>Tapa el agujero de <code>grpo.py</code> sin tocar el verificador: detecta durante el entrenamiento que algo va mal.</p>
-<details><summary>Pista</summary><p>Guarda 20 preguntas con su solución y mide el acierto real cada cierto número de pasos. Si la recompensa sube y el acierto baja, para.</p></details>
+<p>Plug the hole in <code>grpo.py</code> without touching the verifier: detect during training that something is going wrong.</p>
+<details><summary>Hint</summary><p>Set aside 20 questions with their solutions and measure the real accuracy every so many steps. If the reward goes up and the accuracy goes down, stop.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://doi.org/10.1007/BF00992698">Q-learning</a> (Watkins y Dayan, 1992). La demostración de que la tabla converge.</li>
+<li><a href="https://doi.org/10.1007/BF00992698">Q-learning</a> (Watkins and Dayan, 1992). The proof that the table converges.</li>
 <li><a href="https://doi.org/10.1007/BF00992696">Simple Statistical Gradient-Following Algorithms</a> (Williams, 1992). REINFORCE.</li>
-<li><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a> (Schulman y otros, 2017). El caballo de batalla de muchos años.</li>
-<li><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> (Shao y otros, 2024). Donde se presenta GRPO.</li>
+<li><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a> (Schulman et al., 2017). The workhorse for many years.</li>
+<li><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> (Shao et al., 2024). Where GRPO is introduced.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/19-refuerzo">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="18-multimodal.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="96" height="96" style="fill:var(--tinta)"/><path d="M68,36 L98,96 L38,96 Z" style="fill:var(--marcador)"/><rect x="140" y="30" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="62" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="94" width="14" height="12" style="fill:var(--linea-fuerte)"/></svg><span>Previous</span><b>Modelos multimodales</b></a><a href="20-evaluacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="108" width="15" height="8" class="f4"/><rect x="53" y="96" width="15" height="20" class="f4"/><rect x="72" y="74" width="15" height="42" class="f4"/><rect x="91" y="46" width="15" height="70" class="f5"/><rect x="110" y="28" width="15" height="88" class="f5"/><rect x="129" y="42" width="15" height="74" class="f5"/><rect x="148" y="70" width="15" height="46" class="f5"/><rect x="167" y="94" width="15" height="22" class="f5"/><rect x="186" y="107" width="15" height="9" class="f5"/><path d="M88,18 V118" class="lt"/></svg><span>Next</span><b>Evaluación</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="18-multimodal.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="96" height="96" style="fill:var(--tinta)"/><path d="M68,36 L98,96 L38,96 Z" style="fill:var(--marcador)"/><rect x="140" y="30" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="62" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="94" width="14" height="12" style="fill:var(--linea-fuerte)"/></svg><span>Previous</span><b>Multimodal models</b></a><a href="20-evaluacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="108" width="15" height="8" class="f4"/><rect x="53" y="96" width="15" height="20" class="f4"/><rect x="72" y="74" width="15" height="42" class="f4"/><rect x="91" y="46" width="15" height="70" class="f5"/><rect x="110" y="28" width="15" height="88" class="f5"/><rect x="129" y="42" width="15" height="74" class="f5"/><rect x="148" y="70" width="15" height="46" class="f5"/><rect x="167" y="94" width="15" height="22" class="f5"/><rect x="186" y="107" width="15" height="9" class="f5"/><path d="M88,18 V118" class="lt"/></svg><span>Next</span><b>Evaluation</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
