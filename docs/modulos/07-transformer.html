@@ -88,7 +88,7 @@
 </table></div>
 <p>La última columna es <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>e</mi><mrow><mtext>pérdida</mtext></mrow></msup></mrow></math> y se llama <strong>perplejidad</strong>. En producción se usa PyTorch o JAX, con GPU, pero las piezas son estas mismas.</p>
 <h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Suena bien y no dice nada.</strong> Con 600 KB de texto y 96 letras de memoria aprende ortografía y ritmo, no argumento. Un modelo grande difiere en escala, y la escala cambia mucho lo que sabe hacer. Lo mide el <a href="../modulos/26-preentrenamiento-y-escala.html">módulo 26</a>.</p>
+<p><strong>Suena bien y no dice nada.</strong> Con 600 KB de texto y 96 letras de memoria aprende ortografía y ritmo, no argumento. Un modelo grande difiere en escala, y la escala cambia mucho lo que sabe hacer. Lo mide el <a href="../modulos/26-preentrenamiento-y-escala.html">módulo 26</a>.</p>
 <p><strong>Tiene la memoria que tiene.</strong> Lo que quede a más de 96 letras no existe para él. En los modelos grandes el límite es mucho mayor, pero sigue habiendo límite.</p>
 <p><strong>Aprende a continuar, no a responder.</strong> Un modelo recién preentrenado ante una pregunta puede escribir otra pregunta. Para que conteste hay que <a href="../modulos/09-ajuste-fino.html">ajustarlo</a>.</p>
 <p><strong>Empieza a memorizar.</strong> Al final, la pérdida de entrenamiento está en 1,10 y la de prueba en 1,40. Con más pasos esa distancia crece.</p>

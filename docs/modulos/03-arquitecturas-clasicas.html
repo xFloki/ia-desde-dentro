@@ -30,7 +30,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>Entrenas una red para distinguir cruces de cuadrados, pero solo le enseñas figuras en la mitad izquierda de la imagen. Luego le pones una a la derecha. Tú la reconoces sin pensar: una cruz es una cruz esté donde esté. La red densa del módulo anterior no lo sabe, porque cada píxel tiene sus propios pesos y los de la derecha nunca vieron una cruz.</p>
 <p>Una <strong>red convolucional</strong> usa el mismo detector en toda la imagen, así que lo que aprende en un sitio vale en todos.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. La red densa tiene 8.290 parámetros y la convolucional 226. ¿Cuál acierta más con figuras en la zona que ninguna vio al entrenar?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>La densa, porque tiene más capacidad</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>La convolucional</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Las dos fallan por igual</span></label></div><div class="respuesta"><p>La convolucional acierta el 100 % y la densa el 81 %. Tener la estructura adecuada valió más que tener 36 veces más parámetros.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. La red densa tiene 8.290 parámetros y la convolucional 226. ¿Cuál acierta más con figuras en la zona que ninguna vio al entrenar?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>La densa, porque tiene más capacidad</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>La convolucional</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Las dos fallan por igual</span></label></div><div class="respuesta"><p>La convolucional acierta el 100 % y la densa el 81 %. Tener la estructura adecuada valió más que tener 36 veces más parámetros.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="imagenes-convolucion">Imágenes: convolución</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/03-red-convolucional-claro.svg" alt="Una imagen pasa por una convolución que produce mapas de rasgos, un agrupamiento que los reduce y una capa densa que da la clase. El filtro mira una ventana de tres por tres píxeles." width="640" height="408" loading="lazy"><img class="solo-oscuro" src="../diagramas/03-red-convolucional-oscuro.svg" alt="Una imagen pasa por una convolución que produce mapas de rasgos, un agrupamiento que los reduce y una capa densa que da la clase. El filtro mira una ventana de tres por tres píxeles." width="640" height="408" loading="lazy"></div></figure>
@@ -66,13 +66,13 @@
 <tbody>
 <tr>
 <td>Figuras en una zona nunca vista</td>
-<td>densa, 81 %</td>
-<td>CNN, 100 %</td>
+<td>densa, 81 %</td>
+<td>CNN, 100 %</td>
 </tr>
 <tr>
 <td>Recordar el primer símbolo tras 40 pasos</td>
-<td>recurrente simple, 45 %</td>
-<td>con puerta, 100 %</td>
+<td>recurrente simple, 45 %</td>
+<td>con puerta, 100 %</td>
 </tr>
 <tr>
 <td>Reconstruir 256 píxeles desde 2 números</td>
@@ -81,7 +81,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>El 45 % de la recurrente simple es, en la práctica, tirar una moneda: solo hay dos respuestas posibles.</p>
+<p>El 45 % de la recurrente simple es, en la práctica, tirar una moneda: solo hay dos respuestas posibles.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>La estructura también limita.</strong> La red convolucional de este módulo resume con un máximo global, así que sabe que hay una cruz pero no dónde. Para localizar objetos hay que conservar los mapas.</p>
 <p><strong>La recurrencia no se puede paralelizar.</strong> El paso 100 necesita el 99, que necesita el 98. Con secuencias largas eso desaprovecha las GPU, y es una de las razones por las que el <a href="../modulos/07-transformer.html">transformer</a> la desplazó.</p>

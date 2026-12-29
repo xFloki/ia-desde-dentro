@@ -28,7 +28,7 @@
 <nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
-<p>Dos espirales entrelazadas, una de puntos azules y otra de puntos rojos. Ninguna recta las separa: la que encuentra el programa acierta un 69 %. Una red neuronal pequeña llega al 100 %, porque puede <strong>doblar el espacio</strong> hasta que las espirales queden a lados distintos.</p>
+<p>Dos espirales entrelazadas, una de puntos azules y otra de puntos rojos. Ninguna recta las separa: la que encuentra el programa acierta un 69 %. Una red neuronal pequeña llega al 100 %, porque puede <strong>doblar el espacio</strong> hasta que las espirales queden a lados distintos.</p>
 <p>Una neurona hace muy poco: multiplica cada entrada por un peso, suma, y pasa el resultado por una función curva. Lo interesante es apilarlas. La primera capa dibuja bordes rectos, la segunda los combina en curvas y la siguiente combina curvas.</p>
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Apilas diez capas pero quitas la función curva que hay entre ellas. ¿Qué consigues?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Una red más profunda, algo menos precisa</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Lo mismo que con una sola capa</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Una red que no se puede entrenar</span></label></div><div class="respuesta"><p>Multiplicar por una matriz y luego por otra equivale a multiplicar por una sola. Sin la función curva (la activación), diez capas valen por una y vuelves a tener una recta.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
@@ -69,11 +69,11 @@
 <tbody>
 <tr>
 <td>Sin capas ocultas</td>
-<td class="num">69 %</td>
+<td class="num">69 %</td>
 </tr>
 <tr>
 <td>Dos capas de 32 neuronas</td>
-<td class="num">100 %</td>
+<td class="num">100 %</td>
 </tr>
 </tbody>
 </table></div>

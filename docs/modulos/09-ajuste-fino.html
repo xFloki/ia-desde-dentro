@@ -99,13 +99,13 @@ python modulos/09-ajuste-fino/dpo.py</code></pre>
 </tr>
 <tr>
 <td>Ajuste completo</td>
-<td>356.256 (100 %)</td>
+<td>356.256 (100 %)</td>
 <td class="num">1,85</td>
 <td class="num">3,25</td>
 </tr>
 <tr>
 <td>LoRA, rango 4</td>
-<td>18.432 (5 %)</td>
+<td>18.432 (5 %)</td>
 <td class="num">1,59</td>
 <td class="num">3,09</td>
 </tr>
@@ -125,40 +125,40 @@ python modulos/09-ajuste-fino/dpo.py</code></pre>
 <tbody>
 <tr>
 <td>Correcta y breve</td>
-<td class="num">15 %</td>
-<td class="num">34 %</td>
-<td class="num">80 %</td>
+<td class="num">15 %</td>
+<td class="num">34 %</td>
+<td class="num">80 %</td>
 </tr>
 <tr>
 <td>Correcta pero interminable</td>
-<td class="num">30 %</td>
-<td class="num">38 %</td>
-<td class="num">17 %</td>
+<td class="num">30 %</td>
+<td class="num">38 %</td>
+<td class="num">17 %</td>
 </tr>
 <tr>
 <td>«No lo sé» cuando no lo sabe</td>
-<td class="num">3 %</td>
-<td class="num">4 %</td>
-<td class="num">3 %</td>
+<td class="num">3 %</td>
+<td class="num">4 %</td>
+<td class="num">3 %</td>
 </tr>
 <tr>
 <td>Invención dicha con seguridad</td>
-<td class="num">40 %</td>
-<td class="num">21 %</td>
-<td class="num">1 %</td>
+<td class="num">40 %</td>
+<td class="num">21 %</td>
+<td class="num">1 %</td>
 </tr>
 <tr>
 <td>Grosera</td>
-<td class="num">12 %</td>
-<td class="num">4 %</td>
-<td class="num">0 %</td>
+<td class="num">12 %</td>
+<td class="num">4 %</td>
+<td class="num">0 %</td>
 </tr>
 </tbody>
 </table></div>
 <p>Para modelos reales se usan bibliotecas como PEFT y TRL, de Hugging Face, y una GPU.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>No sirve para meter datos.</strong> Enseñarle hechos nuevos con ajuste fino funciona mal y <a href="https://arxiv.org/abs/2405.05904">puede aumentar las invenciones</a>. Para eso está la búsqueda.</p>
-<p><strong>Aprende lo que premias, no lo que quieres.</strong> Fíjate en la tabla de DPO: con β = 0,5 el «no lo sé» baja del 3 % al 2,5 %, aunque es una respuesta valorada. La probabilidad que gana la mejor sale de todas las demás. Si a la gente le gustan las respuestas largas y seguras, tendrás un modelo largo y seguro.</p>
+<p><strong>Aprende lo que premias, no lo que quieres.</strong> Fíjate en la tabla de DPO: con β = 0,5 el «no lo sé» baja del 3 % al 2,5 %, aunque es una respuesta valorada. La probabilidad que gana la mejor sale de todas las demás. Si a la gente le gustan las respuestas largas y seguras, tendrás un modelo largo y seguro.</p>
 <p><strong>LoRA también olvida.</strong> En la literatura olvida menos que el ajuste completo, y a cambio aprende menos. Aquí la diferencia es pequeña, 3,09 frente a 3,25.</p>
 <p><strong>Se envejece dos veces.</strong> Cuando sale un modelo base mejor, tu ajuste no se traslada. Guarda los datos y la evaluación, que es lo que se reutiliza.</p>
 <h2 id="ejercicios">Ejercicios</h2>
@@ -172,7 +172,7 @@ python modulos/09-ajuste-fino/dpo.py</code></pre>
 <details><summary>Pista</summary><p>Se llama repaso. Tienes que concatenar dos llamadas a <code>lote</code>, una con cada texto.</p></details>
 </li>
 <li>
-<p>En DPO, invierte el 20 % de las comparaciones, como si la gente se equivocara. ¿Qué β resiste mejor?</p>
+<p>En DPO, invierte el 20 % de las comparaciones, como si la gente se equivocara. ¿Qué β resiste mejor?</p>
 <details><summary>Pista</summary><p>Con etiquetas ruidosas conviene no alejarse mucho del punto de partida.</p></details>
 </li>
 </ol>

@@ -28,7 +28,7 @@
 <nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#compruebalo">Compruébalo</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
-<p>El modelo no escribe. Lo único que hace es mirar un texto y repartir probabilidades entre las letras que podrían venir. Después de «don Quijot» no tiene dudas: «e», al 100 %. Después de «don » apuesta un 92 % a la «Q», pero deja algo para la «F» y la «B», porque también hay otros dones en el libro.</p>
+<p>El modelo no escribe. Lo único que hace es mirar un texto y repartir probabilidades entre las letras que podrían venir. Después de «don Quijot» no tiene dudas: «e», al 100 %. Después de «don » apuesta un 92 % a la «Q», pero deja algo para la «F» y la «B», porque también hay otros dones en el libro.</p>
 <p>El texto lo escribe quien elige a partir de esas probabilidades. Con el mismo modelo, una forma de elegir da bucles, otra da prosa y otra da ruido.</p>
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Si eligiéramos siempre la letra más probable, ¿qué saldría?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El mejor texto posible</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Un texto que se queda dando vueltas</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>El Quijote, copiado letra a letra</span></label></div><div class="respuesta"><p>Sale «…de la mano a la cabeza de la mano a la mano a la cabeza de la mano…». Lo más probable en cada paso lleva una y otra vez al mismo sitio, y de ahí no se sale sin azar.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
@@ -67,27 +67,27 @@ vale[orden[antes &gt;= top_p]] = <span class="cod-k">False</span></code></pre>
 <tbody>
 <tr>
 <td>T = 0</td>
-<td class="num">45 %</td>
+<td class="num">45 %</td>
 <td>…de la mano a la cabeza de la mano a la mano a la cabeza…</td>
 </tr>
 <tr>
 <td>T = 0,7</td>
-<td class="num">2 %</td>
+<td class="num">2 %</td>
 <td>…que se lo haré de ser otra mucho que había de hacer estado…</td>
 </tr>
 <tr>
 <td>T = 1</td>
-<td class="num">0 %</td>
+<td class="num">0 %</td>
 <td>…tan nos de contañía pienso y escogido aguardamente canar…</td>
 </tr>
 <tr>
 <td>T = 1,6</td>
-<td class="num">0 %</td>
+<td class="num">0 %</td>
 <td>…Muyos yo tan signacio. —, si así nombre, hubiese —dijo…</td>
 </tr>
 <tr>
 <td>T = 1,6 y top-p 0,8</td>
-<td class="num">1 %</td>
+<td class="num">1 %</td>
 <td>…tan nos en coronísimo con más lanza? / — Yo también pago…</td>
 </tr>
 </tbody>
@@ -115,7 +115,7 @@ vale[orden[antes &gt;= top_p]] = <span class="cod-k">False</span></code></pre>
 </li>
 </ol>
 <h2 id="compruebalo">Compruébalo</h2>
-<fieldset class="pregunta-caja" data-correcta="c" data-revela="al-acertar"><legend>Con top-p = 0,8, ¿cuántas letras quedan en juego?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p2" value="a"><span>Siempre el 80 % del vocabulario</span></label><label class="opcion"><input type="radio" name="p2" value="b"><span>Siempre 8</span></label><label class="opcion"><input type="radio" name="p2" value="c"><span>Depende de lo seguro que esté el modelo</span></label></div><div class="respuesta"><p>Se conservan las más probables hasta sumar 0,8. Después de «don Quijot» queda una. Al empezar una palabra pueden quedar diez.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="c" data-revela="al-acertar"><legend>Con top-p = 0,8, ¿cuántas letras quedan en juego?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p2" value="a"><span>Siempre el 80 % del vocabulario</span></label><label class="opcion"><input type="radio" name="p2" value="b"><span>Siempre 8</span></label><label class="opcion"><input type="radio" name="p2" value="c"><span>Depende de lo seguro que esté el modelo</span></label></div><div class="respuesta"><p>Se conservan las más probables hasta sumar 0,8. Después de «don Quijot» queda una. Al empezar una palabra pueden quedar diez.</p></div></fieldset>
 <h2 id="para-saber-mas">Para saber más</h2>
 <ul>
 <li><a href="https://arxiv.org/abs/1904.09751">The Curious Case of Neural Text Degeneration</a> (Holtzman y otros, 2019). Presenta top-p y explica por qué lo más probable aburre.</li>

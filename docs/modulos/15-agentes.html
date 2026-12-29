@@ -30,7 +30,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>«Viajo tres días a Londres, con dos noches de hotel y dos comidas al día. ¿Cuánto puedo gastar?» Para responder hay que buscar la política de gastos, descubrir que Londres tiene un límite especial y hacer una cuenta. Nadie ha escrito ese programa.</p>
 <p>Un <strong>agente</strong> es un modelo dentro de un bucle. Lee la situación, elige una herramienta, el programa la ejecuta, el modelo lee el resultado y vuelve a decidir. Termina cuando cree que ya puede contestar, o cuando se le acaba el permiso.</p>
-<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Un agente acierta el 95 % de sus pasos. ¿Cuántas veces termina bien una tarea de 20 pasos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El 95 %</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Alrededor del 75 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Alrededor del 36 %</span></label></div><div class="respuesta"><p>Los aciertos se multiplican: 0,95 elevado a 20 es 0,36. Si cada paso se comprueba sin equivocarse y se puede repetir una vez, sube al 95 %. Verificar vale más que un modelo un poco mejor.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Un agente acierta el 95 % de sus pasos. ¿Cuántas veces termina bien una tarea de 20 pasos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El 95 %</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Alrededor del 75 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Alrededor del 36 %</span></label></div><div class="respuesta"><p>Los aciertos se multiplican: 0,95 elevado a 20 es 0,36. Si cada paso se comprueba sin equivocarse y se puede repetir una vez, sube al 95 %. Verificar vale más que un modelo un poco mejor.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/15-bucle-de-agente-claro.svg" alt="El objetivo entra en el contexto. El LLM decide entre usar una herramienta o responder. Si pide una herramienta, el programa valida la llamada, la ejecuta y añade el resultado o el error al contexto. Hay un límite de pasos." width="640" height="432" loading="lazy"><img class="solo-oscuro" src="../diagramas/15-bucle-de-agente-oscuro.svg" alt="El objetivo entra en el contexto. El LLM decide entre usar una herramienta o responder. Si pide una herramienta, el programa valida la llamada, la ejecuta y añade el resultado o el error al contexto. Hay un límite de pasos." width="640" height="432" loading="lazy"></div></figure>
 <ia-animacion nombre="agente" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/agente.gif" alt="Un modelo lee el contexto, pide una herramienta, el programa la ejecuta y el resultado vuelve al contexto. El bucle se repite hasta que el modelo responde."></noscript>
@@ -100,7 +100,7 @@ python modulos/15-agentes/contexto.py</code></pre>
   ERROR SyntaxError: invalid syntax
 → calcular({"expresion": "2 * 190 + 3 * 2 * 38"})
   608
-Respuesta: Puedes gastar hasta 608 €…</code></pre>
+Respuesta: Puedes gastar hasta 608 €…</code></pre>
 <p>El error no rompe el programa. Se le devuelve al modelo como un resultado más, y el modelo lo corrige.</p>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/15-agentes/contexto.py"><code>contexto.py</code></a> calcula lo que cuesta el historial en una tarea de 20 llamadas:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
@@ -142,25 +142,25 @@ Respuesta: Puedes gastar hasta 608 €…</code></pre>
 </thead>
 <tbody>
 <tr>
-<td class="num">90 %</td>
-<td class="num">59 %</td>
-<td class="num">12 %</td>
-<td class="num">1 %</td>
-<td class="num">82 %</td>
+<td class="num">90 %</td>
+<td class="num">59 %</td>
+<td class="num">12 %</td>
+<td class="num">1 %</td>
+<td class="num">82 %</td>
 </tr>
 <tr>
-<td class="num">95 %</td>
-<td class="num">77 %</td>
-<td class="num">36 %</td>
-<td class="num">8 %</td>
-<td class="num">95 %</td>
+<td class="num">95 %</td>
+<td class="num">77 %</td>
+<td class="num">36 %</td>
+<td class="num">8 %</td>
+<td class="num">95 %</td>
 </tr>
 <tr>
-<td class="num">99 %</td>
-<td class="num">95 %</td>
-<td class="num">82 %</td>
-<td class="num">61 %</td>
-<td class="num">100 %</td>
+<td class="num">99 %</td>
+<td class="num">95 %</td>
+<td class="num">82 %</td>
+<td class="num">61 %</td>
+<td class="num">100 %</td>
 </tr>
 </tbody>
 </table></div>

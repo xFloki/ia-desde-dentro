@@ -30,7 +30,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>«El caballero dejó la lanza junto al árbol porque <strong>pesaba</strong> mucho.» ¿Qué pesaba? Para entender «pesaba» hay que mirar atrás, a «lanza». No a la palabra de al lado, ni a todas por igual: a esa.</p>
 <p>La <strong>atención</strong> es un buscador dentro de la red. Cada palabra lanza una consulta, cada palabra ofrece una clave, y donde consulta y clave se parecen, se recoge el valor. Es como un diccionario de Python, con una diferencia: si la clave no coincide del todo, devuelve una mezcla de las que más se acercan.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Tarea: lees «c4 a7 f1 b2 e0» y te preguntan por la «a». Un modelo sin atención, que solo puede hacer la media de lo que ha leído, ¿cuánto acierta? Al azar sería un 12,5 %.</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Lo mismo que al azar</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Un 36 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Casi siempre</span></label></div><div class="respuesta"><p>Con la media sabe qué números han salido, y eso ya descarta varios, pero no sabe cuál iba con la «a». Al añadir una sola capa de atención pasa al 100 %.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Tarea: lees «c4 a7 f1 b2 e0» y te preguntan por la «a». Un modelo sin atención, que solo puede hacer la media de lo que ha leído, ¿cuánto acierta? Al azar sería un 12,5 %.</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Lo mismo que al azar</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Un 36 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Casi siempre</span></label></div><div class="respuesta"><p>Con la media sabe qué números han salido, y eso ya descarta varios, pero no sabe cuál iba con la «a». Al añadir una sola capa de atención pasa al 100 %.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/06-atencion-qkv-claro.svg" alt="Los tokens X se proyectan en consultas Q, claves K y valores V. Q por K traspuesta se divide entre la raíz de d, se aplica la máscara causal y softmax para obtener los pesos, que multiplican a V y dan la salida." width="640" height="536" loading="lazy"><img class="solo-oscuro" src="../diagramas/06-atencion-qkv-oscuro.svg" alt="Los tokens X se proyectan en consultas Q, claves K y valores V. Q por K traspuesta se divide entre la raíz de d, se aplica la máscara causal y softmax para obtener los pesos, que multiplican a V y dan la salida." width="640" height="536" loading="lazy"></div></figure>
 <p>A partir de cada vector se calculan otros tres, con tres matrices que se aprenden:</p>
@@ -98,13 +98,13 @@
 <tbody>
 <tr>
 <td>Media simple</td>
-<td class="num">36 %</td>
+<td class="num">36 %</td>
 <td>no puede elegir</td>
 </tr>
 <tr>
 <td>Una capa de atención</td>
-<td class="num">100 %</td>
-<td>100 %</td>
+<td class="num">100 %</td>
+<td>100 %</td>
 </tr>
 </tbody>
 </table></div>
@@ -113,7 +113,7 @@
 <p><strong>El coste crece con el cuadrado.</strong> Cada palabra se compara con todas: el doble de texto, cuatro veces más comparaciones. En <a href="../modulos/10-arquitecturas-modernas.html">Arquitecturas modernas</a> y en <a href="../modulos/21-inferencia.html">Inferencia</a> se ven los trucos para llevarlo mejor.</p>
 <p><strong>No sabe de orden.</strong> Si barajas las palabras, la atención sin máscara da las mismas salidas, barajadas. Hay que añadir la posición aparte.</p>
 <p><strong>Los pesos no son una explicación.</strong> Que una palabra reciba mucho peso no prueba que haya causado la respuesta. Para eso hay que intervenir: quitarla y ver qué cambia.</p>
-<p><strong>Siempre elige algo.</strong> El softmax reparte el 100 % aunque ninguna clave encaje. No existe el «no he encontrado nada», salvo que el modelo aprenda a mandar el peso sobrante a una posición que no aporta nada. Muchos modelos lo hacen con el primer token.</p>
+<p><strong>Siempre elige algo.</strong> El softmax reparte el 100 % aunque ninguna clave encaje. No existe el «no he encontrado nada», salvo que el modelo aprenda a mandar el peso sobrante a una posición que no aporta nada. Muchos modelos lo hacen con el primer token.</p>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>

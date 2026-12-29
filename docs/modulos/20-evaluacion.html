@@ -30,10 +30,10 @@
 <h2 id="la-idea">La idea</h2>
 <p>Cambias el prompt de tu asistente, pruebas tres preguntas, salen mejor y lo publicas. Al día siguiente hay quejas: mejoró en esas tres y empeoró en otras cuarenta que no miraste.</p>
 <p>Evaluar es tener preparada una lista de casos con su respuesta esperada y pasarla entera en cada cambio. Parece poco. Es, casi siempre, lo que separa un prototipo de un producto.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El sistema A acierta el 71 % y el B el 76 %, los dos con las mismas 200 preguntas. ¿Es mejor el B?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, por cinco puntos</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Con esos datos no se puede afirmar</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>No, son iguales</span></label></div><div class="respuesta"><p>La diferencia real podría estar entre −1,5 y +12 puntos. Hay que decir «no lo sé» y conseguir más casos. Con 2.000, el intervalo es de +2,4 a +6,4 y ya se puede afirmar.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El sistema A acierta el 71 % y el B el 76 %, los dos con las mismas 200 preguntas. ¿Es mejor el B?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, por cinco puntos</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Con esos datos no se puede afirmar</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>No, son iguales</span></label></div><div class="respuesta"><p>La diferencia real podría estar entre −1,5 y +12 puntos. Hay que decir «no lo sé» y conseguir más casos. Con 2.000, el intervalo es de +2,4 a +6,4 y ya se puede afirmar.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="elegir-que-se-mide">Elegir qué se mide</h3>
-<p>Un detector de fraude que diga siempre «no hay fraude» acierta el 99 % si solo hay un 1 % de casos. La <strong>exactitud</strong> engaña cuando una clase es rara. Hay que mirar dos cosas:</p>
+<p>Un detector de fraude que diga siempre «no hay fraude» acierta el 99 % si solo hay un 1 % de casos. La <strong>exactitud</strong> engaña cuando una clase es rara. Hay que mirar dos cosas:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>precisión</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>fraudes&#x000A0;detectados</mtext></mrow><mrow><mtext>alarmas</mtext></mrow></mfrac><mspace width="2em" /><mtext>cobertura</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>fraudes&#x000A0;detectados</mtext></mrow><mrow><mtext>fraudes&#x000A0;que&#x000A0;había</mtext></mrow></mfrac></mrow></math></div>
 <p>Casi nunca puedes tener las dos al máximo. Cuál importa más depende de lo que cueste cada error.</p>
 <h3 id="cuanto-baila-el-numero">Cuánto baila el número</h3>
@@ -45,7 +45,7 @@
 <h3 id="un-modelo-como-juez">Un modelo como juez</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/20-juez-llm-claro.svg" alt="Dos respuestas A y B se presentan al juez en los dos órdenes. Si gana la misma en ambos, el veredicto vale; si cambia, se cuenta como empate." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/20-juez-llm-oscuro.svg" alt="Dos respuestas A y B se presentan al juez en los dos órdenes. Si gana la misma en ambos, el veredicto vale; si cambia, se cuenta como empate." width="640" height="380" loading="lazy"></div></figure>
 <p>Para textos libres no hay respuesta exacta, y a menudo se pide a otro modelo que ponga nota. Funciona, con dos cautelas: los jueces automáticos tienden a preferir la respuesta que leen primero y la más larga. Hay que preguntar en los dos órdenes y comprobar contra personas.</p>
-<p>Para eso último, el porcentaje de acuerdo engaña. Si el 85 % de las respuestas son buenas, un juez que aprueba todo coincide el 85 % de las veces. La <strong>kappa</strong> de Cohen descuenta el acuerdo que saldría por azar:</p>
+<p>Para eso último, el porcentaje de acuerdo engaña. Si el 85 % de las respuestas son buenas, un juez que aprueba todo coincide el 85 % de las veces. La <strong>kappa</strong> de Cohen descuenta el acuerdo que saldría por azar:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>p</mi><mrow><mtext>observado</mtext></mrow></msub><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mtext>azar</mtext></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mtext>azar</mtext></mrow></msub></mrow></mfrac></mrow></math></div>
 <p>Vale 1 si coincide siempre, 0 si coincide lo mismo que por azar, y es negativa si coincide menos.</p>
 <h2 id="en-el-codigo">En el código</h2>
@@ -54,7 +54,7 @@
 <pre tabindex="0"><code>medias = valores[rng.integers(<span class="cod-n">0</span>, len(valores), (n, len(valores)))].mean(<span class="cod-n">1</span>)
 cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <span class="cod-k">return</span> tuple(float(q) <span class="cod-k">for</span> q <span class="cod-k">in</span> np.quantile(medias, [cola, <span class="cod-n">1</span> - cola]))</code></pre>
-<p><strong>La exactitud engaña.</strong> Con un 1 % de fraude:</p>
+<p><strong>La exactitud engaña.</strong> Con un 1 % de fraude:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
 <thead>
 <tr>
@@ -67,19 +67,19 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <tbody>
 <tr>
 <td>Decir siempre «no»</td>
-<td class="num">99,0 %</td>
-<td class="num">0 %</td>
-<td class="num">0 %</td>
+<td class="num">99,0 %</td>
+<td class="num">0 %</td>
+<td class="num">0 %</td>
 </tr>
 <tr>
 <td>Uno que funciona</td>
-<td class="num">97,8 %</td>
-<td class="num">27 %</td>
-<td class="num">73 %</td>
+<td class="num">97,8 %</td>
+<td class="num">27 %</td>
+<td class="num">73 %</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Emparejar multiplica los datos.</strong> Frecuencia con la que se detecta una mejora real del 76 % al 80 %:</p>
+<p><strong>Emparejar multiplica los datos.</strong> Frecuencia con la que se detecta una mejora real del 76 % al 80 %:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
 <thead>
 <tr>
@@ -91,22 +91,22 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <tbody>
 <tr>
 <td class="num">200</td>
-<td class="num">42 %</td>
-<td class="num">14 %</td>
+<td class="num">42 %</td>
+<td class="num">14 %</td>
 </tr>
 <tr>
 <td class="num">500</td>
-<td class="num">83 %</td>
-<td class="num">35 %</td>
+<td class="num">83 %</td>
+<td class="num">35 %</td>
 </tr>
 <tr>
 <td class="num">1.000</td>
-<td class="num">99 %</td>
-<td class="num">55 %</td>
+<td class="num">99 %</td>
+<td class="num">55 %</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>El juez tiene manías.</strong> Dos sistemas de calidad idéntica, uno de ellos más hablador. Lo justo sería el 50 %:</p>
+<p><strong>El juez tiene manías.</strong> Dos sistemas de calidad idéntica, uno de ellos más hablador. Lo justo sería el 50 %:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
 <thead>
 <tr>
@@ -117,30 +117,30 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <tbody>
 <tr>
 <td>A siempre primero</td>
-<td class="num">60 %</td>
+<td class="num">60 %</td>
 </tr>
 <tr>
 <td>Alternando el orden</td>
-<td class="num">44 %</td>
+<td class="num">44 %</td>
 </tr>
 <tr>
 <td>Alternando y con la misma longitud</td>
-<td class="num">49 %</td>
+<td class="num">49 %</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>El juez que aprueba todo</strong> coincide con las personas el 84 % de las veces, con kappa 0. Uno cuidadoso coincide el 95 %, con kappa 0,84.</p>
-<p><strong>El examen filtrado.</strong> Un modelo que se sabe de memoria parte de las preguntas saca un 67 %. Con las mismas preguntas reformuladas, un 50 %.</p>
+<p><strong>El juez que aprueba todo</strong> coincide con las personas el 84 % de las veces, con kappa 0. Uno cuidadoso coincide el 95 %, con kappa 0,84.</p>
+<p><strong>El examen filtrado.</strong> Un modelo que se sabe de memoria parte de las preguntas saca un 67 %. Con las mismas preguntas reformuladas, un 50 %.</p>
 <p>Estos experimentos usan sistemas y jueces simulados, para poder conocer la verdad. Herramientas como promptfoo, Inspect o Ragas ayudan a organizar evaluaciones reales, pero empezar con un archivo JSON y un bucle es perfectamente digno.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Los exámenes públicos caducan.</strong> En cuanto una prueba se hace famosa, sus respuestas acaban en los datos de entrenamiento. OpenAI dejó de publicar resultados de SWE-bench Verified en 2026 por eso y porque muchos de los problemas que auditó tenían fallos.</p>
 <p><strong>Lo que se mide se optimiza.</strong> Si premias respuestas cortas, serán cortas. Lleva siempre alguna medida que tire en sentido contrario.</p>
-<p><strong>La media esconde.</strong> Un 90 % global puede ser un 98 % en español y un 40 % en catalán. Separa los resultados por grupos.</p>
-<p><strong>En un agente, acertar una vez no basta.</strong> Si resuelve la tarea en tres de cada cuatro intentos, la probabilidad de que lo haga ocho veces seguidas es del 10 %.</p>
+<p><strong>La media esconde.</strong> Un 90 % global puede ser un 98 % en español y un 40 % en catalán. Separa los resultados por grupos.</p>
+<p><strong>En un agente, acertar una vez no basta.</strong> Si resuelve la tarea en tres de cada cuatro intentos, la probabilidad de que lo haga ocho veces seguidas es del 10 %.</p>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
-<p>¿Cuántas preguntas necesitas para detectar una mejora de un solo punto, del 80 % al 81 %?</p>
+<p>¿Cuántas preguntas necesitas para detectar una mejora de un solo punto, del 80 % al 81 %?</p>
 <details><summary>Pista</summary><p>Adapta <code>detectar_mejora</code>. Los casos necesarios crecen con el cuadrado: para una diferencia cuatro veces menor hacen falta unas dieciséis veces más.</p></details>
 </li>
 <li>

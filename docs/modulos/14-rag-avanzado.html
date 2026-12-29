@@ -30,7 +30,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>«¿Quién dirige al equipo que mantiene Clavileño?» Un documento dice que Clavileño lo mantiene el equipo Rocinante. Otro, que el equipo Rocinante lo dirige Sansón Carrasco. Ninguno responde solo, y el segundo ni siquiera menciona Clavileño, así que es fácil que el buscador no lo traiga, o que no se sepa que es el que hace falta.</p>
 <p>El RAG básico hace una búsqueda y confía. El avanzado busca en varios pasos, comprueba y corrige. Hay muchas técnicas, y la tentación es ponerlas todas. Este módulo mide unas cuantas para enseñar que alguna, a veces, empeora las cosas.</p>
-<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Pegar el título del documento a cada trozo mejora la búsqueda por frases del 64 % al 71 %. ¿Y con párrafos enteros?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Mejora todavía más</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Se queda igual</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Empeora</span></label></div><div class="respuesta"><p>Baja del 93 % al 86 %. Una frase suelta necesita contexto. Un párrafo ya lo lleva, y el título solo hace que todos los trozos del mismo documento se parezcan más entre sí. Son 14 preguntas, así que la diferencia es una sola respuesta: motivo de más para medir en tu caso.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Pegar el título del documento a cada trozo mejora la búsqueda por frases del 64 % al 71 %. ¿Y con párrafos enteros?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Mejora todavía más</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Se queda igual</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Empeora</span></label></div><div class="respuesta"><p>Baja del 93 % al 86 %. Una frase suelta necesita contexto. Un párrafo ya lo lleva, y el título solo hace que todos los trozos del mismo documento se parezcan más entre sí. Son 14 preguntas, así que la diferencia es una sola respuesta: motivo de más para medir en tu caso.</p></div></fieldset>
 <h2 id="antes-de-nada-hace-falta">Antes de nada: ¿hace falta?</h2>
 <p>Si toda tu documentación cabe en el contexto del modelo, prueba primero a ponerla entera. Anthropic lo recomendaba en 2024 para menos de unos 200.000 tokens, unas 500 páginas. Es más simple y no se puede perder nada en la búsqueda. El RAG gana cuando hay mucho texto, cuando cambia a menudo o cuando no todo el mundo puede ver todo.</p>
 <h2 id="como-funciona">Cómo funciona</h2>
@@ -68,21 +68,21 @@ python modulos/14-rag-avanzado/reordenar.py</code></pre>
 <tbody>
 <tr>
 <td>3</td>
-<td class="num">57 %</td>
-<td class="num">50 %</td>
-<td class="num">57 %</td>
+<td class="num">57 %</td>
+<td class="num">50 %</td>
+<td class="num">57 %</td>
 </tr>
 <tr>
 <td>10</td>
-<td class="num">64 %</td>
-<td class="num">50 %</td>
-<td class="num">64 %</td>
+<td class="num">64 %</td>
+<td class="num">50 %</td>
+<td class="num">64 %</td>
 </tr>
 <tr>
 <td>32 (todos)</td>
-<td class="num">100 %</td>
-<td class="num">50 %</td>
-<td class="num">79 %</td>
+<td class="num">100 %</td>
+<td class="num">50 %</td>
+<td class="num">79 %</td>
 </tr>
 </tbody>
 </table></div>
@@ -100,7 +100,7 @@ python modulos/14-rag-avanzado/reordenar.py</code></pre>
 <ol>
 <li>
 <p>En <code>reordenar.py</code>, cambia la primera búsqueda por la semántica. ¿Sigue mereciendo la pena reordenar?</p>
-<details><summary>Pista</summary><p>Crea el recuperador con <code>Precalculados()</code> y usa <code>modo="semantico"</code>. Parte de un 93 %, así que queda poco margen.</p></details>
+<details><summary>Pista</summary><p>Crea el recuperador con <code>Precalculados()</code> y usa <code>modo="semantico"</code>. Parte de un 93 %, así que queda poco margen.</p></details>
 </li>
 <li>
 <p>Haz que el grafo dé dos saltos (<code>saltos=2</code>). ¿Cuántos trozos trae? ¿Cuántos sirven?</p>

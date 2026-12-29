@@ -30,7 +30,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>Tienes diez mil fotos sin etiquetar y quieres las que muestran «un triángulo amarillo». Un clasificador normal no sirve: solo conoce las categorías con las que lo entrenaron.</p>
 <p>Pero si una red convierte imágenes en vectores, otra convierte frases en vectores, y las dos se entrenan para que cada foto quede cerca de su descripción, buscar es medir distancias. Y clasificar también: escribes las categorías como frases y miras cuál queda más cerca. Aunque te las acabes de inventar.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El modelo ha visto cruces verdes y círculos rojos, pero ninguna cruz roja. ¿La reconoce?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, porque ya conoce el rojo y las cruces</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Nunca</span></label></div><div class="respuesta"><p>Acierta el 45 % de las combinaciones que no vio, frente al 99 % de las que sí. Reconoce por separado el color (96 %) y la forma (97 %), y aun así le cuesta juntarlos en algo nuevo.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El modelo ha visto cruces verdes y círculos rojos, pero ninguna cruz roja. ¿La reconoce?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, porque ya conoce el rojo y las cruces</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Nunca</span></label></div><div class="respuesta"><p>Acierta el 45 % de las combinaciones que no vio, frente al 99 % de las que sí. Reconoce por separado el color (96 %) y la forma (97 %), y aun así le cuesta juntarlos en algo nuevo.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="clip-el-mismo-mapa-para-imagenes-y-textos">CLIP: el mismo mapa para imágenes y textos</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/18-clip-claro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-clip-oscuro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"></div></figure>
@@ -55,7 +55,7 @@ python modulos/18-multimodal/parches.py</code></pre>
 <pre tabindex="0"><code>s = self.imagen(imagenes) @ self.frase(frases).transponer(<span class="cod-n">1</span>, <span class="cod-n">0</span>) * self.log_escala.exp()
 y = np.arange(len(frases))
 <span class="cod-k">return</span> (entropia_cruzada(s, y) + entropia_cruzada(s.transponer(<span class="cod-n">1</span>, <span class="cod-n">0</span>), y)) * <span class="cod-n">0.5</span></code></pre>
-<p>Con dibujos de 10×10 píxeles, eligiendo entre 16 descripciones (al azar, un 6 %):</p>
+<p>Con dibujos de 10×10 píxeles, eligiendo entre 16 descripciones (al azar, un 6 %):</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
 <thead>
 <tr>
@@ -66,25 +66,25 @@ y = np.arange(len(frases))
 <tbody>
 <tr>
 <td>Combinaciones vistas al entrenar</td>
-<td class="num">99 %</td>
+<td class="num">99 %</td>
 </tr>
 <tr>
 <td>Combinaciones nuevas</td>
-<td class="num">45 %</td>
+<td class="num">45 %</td>
 </tr>
 <tr>
 <td>Solo el color</td>
-<td class="num">96 %</td>
+<td class="num">96 %</td>
 </tr>
 <tr>
 <td>Solo la forma</td>
-<td class="num">97 %</td>
+<td class="num">97 %</td>
 </tr>
 </tbody>
 </table></div>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/18-multimodal/parches.py"><code>parches.py</code></a> construye un modelo mínimo que responde preguntas sobre imágenes y enseña el recorrido:</p>
 <pre tabindex="0"><code>imagen (2, 10, 10, 3) -&gt; parches (2, 4, 75) -&gt; tokens visuales (2, 4, 32) -&gt; con la pregunta (2, 5, 32)</code></pre>
-<p>Acierta el color el 100 % de las veces y la forma el 97 %, con la misma imagen y distinta pregunta. También calcula por qué las fotos grandes salen caras, con parches de 14×14:</p>
+<p>Acierta el color el 100 % de las veces y la forma el 97 %, con la misma imagen y distinta pregunta. También calcula por qué las fotos grandes salen caras, con parches de 14×14:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
 <thead>
 <tr>

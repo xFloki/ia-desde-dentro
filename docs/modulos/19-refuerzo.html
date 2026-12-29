@@ -30,7 +30,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>Sueltas a un agente en un laberinto. No tiene mapa. Solo sabe que llegar a la meta da un punto, que hay una trampa que quita otro y que cada paso cuesta un poquito. Los primeros intentos son un desastre. Tras unos cientos, va directo a la salida.</p>
 <p>Nadie le ha enseñado el camino. Le han dicho <strong>qué</strong> se quiere conseguir y no <strong>cómo</strong>. Es una forma de aprender muy potente, y muy literal: hará exactamente lo que premies, aunque no sea lo que querías.</p>
-<fieldset class="pregunta-caja" data-correcta="a"><legend>Antes de seguir, apuesta. Hay un premio de 0,2 cerca y uno de 1 más lejos. Un agente que siempre repite lo mejor que conoce, ¿cuántas veces de 20 aprende a ir al grande?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>0</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>10</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>20</span></label></div><div class="respuesta"><p>Encuentra el pequeño y se conforma. Con un 90 % de movimientos al azar al principio, encuentra el grande las 20 veces. Sin explorar no hay nada mejor que descubrir.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="a"><legend>Antes de seguir, apuesta. Hay un premio de 0,2 cerca y uno de 1 más lejos. Un agente que siempre repite lo mejor que conoce, ¿cuántas veces de 20 aprende a ir al grande?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>0</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>10</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>20</span></label></div><div class="respuesta"><p>Encuentra el pequeño y se conforma. Con un 90 % de movimientos al azar al principio, encuentra el grande las 20 veces. Sin explorar no hay nada mejor que descubrir.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/19-bucle-de-refuerzo-claro.svg" alt="El agente observa un estado y elige una acción. El entorno devuelve el nuevo estado y una recompensa, y el agente ajusta su política para conseguir más recompensa a largo plazo." width="640" height="326" loading="lazy"><img class="solo-oscuro" src="../diagramas/19-bucle-de-refuerzo-oscuro.svg" alt="El agente observa un estado y elige una acción. El entorno devuelve el nuevo estado y una recompensa, y el agente ajusta su política para conseguir más recompensa a largo plazo." width="640" height="326" loading="lazy"></div></figure>
 <h3 id="q-learning-ponerle-nota-a-cada-decision">Q-learning: ponerle nota a cada decisión</h3>
@@ -67,19 +67,19 @@ Q[s][a] += lr * (objetivo - Q[s][a])</code></pre>
 </thead>
 <tbody>
 <tr>
-<td class="num">0 %</td>
+<td class="num">0 %</td>
 <td>0 de 20</td>
 </tr>
 <tr>
-<td class="num">30 %</td>
+<td class="num">30 %</td>
 <td>3 de 20</td>
 </tr>
 <tr>
-<td class="num">60 %</td>
+<td class="num">60 %</td>
 <td>7 de 20</td>
 </tr>
 <tr>
-<td class="num">90 %</td>
+<td class="num">90 %</td>
 <td>20 de 20</td>
 </tr>
 </tbody>
@@ -103,7 +103,7 @@ Q[s][a] += lr * (objetivo - Q[s][a])</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>Y <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/19-refuerzo/grpo.py"><code>grpo.py</code></a> enseña a sumar sin decir nunca la solución, solo si ha acertado. Pasa del 5 % al 93 %. Después se repite con un verificador que tiene un fallo, y premia de más una respuesta tramposa:</p>
+<p>Y <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/19-refuerzo/grpo.py"><code>grpo.py</code></a> enseña a sumar sin decir nunca la solución, solo si ha acertado. Pasa del 5 % al 93 %. Después se repite con un verificador que tiene un fallo, y premia de más una respuesta tramposa:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
 <thead>
 <tr>
@@ -117,14 +117,14 @@ Q[s][a] += lr * (objetivo - Q[s][a])</code></pre>
 <tr>
 <td>Correcto</td>
 <td class="num">0,95</td>
-<td class="num">93 %</td>
-<td class="num">0 %</td>
+<td class="num">93 %</td>
+<td class="num">0 %</td>
 </tr>
 <tr>
 <td>Con un agujero</td>
 <td class="num">1,20</td>
-<td class="num">0 %</td>
-<td class="num">100 %</td>
+<td class="num">0 %</td>
+<td class="num">100 %</td>
 </tr>
 </tbody>
 </table></div>

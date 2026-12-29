@@ -187,7 +187,7 @@ class Pagina:
         while "QZBLOQUE" in cuerpo:
             cuerpo = re.sub(r"<p>QZBLOQUE(\d+)ZQ</p>", self.devolver_bloque, cuerpo)
             cuerpo = re.sub(r"QZBLOQUE(\d+)ZQ", lambda m: self.guardado[int(m[1])], cuerpo)
-        return cuerpo
+        return re.sub(r"(\d) (%|€|KB|MB|GB)", "\\1\u00a0\\2", cuerpo)  # la cifra y su unidad, juntas
 
     def devolver_bloque(self, m: re.Match) -> str:
         trozo = self.guardado[int(m[1])]

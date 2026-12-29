@@ -30,4 +30,4 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
 ignore = ["B905", "E741"]
 
 [tool.ruff.lint.per-file-ignores]
-"herramientas/diagramas/*" = ["E701", "E702", "E731", "F841"]
+"herramientas/diagramas/*" = ["E701", "E702", "E731", "F841", "I001", "B007"]

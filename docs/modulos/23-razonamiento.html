@@ -30,7 +30,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>Suma de cabeza y de un tirón: 8, 6, 5, 2, 3, 0. Ahora hazlo en voz alta: «8, 14, 19, 21, 24, 24». La segunda forma no te exige ser más listo. Te deja apoyarte en el resultado anterior.</p>
 <p>A una red le pasa lo mismo. Responder de golpe la obliga a resolverlo todo en un número fijo de capas. Escribir los pasos le permite usar esas capas muchas veces, una por cada paso.</p>
-<fieldset class="pregunta-caja" data-correcta="a"><legend>Antes de seguir, apuesta. Dos redes de tamaño parecido aprenden a sumar seis cifras quedándose con la última del resultado. Una responde de golpe y la otra escribe los pasos. Con 30.000 ejemplos, ¿cuánto acierta la que responde de golpe? Al azar sería el 10 %.</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El 10 %</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>El 60 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>El 95 %</span></label></div><div class="respuesta"><p>No aprende nada. La que escribe los pasos acierta el 100 % con solo 300 ejemplos, y también con listas de 30 cifras, que nunca había visto.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="a"><legend>Antes de seguir, apuesta. Dos redes de tamaño parecido aprenden a sumar seis cifras quedándose con la última del resultado. Una responde de golpe y la otra escribe los pasos. Con 30.000 ejemplos, ¿cuánto acierta la que responde de golpe? Al azar sería el 10 %.</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El 10 %</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>El 60 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>El 95 %</span></label></div><div class="respuesta"><p>No aprende nada. La que escribe los pasos acierta el 100 % con solo 300 ejemplos, y también con listas de 30 cifras, que nunca había visto.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="escribir-los-pasos">Escribir los pasos</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/23-cadena-de-pasos-claro.svg" alt="Problema: tres cajas de doce huevos, se rompen cinco. Al responder de golpe el modelo dice 36, que está mal. Escribiendo los pasos calcula 3 por 12 igual a 36, y 36 menos 5 igual a 31, que es correcto." width="640" height="318" loading="lazy"><img class="solo-oscuro" src="../diagramas/23-cadena-de-pasos-oscuro.svg" alt="Problema: tres cajas de doce huevos, se rompen cinco. Al responder de golpe el modelo dice 36, que está mal. Escribiendo los pasos calcula 3 por 12 igual a 36, y 36 menos 5 igual a 31, que es correcto." width="640" height="318" loading="lazy"></div></figure>
@@ -67,18 +67,18 @@ python modulos/23-razonamiento/muchas_muestras.py</code></pre>
 <tbody>
 <tr>
 <td class="num">300</td>
-<td class="num">11 %</td>
-<td class="num">100 %</td>
+<td class="num">11 %</td>
+<td class="num">100 %</td>
 </tr>
 <tr>
 <td class="num">3.000</td>
-<td class="num">9 %</td>
-<td class="num">100 %</td>
+<td class="num">9 %</td>
+<td class="num">100 %</td>
 </tr>
 <tr>
 <td class="num">30.000</td>
-<td class="num">10 %</td>
-<td class="num">100 %</td>
+<td class="num">10 %</td>
+<td class="num">100 %</td>
 </tr>
 </tbody>
 </table></div>
@@ -98,35 +98,35 @@ python modulos/23-razonamiento/muchas_muestras.py</code></pre>
 <tbody>
 <tr>
 <td class="num">1</td>
-<td class="num">38 %</td>
-<td class="num">38 %</td>
-<td class="num">38 %</td>
-<td class="num">38 %</td>
-<td class="num">38 %</td>
+<td class="num">38 %</td>
+<td class="num">38 %</td>
+<td class="num">38 %</td>
+<td class="num">38 %</td>
+<td class="num">38 %</td>
 </tr>
 <tr>
 <td class="num">4</td>
-<td class="num">72 %</td>
-<td class="num">55 %</td>
-<td class="num">44 %</td>
-<td class="num">57 %</td>
-<td class="num">35 %</td>
+<td class="num">72 %</td>
+<td class="num">55 %</td>
+<td class="num">44 %</td>
+<td class="num">57 %</td>
+<td class="num">35 %</td>
 </tr>
 <tr>
 <td class="num">16</td>
-<td class="num">93 %</td>
-<td class="num">68 %</td>
-<td class="num">48 %</td>
-<td class="num">75 %</td>
-<td class="num">31 %</td>
+<td class="num">93 %</td>
+<td class="num">68 %</td>
+<td class="num">48 %</td>
+<td class="num">75 %</td>
+<td class="num">31 %</td>
 </tr>
 <tr>
 <td class="num">64</td>
-<td class="num">98 %</td>
-<td class="num">77 %</td>
-<td class="num">51 %</td>
-<td class="num">86 %</td>
-<td class="num">30 %</td>
+<td class="num">98 %</td>
+<td class="num">77 %</td>
+<td class="num">51 %</td>
+<td class="num">86 %</td>
+<td class="num">30 %</td>
 </tr>
 </tbody>
 </table></div>
@@ -139,7 +139,7 @@ python modulos/23-razonamiento/muchas_muestras.py</code></pre>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
-<p>Haz que la red que va paso a paso se equivoque un 2 % de las veces en cada paso. ¿Cuánto acierta con 6 cifras? ¿Y con 30?</p>
+<p>Haz que la red que va paso a paso se equivoque un 2 % de las veces en cada paso. ¿Cuánto acierta con 6 cifras? ¿Y con 30?</p>
 <details><summary>Pista</summary><p>Es la misma cuenta que en <a href="../modulos/15-agentes.html">Agentes</a>: 0,98 elevado al número de pasos.</p></details>
 </li>
 <li>
