@@ -48,7 +48,9 @@ python modulos/08-generacion/muestreo.py
 
 En Windows, si guardas la salida de un programa en un archivo, define antes `PYTHONUTF8=1` para que las tildes salgan bien.
 
-El último comando pone a escribir al GPT del Quijote. Para ver la web en tu ordenador, ejecuta `python -m http.server -d docs` y abre `http://localhost:8000`.
+El último comando pone a escribir al GPT del Quijote.
+
+Para ver la web en tu ordenador, sin internet, haz doble clic en [`abrir.py`](abrir.py) o ejecuta `python abrir.py`. No hace falta instalar nada más que Python.
 
 ## Temario
 

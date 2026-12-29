@@ -4,6 +4,8 @@ import json
 import re
 import shutil
 import subprocess
+import threading
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -35,6 +37,17 @@ def test_enlaces_de_los_markdown():
             url = url[0] or url[1]
             if not re.match(r"[a-z]+:|#", url):
                 assert (md.parent / url.split("#")[0]).exists(), f"{md.relative_to(RAIZ)}: {url}"
+
+
+def test_abrir_la_web_en_local(modulo):
+    servidor = modulo("abrir.py").servir()
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    try:
+        base = f"http://127.0.0.1:{servidor.server_port}/"
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(base + "js/web.js") as r:
+            assert r.headers["Content-Type"] == "text/javascript" and b"export" in r.read()
+    finally:
+        servidor.shutdown()
 
 
 def test_la_web_esta_al_dia():
