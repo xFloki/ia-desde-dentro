@@ -562,3 +562,35 @@ def test_paleta_igual_en_python_y_en_el_navegador(modulo, tmp_path):
                  "console.log(JSON.stringify([Array.from(img), fuera]))")
     assert js[0] == img.reshape(-1).tolist()
     assert js[1] == py
+
+
+def test_animal_adivina_y_es_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/adivina-tu-animal/animal.py")
+    datos = json.loads((RAIZ / "proyectos/adivina-tu-animal/animales.json").read_text(encoding="utf-8"))
+    assert datos == json.loads((RAIZ / "docs/datos/animales.json").read_text(encoding="utf-8"))
+    animales, n = datos["animales"], len(datos["preguntas"])
+    assert all(len(v) == n and set(v) <= {0, 0.5, 1} for v in animales.values())
+    assert len({tuple(v) for v in animales.values()}) == len(animales)  # no hay dos iguales
+    for a in animales:  # contestando bien y sin «a veces», lo encuentra siempre
+        if 0.5 not in animales[a]:
+            assert m.jugar_solo(m.Adivino(animales), animales[a])[0] == a
+    assert m.articulo("cebra") == "una cebra" and m.articulo("águila") == "un águila" and m.articulo("panda") == "un panda"
+    # Una partida con un «no sé» y una respuesta que no encaja, en los dos lenguajes.
+    py = m.Adivino(animales)
+    pasos = []
+    for r in [1, 0, None, 1, 0, 1, 1, 0]:
+        q = py.siguiente()
+        if q is None:
+            break
+        pasos.append(q)
+        if r is None:
+            py.hechas.append((q, 0.5))
+        else:
+            py.responder(q, r == 1)
+    ranking = [[a, round(p, 9)] for a, p in py.ranking(5)]
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/animal.js').as_uri()}');"
+                 f"const d = JSON.parse(fs.readFileSync('{(RAIZ / 'docs/datos/animales.json').as_posix()}', 'utf8')), j = new m.Adivino(d.animales), pasos = [];"
+                 "for (const r of [1, 0, null, 1, 0, 1, 1, 0]) { const q = j.siguiente(); if (q === null) break;"
+                 " pasos.push(q); r === null ? j.noSe(q) : j.responder(q, r === 1); }"
+                 "console.log(JSON.stringify([pasos, j.ranking(5).map(([a, p]) => [a, Math.round(p * 1e9) / 1e9]), m.articulo('cebra')]))")
+    assert js == [pasos, ranking, "una cebra"] and len(pasos) >= 6

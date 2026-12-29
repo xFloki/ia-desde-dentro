@@ -22,6 +22,8 @@ Eso es un **árbol de decisión**. El programa lo encuentra solo:
 
 No hay que escalar las columnas, ni mezclar euros con años, ni explicar qué es un peso. Se lee en voz alta.
 
+El proyecto [Adivina tu animal](../../proyectos/adivina-tu-animal/README.md) elige sus preguntas con este mismo criterio, y en la web puedes jugar contra él.
+
 <!-- pregunta: apuesta -->
 **Dejamos que un árbol haga todas las preguntas que quiera, hasta acertar el 100 % de los 1.000 casos de entrenamiento. ¿Qué pasa con 5.000 casos nuevos?**
 

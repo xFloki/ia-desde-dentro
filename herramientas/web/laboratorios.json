@@ -238,5 +238,10 @@
     "Saca la paleta de tu foto",
     "Agrupa sus píxeles con k-medias y la pinta con k colores.",
     "foto imagen colores paleta kmedias k-means agrupar clustering comprimir"
+  ],
+  "animal": [
+    "Piensa en un animal",
+    "Elige cada pregunta por los bits que promete, y aprende si falla.",
+    "animal adivinar veinte preguntas arbol decision entropia bits informacion bayes"
   ]
 }

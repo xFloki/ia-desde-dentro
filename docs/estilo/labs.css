@@ -139,3 +139,10 @@
 .corregido{font:1.2rem/1.9 var(--fuente-texto);margin:.3rem 0 0}.palabra-corregida{font:inherit;background:none;border:0;padding:0 .1rem;color:var(--tinta);cursor:pointer;border-bottom:2px solid transparent}.palabra-corregida.cambia{border-bottom:3px solid var(--marcador);font-weight:700}.palabra-corregida.rara{text-decoration:underline wavy var(--mal)}.palabra-corregida[aria-pressed=true]{background:var(--panel-2);outline:2px solid var(--linea-fuerte)}.tabla-inyeccion .gana td{font-weight:700}
 @media (max-width:24rem){[data-lab=corrector] table{font-size:.88rem}[data-lab=corrector] :is(th,td){padding-inline:.15rem}}
 [data-lab=paleta] .pide-rag{margin-top:1rem}
+
+/* Adivina tu animal: la pregunta manda; debajo, las respuestas y el nombre si falla. */
+.pregunta-animal { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.7rem); line-height: 1.25; margin: 0 0 .7rem; text-wrap: balance; }
+.respuestas-animal { flex-wrap: wrap; gap: .5rem; margin-bottom: 1.3rem; }
+.respuestas-animal .boton { min-width: 5.5rem; }
+.nombre-animal { font: inherit; padding: .5rem .7rem; border: 2px solid var(--linea-fuerte); background: var(--fondo); color: var(--tinta); min-width: 14ch; }
+.nombre-animal:focus-visible { outline: 3px solid var(--marcador); outline-offset: 2px; }
