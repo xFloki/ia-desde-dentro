@@ -25,7 +25,7 @@ El examen descarga los textos la primera vez (1,2 MB) y tarda unos segundos.
 
 **Y cuenta.** Para cada idioma apunta cuántas veces sale cada trozo. Eso es todo el modelo: 6.636 trozos distintos y sus cuentas.
 
-**Para adivinar, multiplica.** Para cada idioma, multiplica lo típico que es allí cada trozo de tu frase. Gana el idioma donde el producto es mayor. Para no multiplicar por cero cuando un trozo nunca salió, se suma medio a todas las cuentas. Es el clasificador *naive Bayes*, de los más antiguos del aprendizaje automático y aún hoy de los primeros que conviene probar ([módulo 1](../../modulos/01-aprender-de-datos/README.md)). Es ingenuo porque trata cada trozo como si no dependiera de los demás, y aun así funciona muy bien.
+**Para adivinar, multiplica.** Para cada idioma, multiplica lo típico que es allí cada trozo de tu frase. Gana el idioma donde el producto es mayor. Para no multiplicar por cero cuando un trozo nunca salió, se suma medio a todas las cuentas. Es el clasificador *naive Bayes*, de los más antiguos del aprendizaje automático y aún hoy de los primeros que conviene probar. No aprende con pérdidas ni gradientes como las redes del [módulo 1](../../modulos/01-aprender-de-datos/README.md): solo cuenta. Es ingenuo porque trata cada trozo como si no dependiera de los demás, y aun así funciona muy bien.
 
 **Las pistas se pueden leer.** Para cada respuesta enseña los trozos que más empujan hacia el idioma ganador y en contra del segundo. Con «Where is the train station?», son `th`, `_th`, `the` y `wh`.
 
