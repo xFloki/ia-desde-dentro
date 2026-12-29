@@ -17,7 +17,7 @@ L.controles.append(el("div", { className: "control" }, "Qué le pides", pide.nod
 
 function preparar() {
   cajaEquipo.hidden = pide.valor !== "tools/call";
-  const params = { ...(pide.valor === "tools/call" ? { name: "responsable_de", arguments: { equipo: equipo.value } } : {}), _meta: { [CLAVE_VERSION]: version.valor, "io.modelcontextprotocol/clientInfo": { name: "tu-aplicacion", version: "1.0" } } };
+  const params = { ...(pide.valor === "tools/call" ? { name: "responsable_de", arguments: { equipo: equipo.value } } : {}), _meta: { [CLAVE_VERSION]: version.valor } };
   texto.value = JSON.stringify({ jsonrpc: "2.0", id: n + 1, method: pide.valor, params }, null, 2);
 }
 const ERRORES = { "-32700": "No es JSON válido: el servidor no puede ni leerlo.", "-32600": "Es JSON, pero no una petición: le falta «method».", "-32601": "Ese método no existe en este servidor.", "-32602": "Los parámetros están mal: esa herramienta no existe.", "-32022": "El servidor no habla esa versión del protocolo. El error dice cuáles entiende, para que tu aplicación se adapte." };
@@ -37,6 +37,7 @@ function enviar() {
   const corto = s => s.length > 260 ? s.slice(0, 257) + "…" : s;
   diario.prepend(el("li", {}, el("p", { className: "sale-mcp" }, el("b", { textContent: "→ " }), el("code", { textContent: corto(compacto(texto.value)) })),
     el("p", { className: r?.error || r?.result?.isError ? "entra-mcp mal" : "entra-mcp" }, el("b", { textContent: "← " }), el("code", { textContent: r === null ? "(nada)" : corto(JSON.stringify(r)) }))));
+  while (diario.children.length > 4) diario.lastChild.remove();
   L.leer(explicar(r)); preparar();
 }
 const compacto = s => { try { return JSON.stringify(JSON.parse(s)); } catch { return s.replace(/\s+/g, " "); } };
