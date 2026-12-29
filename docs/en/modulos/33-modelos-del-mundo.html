@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Modelos del mundo | ia desde dentro</title>
-<meta name="description" content="¿Se puede aprender a hacer algo casi sin practicarlo? Sí, si antes aprendes cómo responde el mundo y ensayas en la cabeza.">
-<meta property="og:title" content="Modelos del mundo | ia desde dentro"><meta property="og:description" content="¿Se puede aprender a hacer algo casi sin practicarlo? Sí, si antes aprendes cómo responde el mundo y ensayas en la cabeza.">
+<title>World models | ia desde dentro</title>
+<meta name="description" content="Can you learn to do something almost without practising it? Yes, if you first learn how the world responds and rehearse in your head.">
+<meta property="og:title" content="World models | ia desde dentro"><meta property="og:description" content="Can you learn to do something almost without practising it? Yes, if you first learn how the world responds and rehearse in your head.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/33-modelos-del-mundo.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/33-modelos-del-mundo.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/33-modelos-del-mundo.html">
@@ -22,77 +22,77 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 33 of 33</p><h1>Modelos del mundo</h1>
-<p class="pregunta">¿Se puede aprender a hacer algo casi sin practicarlo? Sí, si antes aprendes cómo responde el mundo y ensayas en la cabeza.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/19-refuerzo.html">Aprendizaje por refuerzo</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,70 L84,112" class="lm"/><path d="M84,112 A55,55 0 0 1 66,58" class="lh"/><path d="M84,112 A55,55 0 0 1 92,22" class="lh"/><path d="M84,112 A55,55 0 0 1 120,15" class="l4"/><circle cx="120" cy="70" r="5" class="gg"/><circle cx="84" cy="112" r="11" class="f1"/><circle cx="120" cy="15" r="8" class="f4"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 33 of 33</p><h1>World models</h1>
+<p class="pregunta">Can you learn to do something almost without practising it? Yes, if you first learn how the world responds and rehearse in your head.</p><p class="ficha">It helps to have read <a href="../modulos/19-refuerzo.html">Reinforcement learning</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,70 L84,112" class="lm"/><path d="M84,112 A55,55 0 0 1 66,58" class="lh"/><path d="M84,112 A55,55 0 0 1 92,22" class="lh"/><path d="M84,112 A55,55 0 0 1 120,15" class="l4"/><circle cx="120" cy="70" r="5" class="gg"/><circle cx="84" cy="112" r="11" class="f1"/><circle cx="120" cy="15" r="8" class="f4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>Antes de adelantar a un camión no pruebas a ver qué pasa. Imaginas dónde estará cada coche dentro de cinco segundos y, si no te gusta el final, no sales. Llevas dentro un modelo de cómo se mueven las cosas.</p>
-<p>El agente del <a href="../modulos/19-refuerzo.html">módulo 19</a> no tenía nada de eso: probaba miles de veces y se quedaba con lo que daba premio. En un juego da igual. Con un robot que se rompe, o con pacientes, no.</p>
-<p>Un <strong>modelo del mundo</strong> contesta a una sola pregunta: si estoy así y hago esto, ¿cómo estaré después? Con esa pieza se puede practicar sin moverse.</p>
-<fieldset class="pregunta-caja" data-correcta="a"><legend>Before you read on, place your bet. Hay que levantar un péndulo con un motor demasiado flojo para subirlo de un tirón: hay que balancearlo. ¿Cuánta experiencia real necesita un agente que aprende un modelo y planea con él?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Unas cinco partidas de seis segundos</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Unas doscientas partidas</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Varios miles, como el laberinto del módulo 19</span></label></div><div class="respuesta"><p>Cinco partidas: medio minuto de experiencia. Lo que gasta es cálculo, porque antes de cada movimiento imagina 300 futuros.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/33-modelo-del-mundo-claro.svg" alt="La observación entra en un modelo que predice el estado siguiente. Con él se imaginan tres planes de tres acciones, con resultados 3, 8 y 5. Se elige el plan 2, se ejecuta solo su primera acción en el mundo real y lo que pasa de verdad vuelve como observación y como dato para mejorar el modelo." width="640" height="438" loading="lazy"><img class="solo-oscuro" src="../../diagramas/33-modelo-del-mundo-oscuro.svg" alt="La observación entra en un modelo que predice el estado siguiente. Con él se imaginan tres planes de tres acciones, con resultados 3, 8 y 5. Se elige el plan 2, se ejecuta solo su primera acción en el mundo real y lo que pasa de verdad vuelve como observación y como dato para mejorar el modelo." width="640" height="438" loading="lazy"></div></figure>
-<p><strong>Aprender el modelo.</strong> Una red recibe el estado y la acción, y predice el cambio:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>Before overtaking a lorry you do not just try it and see what happens. You imagine where each car will be in five seconds and, if you do not like the ending, you do not pull out. You carry inside you a model of how things move.</p>
+<p>The agent in <a href="../modulos/19-refuerzo.html">module 19</a> had nothing like that: it tried thousands of times and kept what earned a reward. In a game it does not matter. With a robot that breaks, or with patients, it does.</p>
+<p>A <strong>world model</strong> answers a single question: if I am like this and I do that, how will I be afterwards? With that piece you can practise without moving.</p>
+<fieldset class="pregunta-caja" data-correcta="a"><legend>Before you read on, place your bet. You have to swing up a pendulum with a motor too weak to lift it in one go: you have to rock it. How much real experience does an agent need if it learns a model and plans with it?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>About five six-second games</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>About two hundred games</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Several thousand, like the maze in module 19</span></label></div><div class="respuesta"><p>Five games: half a minute of experience. What it spends is computation, because before each move it imagines 300 futures.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: How it works"><img class="solo-claro" src="../../diagramas/33-modelo-del-mundo-claro.svg" alt="The observation enters a model that predicts the next state. With it, three plans of three actions are imagined, with results 3, 8 and 5. Plan 2 is chosen, only its first action is carried out in the real world, and what really happens comes back as an observation and as data for improving the model." width="640" height="438" loading="lazy"><img class="solo-oscuro" src="../../diagramas/33-modelo-del-mundo-oscuro.svg" alt="The observation enters a model that predicts the next state. With it, three plans of three actions are imagined, with results 3, 8 and 5. Plan 2 is chosen, only its first action is carried out in the real world, and what really happens comes back as an observation and as data for improving the model." width="640" height="438" loading="lazy"></div></figure>
+<p><strong>Learning the model.</strong> A network receives the state and the action, and predicts the change:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mrow><mi>s</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>s</mi><mi>t</mi></msub><mo>&#x0002B;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>s</mi><mi>t</mi></msub><mo>&#x0002C;</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
-<p>Se entrena como cualquier otra: hay una respuesta correcta, que es lo que pasó. No hace falta premio. Por eso cada segundo de experiencia enseña algo, también los malos.</p>
-<p><strong>Planear.</strong> Se inventan cien planes de veinte acciones al azar y se viven por dentro con el modelo. Se cogen los diez que acaban mejor, se inventan otros cien parecidos a ellos, y otra vez. Se llama método de la entropía cruzada.</p>
-<p><strong>Dar un paso y volver a pensar.</strong> Del plan ganador se hace solo la primera acción. Se mira qué ha pasado de verdad y se planea desde cero. Así un error, del modelo o del plan, no arrastra a los siguientes. Se llama <strong>control predictivo</strong>.</p>
-<ia-animacion nombre="imaginar" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/imaginar.gif" alt="Un agente aprende a predecir qué pasa tras cada acción, imagina varios planes sin moverse, elige el mejor, da un solo paso y vuelve a imaginar. Al alargar lo imaginado, el error se acumula."></noscript>
+<p>It is trained like any other: there is a right answer, which is what happened. No reward is needed. That is why every second of experience teaches something, even the bad ones.</p>
+<p><strong>Planning.</strong> A hundred random plans of twenty actions are made up and lived through inside the model. The ten that end best are taken, another hundred similar to them are made up, and so on again. It is called the cross-entropy method.</p>
+<p><strong>Taking one step and thinking again.</strong> Only the first action of the winning plan is carried out. You look at what really happened and plan from scratch. That way a mistake, in the model or in the plan, does not drag the following ones along. It is called <strong>model predictive control</strong>.</p>
+<ia-animacion nombre="imaginar" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/imaginar.gif" alt="An agent learns to predict what happens after each action, imagines several plans without moving, chooses the best, takes a single step and imagines again. The further ahead it imagines, the more the error builds up."></noscript>
 <h3 id="laboratorio">Lab</h3>
-<p>Mira cómo imagina el péndulo y cambia cuánto sabe.</p>
+<p>Watch the pendulum imagine and change how much it knows.</p>
 <figure class="lamina" data-lab="pendulo"><p>This lab needs JavaScript.</p></figure>
-<h3 id="en-grande">En grande</h3>
-<p>Un péndulo son tres números. Con una cámara, cada observación son millones, y predecir cada píxel es carísimo y casi todo inútil: da igual cómo se mueva cada hoja del árbol. Hay varias salidas, y a todas se les llama «modelo del mundo», aunque hacen cosas distintas. Las dos primeras nacieron para decidir, la tercera para entender (aunque ya se usa también para planear) y la cuarta para generar:</p>
+<h3 id="on-a-large-scale">On a large scale</h3>
+<p>A pendulum is three numbers. With a camera, each observation is millions, and predicting every pixel is very expensive and almost all of it useless: it does not matter how each leaf on the tree moves. There are several ways out, and all of them are called "world models", although they do different things. The first two were born for deciding, the third for understanding (although it is now also used for planning) and the fourth for generating:</p>
 <ul>
-<li><strong>Imaginar en resumen.</strong> Se comprime la imagen a un vector y se predice el siguiente vector. <strong>Dreamer</strong> aprende así, y practica dentro de lo que imagina.</li>
-<li><strong>Predecir solo lo que sirve para decidir.</strong> <strong>MuZero</strong>, heredero de AlphaZero, no reconstruye el tablero: predice jugadas, premios y quién gana. Es el <a href="../proyectos/cuatro-en-raya.html">cuatro en raya</a> sin darle las reglas.</li>
-<li><strong>Predecir el significado, no los píxeles.</strong> Es la propuesta de <strong>JEPA</strong>: rellenar lo que falta de un vídeo en el espacio de los <a href="../modulos/05-embeddings.html">embeddings</a>.</li>
-<li><strong>Generar el vídeo entero.</strong> Modelos como <a href="https://arxiv.org/abs/2402.15391"><strong>Genie</strong></a> inventan escenarios en los que te puedes mover. Impresionan, y su problema es el de este módulo: cuanto más lejos imaginan, más se desvían.</li>
+<li><strong>Imagining in summary.</strong> The image is compressed into a vector and the next vector is predicted. <strong>Dreamer</strong> learns this way, and practises inside what it imagines.</li>
+<li><strong>Predicting only what helps to decide.</strong> <strong>MuZero</strong>, heir to AlphaZero, does not rebuild the board: it predicts moves, rewards and who wins. It is <a href="../proyectos/cuatro-en-raya.html">Connect Four</a> without being given the rules.</li>
+<li><strong>Predicting the meaning, not the pixels.</strong> This is what <strong>JEPA</strong> proposes: filling in the missing part of a video in the space of <a href="../modulos/05-embeddings.html">embeddings</a>.</li>
+<li><strong>Generating the whole video.</strong> Models such as <a href="https://arxiv.org/abs/2402.15391"><strong>Genie</strong></a> make up settings you can move around in. They are impressive, and their problem is the one in this module: the further they imagine, the more they drift.</li>
 </ul>
-<p>Los robots actuales suelen ir por otro lado: modelos de <strong>visión, lenguaje y acción</strong>, como <a href="https://arxiv.org/abs/2307.15818">RT-2</a>, que miran, leen la orden y dan el movimiento, sin imaginar nada a propósito. Los dos caminos se están mezclando.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<p>Current robots usually take another route: <strong>vision-language-action</strong> models, such as <a href="https://arxiv.org/abs/2307.15818">RT-2</a>, which look, read the order and give the movement, without deliberately imagining anything. The two paths are merging.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/33-modelos-del-mundo/mundo.py</code></pre>
-<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/33-modelos-del-mundo/mundo.py"><code>mundo.py</code></a> tarda unos 25 segundos. El premio va de 0 (colgando) a 1 (arriba y quieto):</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/33-modelos-del-mundo/mundo.py"><code>mundo.py</code></a> takes about 25 seconds. The reward goes from 0 (hanging down) to 1 (upright and still):</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Qué sabe del mundo</th>
-<th class="num" scope="col">Premio</th>
+<th scope="col">What it knows about the world</th>
+<th class="num" scope="col">Reward</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Nada: actúa al azar</td>
-<td class="num">0,05</td>
+<td>Nothing: it acts at random</td>
+<td class="num">0.05</td>
 </tr>
 <tr>
-<td>Lo aprendido en 1 partida</td>
-<td class="num">0,54</td>
+<td>What it learned in 1 game</td>
+<td class="num">0.54</td>
 </tr>
 <tr>
-<td>En 3 partidas</td>
-<td class="num">0,73</td>
+<td>In 3 games</td>
+<td class="num">0.73</td>
 </tr>
 <tr>
-<td>En 5 partidas</td>
-<td class="num">0,99</td>
+<td>In 5 games</td>
+<td class="num">0.99</td>
 </tr>
 <tr>
-<td>Las leyes de la física exactas</td>
-<td class="num">0,97</td>
+<td>The exact laws of physics</td>
+<td class="num">0.97</td>
 </tr>
 </tbody>
 </table></div>
-<p>Lo aprendido iguala a la física exacta (las dos centésimas son azar del planificador). Y es una red de 4.700 números que nunca ha oído hablar de la gravedad.</p>
-<p>La primera partida es al azar y casi no sale de abajo. En las siguientes ya intenta subir, y al fallar visita sitios nuevos, que son justo los que le faltaban. <strong>Sus errores le traen los datos que necesita.</strong> Con cinco partidas jugadas al azar, el premio se queda alrededor de 0,5.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Imaginar se desvía.</strong> Cada predicción parte de la anterior, con su error dentro:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: Dónde falla"><table>
+<p>What it learned matches exact physics (the two hundredths are the planner's luck). And it is a network of 4,700 numbers that has never heard of gravity.</p>
+<p>The first game is random and hardly leaves the bottom. In the following ones it already tries to get up, and by failing it visits new places, which are exactly the ones it was missing. <strong>Its mistakes bring it the data it needs.</strong> With five games played at random, the reward stays around 0.5.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>Imagining drifts.</strong> Each prediction starts from the previous one, with its error inside:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Where it fails"><table>
 <thead>
 <tr>
-<th scope="col">Pasos imaginados</th>
+<th scope="col">Steps imagined</th>
 <th scope="col">1</th>
 <th scope="col">5</th>
 <th scope="col">10</th>
@@ -102,7 +102,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Diferencia con la realidad</td>
+<td>Difference from reality</td>
 <td>1°</td>
 <td>3°</td>
 <td>6°</td>
@@ -111,73 +111,73 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Imaginar poco tampoco vale.</strong> Para subir, primero hay que alejarse hacia el otro lado, y eso solo compensa si ves el final:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: Dónde falla"><table>
+<p><strong>Imagining too little is no good either.</strong> To get up, you first have to move away to the other side, and that only pays off if you can see the end:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Where it fails"><table>
 <thead>
 <tr>
-<th scope="col">Imagina</th>
-<th scope="col">Vuelve a pensar</th>
-<th class="num" scope="col">Premio</th>
+<th scope="col">Imagines</th>
+<th scope="col">Thinks again</th>
+<th class="num" scope="col">Reward</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>3 pasos</td>
-<td>siempre</td>
-<td class="num">0,01</td>
+<td>3 steps</td>
+<td>always</td>
+<td class="num">0.01</td>
 </tr>
 <tr>
-<td>10 pasos</td>
-<td>siempre</td>
-<td class="num">0,12</td>
+<td>10 steps</td>
+<td>always</td>
+<td class="num">0.12</td>
 </tr>
 <tr>
-<td>20 pasos</td>
-<td>siempre</td>
-<td class="num">0,99</td>
+<td>20 steps</td>
+<td>always</td>
+<td class="num">0.99</td>
 </tr>
 <tr>
-<td>20 pasos</td>
-<td>cada 5</td>
-<td class="num">0,99</td>
+<td>20 steps</td>
+<td>every 5</td>
+<td class="num">0.99</td>
 </tr>
 <tr>
-<td>20 pasos</td>
-<td>cada 20</td>
-<td class="num">0,47</td>
+<td>20 steps</td>
+<td>every 20</td>
+<td class="num">0.47</td>
 </tr>
 </tbody>
 </table></div>
-<p>La última fila es la más útil: con el mismo modelo, fiarse del plan entero reduce el premio a la mitad. Y no es culpa del modelo: con las leyes exactas pasa lo mismo, 0,51. El plan es aproximado, y arriba cualquier descuido se paga si no vuelves a mirar.</p>
-<p><strong>El planificador busca los agujeros del modelo.</strong> Si en un rincón donde nunca ha estado el modelo cree, por error, que hay premio, irá allí. Es <a href="../modulos/19-refuerzo.html">optimizar la medida en vez del objetivo</a>, pero dentro de la propia cabeza. Se combate entrenando varios modelos y desconfiando de donde no se ponen de acuerdo.</p>
-<p><strong>Un mundo que se ve bien no es un mundo que se entiende.</strong> Un generador de vídeo puede dibujar un vaso que cae perfecto y olvidar que existe cuando sale de plano. En un <a href="https://arxiv.org/abs/2411.02385">experimento con bolas simuladas</a>, los generadores acertaban en casos parecidos a los vistos y fallaban fuera de ellos: copiaban el ejemplo más cercano. Que parezca real no demuestra que haya aprendido las leyes.</p>
-<p><strong>Un robot con un 95 % tampoco entiende la tarea.</strong> Al <a href="https://arxiv.org/abs/2510.03827">cambiar los objetos, las posiciones o la orden</a>, modelos que pasaban del 90 % en el examen bajan hasta el 0 %.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>The last row is the most useful: with the same model, trusting the whole plan cuts the reward in half. And it is not the model's fault: with the exact laws the same thing happens, 0.51. The plan is approximate, and at the top any slip is costly if you do not look again.</p>
+<p><strong>The planner looks for the holes in the model.</strong> If, in a corner where it has never been, the model mistakenly believes there is a reward, it will go there. It is <a href="../modulos/19-refuerzo.html">optimising the measure instead of the goal</a>, but inside your own head. You fight it by training several models and distrusting the places where they disagree.</p>
+<p><strong>A world that looks right is not a world that is understood.</strong> A video generator can draw a glass falling perfectly and forget that it exists when it goes out of shot. In an <a href="https://arxiv.org/abs/2411.02385">experiment with simulated balls</a>, the generators were right in cases similar to the ones they had seen and failed outside them: they copied the nearest example. Looking real does not prove that it has learned the laws.</p>
+<p><strong>A robot at 95% does not understand the task either.</strong> When <a href="https://arxiv.org/abs/2510.03827">the objects, the positions or the order are changed</a>, models that scored above 90% on the exam drop as low as 0%.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Cambia el péndulo a mitad de partida: que el motor empuje al revés. ¿Cuántas partidas tarda en adaptarse?</p>
-<details><summary>Pista</summary><p>Cambia el 3 de <code>mover</code> por -3. El modelo viejo ya no acierta nada, y si entrenas con todo lo que recuerda tampoco mejora en varias partidas: los recuerdos viejos ahora mienten. Prueba a entrenar solo con los últimos: en unas cuatro partidas vuelve a ir bien.</p></details>
+<p>Change the pendulum halfway through a game: make the motor push the other way. How many games does it take to adapt?</p>
+<details><summary>Hint</summary><p>Change the 3 in <code>mover</code> to -3. The old model no longer gets anything right, and if you train on everything it remembers it does not improve for several games either: the old memories now lie. Try training only on the latest ones: in about four games it does well again.</p></details>
 </li>
 <li>
-<p>Entrena tres modelos con semillas distintas y resta al premio imaginado su desacuerdo. ¿Mejora la segunda partida?</p>
-<details><summary>Pista</summary><p>Imagina el mismo plan con los tres y mide la desviación del ángulo en cada paso.</p></details>
+<p>Train three models with different seeds and subtract their disagreement from the imagined reward. Does the second game improve?</p>
+<details><summary>Hint</summary><p>Imagine the same plan with all three and measure the deviation of the angle at each step.</p></details>
 </li>
 <li>
-<p>Pon ruido en lo que ve el agente. ¿Qué ayuda más, imaginar más planes o repensar más a menudo?</p>
-<details><summary>Pista</summary><p>Suma ruido a <code>s</code> solo al llamar a <code>planear</code>, no en <code>mover</code>. El mundo sigue igual; lo que falla son sus ojos.</p></details>
+<p>Add noise to what the agent sees. What helps more, imagining more plans or thinking again more often?</p>
+<details><summary>Hint</summary><p>Add noise to <code>s</code> only when calling <code>planear</code>, not in <code>mover</code>. The world is still the same; it is its eyes that fail.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/1803.10122">World Models</a> (Ha y Schmidhuber, 2018). Un agente que practica dentro de su propio sueño, con demostración interactiva.</li>
-<li><a href="https://arxiv.org/abs/1805.12114">Deep Reinforcement Learning in a Handful of Trials</a> (Chua y otros, 2018). La receta de este módulo, con varios modelos a la vez.</li>
-<li><a href="https://arxiv.org/abs/1911.08265">Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model</a> (Schrittwieser y otros, 2019). MuZero.</li>
-<li><a href="https://arxiv.org/abs/2301.04104">Mastering Diverse Domains through World Models</a> (Hafner y otros, 2023). DreamerV3, con los mismos ajustes en más de 150 tareas.</li>
-<li><a href="https://arxiv.org/abs/2506.09985">V-JEPA 2</a> (Assran y otros, 2025). Predecir vídeo en el espacio de los significados, y planear con un robot.</li>
+<li><a href="https://arxiv.org/abs/1803.10122">World Models</a> (Ha and Schmidhuber, 2018). An agent that practises inside its own dream, with an interactive demonstration.</li>
+<li><a href="https://arxiv.org/abs/1805.12114">Deep Reinforcement Learning in a Handful of Trials</a> (Chua et al., 2018). This module's recipe, with several models at once.</li>
+<li><a href="https://arxiv.org/abs/1911.08265">Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model</a> (Schrittwieser et al., 2019). MuZero.</li>
+<li><a href="https://arxiv.org/abs/2301.04104">Mastering Diverse Domains through World Models</a> (Hafner et al., 2023). DreamerV3, with the same settings in more than 150 tasks.</li>
+<li><a href="https://arxiv.org/abs/2506.09985">V-JEPA 2</a> (Assran et al., 2025). Predicting video in the space of meanings, and planning with a robot.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/33-modelos-del-mundo">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="32-agrupar-y-reducir.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="63" cy="62" r="4" class="f1"/><circle cx="48" cy="59" r="4" class="f1"/><circle cx="58" cy="45" r="4" class="f1"/><circle cx="90" cy="50" r="4" class="f1"/><circle cx="61" cy="56" r="4" class="f1"/><circle cx="79" cy="48" r="4" class="f1"/><circle cx="71" cy="37" r="4" class="f1"/><circle cx="56" cy="43" r="4" class="f1"/><circle cx="42" cy="31" r="4" class="f1"/><circle cx="38" cy="45" r="4" class="f1"/><circle cx="59" cy="44" r="4" class="f1"/><circle cx="63" cy="33" r="4" class="f1"/><path d="M53,48 H71 M62,39 V57" class="lt"/><circle cx="167" cy="43" r="4" class="f3"/><circle cx="179" cy="31" r="4" class="f3"/><circle cx="162" cy="18" r="4" class="f3"/><circle cx="160" cy="16" r="4" class="f3"/><circle cx="147" cy="52" r="4" class="f3"/><circle cx="135" cy="49" r="4" class="f3"/><circle cx="173" cy="37" r="4" class="f3"/><circle cx="175" cy="46" r="4" class="f3"/><circle cx="184" cy="37" r="4" class="f3"/><circle cx="159" cy="33" r="4" class="f3"/><circle cx="153" cy="40" r="4" class="f3"/><circle cx="156" cy="52" r="4" class="f3"/><path d="M159,40 H177 M168,31 V49" class="lt"/><circle cx="98" cy="92" r="4" class="f4"/><circle cx="112" cy="81" r="4" class="f4"/><circle cx="155" cy="78" r="4" class="f4"/><circle cx="122" cy="98" r="4" class="f4"/><circle cx="151" cy="82" r="4" class="f4"/><circle cx="142" cy="96" r="4" class="f4"/><circle cx="124" cy="97" r="4" class="f4"/><circle cx="136" cy="91" r="4" class="f4"/><circle cx="125" cy="108" r="4" class="f4"/><circle cx="154" cy="78" r="4" class="f4"/><circle cx="149" cy="114" r="4" class="f4"/><circle cx="119" cy="107" r="4" class="f4"/><path d="M117,104 H135 M126,95 V113" class="lt"/></svg><span>Previous</span><b>Agrupar y reducir</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="32-agrupar-y-reducir.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="63" cy="62" r="4" class="f1"/><circle cx="48" cy="59" r="4" class="f1"/><circle cx="58" cy="45" r="4" class="f1"/><circle cx="90" cy="50" r="4" class="f1"/><circle cx="61" cy="56" r="4" class="f1"/><circle cx="79" cy="48" r="4" class="f1"/><circle cx="71" cy="37" r="4" class="f1"/><circle cx="56" cy="43" r="4" class="f1"/><circle cx="42" cy="31" r="4" class="f1"/><circle cx="38" cy="45" r="4" class="f1"/><circle cx="59" cy="44" r="4" class="f1"/><circle cx="63" cy="33" r="4" class="f1"/><path d="M53,48 H71 M62,39 V57" class="lt"/><circle cx="167" cy="43" r="4" class="f3"/><circle cx="179" cy="31" r="4" class="f3"/><circle cx="162" cy="18" r="4" class="f3"/><circle cx="160" cy="16" r="4" class="f3"/><circle cx="147" cy="52" r="4" class="f3"/><circle cx="135" cy="49" r="4" class="f3"/><circle cx="173" cy="37" r="4" class="f3"/><circle cx="175" cy="46" r="4" class="f3"/><circle cx="184" cy="37" r="4" class="f3"/><circle cx="159" cy="33" r="4" class="f3"/><circle cx="153" cy="40" r="4" class="f3"/><circle cx="156" cy="52" r="4" class="f3"/><path d="M159,40 H177 M168,31 V49" class="lt"/><circle cx="98" cy="92" r="4" class="f4"/><circle cx="112" cy="81" r="4" class="f4"/><circle cx="155" cy="78" r="4" class="f4"/><circle cx="122" cy="98" r="4" class="f4"/><circle cx="151" cy="82" r="4" class="f4"/><circle cx="142" cy="96" r="4" class="f4"/><circle cx="124" cy="97" r="4" class="f4"/><circle cx="136" cy="91" r="4" class="f4"/><circle cx="125" cy="108" r="4" class="f4"/><circle cx="154" cy="78" r="4" class="f4"/><circle cx="149" cy="114" r="4" class="f4"/><circle cx="119" cy="107" r="4" class="f4"/><path d="M117,104 H135 M126,95 V113" class="lt"/></svg><span>Previous</span><b>Clustering and reduction</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

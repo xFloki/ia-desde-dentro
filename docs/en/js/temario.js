@@ -130,13 +130,13 @@ export const BLOQUES = [
    ],
    [
     "21-inferencia",
-    "Inferencia eficiente",
-    "¿Dónde se va el tiempo al generar, y cómo se recupera?"
+    "Efficient inference",
+    "Where does the time go when generating, and how do you get it back?"
    ],
    [
     "22-seguridad",
-    "Seguridad",
-    "¿Qué puede salir mal cuando un modelo lee texto ajeno?"
+    "Security",
+    "What can go wrong when a model reads other people's text?"
    ]
   ]
  ],
@@ -146,23 +146,23 @@ export const BLOQUES = [
   [
    [
     "23-razonamiento",
-    "Modelos que razonan",
-    "¿Por qué responde mejor un modelo si le dejas pensar?"
+    "Models that reason",
+    "Why does a model answer better if you let it think?"
    ],
    [
     "24-interpretabilidad",
-    "Interpretabilidad",
-    "¿Qué está pasando ahí dentro?"
+    "Interpretability",
+    "What is going on in there?"
    ],
    [
     "25-audio",
-    "Voz y audio",
-    "¿Cómo pasa una voz a ser texto?"
+    "Speech and audio",
+    "How does a voice become text?"
    ],
    [
     "26-preentrenamiento-y-escala",
-    "Preentrenamiento y escala",
-    "¿De dónde sale un modelo grande?"
+    "Pretraining and scale",
+    "Where does a large model come from?"
    ]
   ]
  ],
@@ -172,38 +172,38 @@ export const BLOQUES = [
   [
    [
     "27-redes-de-grafos",
-    "Redes de grafos",
-    "¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula?"
+    "Graph networks",
+    "How does a network learn from something that is neither a row nor a grid, like a network of friends or a molecule?"
    ],
    [
     "28-recomendacion",
-    "Sistemas de recomendación",
-    "¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella?"
+    "Recommender systems",
+    "How does a website know which film you will like, if you have never spoken to it?"
    ],
    [
     "29-deteccion-y-segmentacion",
-    "Detección y segmentación",
-    "¿Cómo pasa una red de decir «hay un gato» a señalar dónde está?"
+    "Detection and segmentation",
+    "How does a network go from saying \"there is a cat\" to pointing out where it is?"
    ],
    [
     "30-series-temporales",
-    "Series temporales",
-    "¿Cuánto pan hay que hornear el sábado que viene?"
+    "Time series",
+    "How much bread should you bake next Saturday?"
    ],
    [
     "31-arboles-y-tablas",
-    "Árboles y datos en tablas",
-    "¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo?"
+    "Trees and tabular data",
+    "What do you use when the data is not text or images, but a spreadsheet?"
    ],
    [
     "32-agrupar-y-reducir",
-    "Agrupar y reducir",
-    "¿Qué se puede aprender de unos datos si nadie ha dicho qué significan?"
+    "Clustering and reduction",
+    "What can you learn from data if nobody has said what it means?"
    ],
    [
     "33-modelos-del-mundo",
-    "Modelos del mundo",
-    "¿Se puede aprender a hacer algo casi sin practicarlo?"
+    "World models",
+    "Can you learn to do something almost without practising it?"
    ]
   ]
  ]

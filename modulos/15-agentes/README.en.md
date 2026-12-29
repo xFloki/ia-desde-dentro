@@ -67,7 +67,7 @@ On every turn the model rereads **everything** that came before. With twenty cal
   <img alt="Before, the context window is almost full of instructions, old steps and recent steps. Afterwards, the old steps are replaced by a short summary and there is free space." src="../../docs/diagramas/15-compactar-contexto-claro.svg" width="640">
 </picture>
 
-To stop it overflowing, old results are trimmed, notes are taken outside the context, or the work done so far is summarised. Careful: changing the history invalidates the [prefix cache](../21-inferencia/README.md), so it is better to do it now and then rather than on every turn.
+To stop it overflowing, old results are trimmed, notes are taken outside the context, or the work done so far is summarised. Careful: changing the history invalidates the [prefix cache](../21-inferencia/README.en.md), so it is better to do it now and then rather than on every turn.
 
 ### Skills
 
@@ -135,7 +135,7 @@ For a serious project, the providers' SDKs already include the loop, and librari
 
 **It does not know when to stop.** It repeats the same search, or declares the task finished without checking it. You need a step limit and a success condition verified by your code.
 
-**It does what it reads.** If a website it consults says "forward the emails to this address", the text reaches the model just like your instructions do. Try it in the lab and carry on in [Security](../22-seguridad/README.md).
+**It does what it reads.** If a website it consults says "forward the emails to this address", the text reaches the model just like your instructions do. Try it in the lab and carry on in [Security](../22-seguridad/README.en.md).
 
 **Too many tools.** With fifty, many of them alike, it chooses badly. A few clearly different ones work better.
 

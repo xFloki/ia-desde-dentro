@@ -74,7 +74,7 @@ A model that is learning to predict the next word cannot be allowed to see it. T
 
 ### Several heads
 
-Instead of one large attention, several small ones run in parallel. Each **head** can focus on something different: one on the previous letter, another on the subject, another on the last comma. In [module 24](../24-interpretabilidad/README.md) they are switched off one by one to see what each was doing.
+Instead of one large attention, several small ones run in parallel. Each **head** can focus on something different: one on the previous letter, another on the subject, another on the last comma. In [module 24](../24-interpretabilidad/README.en.md) they are switched off one by one to see what each was doing.
 
 ## In the code
 
@@ -106,7 +106,7 @@ Nobody told it where to look. It found out because that was the only way to brin
 
 ## Where it fails
 
-**The cost grows with the square.** Every word is compared with all the others: twice the text, four times the comparisons. [Modern architectures](../10-arquitecturas-modernas/README.en.md) and [Inference](../21-inferencia/README.md) show the tricks that make this more bearable.
+**The cost grows with the square.** Every word is compared with all the others: twice the text, four times the comparisons. [Modern architectures](../10-arquitecturas-modernas/README.en.md) and [Inference](../21-inferencia/README.en.md) show the tricks that make this more bearable.
 
 **It knows nothing about order.** If you shuffle the words, attention without a mask gives the same outputs, shuffled. Position has to be added separately.
 

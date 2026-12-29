@@ -37,7 +37,7 @@ What works best looks like a good briefing to someone clever who has just arrive
 3. **One or more examples**, including a borderline case.
 4. **The data, kept apart from the instructions**, for example between `<resena>` (review) tags.
 
-What stays the same goes first, and what changes goes at the end. It is clearer and also cheaper, because many providers charge less for a repeated beginning (you will see this in [Inference](../21-inferencia/README.md)).
+What stays the same goes first, and what changes goes at the end. It is clearer and also cheaper, because many providers charge less for a repeated beginning (you will see this in [Inference](../21-inferencia/README.en.md)).
 
 ### Validate and retry
 
@@ -69,7 +69,7 @@ You can go further. At each step, the program knows which letters would keep the
 
 ### Thinking before answering
 
-For tasks with several steps it helps to ask for the reasoning before the result, not after: the model writes from left to right, and what is already written supports what comes next. Many current models do this on their own. [Module 23](../23-razonamiento/README.md) measures why it works.
+For tasks with several steps it helps to ask for the reasoning before the result, not after: the model writes from left to right, and what is already written supports what comes next. Many current models do this on their own. [Module 23](../23-razonamiento/README.en.md) measures why it works.
 
 ## In the code
 
@@ -114,7 +114,7 @@ In production, use your provider's structured outputs or a library such as Outli
 
 **Prompts break on their own.** When you change models, what used to work stops working. Keep the prompt in the repository, with its version and its test cases.
 
-**Marking the edges is not armour.** Tags help the model tell data from orders, but a malicious text can fool it all the same. See [Security](../22-seguridad/README.md).
+**Marking the edges is not armour.** Tags help the model tell data from orders, but a malicious text can fool it all the same. See [Security](../22-seguridad/README.en.md).
 
 ## Exercises
 

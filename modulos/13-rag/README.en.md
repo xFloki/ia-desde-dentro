@@ -107,7 +107,7 @@ The embeddings come from small multilingual E5 and are already computed, so you 
 
 **Citing is not proving.** The model can put [1] next to something that passage 1 does not say. Check at least that the citation exists, which is what `responder` does.
 
-**What it reads can give orders.** A document with hidden instructions is a way to attack it. See [Security](../22-seguridad/README.md).
+**What it reads can give orders.** A document with hidden instructions is a way to attack it. See [Security](../22-seguridad/README.en.md).
 
 ## Exercises
 

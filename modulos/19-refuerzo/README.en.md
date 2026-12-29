@@ -75,7 +75,7 @@ Swap "maze" for "problem" and "move" for "answer". **GRPO** makes the model writ
   <img alt="The model generates four answers to a problem. Two are right and receive a reward of 1, and two are wrong and receive 0. The average is 0.5, so the good ones are worth plus 0.5 and are reinforced, and the bad ones minus 0.5 and are weakened." src="../../docs/diagramas/23-grpo-claro.svg" width="640">
 </picture>
 
-This is how many of the models that [reason](../23-razonamiento/README.md) are trained.
+This is how many of the models that [reason](../23-razonamiento/README.en.md) are trained.
 
 ## In the code
 

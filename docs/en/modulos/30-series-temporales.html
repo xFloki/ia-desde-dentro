@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Series temporales | ia desde dentro</title>
-<meta name="description" content="¿Cuánto pan hay que hornear el sábado que viene? Predecir el futuro a partir del pasado parece el problema más natural del aprendizaje automático, y es donde más fácil resulta engañarse.">
-<meta property="og:title" content="Series temporales | ia desde dentro"><meta property="og:description" content="¿Cuánto pan hay que hornear el sábado que viene? Predecir el futuro a partir del pasado parece el problema más natural del aprendizaje automático, y es donde más fácil resulta engañarse.">
+<title>Time series | ia desde dentro</title>
+<meta name="description" content="How much bread should you bake next Saturday? Predicting the future from the past looks like the most natural problem in machine learning, and it is where it is easiest to fool yourself.">
+<meta property="og:title" content="Time series | ia desde dentro"><meta property="og:description" content="How much bread should you bake next Saturday? Predicting the future from the past looks like the most natural problem in machine learning, and it is where it is easiest to fool yourself.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/30-series-temporales.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/30-series-temporales.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/30-series-temporales.html">
@@ -22,155 +22,155 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 30 of 33</p><h1>Series temporales</h1>
-<p class="pregunta">¿Cuánto pan hay que hornear el sábado que viene? Predecir el futuro a partir del pasado parece el problema más natural del aprendizaje automático, y es donde más fácil resulta engañarse.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a> y <a href="../modulos/20-evaluacion.html">Evaluación</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,120 H218" class="lh"/><path d="M26,88 L36,92 L46,86 L56,76 L66,64 L76,42 L86,60 L96,84 L106,90 L116,83 L126,72 L136,60 L146,38 L156,58" class="lm"/><path d="M156,58 L166,82 L176,88 L186,82 L196,70 L206,58 L216,36" class="l4"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 30 of 33</p><h1>Time series</h1>
+<p class="pregunta">How much bread should you bake next Saturday? Predicting the future from the past looks like the most natural problem in machine learning, and it is where it is easiest to fool yourself.</p><p class="ficha">It helps to have read <a href="../modulos/01-aprender-de-datos.html">Learning from data</a> and <a href="../modulos/20-evaluacion.html">Evaluation</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,120 H218" class="lh"/><path d="M26,88 L36,92 L46,86 L56,76 L66,64 L76,42 L86,60 L96,84 L106,90 L116,83 L126,72 L136,60 L146,38 L156,58" class="lm"/><path d="M156,58 L166,82 L176,88 L186,82 L196,70 L206,58 L216,36" class="l4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>Una panadería apunta lo que vende cada día. Hay un dibujo que se repite: el sábado se vende más que el martes. Hay otro más lento, porque en verano sube, y una tendencia de fondo. Y encima, ruido.</p>
-<p>La forma más simple de predecir el sábado que viene es mirar el sábado pasado. No aprende nada y no cuesta nada. Todo lo demás tiene que ganarle a eso.</p>
-<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. Probamos tres modelos en diez panaderías. ¿Cuál predice mejor las dos semanas siguientes?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Una red neuronal que mira los últimos 28 días</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Una regresión lineal sobre esos mismos 28 días</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Un suavizado exponencial, un método de 1960 que cabe en cinco líneas</span></label></div><div class="respuesta"><p>El suavizado comete un 13 % menos de error que repetir la semana pasada; la regresión, un 6 % menos, y la red, un 3 % menos. Con una serie de tres años hay solo unos mil datos, y muy parecidos entre sí. Un método que ya sabe que existen las semanas parte con ventaja, y más aquí, porque los datos se inventaron con esa misma forma.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<h3 id="el-rival-minimo">El rival mínimo</h3>
-<p>Un error de 12 panes no dice nada por sí solo. Se compara con el del <strong>pronóstico ingenuo</strong>, el de repetir la última semana:</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>error&#x000A0;relativo</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>error&#x000A0;del&#x000A0;modelo</mtext></mrow><mrow><mtext>error&#x000A0;de&#x000A0;repetir&#x000A0;la&#x000A0;semana&#x000A0;pasada</mtext></mrow></mfrac></mrow></math></div>
-<p>Por debajo de 1, el modelo aporta algo. Por encima, sobra. En los artículos verás el <strong>MASE</strong>, que es la misma idea con el error ingenuo medido en el pasado.</p>
-<h3 id="suavizar">Suavizar</h3>
-<p>El suavizado exponencial lleva dos cuentas: el nivel de ventas y cuánto pesa cada día de la semana. Cada dato nuevo las corrige un poco:</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>nivel</mtext><mo>&#x02190;</mo><mtext>nivel</mtext><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mtext>peso&#x000A0;del&#x000A0;día</mtext></mrow></mfrac><mo>&#x02212;</mo><mtext>nivel</mtext><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
-<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> decide cuánta memoria hay. Cerca de 1 persigue cada susto. Cerca de 0 tarda en enterarse de que algo ha cambiado.</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>A bakery notes down what it sells each day. There is a pattern that repeats: Saturdays sell more than Tuesdays. There is a slower one, because sales rise in summer, and an underlying trend. And on top of it all, noise.</p>
+<p>The simplest way to predict next Saturday is to look at last Saturday. It learns nothing and costs nothing. Everything else has to beat that.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. We try three models on ten bakeries. Which one best predicts the following two weeks?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>A neural network that looks at the last 28 days</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A linear regression on those same 28 days</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Exponential smoothing, a method from 1960 that fits in five lines</span></label></div><div class="respuesta"><p>Smoothing makes 13% less error than repeating last week; the regression, 6% less, and the network, 3% less. A three-year series has only about a thousand data points, all very similar to each other. A method that already knows that weeks exist has a head start, and even more so here, because the data was made up with that very shape.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="the-minimum-rival">The minimum rival</h3>
+<p>An error of 12 loaves means nothing on its own. It is compared with that of the <strong>naive forecast</strong>, the one that repeats the last week:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>relative&#x000A0;error</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>error&#x000A0;of&#x000A0;the&#x000A0;model</mtext></mrow><mrow><mtext>error&#x000A0;of&#x000A0;repeating&#x000A0;last&#x000A0;week</mtext></mrow></mfrac></mrow></math></div>
+<p>Below 1, the model adds something. Above it, the model is not needed. In papers you will see <strong>MASE</strong>, which is the same idea with the naive error measured in the past.</p>
+<h3 id="smoothing">Smoothing</h3>
+<p>Exponential smoothing keeps two running figures: the level of sales and how much each day of the week weighs. Each new data point corrects them a little:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>level</mtext><mo>&#x02190;</mo><mtext>level</mtext><mo>&#x0002B;</mo><mi>&#x003B1;</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>y</mi></mrow><mrow><mtext>weight&#x000A0;of&#x000A0;the&#x000A0;day</mtext></mrow></mfrac><mo>&#x02212;</mo><mtext>level</mtext><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> decides how much memory there is. Near 1 it chases every scare. Near 0 it takes a long time to notice that something has changed.</p>
 <h3 id="laboratorio">Lab</h3>
-<p>Predice la semana que viene y provoca un cambio.</p>
+<p>Predict next week and trigger a change.</p>
 <figure class="lamina" data-lab="series"><p>This lab needs JavaScript.</p></figure>
-<h3 id="examinar-sin-mirar-el-futuro">Examinar sin mirar el futuro</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Examinar sin mirar el futuro"><img class="solo-claro" src="../../diagramas/30-validacion-temporal-claro.svg" alt="Doce meses en tres cortes. En cada corte la ventana de entrenamiento crece: cinco, siete y nueve meses. Le sigue un mes de hueco y dos de prueba. Debajo, tachado, un reparto al azar que mezcla meses de prueba entre los de entrenamiento." width="640" height="382" loading="lazy"><img class="solo-oscuro" src="../../diagramas/30-validacion-temporal-oscuro.svg" alt="Doce meses en tres cortes. En cada corte la ventana de entrenamiento crece: cinco, siete y nueve meses. Le sigue un mes de hueco y dos de prueba. Debajo, tachado, un reparto al azar que mezcla meses de prueba entre los de entrenamiento." width="640" height="382" loading="lazy"></div></figure>
-<p>En los demás módulos los datos se barajan antes de separar el examen. Aquí eso es hacer trampa: si el martes está en el examen y el lunes y el miércoles en el entrenamiento, la respuesta ya se ha visto. Se entrena con todo lo anterior a una fecha, se examina con lo que viene después, se mueve la fecha y se repite.</p>
-<ia-animacion nombre="prueba-temporal" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/prueba-temporal.gif" alt="Una serie en el tiempo. La ventana de entrenamiento avanza, se predice el tramo siguiente, se mide el error y se vuelve a avanzar. Barajar los días deja que el modelo vea el futuro."></noscript>
-<h3 id="decir-cuanto-te-puedes-equivocar">Decir cuánto te puedes equivocar</h3>
-<p>Quien hornea no necesita solo un número, sino saber si puede ser el doble. La forma más sencilla de dar una banda es mirar cuánto falló el modelo antes, y ensancharla lo justo para haber acertado el 80 % de las veces. Se llama <strong>predicción conforme</strong> y sirve para cualquier modelo, siempre que el futuro se parezca al pasado con el que se midió.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<h3 id="testing-without-looking-at-the-future">Testing without looking at the future</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Testing without looking at the future"><img class="solo-claro" src="../../diagramas/30-validacion-temporal-claro.svg" alt="Twelve months in three splits. In each split the training window grows: five, seven and nine months. It is followed by a gap of one month and two months of testing. Below, crossed out, a random split that mixes test months in among the training ones." width="640" height="382" loading="lazy"><img class="solo-oscuro" src="../../diagramas/30-validacion-temporal-oscuro.svg" alt="Twelve months in three splits. In each split the training window grows: five, seven and nine months. It is followed by a gap of one month and two months of testing. Below, crossed out, a random split that mixes test months in among the training ones." width="640" height="382" loading="lazy"></div></figure>
+<p>In the other modules the data is shuffled before the exam is set aside. Here that is cheating: if Tuesday is in the exam and Monday and Wednesday are in the training set, the answer has already been seen. You train on everything before a date, test on what comes after, move the date and repeat.</p>
+<ia-animacion nombre="prueba-temporal" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/prueba-temporal.gif" alt="A series over time. The training window moves forward, the next stretch is predicted, the error is measured and it moves forward again. Shuffling the days lets the model see the future."></noscript>
+<h3 id="saying-how-wrong-you-may-be">Saying how wrong you may be</h3>
+<p>Whoever does the baking does not need just a number, but to know whether it could be double. The simplest way of giving a band is to look at how far off the model was before, and widen it just enough to have been right 80% of the time. It is called <strong>conformal prediction</strong> and works for any model, as long as the future resembles the past it was measured on.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/30-series-temporales/series.py</code></pre>
-<p>Todo está en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/30-series-temporales/series.py"><code>series.py</code></a>. Diez panaderías inventadas, tres años y doce exámenes en cada una:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>Everything is in <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/30-series-temporales/series.py"><code>series.py</code></a>. Ten made-up bakeries, three years, and twelve exams for each one:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Modelo</th>
-<th class="num" scope="col">Error relativo</th>
+<th scope="col">Model</th>
+<th class="num" scope="col">Relative error</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Lo mismo que ayer</td>
-<td class="num">2,26</td>
+<td>The same as yesterday</td>
+<td class="num">2.26</td>
 </tr>
 <tr>
-<td>Lo mismo que la semana pasada</td>
-<td class="num">1,00</td>
+<td>The same as last week</td>
+<td class="num">1.00</td>
 </tr>
 <tr>
-<td>Media de las últimas cuatro semanas</td>
-<td class="num">0,98</td>
+<td>Average of the last four weeks</td>
+<td class="num">0.98</td>
 </tr>
 <tr>
-<td>Red neuronal sobre 28 días</td>
-<td class="num">0,97</td>
+<td>Neural network on 28 days</td>
+<td class="num">0.97</td>
 </tr>
 <tr>
-<td>Regresión lineal sobre 28 días</td>
-<td class="num">0,94</td>
+<td>Linear regression on 28 days</td>
+<td class="num">0.94</td>
 </tr>
 <tr>
-<td><strong>Suavizado exponencial</strong></td>
-<td class="num"><strong>0,87</strong></td>
+<td><strong>Exponential smoothing</strong></td>
+<td class="num"><strong>0.87</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Probemos otro más, que predice cada día con la media de los cuatro días conocidos más cercanos, corregida por el día de la semana. Examinado de dos maneras, parece dos modelos distintos:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>Let us try one more, which predicts each day with the average of the four nearest known days, corrected for the day of the week. Tested in two ways, it looks like two different models:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Reparto</th>
-<th class="num" scope="col">Error relativo</th>
+<th scope="col">Split</th>
+<th class="num" scope="col">Relative error</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Barajando los días</td>
-<td class="num">0,64</td>
+<td>Shuffling the days</td>
+<td class="num">0.64</td>
 </tr>
 <tr>
-<td>Por fechas</td>
-<td class="num">0,86</td>
+<td>By date</td>
+<td class="num">0.86</td>
 </tr>
 </tbody>
 </table></div>
-<p>La primera cifra lo haría el mejor de todos, con mucha diferencia. Es la que verías en tu ordenador. Al barajar, casi siempre conoce el día de antes y el de después, así que no predice: rellena huecos. En la panadería el día de después no existe, y se queda empatado con el suavizado.</p>
-<p>Las bandas se comprueban igual que todo lo demás. Con el suavizado bastó un ±10,3 % de la venta media para prometer un 80 %, y acertó el 77 % de los días. Se queda corta por poco: el futuro no era exactamente como el pasado con el que se calculó.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Nadie ve venir lo que no ha pasado nunca.</strong> Abren otra panadería enfrente y las ventas caen un 35 %:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: Dónde falla"><table>
+<p>The first figure would make it the best of all, by a long way. It is the one you would see on your computer. When the days are shuffled, it almost always knows the day before and the day after, so it is not predicting: it is filling in gaps. In the bakery the day after does not exist, and it ends up level with smoothing.</p>
+<p>The bands are checked like everything else. With smoothing, ±10.3% of average sales was enough to promise 80%, and it was right on 77% of the days. It falls slightly short: the future was not exactly like the past it was computed from.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>Nobody sees coming what has never happened.</strong> Another bakery opens across the street and sales drop by 35%:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Where it fails"><table>
 <thead>
 <tr>
-<th scope="col">Error al predecir</th>
-<th class="num" scope="col">El mismo día</th>
-<th class="num" scope="col">Una semana después</th>
-<th class="num" scope="col">Cuatro semanas después</th>
+<th scope="col">Prediction error</th>
+<th class="num" scope="col">The same day</th>
+<th class="num" scope="col">One week later</th>
+<th class="num" scope="col">Four weeks later</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Repetir la semana pasada</td>
-<td class="num">58 %</td>
-<td class="num"><strong>10 %</strong></td>
-<td class="num">10 %</td>
+<td>Repeating last week</td>
+<td class="num">58%</td>
+<td class="num"><strong>10%</strong></td>
+<td class="num">10%</td>
 </tr>
 <tr>
-<td>Suavizado exponencial</td>
-<td class="num"><strong>57 %</strong></td>
-<td class="num">19 %</td>
-<td class="num"><strong>6 %</strong></td>
+<td>Exponential smoothing</td>
+<td class="num"><strong>57%</strong></td>
+<td class="num">19%</td>
+<td class="num"><strong>6%</strong></td>
 </tr>
 <tr>
-<td>Regresión lineal</td>
-<td class="num">59 %</td>
-<td class="num">31 %</td>
-<td class="num">7 %</td>
+<td>Linear regression</td>
+<td class="num">59%</td>
+<td class="num">31%</td>
+<td class="num">7%</td>
 </tr>
 </tbody>
 </table></div>
-<p>Al principio fallan todos. Después gana el más olvidadizo, y el que mira más días atrás tarda más en enterarse. Si tu mundo cambia a menudo, vigila el error cada día (<a href="../modulos/20-evaluacion.html">módulo 20</a>).</p>
-<p><strong>Menos error no siempre es más útil.</strong> Un modelo puede acertar de media y pedir 12,7 barras, o dar cantidades por tienda que no suman el total. En un <a href="https://arxiv.org/abs/2612.07139">estudio de diciembre de 2026</a>, los modelos fundacionales tenían la mitad de error que repetir la temporada y, aun así, daban un resultado utilizable en el 15 a 21 % de los casos, frente al 21 % de repetirla. Redondear y cuadrar los totales al final lo dobló.</p>
-<p><strong>El error en porcentaje se rompe con los ceros.</strong> Si un producto no se vende todos los días, dividir entre las ventas del día da infinito. Usa el error relativo.</p>
-<h3 id="y-los-modelos-gigantes">¿Y los modelos gigantes?</h3>
-<p>Existen modelos fundacionales de series, entrenados con millones de ellas, que predicen la tuya sin volver a entrenar: Chronos, TimesFM, TiRex. De media ganan a repetir la temporada. Contra un método clásico bueno, depende: en unas <a href="https://arxiv.org/abs/2612.08361">ventas semanales de comercio</a>, los mejores de los dos tipos quedaron empatados. Lo que cambia es la comodidad, porque con miles de series no hay que ajustar cada una.</p>
-<p>Aquí no se prueba ninguno: hay que descargarlos, y ocupan de unas decenas a cientos de megas. Los números son de esos estudios, no nuestros.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>At first they all fail. Then the most forgetful one wins, and the one that looks back over the most days takes longest to notice. If your world changes often, watch the error every day (<a href="../modulos/20-evaluacion.html">module 20</a>).</p>
+<p><strong>Less error is not always more useful.</strong> A model can be right on average and ask for 12.7 loaves, or give amounts per shop that do not add up to the total. In a <a href="https://arxiv.org/abs/2612.07139">study from December 2026</a>, foundation models had half the error of repeating the season and, even so, gave a usable result in 15 to 21% of cases, against 21% for repeating it. Rounding and balancing the totals at the end doubled that.</p>
+<p><strong>Percentage error breaks on zeros.</strong> If a product does not sell every day, dividing by the day's sales gives infinity. Use the relative error.</p>
+<h3 id="what-about-the-giant-models">What about the giant models?</h3>
+<p>There are foundation models for time series, trained on millions of them, that predict yours without any retraining: Chronos, TimesFM, TiRex. On average they beat repeating the season. Against a good classic method, it depends: on some <a href="https://arxiv.org/abs/2612.08361">weekly retail sales</a>, the best of both kinds ended up level. What changes is the convenience, because with thousands of series you do not have to tune each one.</p>
+<p>None of them is tested here: they have to be downloaded, and they take up from a few dozen to hundreds of megabytes. The numbers come from those studies, not from us.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Cambia <code>a</code> y <code>c</code> en <code>suavizado</code> y dibuja el error relativo de cada valor. ¿El mejor es el mismo cuando hay un cambio brusco?</p>
-<details><summary>Pista</summary><p>Con el mundo tranquilo compensa tener memoria larga. Prueba 0,05 y 0,5 en la tabla del cambio.</p></details>
+<p>Change <code>a</code> and <code>c</code> in <code>suavizado</code> and plot the relative error for each value. Is the best one the same when there is a sudden change?</p>
+<details><summary>Hint</summary><p>When the world is calm, a long memory pays off. Try 0.05 and 0.5 in the table for the change.</p></details>
 </li>
 <li>
-<p>Haz la media del suavizado y de la regresión lineal. ¿Le gana a los dos?</p>
-<details><summary>Pista</summary><p>Mezclar ayuda cuando los modelos se equivocan de forma distinta y aciertan parecido. Aquí sale 0,89: mejora a la regresión, pero no al suavizado.</p></details>
+<p>Take the average of smoothing and linear regression. Does it beat both?</p>
+<details><summary>Hint</summary><p>Mixing helps when the models make different mistakes and are about equally accurate. Here it gives 0.89: better than the regression, but not than smoothing.</p></details>
 </li>
 <li>
-<p>Dale a la regresión un dato que sí se conoce de antemano: qué día de la semana es cada uno de los que predice.</p>
-<details><summary>Pista</summary><p>Siete columnas con ceros y un uno. El error baja a 0,86 y alcanza al suavizado. El calendario, los festivos y las ofertas son el futuro que sí se sabe.</p></details>
+<p>Give the regression a piece of data that is known in advance: which day of the week each of the days it predicts is.</p>
+<details><summary>Hint</summary><p>Seven columns with zeros and a single one. The error drops to 0.86 and catches up with smoothing. The calendar, public holidays and special offers are the part of the future you do know.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://otexts.com/fpp3/">Forecasting: Principles and Practice</a> (Hyndman y Athanasopoulos, 3.ª edición). Libro abierto, y el mejor sitio para empezar.</li>
-<li><a href="https://arxiv.org/abs/2205.13504">Are Transformers Effective for Time Series Forecasting?</a> (Zeng y otros, 2022). Una capa lineal gana a los transformers de su época.</li>
-<li><a href="https://arxiv.org/abs/2211.14730">A Time Series is Worth 64 Words</a> (Nie y otros, 2022). Trocear la serie en parches, como una imagen.</li>
-<li><a href="https://arxiv.org/abs/2510.15821">Chronos-2</a> (Ansari y otros, 2025). Un modelo que predice series que no ha visto.</li>
-<li><a href="https://arxiv.org/abs/2602.12147">It's TIME</a> (Qiao y otros, 2026). Un examen con datos nuevos, para que nadie se lo sepa de memoria.</li>
+<li><a href="https://otexts.com/fpp3/">Forecasting: Principles and Practice</a> (Hyndman and Athanasopoulos, 3rd edition). An open book, and the best place to start.</li>
+<li><a href="https://arxiv.org/abs/2205.13504">Are Transformers Effective for Time Series Forecasting?</a> (Zeng et al., 2022). A linear layer beats the transformers of its day.</li>
+<li><a href="https://arxiv.org/abs/2211.14730">A Time Series is Worth 64 Words</a> (Nie et al., 2022). Cutting the series into patches, like an image.</li>
+<li><a href="https://arxiv.org/abs/2510.15821">Chronos-2</a> (Ansari et al., 2025). A model that predicts series it has not seen.</li>
+<li><a href="https://arxiv.org/abs/2602.12147">It's TIME</a> (Qiao et al., 2026). An exam with new data, so that nobody knows it by heart.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/30-series-temporales">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="29-deteccion-y-segmentacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="78" cy="58" r="26" class="gg"/><path d="M160,56 h16 v-20 h14 v20 h16 v14 h-16 v20 h-14 v-20 h-16 z" class="gg"/><rect x="48" y="28" width="60" height="60" class="lm"/><rect x="54" y="35" width="58" height="56" fill="none" stroke="var(--dato-1)" stroke-width="3"/><rect x="155" y="31" width="56" height="64" fill="none" stroke="var(--dato-3)" stroke-width="3"/><path d="M30,120 H212" class="lh"/></svg><span>Previous</span><b>Detección y segmentación</b></a><a href="31-arboles-y-tablas.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,30 L70,72 M120,30 L170,72 M70,72 L42,112 M70,72 L98,112 M170,72 L142,112 M170,72 L198,112" class="lh"/><circle cx="120" cy="30" r="12" class="gg"/><circle cx="70" cy="72" r="11" class="g"/><circle cx="170" cy="72" r="11" class="g"/><circle cx="42" cy="112" r="11" class="f1"/><circle cx="98" cy="112" r="11" class="f3"/><circle cx="142" cy="112" r="11" class="f1"/><circle cx="198" cy="112" r="11" class="f3"/></svg><span>Next</span><b>Árboles y datos en tablas</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="29-deteccion-y-segmentacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="78" cy="58" r="26" class="gg"/><path d="M160,56 h16 v-20 h14 v20 h16 v14 h-16 v20 h-14 v-20 h-16 z" class="gg"/><rect x="48" y="28" width="60" height="60" class="lm"/><rect x="54" y="35" width="58" height="56" fill="none" stroke="var(--dato-1)" stroke-width="3"/><rect x="155" y="31" width="56" height="64" fill="none" stroke="var(--dato-3)" stroke-width="3"/><path d="M30,120 H212" class="lh"/></svg><span>Previous</span><b>Detection and segmentation</b></a><a href="31-arboles-y-tablas.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,30 L70,72 M120,30 L170,72 M70,72 L42,112 M70,72 L98,112 M170,72 L142,112 M170,72 L198,112" class="lh"/><circle cx="120" cy="30" r="12" class="gg"/><circle cx="70" cy="72" r="11" class="g"/><circle cx="170" cy="72" r="11" class="g"/><circle cx="42" cy="112" r="11" class="f1"/><circle cx="98" cy="112" r="11" class="f3"/><circle cx="142" cy="112" r="11" class="f1"/><circle cx="198" cy="112" r="11" class="f3"/></svg><span>Next</span><b>Trees and tabular data</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Árboles y datos en tablas | ia desde dentro</title>
-<meta name="description" content="¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo? Casi siempre, preguntas de sí o no. Muchas.">
-<meta property="og:title" content="Árboles y datos en tablas | ia desde dentro"><meta property="og:description" content="¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo? Casi siempre, preguntas de sí o no. Muchas.">
+<title>Trees and tabular data | ia desde dentro</title>
+<meta name="description" content="What do you use when the data is not text or images, but a spreadsheet? Almost always, yes-or-no questions. Lots of them.">
+<meta property="og:title" content="Trees and tabular data | ia desde dentro"><meta property="og:description" content="What do you use when the data is not text or images, but a spreadsheet? Almost always, yes-or-no questions. Lots of them.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/31-arboles-y-tablas.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/31-arboles-y-tablas.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/31-arboles-y-tablas.html">
@@ -22,164 +22,164 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 31 of 33</p><h1>Árboles y datos en tablas</h1>
-<p class="pregunta">¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo? Casi siempre, preguntas de sí o no. Muchas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,30 L70,72 M120,30 L170,72 M70,72 L42,112 M70,72 L98,112 M170,72 L142,112 M170,72 L198,112" class="lh"/><circle cx="120" cy="30" r="12" class="gg"/><circle cx="70" cy="72" r="11" class="g"/><circle cx="170" cy="72" r="11" class="g"/><circle cx="42" cy="112" r="11" class="f1"/><circle cx="98" cy="112" r="11" class="f3"/><circle cx="142" cy="112" r="11" class="f1"/><circle cx="198" cy="112" r="11" class="f3"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 31 of 33</p><h1>Trees and tabular data</h1>
+<p class="pregunta">What do you use when the data is not text or images, but a spreadsheet? Almost always, yes-or-no questions. Lots of them.</p><p class="ficha">It helps to have read <a href="../modulos/01-aprender-de-datos.html">Learning from data</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,30 L70,72 M120,30 L170,72 M70,72 L42,112 M70,72 L98,112 M170,72 L142,112 M170,72 L198,112" class="lh"/><circle cx="120" cy="30" r="12" class="gg"/><circle cx="70" cy="72" r="11" class="g"/><circle cx="170" cy="72" r="11" class="g"/><circle cx="42" cy="112" r="11" class="f1"/><circle cx="98" cy="112" r="11" class="f3"/><circle cx="142" cy="112" r="11" class="f1"/><circle cx="198" cy="112" r="11" class="f3"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>Un gimnasio quiere saber quién se va a dar de baja. Tiene una tabla: visitas al mes, meses de alta, edad, a qué distancia vive. Quien lleva años en recepción lo haría así: «¿viene más de una vez por semana? Entonces se queda. ¿No? Pues depende de si es nuevo o veterano».</p>
-<p>Eso es un <strong>árbol de decisión</strong>. El programa lo encuentra solo:</p>
-<pre tabindex="0"><code>¿visitas al mes ≤ 4.0?
-   sí  ¿meses de alta ≤ 11.4?
-          sí  → sigue el 8% (187 personas)
-          no  → sigue el 30% (206 personas)
-   no  ¿distancia ≤ 5.5?
-          sí  → sigue el 87% (465 personas)
-          no  → sigue el 61% (142 personas)</code></pre>
-<p>No hay que escalar las columnas, ni mezclar euros con años, ni explicar qué es un peso. Se lee en voz alta.</p>
-<p>El proyecto <a href="../proyectos/adivina-tu-animal.html">Adivina tu animal</a> elige sus preguntas con este mismo criterio, y en la web puedes jugar contra él.</p>
-<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. Dejamos que un árbol haga todas las preguntas que quiera, hasta acertar el 100 % de los 1.000 casos de entrenamiento. ¿Qué pasa con 5.000 casos nuevos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Acierta más que un árbol de tres preguntas</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Acierta lo mismo</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Acierta menos que un árbol de tres preguntas</span></label></div><div class="respuesta"><p>El 75,9 %, frente al 80,4 % del pequeño. Para llegar al 100 % ha tenido que aprenderse excepciones, como alguien que se fue por mudanza. Es <a href="../modulos/01-aprender-de-datos.html">sobreajuste</a> en estado puro.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<h3 id="elegir-la-pregunta">Elegir la pregunta</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Elegir la pregunta"><img class="solo-claro" src="../../diagramas/31-arbol-de-decision-claro.svg" alt="De 200 personas, 120 van cuatro veces al mes o más. De ellas, con seis meses de alta o más siguen 72 de 80, el 90 por ciento; con menos, 26 de 40, el 65. De las 80 que van menos, con doce meses o más siguen 18 de 30, el 60 por ciento; con menos, 10 de 50, el 20, y el árbol predice que se irán. Datos de ejemplo." width="640" height="438" loading="lazy"><img class="solo-oscuro" src="../../diagramas/31-arbol-de-decision-oscuro.svg" alt="De 200 personas, 120 van cuatro veces al mes o más. De ellas, con seis meses de alta o más siguen 72 de 80, el 90 por ciento; con menos, 26 de 40, el 65. De las 80 que van menos, con doce meses o más siguen 18 de 30, el 60 por ciento; con menos, 10 de 50, el 20, y el árbol predice que se irán. Datos de ejemplo." width="640" height="438" loading="lazy"></div></figure>
-<p>El dibujo usa 200 personas de ejemplo; el programa, otras mil.</p>
-<p>Se prueban todos los cortes de todas las columnas y gana el que deja dos grupos más parecidos por dentro. Si un grupo tiene <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> casos y sus respuestas suman <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math>, lo que mejora el corte es</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msubsup><mi>S</mi><mrow><mi>i</mi><mi>z</mi><mi>q</mi></mrow><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>z</mi><mi>q</mi></mrow></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mi>S</mi><mrow><mi>d</mi><mi>e</mi><mi>r</mi></mrow><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mrow><mi>d</mi><mi>e</mi><mi>r</mi></mrow></msub></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></div>
-<p>Suena a fuerza bruta, y lo es, pero basta ordenar cada columna una vez y llevar la suma acumulada. Después se repite dentro de cada mitad, sin mirar atrás.</p>
-<ia-animacion nombre="arbol" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/arbol.gif" alt="Puntos de dos clases en un plano. Se prueban cortes, se elige el que mejor separa y se repite dentro de cada mitad hasta memorizar un punto raro. La media de muchos árboles suaviza la frontera."></noscript>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>A gym wants to know who is going to cancel. It has a table: visits per month, months as a member, age, how far away they live. Someone who has spent years on the front desk would do it like this: "Do they come more than once a week? Then they'll stay. No? It depends on whether they are new or a veteran."</p>
+<p>That is a <strong>decision tree</strong>. The program finds it on its own (it prints it in Spanish; here it is translated):</p>
+<pre tabindex="0"><code>visits per month ≤ 4.0?
+   yes  months as a member ≤ 11.4?
+           yes → 8% stay (187 people)
+           no  → 30% stay (206 people)
+   no   distance ≤ 5.5?
+           yes → 87% stay (465 people)
+           no  → 61% stay (142 people)</code></pre>
+<p>There is no need to scale the columns, or to worry about mixing euros with years, or to explain what a weight is. You can read it aloud.</p>
+<p>The project <a href="../proyectos/adivina-tu-animal.html">Guess your animal</a> chooses its questions with this same criterion, and on the website you can play against it.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. We let a tree ask as many questions as it likes, until it gets 100% of the 1,000 training cases right. What happens with 5,000 new cases?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>It gets more right than a three-question tree</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>It gets the same number right</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>It gets fewer right than a three-question tree</span></label></div><div class="respuesta"><p>75.9%, against 80.4% for the small one. To reach 100% it had to learn exceptions, like someone who left because they moved house. It is pure <a href="../modulos/01-aprender-de-datos.html">overfitting</a>.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="choosing-the-question">Choosing the question</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Choosing the question"><img class="solo-claro" src="../../diagramas/31-arbol-de-decision-claro.svg" alt="Of 200 people, 120 go four times a month or more. Of those, with six months of membership or more, 72 out of 80 stay, 90 per cent; with less, 26 out of 40, 65. Of the 80 who go less often, with twelve months or more 18 out of 30 stay, 60 per cent; with less, 10 out of 50, 20, and the tree predicts that they will leave. Example data." width="640" height="438" loading="lazy"><img class="solo-oscuro" src="../../diagramas/31-arbol-de-decision-oscuro.svg" alt="Of 200 people, 120 go four times a month or more. Of those, with six months of membership or more, 72 out of 80 stay, 90 per cent; with less, 26 out of 40, 65. Of the 80 who go less often, with twelve months or more 18 out of 30 stay, 60 per cent; with less, 10 out of 50, 20, and the tree predicts that they will leave. Example data." width="640" height="438" loading="lazy"></div></figure>
+<p>The drawing uses 200 example people; the program, a different thousand.</p>
+<p>Every cut of every column is tried, and the winner is the one that leaves two groups that are most alike inside. If a group has <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> cases and their answers add up to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math>, what the cut improves is</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msubsup><mi>S</mi><mrow><mi>l</mi><mi>e</mi><mi>f</mi><mi>t</mi></mrow><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mrow><mi>l</mi><mi>e</mi><mi>f</mi><mi>t</mi></mrow></msub></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msubsup><mi>S</mi><mrow><mi>r</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi></mrow><mn>2</mn></msubsup></mrow><mrow><msub><mi>n</mi><mrow><mi>r</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi></mrow></msub></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><msup><mi>S</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math></div>
+<p>It sounds like brute force, and it is, but it is enough to sort each column once and keep a running total. Then the same is repeated inside each half, without looking back.</p>
+<ia-animacion nombre="arbol" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/arbol.gif" alt="Points of two classes on a plane. Cuts are tried, the one that separates best is chosen and the process repeats inside each half until an odd point is memorised. The average of many trees smooths the boundary."></noscript>
 <h3 id="laboratorio">Lab</h3>
-<p>Pon puntos y mira cómo los separa un árbol.</p>
+<p>Place some points and see how a tree separates them.</p>
 <figure class="lamina" data-lab="arbol"><p>This lab needs JavaScript.</p></figure>
-<h3 id="dos-formas-de-juntar-muchos">Dos formas de juntar muchos</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Dos formas de juntar muchos"><img class="solo-claro" src="../../diagramas/31-bosque-y-potenciacion-claro.svg" alt="A la izquierda, un bosque: cuatro árboles independientes, cada uno con una muestra distinta de los datos, votan sí, no, sí y sí, y gana sí. A la derecha, la potenciación: el valor real es 10; el primer árbol predice 7, el segundo aprende el error, 3, y aporta 2, y el tercero aprende el error que queda, 1, y aporta 0,7. La suma es 9,7." width="640" height="400" loading="lazy"><img class="solo-oscuro" src="../../diagramas/31-bosque-y-potenciacion-oscuro.svg" alt="A la izquierda, un bosque: cuatro árboles independientes, cada uno con una muestra distinta de los datos, votan sí, no, sí y sí, y gana sí. A la derecha, la potenciación: el valor real es 10; el primer árbol predice 7, el segundo aprende el error, 3, y aporta 2, y el tercero aprende el error que queda, 1, y aporta 0,7. La suma es 9,7." width="640" height="400" loading="lazy"></div></figure>
-<p>Un árbol solo es nervioso: cambia unos pocos casos y sale otro distinto. Eso se arregla juntando muchos.</p>
-<p><strong>Bosque aleatorio.</strong> Cada árbol crece con una muestra distinta de los casos y solo puede elegir entre unas pocas columnas. Todos son malos a su manera, y al promediar, las manías se cancelan.</p>
-<p><strong>Potenciación de gradiente</strong> (en inglés, <em>gradient boosting</em>). Los árboles son pequeños y van en fila. El primero hace lo que puede. El segundo aprende el error que dejó el primero, y así sucesivamente. Es descenso de gradiente, pero cada paso es un árbol en vez de un cambio en los pesos.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<h3 id="two-ways-of-combining-many">Two ways of combining many</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Two ways of combining many"><img class="solo-claro" src="../../diagramas/31-bosque-y-potenciacion-claro.svg" alt="On the left, a forest: four independent trees, each with a different sample of the data, vote yes, no, yes and yes, and yes wins. On the right, boosting: the true value is 10; the first tree predicts 7, the second learns the error, 3, and contributes 2, and the third learns the remaining error, 1, and contributes 0.7. The sum is 9.7." width="640" height="400" loading="lazy"><img class="solo-oscuro" src="../../diagramas/31-bosque-y-potenciacion-oscuro.svg" alt="On the left, a forest: four independent trees, each with a different sample of the data, vote yes, no, yes and yes, and yes wins. On the right, boosting: the true value is 10; the first tree predicts 7, the second learns the error, 3, and contributes 2, and the third learns the remaining error, 1, and contributes 0.7. The sum is 9.7." width="640" height="400" loading="lazy"></div></figure>
+<p>A single tree is jumpy: change a few cases and a different one comes out. That is fixed by combining many.</p>
+<p><strong>Random forest.</strong> Each tree grows with a different sample of the cases and can only choose among a few columns. Each one is bad in its own way, and on averaging, the quirks cancel out.</p>
+<p><strong>Gradient boosting.</strong> The trees are small and stand in line. The first does what it can. The second learns the error the first one left, and so on. It is gradient descent, but each step is a tree instead of a change in the weights.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/31-arboles-y-tablas/arboles.py</code></pre>
-<p>El corazón de la potenciación, en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/31-arboles-y-tablas/arboles.py"><code>arboles.py</code></a>, son tres líneas:</p>
+<p>The heart of boosting, in <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/31-arboles-y-tablas/arboles.py"><code>arboles.py</code></a>, is three lines:</p>
 <pre tabindex="0"><code>p = <span class="cod-n">1</span> / (<span class="cod-n">1</span> + np.exp(-F))
 a = Arbol(self.profundo, <span class="cod-n">10</span>).ajustar(X, y - p)  <span class="cod-c"># lo que falta por explicar es el gradiente</span>
 F += <span class="cod-n">4</span> * self.ritmo * a.predecir(X)</code></pre>
-<p>Mil abonados inventados para aprender y otros cinco mil para el examen:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>A thousand made-up members to learn from and another five thousand for the exam:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Modelo</th>
-<th class="num" scope="col">Entrenamiento</th>
-<th class="num" scope="col">Examen</th>
-<th class="num" scope="col">Pérdida</th>
+<th scope="col">Model</th>
+<th class="num" scope="col">Training</th>
+<th class="num" scope="col">Exam</th>
+<th class="num" scope="col">Loss</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Regresión logística</td>
-<td class="num">76,0 %</td>
-<td class="num">76,7 %</td>
-<td class="num">0,504</td>
+<td>Logistic regression</td>
+<td class="num">76.0%</td>
+<td class="num">76.7%</td>
+<td class="num">0.504</td>
 </tr>
 <tr>
-<td>Árbol de 3 preguntas por persona</td>
-<td class="num">81,6 %</td>
-<td class="num">80,4 %</td>
-<td class="num">0,432</td>
+<td>Tree with 3 questions per person</td>
+<td class="num">81.6%</td>
+<td class="num">80.4%</td>
+<td class="num">0.432</td>
 </tr>
 <tr>
-<td>Árbol sin límite</td>
-<td class="num">100,0 %</td>
-<td class="num">75,9 %</td>
-<td class="num">3,332</td>
+<td>Unlimited tree</td>
+<td class="num">100.0%</td>
+<td class="num">75.9%</td>
+<td class="num">3.332</td>
 </tr>
 <tr>
-<td>Red neuronal de dos capas</td>
-<td class="num">84,8 %</td>
-<td class="num">80,5 %</td>
-<td class="num">0,456</td>
+<td>Two-layer neural network</td>
+<td class="num">84.8%</td>
+<td class="num">80.5%</td>
+<td class="num">0.456</td>
 </tr>
 <tr>
-<td>Bosque de 100 árboles</td>
-<td class="num">96,2 %</td>
-<td class="num">83,4 %</td>
-<td class="num">0,397</td>
+<td>Forest of 100 trees</td>
+<td class="num">96.2%</td>
+<td class="num">83.4%</td>
+<td class="num">0.397</td>
 </tr>
 <tr>
-<td><strong>Potenciación, 60 árboles</strong></td>
-<td class="num">86,7 %</td>
-<td class="num"><strong>83,9 %</strong></td>
-<td class="num"><strong>0,385</strong></td>
+<td><strong>Boosting, 60 trees</strong></td>
+<td class="num">86.7%</td>
+<td class="num"><strong>83.9%</strong></td>
+<td class="num"><strong>0.385</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>La pérdida del árbol sin límite es enorme porque nunca duda: siempre dice 0 % o 100 %, y cuando se equivoca lo paga caro.</p>
-<p>La red no es mala, pero aquí no los alcanza: hacerla más pequeña no la mejora, y entrenarla más la empeora. A los árboles les salió a la primera, en un segundo y sin preparar los datos. Estos datos además les favorecen: tienen escalones, como los de verdad, y a una red le cuesta dibujar escalones.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Más árboles acaban sobrando.</strong> En un bosque no pasa nada por añadir. En la potenciación, sí: a partir de cierto punto corrige el ruido.</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: Dónde falla"><table>
+<p>The unlimited tree's loss is enormous because it never hesitates: it always says 0% or 100%, and when it is wrong it pays dearly.</p>
+<p>The network is not bad, but here it does not catch up with them: making it smaller does not improve it, and training it more makes it worse. The trees got there first time, in one second and without any data preparation. This data also favours them: it has steps, like real data does, and a network finds steps hard to draw.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>More trees end up being too many.</strong> In a forest, adding more does no harm. In boosting it does: from a certain point on, it is correcting the noise.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Where it fails"><table>
 <thead>
 <tr>
-<th class="num" scope="col">Árboles en fila</th>
-<th class="num" scope="col">Entrenamiento</th>
-<th class="num" scope="col">Examen</th>
+<th class="num" scope="col">Trees in line</th>
+<th class="num" scope="col">Training</th>
+<th class="num" scope="col">Exam</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="num">10</td>
-<td class="num">0,462</td>
-<td class="num">0,470</td>
+<td class="num">0.462</td>
+<td class="num">0.470</td>
 </tr>
 <tr>
 <td class="num">60</td>
-<td class="num">0,335</td>
-<td class="num">0,385</td>
+<td class="num">0.335</td>
+<td class="num">0.385</td>
 </tr>
 <tr>
 <td class="num">100</td>
-<td class="num">0,303</td>
-<td class="num"><strong>0,384</strong></td>
+<td class="num">0.303</td>
+<td class="num"><strong>0.384</strong></td>
 </tr>
 <tr>
 <td class="num">300</td>
-<td class="num">0,213</td>
-<td class="num">0,395</td>
+<td class="num">0.213</td>
+<td class="num">0.395</td>
 </tr>
 </tbody>
 </table></div>
-<p>Lo normal es vigilar un grupo aparte y parar cuando deja de mejorar.</p>
-<p><strong>La importancia de las columnas engaña.</strong> <a href="https://epub.ub.uni-muenchen.de/1858/1/paper_490.pdf">Favorece a las que tienen muchos valores distintos</a>, aunque no informen. En la tabla hay un número de taquilla puesto al azar. El árbol sin límite le atribuye un 7 % del mérito, más que a ir a clases en grupo, que sí influye. Con tantos valores, siempre hay algún corte que cuadra por casualidad. Es más fiable barajar la columna en datos nuevos y ver cuánto empeora: con la taquilla, nada. Tampoco es perfecto: si dos columnas dicen casi lo mismo, las dos parecerán poco importantes.</p>
-<p><strong>No sabe extrapolar.</strong> Un árbol contesta con medias de lo que ha visto. Si todos sus pisos costaban menos de un millón, nunca dirá dos.</p>
-<p><strong>Predecir no es entender la causa.</strong> Que quien va a clases se quede más no significa que obligar a ir retenga a nadie. Para eso hace falta un experimento.</p>
-<h3 id="con-las-herramientas-de-verdad">Con las herramientas de verdad</h3>
-<p>Fuera de un curso nadie usa este código, sino XGBoost, LightGBM o CatBoost. Hacen lo mismo con años de ingeniería encima: cortes por tramos, huecos en los datos y varios procesadores. Con una tabla nueva es un buen primer intento: barato, rápido en cualquier ordenador y fácil de explicar.</p>
-<h3 id="siguen-ganando-los-arboles">¿Siguen ganando los árboles?</h3>
-<p>Hasta hace poco, en tablas ganaban casi siempre. Ya no es una regla. Los <strong>modelos fundacionales de tablas</strong>, como TabPFN o TabICL, son transformers entrenados con muchísimas tablas inventadas. Leen tus ejemplos y contestan sin ajustar un solo peso, como el <a href="../modulos/11-prompting.html">aprendizaje en contexto</a> de un modelo de lenguaje.</p>
-<p>En una <a href="https://arxiv.org/abs/2606.30410">comparación de 2026 con 142 conjuntos de datos</a> compiten muy bien hasta unas 100.000 filas, y por encima se quedan atrás. También pesan otras dos cosas: sin tarjeta gráfica son mucho más lentos, y algunos, como TabPFN-3, no se pueden usar en una empresa sin pagar licencia. Con pocos datos, merece la pena probar los dos.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>The usual thing is to watch a separate group and stop when it no longer improves.</p>
+<p><strong>Column importance misleads.</strong> <a href="https://epub.ub.uni-muenchen.de/1858/1/paper_490.pdf">It favours the columns with many different values</a>, even if they carry no information. The table has a locker number assigned at random. The unlimited tree gives it 7% of the credit, more than going to group classes, which does have an influence. With so many values, there is always some cut that fits by chance. It is more reliable to shuffle the column in new data and see how much worse things get: with the locker, not at all. That is not perfect either: if two columns say almost the same thing, both will look unimportant.</p>
+<p><strong>It cannot extrapolate.</strong> A tree answers with averages of what it has seen. If all its flats cost less than a million, it will never say two.</p>
+<p><strong>Predicting is not understanding the cause.</strong> The fact that people who go to classes stay longer does not mean that forcing people to go will keep anyone. For that you need an experiment.</p>
+<h3 id="with-the-real-tools">With the real tools</h3>
+<p>Outside a course nobody uses this code, but XGBoost, LightGBM or CatBoost. They do the same thing with years of engineering on top: binned cuts, gaps in the data and several processors. With a new table it is a good first attempt: cheap, fast on any computer and easy to explain.</p>
+<h3 id="do-trees-still-win">Do trees still win?</h3>
+<p>Until recently, on tables they nearly always won. It is no longer a rule. <strong>Foundation models for tables</strong>, such as TabPFN or TabICL, are transformers trained on a huge number of made-up tables. They read your examples and answer without adjusting a single weight, like a language model's <a href="../modulos/11-prompting.html">in-context learning</a>.</p>
+<p>In a <a href="https://arxiv.org/abs/2606.30410">2026 comparison with 142 datasets</a> they compete very well up to about 100,000 rows, and above that they fall behind. Two other things matter as well: without a graphics card they are much slower, and some, such as TabPFN-3, cannot be used in a company without paying for a licence. With little data, it is worth trying both.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Quita el sorteo de columnas del bosque. ¿Mejora o empeora?</p>
-<details><summary>Pista</summary><p>Es <code>columnas=None</code>. Si todos los árboles pueden empezar por «visitas al mes», todos empiezan igual, y promediar cosas iguales no sirve.</p></details>
+<p>Remove the random draw of columns from the forest. Does it get better or worse?</p>
+<details><summary>Hint</summary><p>It is <code>columnas=None</code>. If every tree can start with "visits per month", they all start the same way, and averaging identical things is no use.</p></details>
 </li>
 <li>
-<p>Borra al azar un 20 % de las casillas. ¿Cómo haces que el árbol aguante los huecos?</p>
-<details><summary>Pista</summary><p>Prueba a mandar los huecos a la izquierda y luego a la derecha en cada corte, y quédate con lo que más gane. Es lo que hace XGBoost.</p></details>
+<p>Delete 20% of the cells at random. How do you make the tree cope with the gaps?</p>
+<details><summary>Hint</summary><p>Try sending the gaps to the left and then to the right at each cut, and keep whichever gains more. That is what XGBoost does.</p></details>
 </li>
 <li>
-<p>Cambia el objetivo: predice cuántas visitas hará en vez de si sigue, usando «sigue» como una columna más. ¿Qué hay que tocar en la potenciación?</p>
-<details><summary>Pista</summary><p>El árbol ya sabe hacer medias. Sobra la sigmoide, y el gradiente pasa a ser <code>y - F</code>. Sin «sigue» como columna no hay nada que aprender: en <code>gimnasio</code> las visitas se sortean sin relación con las demás columnas, y el modelo falla más que decir siempre la media.</p></details>
+<p>Change the target: predict how many visits they will make instead of whether they stay, using "stays" as one more column. What has to change in boosting?</p>
+<details><summary>Hint</summary><p>The tree already knows how to take averages. The sigmoid is not needed, and the gradient becomes <code>y - F</code>. Without "stays" as a column there is nothing to learn: in <code>gimnasio</code> the visits are drawn with no relation to the other columns, and the model does worse than always giving the average.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://doi.org/10.1023/A:1010933404324">Random Forests</a> (Breiman, 2001). Por qué promediar árboles distintos funciona.</li>
-<li><a href="https://doi.org/10.1214/aos/1013203451">Greedy Function Approximation: A Gradient Boosting Machine</a> (Friedman, 2001). La potenciación como descenso de gradiente.</li>
-<li><a href="https://arxiv.org/abs/1603.02754">XGBoost</a> (Chen y Guestrin, 2016). La versión que se llevó a la práctica.</li>
-<li><a href="https://arxiv.org/abs/2207.08815">Why do tree-based models still outperform deep learning on tabular data?</a> (Grinsztajn y otros, 2022). De dónde sale su ventaja, medido en 45 tablas.</li>
+<li><a href="https://doi.org/10.1023/A:1010933404324">Random Forests</a> (Breiman, 2001). Why averaging different trees works.</li>
+<li><a href="https://doi.org/10.1214/aos/1013203451">Greedy Function Approximation: A Gradient Boosting Machine</a> (Friedman, 2001). Boosting as gradient descent.</li>
+<li><a href="https://arxiv.org/abs/1603.02754">XGBoost</a> (Chen and Guestrin, 2016). The version that made it into practice.</li>
+<li><a href="https://arxiv.org/abs/2207.08815">Why do tree-based models still outperform deep learning on tabular data?</a> (Grinsztajn et al., 2022). Where their advantage comes from, measured on 45 tables.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/31-arboles-y-tablas">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="30-series-temporales.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,120 H218" class="lh"/><path d="M26,88 L36,92 L46,86 L56,76 L66,64 L76,42 L86,60 L96,84 L106,90 L116,83 L126,72 L136,60 L146,38 L156,58" class="lm"/><path d="M156,58 L166,82 L176,88 L186,82 L196,70 L206,58 L216,36" class="l4"/></svg><span>Previous</span><b>Series temporales</b></a><a href="32-agrupar-y-reducir.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="63" cy="62" r="4" class="f1"/><circle cx="48" cy="59" r="4" class="f1"/><circle cx="58" cy="45" r="4" class="f1"/><circle cx="90" cy="50" r="4" class="f1"/><circle cx="61" cy="56" r="4" class="f1"/><circle cx="79" cy="48" r="4" class="f1"/><circle cx="71" cy="37" r="4" class="f1"/><circle cx="56" cy="43" r="4" class="f1"/><circle cx="42" cy="31" r="4" class="f1"/><circle cx="38" cy="45" r="4" class="f1"/><circle cx="59" cy="44" r="4" class="f1"/><circle cx="63" cy="33" r="4" class="f1"/><path d="M53,48 H71 M62,39 V57" class="lt"/><circle cx="167" cy="43" r="4" class="f3"/><circle cx="179" cy="31" r="4" class="f3"/><circle cx="162" cy="18" r="4" class="f3"/><circle cx="160" cy="16" r="4" class="f3"/><circle cx="147" cy="52" r="4" class="f3"/><circle cx="135" cy="49" r="4" class="f3"/><circle cx="173" cy="37" r="4" class="f3"/><circle cx="175" cy="46" r="4" class="f3"/><circle cx="184" cy="37" r="4" class="f3"/><circle cx="159" cy="33" r="4" class="f3"/><circle cx="153" cy="40" r="4" class="f3"/><circle cx="156" cy="52" r="4" class="f3"/><path d="M159,40 H177 M168,31 V49" class="lt"/><circle cx="98" cy="92" r="4" class="f4"/><circle cx="112" cy="81" r="4" class="f4"/><circle cx="155" cy="78" r="4" class="f4"/><circle cx="122" cy="98" r="4" class="f4"/><circle cx="151" cy="82" r="4" class="f4"/><circle cx="142" cy="96" r="4" class="f4"/><circle cx="124" cy="97" r="4" class="f4"/><circle cx="136" cy="91" r="4" class="f4"/><circle cx="125" cy="108" r="4" class="f4"/><circle cx="154" cy="78" r="4" class="f4"/><circle cx="149" cy="114" r="4" class="f4"/><circle cx="119" cy="107" r="4" class="f4"/><path d="M117,104 H135 M126,95 V113" class="lt"/></svg><span>Next</span><b>Agrupar y reducir</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="30-series-temporales.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,120 H218" class="lh"/><path d="M26,88 L36,92 L46,86 L56,76 L66,64 L76,42 L86,60 L96,84 L106,90 L116,83 L126,72 L136,60 L146,38 L156,58" class="lm"/><path d="M156,58 L166,82 L176,88 L186,82 L196,70 L206,58 L216,36" class="l4"/></svg><span>Previous</span><b>Time series</b></a><a href="32-agrupar-y-reducir.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="63" cy="62" r="4" class="f1"/><circle cx="48" cy="59" r="4" class="f1"/><circle cx="58" cy="45" r="4" class="f1"/><circle cx="90" cy="50" r="4" class="f1"/><circle cx="61" cy="56" r="4" class="f1"/><circle cx="79" cy="48" r="4" class="f1"/><circle cx="71" cy="37" r="4" class="f1"/><circle cx="56" cy="43" r="4" class="f1"/><circle cx="42" cy="31" r="4" class="f1"/><circle cx="38" cy="45" r="4" class="f1"/><circle cx="59" cy="44" r="4" class="f1"/><circle cx="63" cy="33" r="4" class="f1"/><path d="M53,48 H71 M62,39 V57" class="lt"/><circle cx="167" cy="43" r="4" class="f3"/><circle cx="179" cy="31" r="4" class="f3"/><circle cx="162" cy="18" r="4" class="f3"/><circle cx="160" cy="16" r="4" class="f3"/><circle cx="147" cy="52" r="4" class="f3"/><circle cx="135" cy="49" r="4" class="f3"/><circle cx="173" cy="37" r="4" class="f3"/><circle cx="175" cy="46" r="4" class="f3"/><circle cx="184" cy="37" r="4" class="f3"/><circle cx="159" cy="33" r="4" class="f3"/><circle cx="153" cy="40" r="4" class="f3"/><circle cx="156" cy="52" r="4" class="f3"/><path d="M159,40 H177 M168,31 V49" class="lt"/><circle cx="98" cy="92" r="4" class="f4"/><circle cx="112" cy="81" r="4" class="f4"/><circle cx="155" cy="78" r="4" class="f4"/><circle cx="122" cy="98" r="4" class="f4"/><circle cx="151" cy="82" r="4" class="f4"/><circle cx="142" cy="96" r="4" class="f4"/><circle cx="124" cy="97" r="4" class="f4"/><circle cx="136" cy="91" r="4" class="f4"/><circle cx="125" cy="108" r="4" class="f4"/><circle cx="154" cy="78" r="4" class="f4"/><circle cx="149" cy="114" r="4" class="f4"/><circle cx="119" cy="107" r="4" class="f4"/><path d="M117,104 H135 M126,95 V113" class="lt"/></svg><span>Next</span><b>Clustering and reduction</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

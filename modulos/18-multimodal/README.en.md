@@ -119,7 +119,7 @@ For real work, trained CLIP and SigLIP models are available in `open_clip` and i
 
 **It is bad at combining what it knows separately.** "A dog chases a cat" and "a cat chases a dog" look almost the same to it. It understands what things are there, and less well how they relate.
 
-**It reads the labels.** If you stick a note saying "iPod" on an apple, a model like CLIP may believe the note. With models that act, text inside an image is a route for an [attack](../22-seguridad/README.md).
+**It reads the labels.** If you stick a note saying "iPod" on an apple, a model like CLIP may believe the note. With models that act, text inside an image is a route for an [attack](../22-seguridad/README.en.md).
 
 **Small details disappear.** A tiny number on an invoice may take up less than one patch. Crop and enlarge before asking.
 

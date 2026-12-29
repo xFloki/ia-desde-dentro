@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Detección y segmentación | ia desde dentro</title>
-<meta name="description" content="¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? Dejando que conteste en cada sitio de la imagen, y no una sola vez al final.">
-<meta property="og:title" content="Detección y segmentación | ia desde dentro"><meta property="og:description" content="¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? Dejando que conteste en cada sitio de la imagen, y no una sola vez al final.">
+<title>Detection and segmentation | ia desde dentro</title>
+<meta name="description" content="How does a network go from saying &quot;there is a cat&quot; to pointing out where it is? By letting it answer at every spot in the image, instead of just once at the end.">
+<meta property="og:title" content="Detection and segmentation | ia desde dentro"><meta property="og:description" content="How does a network go from saying &quot;there is a cat&quot; to pointing out where it is? By letting it answer at every spot in the image, instead of just once at the end.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/29-deteccion-y-segmentacion.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/29-deteccion-y-segmentacion.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/29-deteccion-y-segmentacion.html">
@@ -22,151 +22,151 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 29 of 33</p><h1>Detección y segmentación</h1>
-<p class="pregunta">¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? Dejando que conteste en cada sitio de la imagen, y no una sola vez al final.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="78" cy="58" r="26" class="gg"/><path d="M160,56 h16 v-20 h14 v20 h16 v14 h-16 v20 h-14 v-20 h-16 z" class="gg"/><rect x="48" y="28" width="60" height="60" class="lm"/><rect x="54" y="35" width="58" height="56" fill="none" stroke="var(--dato-1)" stroke-width="3"/><rect x="155" y="31" width="56" height="64" fill="none" stroke="var(--dato-3)" stroke-width="3"/><path d="M30,120 H212" class="lh"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 29 of 33</p><h1>Detection and segmentation</h1>
+<p class="pregunta">How does a network go from saying "there is a cat" to pointing out where it is? By letting it answer at every spot in the image, instead of just once at the end.</p><p class="ficha">It helps to have read <a href="../modulos/03-arquitecturas-clasicas.html">Classic architectures</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="78" cy="58" r="26" class="gg"/><path d="M160,56 h16 v-20 h14 v20 h16 v14 h-16 v20 h-14 v-20 h-16 z" class="gg"/><rect x="48" y="28" width="60" height="60" class="lm"/><rect x="54" y="35" width="58" height="56" fill="none" stroke="var(--dato-1)" stroke-width="3"/><rect x="155" y="31" width="56" height="64" fill="none" stroke="var(--dato-3)" stroke-width="3"/><path d="M30,120 H212" class="lh"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: La idea"><img class="solo-claro" src="../../diagramas/29-tareas-de-vision-claro.svg" alt="La misma escena, dos gatos que se tapan un poco y un perro, en cuatro tareas. Clasificar: hay gato y perro. Detectar: una caja por animal. Segmentar por clases: los píxeles de los dos gatos tienen el mismo color. Segmentar por objetos: cada gato tiene el suyo." width="640" height="502" loading="lazy"><img class="solo-oscuro" src="../../diagramas/29-tareas-de-vision-oscuro.svg" alt="La misma escena, dos gatos que se tapan un poco y un perro, en cuatro tareas. Clasificar: hay gato y perro. Detectar: una caja por animal. Segmentar por clases: los píxeles de los dos gatos tienen el mismo color. Segmentar por objetos: cada gato tiene el suyo." width="640" height="502" loading="lazy"></div></figure>
-<p>La red convolucional del <a href="../modulos/03-arquitecturas-clasicas.html">módulo 3</a> resumía toda la imagen en un número por clase, y al hacerlo olvidaba dónde estaba cada cosa. Contar coches, medir un tumor o esquivar a un peatón exige no olvidarlo.</p>
-<p>Hay dos maneras de señalar. <strong>Detectar</strong> es poner una caja alrededor de cada objeto. <strong>Segmentar</strong> es decidir a qué pertenece cada píxel.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. Un detector busca figuras en imágenes que tienen dos de media. Encuentra el 97 %, pero solo el 31 % de sus cajas se dan por buenas. ¿Qué le pasa?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Confunde unas figuras con otras</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Señala cada figura varias veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Ve figuras donde solo hay ruido</span></label></div><div class="respuesta"><p>Da 3,1 cajas por objeto. Varias casillas vecinas ven la misma figura y todas levantan la mano. Quitando las repetidas, la precisión pasa del 31 % al 86 % sin volver a entrenar.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<h3 id="medir-el-solape">Medir el solape</h3>
-<p>Una caja casi nunca coincide exacta, así que hace falta decir cuánto se parecen dos. Se usa el <strong>IoU</strong>: lo que comparten entre lo que ocupan juntas.</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>IoU</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>superficie&#x000A0;común</mtext></mrow><mrow><mtext>superficie&#x000A0;total</mtext></mrow></mfrac></mrow></math></div>
-<p>Vale 1 si son iguales y 0 si no se tocan. Lo clásico es dar por buena una caja a partir de 0,5. Las comparativas actuales repiten la cuenta con topes de 0,5 a 0,95 y hacen la media: es el <strong>mAP</strong> que verás en todas partes. Para los píxeles de una clase se calcula igual.</p>
-<h3 id="detectar-una-rejilla-que-levanta-la-mano">Detectar: una rejilla que levanta la mano</h3>
-<p>La red reduce la imagen de 32×32 a una rejilla de 8×8. Cada casilla contesta tres cosas: si hay algo, qué es, y a qué distancia quedan los cuatro bordes. Todo sale de una pasada.</p>
-<p>Como las casillas no se ponen de acuerdo entre ellas, al final se limpia con <strong>NMS</strong>: quédate con la caja más segura, tira las que la pisan mucho, y repite con las que quedan.</p>
-<ia-animacion nombre="detector" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/detector.gif" alt="Una rejilla propone muchas cajas sobre un dibujo, cada una con su confianza. Se descartan las débiles, se mide el solape entre dos y se quitan las repetidas."></noscript>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: The idea"><img class="solo-claro" src="../../diagramas/29-tareas-de-vision-claro.svg" alt="The same scene, two cats that overlap slightly and a dog, in four tasks. Classify: there is a cat and a dog. Detect: one box per animal. Segment by class: the pixels of both cats have the same colour. Segment by object: each cat has its own." width="640" height="502" loading="lazy"><img class="solo-oscuro" src="../../diagramas/29-tareas-de-vision-oscuro.svg" alt="The same scene, two cats that overlap slightly and a dog, in four tasks. Classify: there is a cat and a dog. Detect: one box per animal. Segment by class: the pixels of both cats have the same colour. Segment by object: each cat has its own." width="640" height="502" loading="lazy"></div></figure>
+<p>The convolutional network in <a href="../modulos/03-arquitecturas-clasicas.html">module 3</a> summed up the whole image in one number per class, and in doing so it forgot where each thing was. Counting cars, measuring a tumour or avoiding a pedestrian requires not forgetting it.</p>
+<p>There are two ways of pointing. <strong>Detecting</strong> means putting a box around each object. <strong>Segmenting</strong> means deciding what each pixel belongs to.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. A detector looks for shapes in images that contain two on average. It finds 97% of them, but only 31% of its boxes count as good. What is wrong with it?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>It confuses some shapes with others</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>It points at each shape several times</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>It sees shapes where there is only noise</span></label></div><div class="respuesta"><p>It gives 3.1 boxes per object. Several neighbouring cells see the same shape and all of them raise their hands. By removing the repeats, precision goes from 31% to 86% without any retraining.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="measuring-the-overlap">Measuring the overlap</h3>
+<p>A box hardly ever matches exactly, so we need a way of saying how similar two of them are. The measure is the <strong>IoU</strong>: what they share divided by what they cover together.</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>IoU</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>shared&#x000A0;area</mtext></mrow><mrow><mtext>total&#x000A0;area</mtext></mrow></mfrac></mrow></math></div>
+<p>It is 1 if they are identical and 0 if they do not touch. The classic choice is to accept a box from 0.5 upwards. Current benchmarks repeat the sum with thresholds from 0.5 to 0.95 and take the average: that is the <strong>mAP</strong> you will see everywhere. For the pixels of a class it is computed in the same way.</p>
+<h3 id="detecting-a-grid-that-raises-its-hand">Detecting: a grid that raises its hand</h3>
+<p>The network reduces the 32×32 image to an 8×8 grid. Each cell answers three things: whether there is something, what it is, and how far away the four edges are. It all comes out of one pass.</p>
+<p>Since the cells do not agree among themselves, at the end the result is cleaned up with <strong>NMS</strong>: keep the most confident box, throw away the ones that overlap it a lot, and repeat with what is left.</p>
+<ia-animacion nombre="detector" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/detector.gif" alt="A grid proposes many boxes over a drawing, each with its confidence. The weak ones are discarded, the overlap between two is measured and the repeats are removed."></noscript>
 <h3 id="laboratorio">Lab</h3>
-<p>Coloca figuras y mira qué ve el detector.</p>
+<p>Place some shapes and see what the detector sees.</p>
 <figure class="lamina" data-lab="deteccion"><p>This lab needs JavaScript.</p></figure>
-<h3 id="sin-limpieza-final">Sin limpieza final</h3>
-<p>Hay otra salida: enseñar a la red a levantar la mano una sola vez por objeto. Durante el entrenamiento solo se premia a la casilla del centro, y las demás aprenden a callarse. Es una versión sencilla de lo que hacen los detectores recientes. <a href="https://arxiv.org/abs/2405.14458">YOLOv10</a>, por ejemplo, entrena a la vez con muchas casillas por objeto, para aprender mejor, y con una sola, para no repetirse. DETR la llevó más lejos con un <a href="../modulos/07-transformer.html">transformer</a> que reparte los objetos entre sus respuestas, una para cada uno.</p>
-<h3 id="segmentar-bajar-y-volver-a-subir">Segmentar: bajar y volver a subir</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Segmentar: bajar y volver a subir"><img class="solo-claro" src="../../diagramas/29-u-net-claro.svg" alt="La imagen de 64 por 64 baja a 32 por 32 y a 16 por 16 mientras los canales pasan de 16 a 32 y 64. Después sube otra vez hasta 64 por 64. Dos atajos copian los mapas de la bajada a la subida del mismo tamaño. La salida da una clase por píxel." width="640" height="432" loading="lazy"><img class="solo-oscuro" src="../../diagramas/29-u-net-oscuro.svg" alt="La imagen de 64 por 64 baja a 32 por 32 y a 16 por 16 mientras los canales pasan de 16 a 32 y 64. Después sube otra vez hasta 64 por 64. Dos atajos copian los mapas de la bajada a la subida del mismo tamaño. La salida da una clase por píxel." width="640" height="432" loading="lazy"></div></figure>
-<p>Hay dos necesidades que chocan. Para saber que un píxel es de un círculo y no de un cuadrado hay que ver la figura entera, y eso se consigue reduciendo la imagen. Pero al reducirla se pierde el borde exacto.</p>
-<p>La <strong>U-Net</strong> hace las dos cosas. Baja para entender, sube para señalar, y unos atajos llevan el detalle de la bajada directamente a la subida. La del dibujo es de libro; la del programa es la mitad de grande, con imágenes de 32 por 32 y de 12 a 48 canales. Es también la red que limpia el ruido en muchos modelos de <a href="../modulos/17-difusion.html">difusión</a>, aunque los más recientes suelen usar un transformer.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<h3 id="no-final-clean-up">No final clean-up</h3>
+<p>There is another way out: teaching the network to raise its hand only once per object. During training only the centre cell is rewarded, and the others learn to keep quiet. It is a simple version of what recent detectors do. <a href="https://arxiv.org/abs/2405.14458">YOLOv10</a>, for example, trains with many cells per object, to learn better, and at the same time with just one, so as not to repeat itself. DETR took it further with a <a href="../modulos/07-transformer.html">transformer</a> that shares out the objects among its answers, one each.</p>
+<h3 id="segmenting-going-down-and-coming-back-up">Segmenting: going down and coming back up</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Segmenting: going down and coming back up"><img class="solo-claro" src="../../diagramas/29-u-net-claro.svg" alt="The 64 by 64 image goes down to 32 by 32 and to 16 by 16 while the channels go from 16 to 32 and 64. Then it goes back up to 64 by 64. Two shortcuts copy the maps from the way down to the same-sized ones on the way up. The output gives one class per pixel." width="640" height="432" loading="lazy"><img class="solo-oscuro" src="../../diagramas/29-u-net-oscuro.svg" alt="The 64 by 64 image goes down to 32 by 32 and to 16 by 16 while the channels go from 16 to 32 and 64. Then it goes back up to 64 by 64. Two shortcuts copy the maps from the way down to the same-sized ones on the way up. The output gives one class per pixel." width="640" height="432" loading="lazy"></div></figure>
+<p>There are two needs that clash. To know that a pixel belongs to a circle and not to a square you have to see the whole shape, and that is achieved by shrinking the image. But when you shrink it, the exact edge is lost.</p>
+<p>The <strong>U-Net</strong> does both things. It goes down to understand and up to point, and some shortcuts carry the detail from the way down straight to the way up. The one in the drawing is the textbook version; the one in the program is half the size, with 32 by 32 images and from 12 to 48 channels. It is also the network that removes the noise in many <a href="../modulos/17-difusion.html">diffusion</a> models, although the most recent ones usually use a transformer.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/29-deteccion-y-segmentacion/vision.py</code></pre>
-<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/29-deteccion-y-segmentacion/vision.py"><code>vision.py</code></a> entrena cinco redes a la vez, alrededor de un minuto, con dibujos que se inventa sobre la marcha: círculos, cuadrados y cruces con ruido. El atajo de la U-Net es pegar dos mapas del mismo tamaño:</p>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/29-deteccion-y-segmentacion/vision.py"><code>vision.py</code></a> trains five networks in one go, in about a minute, with drawings it makes up as it goes: circles, squares and crosses with noise. The U-Net's shortcut consists of joining two maps of the same size:</p>
 <pre tabindex="0"><code>h, fino = subir(h), guardado.pop()
 h = capa(concatenar([h, fino])).relu()</code></pre>
-<p><strong>Segmentar.</strong> IoU de cada figura en 200 imágenes nuevas:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p><strong>Segmenting.</strong> IoU of each shape on 200 new images:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Red</th>
-<th class="num" scope="col">Círculo</th>
-<th class="num" scope="col">Cuadrado</th>
-<th class="num" scope="col">Cruz</th>
-<th class="num" scope="col">Media</th>
+<th scope="col">Network</th>
+<th class="num" scope="col">Circle</th>
+<th class="num" scope="col">Square</th>
+<th class="num" scope="col">Cross</th>
+<th class="num" scope="col">Average</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Solo mira de cerca (7×7 píxeles)</td>
-<td class="num">0,43</td>
-<td class="num">0,67</td>
-<td class="num">0,52</td>
-<td class="num">0,54</td>
+<td>Only looks close up (7×7 pixels)</td>
+<td class="num">0.43</td>
+<td class="num">0.67</td>
+<td class="num">0.52</td>
+<td class="num">0.54</td>
 </tr>
 <tr>
-<td>Baja y sube, sin atajos</td>
-<td class="num">0,78</td>
-<td class="num">0,89</td>
-<td class="num">0,73</td>
-<td class="num">0,80</td>
+<td>Goes down and up, no shortcuts</td>
+<td class="num">0.78</td>
+<td class="num">0.89</td>
+<td class="num">0.73</td>
+<td class="num">0.80</td>
 </tr>
 <tr>
-<td><strong>U-Net, con atajos</strong></td>
-<td class="num"><strong>0,85</strong></td>
-<td class="num"><strong>0,93</strong></td>
-<td class="num"><strong>0,91</strong></td>
-<td class="num"><strong>0,90</strong></td>
+<td><strong>U-Net, with shortcuts</strong></td>
+<td class="num"><strong>0.85</strong></td>
+<td class="num"><strong>0.93</strong></td>
+<td class="num"><strong>0.91</strong></td>
+<td class="num"><strong>0.90</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>La cruz es la que más gana con los atajos, de 0,73 a 0,91: tiene los brazos finos, justo lo que se borra al reducir.</p>
-<p><strong>Detectar.</strong> Dos formas de entrenar la misma red:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>The cross gains the most from the shortcuts, from 0.73 to 0.91: it has thin arms, exactly what gets erased when shrinking.</p>
+<p><strong>Detecting.</strong> Two ways of training the same network:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Quién aprende a levantar la mano</th>
+<th scope="col">Who learns to raise their hand</th>
 <td></td>
-<th class="num" scope="col">Cajas por objeto</th>
-<th class="num" scope="col">Precisión</th>
-<th class="num" scope="col">Cobertura</th>
+<th class="num" scope="col">Boxes per object</th>
+<th class="num" scope="col">Precision</th>
+<th class="num" scope="col">Recall</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Todas las casillas del objeto</td>
-<td>sin limpiar</td>
-<td class="num">3,1</td>
-<td class="num">31 %</td>
-<td class="num">97 %</td>
+<td>Every cell of the object</td>
+<td>no clean-up</td>
+<td class="num">3.1</td>
+<td class="num">31%</td>
+<td class="num">97%</td>
 </tr>
 <tr>
 <td></td>
-<td>con NMS</td>
-<td class="num">1,1</td>
-<td class="num">86 %</td>
-<td class="num">96 %</td>
+<td>with NMS</td>
+<td class="num">1.1</td>
+<td class="num">86%</td>
+<td class="num">96%</td>
 </tr>
 <tr>
-<td>Solo la del centro</td>
-<td>sin limpiar</td>
-<td class="num">1,0</td>
-<td class="num">94 %</td>
-<td class="num">91 %</td>
+<td>Only the centre one</td>
+<td>no clean-up</td>
+<td class="num">1.0</td>
+<td class="num">94%</td>
+<td class="num">91%</td>
 </tr>
 <tr>
 <td></td>
-<td>con NMS</td>
-<td class="num">0,9</td>
-<td class="num">96 %</td>
-<td class="num">91 %</td>
+<td>with NMS</td>
+<td class="num">0.9</td>
+<td class="num">96%</td>
+<td class="num">91%</td>
 </tr>
 </tbody>
 </table></div>
-<p>La precisión dice cuántas de sus cajas son buenas, y la cobertura, cuántos objetos ha encontrado. La segunda forma casi no necesita limpieza. A cambio se le escapan más, porque cada objeto le enseña a una sola casilla y no a varias.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>NMS tira objetos de verdad.</strong> Si dos personas están muy juntas, sus cajas se pisan y una desaparece. Subir el tope las salva, pero deja pasar repetidas.</p>
-<p><strong>La confianza no es una probabilidad.</strong> Un 0,9 no significa acertar 9 de cada 10. Elige el mínimo mirando tus datos: buscar tumores y contar coches piden límites distintos.</p>
-<p><strong>La media esconde lo importante.</strong> Un modelo puede sacar un 0,90 y fallar siempre en los objetos pequeños. Mira la nota por clase y por tamaño.</p>
-<p><strong>Estos dibujos son fáciles.</strong> Fondo liso, tres figuras, un solo canal. Con fotos hacen falta redes ya entrenadas con millones de imágenes. Para usarlas hoy no se empieza de cero: se ajusta un detector ya hecho, o se usa un modelo de la familia SAM, que segmenta lo que le señalas o le nombras.</p>
-<p><strong>Las cajas ancla ya no son obligatorias.</strong> Muchos cursos dedican medio tema a ellas y a los detectores de dos fases. Los más recientes prescinden de las anclas y cada vez más también de NMS. Entender NMS sigue mereciendo la pena: son diez líneas, está en muchos sistemas en uso y explica qué problema quieren quitarse de encima.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>Precision says how many of its boxes are good, and recall, how many objects it has found. The second way hardly needs any clean-up. In exchange it misses more, because each object teaches a single cell instead of several.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>NMS throws away real objects.</strong> If two people are very close together, their boxes overlap and one disappears. Raising the threshold saves them, but lets repeats through.</p>
+<p><strong>Confidence is not a probability.</strong> A 0.9 does not mean being right 9 times out of 10. Choose the minimum by looking at your data: looking for tumours and counting cars call for different limits.</p>
+<p><strong>The average hides what matters.</strong> A model can score 0.90 and always fail on small objects. Look at the score by class and by size.</p>
+<p><strong>These drawings are easy.</strong> Plain background, three shapes, a single channel. With photos you need networks already trained on millions of images. To use them today you do not start from scratch: you fine-tune an existing detector, or use a model from the SAM family, which segments whatever you point at or name.</p>
+<p><strong>Anchor boxes are no longer compulsory.</strong> Many courses devote half a chapter to them and to two-stage detectors. The most recent ones do without anchors, and more and more without NMS too. Understanding NMS is still worth it: it is ten lines, it is in many systems in use, and it explains which problem they want to get rid of.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Baja el tope de <code>sin_repetir</code> a 0,1 y súbelo a 0,9. ¿Qué cambia, la precisión o la cobertura?</p>
-<details><summary>Pista</summary><p>Con 0,1 se quitan cajas que solo se rozan. Con 0,9 solo se quita lo que es casi idéntico.</p></details>
+<p>Lower the threshold of <code>sin_repetir</code> to 0.1 and raise it to 0.9. What changes, precision or recall?</p>
+<details><summary>Hint</summary><p>With 0.1, boxes that barely touch are removed. With 0.9, only what is almost identical is removed.</p></details>
 </li>
 <li>
-<p>Dale a la U-Net una bajada más y una menos. ¿Con cuál basta para figuras de 12 píxeles?</p>
-<details><summary>Pista</summary><p>Es el argumento <code>bajadas</code>. Cada una duplica el trozo de imagen que ve cada punto del fondo.</p></details>
+<p>Give the U-Net one more step down and one fewer. Which is enough for 12-pixel shapes?</p>
+<details><summary>Hint</summary><p>It is the <code>bajadas</code> argument. Each one doubles the piece of image seen by each point at the bottom.</p></details>
 </li>
 <li>
-<p>Convierte la segmentación por clases en segmentación por objetos, sin entrenar nada más.</p>
-<details><summary>Pista</summary><p>Separa las manchas de la misma clase que no se tocan. ¿Qué pasa cuando dos círculos se tocan? Ahí te ayuda el detector.</p></details>
+<p>Turn segmentation by class into segmentation by object, without training anything else.</p>
+<details><summary>Hint</summary><p>Separate the patches of the same class that do not touch. What happens when two circles touch? That is where the detector helps you.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/1505.04597">U-Net</a> (Ronneberger, Fischer y Brox, 2015). Bajar, subir y conectar los dos lados.</li>
-<li><a href="https://arxiv.org/abs/1506.02640">You Only Look Once</a> (Redmon y otros, 2015). Detectar de una sola pasada.</li>
-<li><a href="https://arxiv.org/abs/2005.12872">End-to-End Object Detection with Transformers</a> (Carion y otros, 2020). DETR: sin anclas y sin NMS.</li>
-<li><a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words</a> (Dosovitskiy y otros, 2020). La imagen como una frase de parches.</li>
-<li><a href="https://arxiv.org/abs/2405.14458">YOLOv10</a> (Wang y otros, 2024). La misma idea de una caja por objeto, en tiempo real.</li>
-<li><a href="https://arxiv.org/abs/2511.16719">SAM 3: Segment Anything with Concepts</a> (Carion y otros, 2025). Segmentar lo que nombras con una frase.</li>
+<li><a href="https://arxiv.org/abs/1505.04597">U-Net</a> (Ronneberger, Fischer and Brox, 2015). Going down, going up and connecting the two sides.</li>
+<li><a href="https://arxiv.org/abs/1506.02640">You Only Look Once</a> (Redmon et al., 2015). Detecting in a single pass.</li>
+<li><a href="https://arxiv.org/abs/2005.12872">End-to-End Object Detection with Transformers</a> (Carion et al., 2020). DETR: no anchors and no NMS.</li>
+<li><a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words</a> (Dosovitskiy et al., 2020). The image as a sentence made of patches.</li>
+<li><a href="https://arxiv.org/abs/2405.14458">YOLOv10</a> (Wang et al., 2024). The same idea of one box per object, in real time.</li>
+<li><a href="https://arxiv.org/abs/2511.16719">SAM 3: Segment Anything with Concepts</a> (Carion et al., 2025). Segmenting whatever you name in a phrase.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/29-deteccion-y-segmentacion">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="28-recomendacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="52" y="18" width="24" height="22" class="f3"/><rect x="82" y="18" width="24" height="22" class="g"/><rect x="112" y="18" width="24" height="22" class="f4"/><rect x="142" y="18" width="24" height="22" class="g"/><rect x="172" y="18" width="24" height="22" class="f3"/><rect x="52" y="46" width="24" height="22" class="f3"/><rect x="82" y="46" width="24" height="22" class="g"/><rect x="112" y="46" width="24" height="22" class="g"/><rect x="142" y="46" width="24" height="22" class="f4"/><rect x="172" y="46" width="24" height="22" class="f3"/><rect x="52" y="74" width="24" height="22" class="g"/><rect x="82" y="74" width="24" height="22" class="f4"/><rect x="112" y="74" width="24" height="22" class="f3"/><rect x="142" y="74" width="24" height="22" class="g"/><rect x="172" y="74" width="24" height="22" class="g"/><rect x="52" y="102" width="24" height="22" class="f3"/><rect x="82" y="102" width="24" height="22" class="g"/><rect x="112" y="102" width="24" height="22" class="f4"/><rect x="142" y="102" width="24" height="22" class="fm"/><rect x="172" y="102" width="24" height="22" class="g"/></svg><span>Previous</span><b>Sistemas de recomendación</b></a><a href="30-series-temporales.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,120 H218" class="lh"/><path d="M26,88 L36,92 L46,86 L56,76 L66,64 L76,42 L86,60 L96,84 L106,90 L116,83 L126,72 L136,60 L146,38 L156,58" class="lm"/><path d="M156,58 L166,82 L176,88 L186,82 L196,70 L206,58 L216,36" class="l4"/></svg><span>Next</span><b>Series temporales</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="28-recomendacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="52" y="18" width="24" height="22" class="f3"/><rect x="82" y="18" width="24" height="22" class="g"/><rect x="112" y="18" width="24" height="22" class="f4"/><rect x="142" y="18" width="24" height="22" class="g"/><rect x="172" y="18" width="24" height="22" class="f3"/><rect x="52" y="46" width="24" height="22" class="f3"/><rect x="82" y="46" width="24" height="22" class="g"/><rect x="112" y="46" width="24" height="22" class="g"/><rect x="142" y="46" width="24" height="22" class="f4"/><rect x="172" y="46" width="24" height="22" class="f3"/><rect x="52" y="74" width="24" height="22" class="g"/><rect x="82" y="74" width="24" height="22" class="f4"/><rect x="112" y="74" width="24" height="22" class="f3"/><rect x="142" y="74" width="24" height="22" class="g"/><rect x="172" y="74" width="24" height="22" class="g"/><rect x="52" y="102" width="24" height="22" class="f3"/><rect x="82" y="102" width="24" height="22" class="g"/><rect x="112" y="102" width="24" height="22" class="f4"/><rect x="142" y="102" width="24" height="22" class="fm"/><rect x="172" y="102" width="24" height="22" class="g"/></svg><span>Previous</span><b>Recommender systems</b></a><a href="30-series-temporales.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,120 H218" class="lh"/><path d="M26,88 L36,92 L46,86 L56,76 L66,64 L76,42 L86,60 L96,84 L106,90 L116,83 L126,72 L136,60 L146,38 L156,58" class="lm"/><path d="M156,58 L166,82 L176,88 L186,82 L196,70 L206,58 L216,36" class="l4"/></svg><span>Next</span><b>Time series</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

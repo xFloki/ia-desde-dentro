@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Preentrenamiento y escala | ia desde dentro</title>
-<meta name="description" content="¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.">
-<meta property="og:title" content="Preentrenamiento y escala | ia desde dentro"><meta property="og:description" content="¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.">
+<title>Pretraining and scale | ia desde dentro</title>
+<meta name="description" content="Where does a large model come from? From cleaning an enormous amount of text, sharing out a budget well, and getting thousands of machines to work together.">
+<meta property="og:title" content="Pretraining and scale | ia desde dentro"><meta property="og:description" content="Where does a large model come from? From cleaning an enormous amount of text, sharing out a budget well, and getting thousands of machines to work together.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/26-preentrenamiento-y-escala.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/26-preentrenamiento-y-escala.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/26-preentrenamiento-y-escala.html">
@@ -22,172 +22,172 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 26 of 33</p><h1>Preentrenamiento y escala</h1>
-<p class="pregunta">¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M26,14 V120 H222" fill="none" stroke-width="3" style="stroke:var(--linea-fuerte)"/><path d="M40,22 C58,78 86,100 122,100 C160,100 188,70 208,24" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"/><circle cx="184" cy="68" r="10" stroke-width="4" style="fill:var(--marcador);stroke:var(--tinta)"/><circle cx="122" cy="100" r="6" stroke-width="3" style="fill:var(--fondo);stroke:var(--tinta)"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 26 of 33</p><h1>Pretraining and scale</h1>
+<p class="pregunta">Where does a large model come from? From cleaning an enormous amount of text, sharing out a budget well, and getting thousands of machines to work together.</p><p class="ficha">It helps to have read <a href="../modulos/07-transformer.html">Transformer</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M26,14 V120 H222" fill="none" stroke-width="3" style="stroke:var(--linea-fuerte)"/><path d="M40,22 C58,78 86,100 122,100 C160,100 188,70 208,24" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"/><circle cx="184" cy="68" r="10" stroke-width="4" style="fill:var(--marcador);stroke:var(--tinta)"/><circle cx="122" cy="100" r="6" stroke-width="3" style="fill:var(--fondo);stroke:var(--tinta)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>El GPT de este curso aprendió con un libro, en un cuarto de hora y en un procesador corriente. Un modelo grande hace lo mismo con billones de palabras y miles de GPU durante semanas. El código que aprende es casi igual. Lo que cambia es que una decisión equivocada cuesta millones y no se puede repetir.</p>
-<p>De ahí la obsesión de este campo: <strong>predecir</strong> en pequeño lo que pasará en grande. Y resulta que se puede, porque el error baja con el tamaño siguiendo curvas muy regulares.</p>
-<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. Tienes un presupuesto fijo de cómputo. ¿En qué lo gastas?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>En el modelo más grande que quepa</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>En el máximo de datos, con un modelo pequeño</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>En hacer crecer los dos a la vez</span></label></div><div class="respuesta"><p>Un modelo enorme con pocos datos sale peor que uno mediano bien alimentado. En el experimento de abajo, gastar todo en tamaño deja un error de dos a cuatro veces mayor que el del mejor reparto.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<h3 id="los-datos-primero">Los datos primero</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Los datos primero"><img class="solo-claro" src="../../diagramas/26-preparar-los-datos-claro.svg" alt="Las páginas web pasan por extracción de texto, filtros de calidad e idioma, eliminación de duplicados y tokenización antes de llegar al preentrenamiento." width="640" height="340" loading="lazy"><img class="solo-oscuro" src="../../diagramas/26-preparar-los-datos-oscuro.svg" alt="Las páginas web pasan por extracción de texto, filtros de calidad e idioma, eliminación de duplicados y tokenización antes de llegar al preentrenamiento." width="640" height="340" loading="lazy"></div></figure>
-<p>La web está llena de menús, publicidad y copias. Antes de entrenar se filtra lo que no parece texto de verdad, se separan los idiomas y se quitan los <strong>duplicados</strong>. Esto último importa más de lo que parece: lo repetido se memoriza, desperdicia cómputo y contamina los exámenes.</p>
-<p>Comparar cada documento con todos los demás es imposible. <strong>MinHash</strong> resume cada uno en unos cientos de números, elegidos para que la fracción que coincide estime el parecido. Después solo se comparan los que ya comparten algún grupo.</p>
-<h3 id="repartir-el-computo">Repartir el cómputo</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Repartir el cómputo"><img class="solo-claro" src="../../diagramas/26-repartir-el-computo-claro.svg" alt="Curva esquemática del error según el tamaño del modelo con un presupuesto de cómputo fijo. Con pocos parámetros el modelo se queda corto; con demasiados, no hay cómputo para suficientes datos. El mínimo está entre los dos extremos." width="640" height="340" loading="lazy"><img class="solo-oscuro" src="../../diagramas/26-repartir-el-computo-oscuro.svg" alt="Curva esquemática del error según el tamaño del modelo con un presupuesto de cómputo fijo. Con pocos parámetros el modelo se queda corto; con demasiados, no hay cómputo para suficientes datos. El mínimo está entre los dos extremos." width="640" height="340" loading="lazy"></div></figure>
-<ia-animacion nombre="escala" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/escala.gif" alt="Una barra de longitud fija se reparte entre parámetros y datos. La curva de error es alta en los dos extremos y tiene el mínimo en medio. Con más presupuesto, el mínimo baja y se desplaza hacia modelos mayores."></noscript>
-<p>Las <strong>leyes de escala</strong> dicen que la pérdida baja como una potencia del cómputo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math>:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>The GPT in this course learned from one book, in a quarter of an hour, on an ordinary processor. A large model does the same with trillions of words and thousands of GPUs for weeks. The code that learns is almost the same. What changes is that a wrong decision costs millions and cannot be repeated.</p>
+<p>Hence this field's obsession: <strong>predicting</strong> on a small scale what will happen on a large one. And it turns out you can, because the error falls with size along very regular curves.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. You have a fixed compute budget. What do you spend it on?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>The largest model that fits</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>As much data as possible, with a small model</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Growing both at once</span></label></div><div class="respuesta"><p>A huge model with little data turns out worse than a medium one that is well fed. In the experiment below, spending everything on size leaves an error two to four times larger than the best split.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="data-first">Data first</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Data first"><img class="solo-claro" src="../../diagramas/26-preparar-los-datos-claro.svg" alt="Web pages go through text extraction, quality and language filters, removal of duplicates and tokenization before they reach pretraining." width="640" height="340" loading="lazy"><img class="solo-oscuro" src="../../diagramas/26-preparar-los-datos-oscuro.svg" alt="Web pages go through text extraction, quality and language filters, removal of duplicates and tokenization before they reach pretraining." width="640" height="340" loading="lazy"></div></figure>
+<p>The web is full of menus, advertising and copies. Before training, anything that does not look like real text is filtered out, languages are separated, and <strong>duplicates</strong> are removed. That last step matters more than it seems: repeated text gets memorised, wastes compute and contaminates the exams.</p>
+<p>Comparing every document with all the others is impossible. <strong>MinHash</strong> sums each one up in a few hundred numbers, chosen so that the fraction that match estimates the similarity. After that, you only compare the ones that already share some group.</p>
+<h3 id="splitting-the-compute">Splitting the compute</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Splitting the compute"><img class="solo-claro" src="../../diagramas/26-repartir-el-computo-claro.svg" alt="Schematic curve of the error against model size with a fixed compute budget. With few parameters the model falls short; with too many, there is no compute for enough data. The minimum lies between the two extremes." width="640" height="340" loading="lazy"><img class="solo-oscuro" src="../../diagramas/26-repartir-el-computo-oscuro.svg" alt="Schematic curve of the error against model size with a fixed compute budget. With few parameters the model falls short; with too many, there is no compute for enough data. The minimum lies between the two extremes." width="640" height="340" loading="lazy"></div></figure>
+<ia-animacion nombre="escala" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/escala.gif" alt="A bar of fixed length is split between parameters and data. The error curve is high at both ends and has its minimum in the middle. With a larger budget, the minimum drops and moves towards larger models."></noscript>
+<p><strong>Scaling laws</strong> say that the loss falls as a power of the compute <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math>:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><msub><mi>L</mi><mo>&#x0221E;</mo></msub><mo>&#x0002B;</mo><mi>a</mi><mspace width="0.167em" /><msup><mi>C</mi><mrow><mo>&#x02212;</mo><mi>b</mi></mrow></msup></mrow></math></div>
-<p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mo>&#x0221E;</mo></msub></mrow></math> es lo que no se puede bajar, porque el propio lenguaje es en parte impredecible, y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> se ajustan con modelos pequeños. El trabajo conocido como <em>Chinchilla</em> concluyó en 2022 que modelo y datos deben crecer a la par, con unos 20 tokens por parámetro. Hoy muchos modelos se entrenan con bastantes más, porque uno pequeño y muy entrenado sale más barato de <strong>usar</strong>.</p>
-<h3 id="repartir-el-trabajo">Repartir el trabajo</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Repartir el trabajo"><img class="solo-claro" src="../../diagramas/26-paralelismo-claro.svg" alt="Paralelismo de datos: cada GPU tiene el modelo entero y ve datos distintos. De tubería: cada GPU tiene unas capas y pasa el resultado a la siguiente. De tensores: cada capa se parte entre las GPU." width="640" height="378" loading="lazy"><img class="solo-oscuro" src="../../diagramas/26-paralelismo-oscuro.svg" alt="Paralelismo de datos: cada GPU tiene el modelo entero y ve datos distintos. De tubería: cada GPU tiene unas capas y pasa el resultado a la siguiente. De tensores: cada capa se parte entre las GPU." width="640" height="378" loading="lazy"></div></figure>
-<p>Ningún modelo grande cabe en una GPU, y entrenarlo en una llevaría décadas o siglos. Se combinan tres repartos: por datos, por capas y por trozos de cada capa. Buena parte de la ingeniería consiste en que las máquinas no pasen el tiempo esperándose.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mo>&#x0221E;</mo></msub></mrow></math> is what cannot be brought down, because language itself is partly unpredictable, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> are fitted with small models. The work known as <em>Chinchilla</em> concluded in 2022 that model and data should grow together, with about 20 tokens per parameter. Today many models are trained on considerably more, because a small, heavily trained one is cheaper to <strong>use</strong>.</p>
+<h3 id="splitting-the-work">Splitting the work</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Splitting the work"><img class="solo-claro" src="../../diagramas/26-paralelismo-claro.svg" alt="Data parallelism: each GPU has the whole model and sees different data. Pipeline parallelism: each GPU has some layers and passes the result on to the next. Tensor parallelism: each layer is split among the GPUs." width="640" height="378" loading="lazy"><img class="solo-oscuro" src="../../diagramas/26-paralelismo-oscuro.svg" alt="Data parallelism: each GPU has the whole model and sees different data. Pipeline parallelism: each GPU has some layers and passes the result on to the next. Tensor parallelism: each layer is split among the GPUs." width="640" height="378" loading="lazy"></div></figure>
+<p>No large model fits on one GPU, and training it on one would take decades or centuries. Three ways of splitting are combined: by data, by layers, and by pieces of each layer. A good part of the engineering consists of keeping the machines from spending their time waiting for each other.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/26-preentrenamiento-y-escala/escala.py
 python modulos/26-preentrenamiento-y-escala/limpiar_datos.py</code></pre>
-<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/limpiar_datos.py"><code>limpiar_datos.py</code></a> esconde 40 copias retocadas y algo de basura entre 300 párrafos del Quijote. Hay 57.630 parejas posibles. Compara 40 y encuentra las 40. La firma de cada documento es una línea:</p>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/limpiar_datos.py"><code>limpiar_datos.py</code></a> hides 40 retouched copies and some rubbish among 300 paragraphs of <em>Don Quixote</em>. There are 57,630 possible pairs. It compares 40 and finds all 40. The signature of each document is one line:</p>
 <pre tabindex="0"><code><span class="cod-k">return</span> ((self.a * x + self.b) % PRIMO).min(<span class="cod-n">1</span>)</code></pre>
-<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/escala.py"><code>escala.py</code></a> reparte un presupuesto entre número de parámetros y número de datos en un problema sencillo:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/escala.py"><code>escala.py</code></a> splits a budget between number of parameters and number of data points on a simple problem:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th class="num" scope="col">Presupuesto</th>
-<th class="num" scope="col">Mejor número de parámetros</th>
-<th class="num" scope="col">Datos</th>
+<th class="num" scope="col">Budget</th>
+<th class="num" scope="col">Best number of parameters</th>
+<th class="num" scope="col">Data</th>
 <th class="num" scope="col">Error</th>
-<th class="num" scope="col">Error gastándolo todo en tamaño</th>
+<th class="num" scope="col">Error if it all goes on size</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="num">10.000</td>
+<td class="num">10,000</td>
 <td class="num">31</td>
 <td class="num">322</td>
-<td class="num">0,36</td>
-<td class="num">0,96</td>
+<td class="num">0.36</td>
+<td class="num">0.96</td>
 </tr>
 <tr>
-<td class="num">30.000</td>
+<td class="num">30,000</td>
 <td class="num">46</td>
 <td class="num">652</td>
-<td class="num">0,27</td>
-<td class="num">0,72</td>
+<td class="num">0.27</td>
+<td class="num">0.72</td>
 </tr>
 <tr>
-<td class="num">100.000</td>
+<td class="num">100,000</td>
 <td class="num">133</td>
 <td class="num">751</td>
-<td class="num">0,20</td>
-<td class="num">0,70</td>
+<td class="num">0.20</td>
+<td class="num">0.70</td>
 </tr>
 <tr>
-<td class="num">300.000</td>
+<td class="num">300,000</td>
 <td class="num">148</td>
-<td class="num">2.027</td>
-<td class="num">0,14</td>
-<td class="num">0,58</td>
+<td class="num">2,027</td>
+<td class="num">0.14</td>
+<td class="num">0.58</td>
 </tr>
 </tbody>
 </table></div>
-<p>El tamaño ideal crece más o menos con la raíz del presupuesto: parámetros y datos, a la par.</p>
-<p>También se ha entrenado el GPT del Quijote en cinco tamaños, 1.500 pasos cada uno (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/entrenar_escala.py"><code>entrenar_escala.py</code></a>, unos siete minutos):</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>The ideal size grows roughly with the square root of the budget: parameters and data, side by side.</p>
+<p>The <em>Don Quixote</em> GPT has also been trained in five sizes, 1,500 steps each (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/entrenar_escala.py"><code>entrenar_escala.py</code></a>, about seven minutes):</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th class="num" scope="col">Parámetros</th>
-<th class="num" scope="col">Pérdida en prueba</th>
+<th class="num" scope="col">Parameters</th>
+<th class="num" scope="col">Test loss</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="num">6.576</td>
-<td class="num">2,01</td>
+<td class="num">6,576</td>
+<td class="num">2.01</td>
 </tr>
 <tr>
-<td class="num">19.296</td>
-<td class="num">1,80</td>
+<td class="num">19,296</td>
+<td class="num">1.80</td>
 </tr>
 <tr>
-<td class="num">31.648</td>
-<td class="num">1,75</td>
+<td class="num">31,648</td>
+<td class="num">1.75</td>
 </tr>
 <tr>
-<td class="num">112.448</td>
-<td class="num">1,60</td>
+<td class="num">112,448</td>
+<td class="num">1.60</td>
 </tr>
 <tr>
-<td class="num">353.184</td>
-<td class="num">1,57</td>
+<td class="num">353,184</td>
+<td class="num">1.57</td>
 </tr>
 </tbody>
 </table></div>
-<p>Fíjate en el último salto. Con el triple de parámetros casi no mejora. Lo más probable es que le falten pasos: el modelo ha crecido y el entrenamiento no. Son cinco puntos muy pequeños, así que ilustran la idea y no demuestran nada.</p>
-<p>Y unas cuentas gruesas con la regla de los 20 tokens, suponiendo 1.000 GPU a buen rendimiento:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>Look at the last jump. With three times the parameters it hardly improves. The most likely reason is that it needs more steps: the model has grown and the training has not. These are five very small points, so they illustrate the idea and prove nothing.</p>
+<p>And some rough sums with the 20-token rule, assuming 1,000 GPUs running well:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Modelo</th>
-<th scope="col">Tokens de texto</th>
-<th scope="col">Tiempo</th>
+<th scope="col">Model</th>
+<th scope="col">Tokens of text</th>
+<th scope="col">Time</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1.000 millones de parámetros</td>
-<td>20.000 millones</td>
-<td>unos minutos</td>
+<td>1 billion parameters</td>
+<td>20 billion</td>
+<td>a few minutes</td>
 </tr>
 <tr>
-<td>8.000 millones</td>
-<td>160.000 millones</td>
-<td>unas 5 horas</td>
+<td>8 billion</td>
+<td>160 billion</td>
+<td>about 5 hours</td>
 </tr>
 <tr>
-<td>70.000 millones</td>
-<td>1,4 billones</td>
-<td>unos 17 días</td>
+<td>70 billion</td>
+<td>1.4 trillion</td>
+<td>about 17 days</td>
 </tr>
 </tbody>
 </table></div>
-<p>En la práctica se tarda más, por los fallos, las esperas y porque se entrena con muchos más tokens.</p>
+<p>In practice it takes longer, because of failures, waiting, and because many more tokens are used.</p>
 <h3 id="laboratorio">Lab</h3>
-<p>Entrena un modelo grande con tu presupuesto.</p>
+<p>Train a large model on your budget.</p>
 <figure class="lamina" data-lab="escala"><p>This lab needs JavaScript.</p></figure>
-<p>El laboratorio usa las constantes de Besiroglu y otros. El precio y el consumo son suposiciones redondas: 2,50 € por GPU y hora, y 1.000 vatios por GPU contando el resto de la máquina.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Las curvas no predicen habilidades.</strong> Sabes cuánto bajará la pérdida, no si aprenderá a sumar o a programar.</p>
-<p><strong>Extrapolar es apostar.</strong> Una recta ajustada con cinco puntos pequeños puede torcerse al multiplicar por mil. Mira la tabla de arriba.</p>
-<p><strong>Los datos se acaban, y son de alguien.</strong> El texto bueno es limitado, y entrenar con obras protegidas está en los tribunales de medio mundo. El texto generado por otros modelos ayuda si se filtra bien y empobrece si se usa a ciegas.</p>
-<p><strong>La energía.</strong> Entrenar consume mucho, y usar el modelo durante años puede consumir más. Los datos están en la guía de <a href="../guias/impacto-y-regulacion.html">impacto y regulación</a>.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>The lab uses the constants from Besiroglu et al. The price and the power draw are round assumptions: €2.50 per GPU per hour, and 1,000 watts per GPU including the rest of the machine.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>Curves do not predict skills.</strong> You know how far the loss will fall, not whether it will learn to add or to program.</p>
+<p><strong>Extrapolating is betting.</strong> A line fitted to five small points can bend when you multiply by a thousand. Look at the table above.</p>
+<p><strong>Data runs out, and it belongs to someone.</strong> Good text is limited, and training on protected works is before the courts in half the world. Text generated by other models helps if it is well filtered, and impoverishes if it is used blindly.</p>
+<p><strong>Energy.</strong> Training uses a lot, and using the model for years can use more. The figures are in the guide on <a href="../guias/impacto-y-regulacion.html">impact and regulation</a>.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>En <code>escala.py</code>, haz que el coste crezca con el cuadrado de los parámetros: <code>d = int(30 * presupuesto / n**2)</code>. ¿Hacia dónde se mueve el reparto ideal?</p>
-<details><summary>Pista</summary><p>Los modelos grandes se quedan con muchos menos datos, así que el óptimo se desplaza hacia modelos más pequeños con más datos por parámetro. Salta los tamaños en los que <code>d</code> sea menor que <code>n</code>.</p></details>
+<p>In <code>escala.py</code>, make the cost grow with the square of the parameters: <code>d = int(30 * presupuesto / n**2)</code>. Which way does the ideal split move?</p>
+<details><summary>Hint</summary><p>Large models are left with far less data, so the optimum moves towards smaller models with more data per parameter. Skip the sizes where <code>d</code> is less than <code>n</code>.</p></details>
 </li>
 <li>
-<p>Baja el número de bandas de MinHash de 32 a 8. ¿Cuántos duplicados se escapan?</p>
-<details><summary>Pista</summary><p>Con pocas bandas, cada una es más larga y es más difícil que coincida entera. Mira qué parecido mínimo hace falta para ser candidato.</p></details>
+<p>Lower the number of MinHash bands from 32 to 8. How many duplicates get away?</p>
+<details><summary>Hint</summary><p>With few bands, each one is longer and less likely to match in full. Look at the minimum similarity needed to be a candidate.</p></details>
 </li>
 <li>
-<p>Entrena el modelo de 353.184 parámetros durante 4.500 pasos. ¿Vuelve a la curva?</p>
-<details><summary>Pista</summary><p>Tarda unos diez minutos. Compáralo con el 1,40 del modelo de la web, que tuvo 5.000 pasos y más contexto.</p></details>
+<p>Train the 353,184-parameter model for 4,500 steps. Does it return to the curve?</p>
+<details><summary>Hint</summary><p>It takes about ten minutes. Compare it with the 1.40 of the model on the website, which had 5,000 steps and more context.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a> (Kaplan y otros, 2020). Las primeras curvas.</li>
-<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a> (Hoffmann y otros, 2022). Chinchilla.</li>
-<li><a href="https://arxiv.org/abs/2404.10102">Chinchilla Scaling: A Replication Attempt</a> (Besiroglu y otros, 2024). Rehace las cuentas del anterior y corrige sus constantes. La animación usa estas.</li>
-<li><a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets</a> (Penedo y otros, 2024). Cómo se limpia la web, con cada decisión medida.</li>
-<li><a href="https://arxiv.org/abs/2107.06499">Deduplicating Training Data Makes Language Models Better</a> (Lee y otros, 2021). Por qué importan las copias.</li>
+<li><a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a> (Kaplan et al., 2020). The first curves.</li>
+<li><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a> (Hoffmann et al., 2022). Chinchilla.</li>
+<li><a href="https://arxiv.org/abs/2404.10102">Chinchilla Scaling: A Replication Attempt</a> (Besiroglu et al., 2024). Redoes the previous paper's sums and corrects its constants. The animation uses these.</li>
+<li><a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets</a> (Penedo et al., 2024). How the web is cleaned, with every decision measured.</li>
+<li><a href="https://arxiv.org/abs/2107.06499">Deduplicating Training Data Makes Language Models Better</a> (Lee et al., 2021). Why copies matter.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/26-preentrenamiento-y-escala">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="25-audio.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="30" y="108" width="20" height="7" rx="2" class="f2"/><rect x="30" y="72" width="20" height="5" rx="2" class="f2 o2"/><rect x="53" y="98" width="20" height="7" rx="2" class="f2"/><rect x="53" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="76" y="90" width="20" height="7" rx="2" class="f2"/><rect x="76" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="99" y="76" width="20" height="7" rx="2" class="f2"/><rect x="99" y="41" width="20" height="5" rx="2" class="f2 o2"/><rect x="122" y="90" width="20" height="7" rx="2" class="f2"/><rect x="122" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="145" y="98" width="20" height="7" rx="2" class="f2"/><rect x="145" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="168" y="104" width="20" height="7" rx="2" class="f2"/><rect x="168" y="68" width="20" height="5" rx="2" class="f2 o2"/><rect x="191" y="108" width="20" height="7" rx="2" class="f2"/><rect x="191" y="73" width="20" height="5" rx="2" class="f2 o2"/></svg><span>Previous</span><b>Voz y audio</b></a><a href="27-redes-de-grafos.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M40,40 L78,84" class="lh"/><path d="M40,40 L98,34" class="lh"/><path d="M78,84 L36,108" class="lh"/><path d="M98,34 L128,72" class="lh"/><path d="M78,84 L128,72" class="lh"/><path d="M128,72 L164,36" class="lh"/><path d="M164,36 L204,58" class="lh"/><path d="M204,58 L170,104" class="lh"/><path d="M170,104 L210,112" class="lh"/><path d="M128,72 L170,104" class="lh"/><path d="M204,58 L210,112" class="lh"/><circle cx="40" cy="40" r="11" class="f1"/><circle cx="78" cy="84" r="11" class="f1"/><circle cx="36" cy="108" r="11" class="f1"/><circle cx="98" cy="34" r="11" class="f1"/><circle cx="128" cy="72" r="11" class="gg"/><circle cx="164" cy="36" r="11" class="f3"/><circle cx="204" cy="58" r="11" class="f3"/><circle cx="170" cy="104" r="11" class="f3"/><circle cx="210" cy="112" r="11" class="f3"/></svg><span>Next</span><b>Redes de grafos</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="25-audio.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="30" y="108" width="20" height="7" rx="2" class="f2"/><rect x="30" y="72" width="20" height="5" rx="2" class="f2 o2"/><rect x="53" y="98" width="20" height="7" rx="2" class="f2"/><rect x="53" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="76" y="90" width="20" height="7" rx="2" class="f2"/><rect x="76" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="99" y="76" width="20" height="7" rx="2" class="f2"/><rect x="99" y="41" width="20" height="5" rx="2" class="f2 o2"/><rect x="122" y="90" width="20" height="7" rx="2" class="f2"/><rect x="122" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="145" y="98" width="20" height="7" rx="2" class="f2"/><rect x="145" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="168" y="104" width="20" height="7" rx="2" class="f2"/><rect x="168" y="68" width="20" height="5" rx="2" class="f2 o2"/><rect x="191" y="108" width="20" height="7" rx="2" class="f2"/><rect x="191" y="73" width="20" height="5" rx="2" class="f2 o2"/></svg><span>Previous</span><b>Speech and audio</b></a><a href="27-redes-de-grafos.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M40,40 L78,84" class="lh"/><path d="M40,40 L98,34" class="lh"/><path d="M78,84 L36,108" class="lh"/><path d="M98,34 L128,72" class="lh"/><path d="M78,84 L128,72" class="lh"/><path d="M128,72 L164,36" class="lh"/><path d="M164,36 L204,58" class="lh"/><path d="M204,58 L170,104" class="lh"/><path d="M170,104 L210,112" class="lh"/><path d="M128,72 L170,104" class="lh"/><path d="M204,58 L210,112" class="lh"/><circle cx="40" cy="40" r="11" class="f1"/><circle cx="78" cy="84" r="11" class="f1"/><circle cx="36" cy="108" r="11" class="f1"/><circle cx="98" cy="34" r="11" class="f1"/><circle cx="128" cy="72" r="11" class="gg"/><circle cx="164" cy="36" r="11" class="f3"/><circle cx="204" cy="58" r="11" class="f3"/><circle cx="170" cy="104" r="11" class="f3"/><circle cx="210" cy="112" r="11" class="f3"/></svg><span>Next</span><b>Graph networks</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

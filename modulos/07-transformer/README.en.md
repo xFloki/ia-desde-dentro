@@ -93,7 +93,7 @@ The last column is $e^{\text{loss}}$ and is called **perplexity**. In production
 
 ## Where it fails
 
-**It sounds good and says nothing.** With 600 KB of text and 96 letters of memory it learns spelling and rhythm, not plot. A large model differs in scale, and scale changes what it can do a great deal. [Module 26](../26-preentrenamiento-y-escala/README.md) measures it.
+**It sounds good and says nothing.** With 600 KB of text and 96 letters of memory it learns spelling and rhythm, not plot. A large model differs in scale, and scale changes what it can do a great deal. [Module 26](../26-preentrenamiento-y-escala/README.en.md) measures it.
 
 **Its memory is what it is.** Anything more than 96 letters back does not exist for it. In large models the limit is much higher, but there is still a limit.
 
