@@ -198,5 +198,10 @@
     "Enséñale a cocinar",
     "El GPT del Quijote con y sin un adaptador LoRA de recetas, escribiendo a la vez.",
     "lora ajuste fino fine-tuning adaptador recetas gpt"
+  ],
+  "clip": [
+    "¿Qué frase describe tu dibujo?",
+    "Pinta una figura y mira qué frase queda más cerca en el espacio que comparten imágenes y textos.",
+    "clip multimodal imagenes texto dibujar pintar zero-shot"
   ]
 }

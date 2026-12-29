@@ -91,6 +91,12 @@ Con dibujos de 10×10 píxeles, eligiendo entre 16 descripciones (al azar, un 6 
 
 La segunda fila sola habría engañado: es el peor de los seis entrenamientos. Cuando un resultado cambia tanto con la semilla, una cifra suelta no dice nada.
 
+<!-- laboratorio: clip -->
+**Laboratorio.** [Pinta una figura y mira qué frase queda más cerca](https://xfloki.github.io/ia-desde-dentro/modulos/18-multimodal.html#laboratorio)
+<!-- /laboratorio -->
+
+El laboratorio usa precisamente ese modelo, el de la segunda fila: con las combinaciones que no vio acierta menos de la mitad de las veces. Pinta las tres (una cruz roja, un círculo azul y un triángulo verde) y mira cuáles se le escapan.
+
 [`parches.py`](parches.py) construye un modelo mínimo que responde preguntas sobre imágenes y enseña el recorrido:
 
 ```text

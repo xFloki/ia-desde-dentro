@@ -319,3 +319,11 @@ def test_lora_igual_en_python_y_en_el_navegador(tmp_path):
                  f"m.ajustar(await m.cargarAdaptador('lora-recetas'), 1); console.log(JSON.stringify([...m.lectura({json.dumps(texto)}).logits]))")
     p, q = (np.exp(v - np.max(v)) / np.exp(v - np.max(v)).sum() for v in (z, np.array(js)))
     np.testing.assert_allclose(q, p, atol=0.05)
+
+
+def test_clip_igual_en_python_y_en_el_navegador(tmp_path):
+    from test_proyectos import en_node
+    prueba = json.loads((RAIZ / "docs/datos/clip.json").read_text(encoding="utf-8"))["prueba"]
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/clip.js').as_uri()}'), v = m.imagen(Float32Array.from(m.prueba.imagen));"
+                 "console.log(JSON.stringify(['un triángulo amarillo', 'dibujo de un cuadrado azul'].map(t => m.parecido(v, m.frase(t).v))))")
+    np.testing.assert_allclose(js, prueba["parecidos"], atol=1e-4)

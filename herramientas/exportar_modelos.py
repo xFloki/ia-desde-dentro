@@ -95,6 +95,22 @@ def exportar_lora():
     print(f"LoRA: {len(datos) / 1024:.0f} KB, {ficha['parametros']:,} parámetros")
 
 
+def exportar_clip():
+    """El CLIP en miniatura del módulo 18, entrenado como allí. Va en 32 bits: es pequeño."""
+    sys.path.insert(0, str(RAIZ / "modulos" / "18-multimodal"))
+    import clip
+    rng = np.random.default_rng(0)
+    modelo, vistas = clip.entrenar(rng)
+    datos = b"".join(p.datos.astype("<f4").tobytes() for p in modelo.parametros())
+    (DESTINO / "clip.bin").write_bytes(datos)
+    x = clip.dibujar("amarillo", "triángulo", np.random.default_rng(1)).ravel()
+    ficha = dict(vocab=list(clip.VOCAB), formas=[list(p.datos.shape) for p in modelo.parametros()], colores=clip.COLORES,
+                 figuras=clip.FORMAS, retenidas=clip.RETENIDAS, lado=clip.LADO, prueba=dict(imagen=x.round(5).tolist(),
+                 parecidos=(modelo.imagen(x[None]).datos @ modelo.frase(["un triángulo amarillo", "dibujo de un cuadrado azul"]).datos.T)[0].tolist()))
+    (DESTINO / "clip.json").write_text(json.dumps(ficha, ensure_ascii=False), encoding="utf-8")
+    print(f"CLIP: {len(datos) / 1024:.0f} KB; combinaciones vistas {clip.acierto(modelo, vistas, rng):.0%}, no vistas {clip.acierto(modelo, clip.RETENIDAS, rng):.0%}")
+
+
 def exportar_cifras():
     from cifras import Red, cargar, predecir
     red, (x, y) = Red.cargar(), cargar("t10k")
@@ -205,7 +221,7 @@ def exportar_tokenizador():
 if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
                  textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
-                 vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica, lora=exportar_lora,
+                 vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica, lora=exportar_lora, clip=exportar_clip,
                  dibujos=exportar_dibujos)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

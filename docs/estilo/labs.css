@@ -130,3 +130,4 @@
 .diario-inyeccion{margin:0;padding-left:1.3rem;line-height:1.45}.diario-inyeccion li{margin:.3rem 0}.marcador-inyeccion{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:1.2rem 0 0;font:500 1rem/1.4 var(--fuente-titulo)}.marcador-inyeccion .rota{color:var(--mal);font-weight:700}
 .entrada-lora{font:1.1rem var(--fuente-texto);padding:.4rem .6rem;border:2px solid var(--linea-fuerte);background:var(--fondo);color:var(--tinta);max-width:20rem}.cuentas-lora{margin:1rem 0 0;color:var(--tinta-suave)}[data-lab=lora] .papel-gpt{height:auto;min-height:5em}
 .ejemplos-inyeccion{margin:0 0 .6rem}
+.dice-clip{margin:.6rem 0 0;line-height:1.45}
