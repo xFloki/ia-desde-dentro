@@ -228,5 +228,10 @@
     "Escribe y adivina el idioma",
     "Entre 17 idiomas, mientras escribes, y aprende si le corriges.",
     "idioma lenguas naive bayes trozos ngramas letras clasificar traducir"
+  ],
+  "corrector": [
+    "Escribe con faltas y las corrige",
+    "Cuenta palabras y sabe qué letras suenan igual.",
+    "corrector ortografia faltas tildes canal ruido probabilidad frecuencia"
   ]
 }

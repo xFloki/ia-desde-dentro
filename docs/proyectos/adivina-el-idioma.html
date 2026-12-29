@@ -31,7 +31,7 @@
 <p>En tu ordenador:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/adivina-el-idioma/idiomas.py "Bon dia, com estàs?"   # catalán (84 %)
 python proyectos/adivina-el-idioma/idiomas.py --examen                 # ¿con cuántas letras acierta?</code></pre>
-<p>La primera vez descarga los textos (1,2 MB). El examen tarda unos segundos.</p>
+<p>El examen descarga los textos la primera vez (1,2 MB) y tarda unos segundos.</p>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p><strong>Ha leído un solo texto por idioma:</strong> la Declaración Universal de los Derechos Humanos, que está traducida a casi todos. Son unas 1.700 palabras en cada uno.</p>
 <p><strong>Lo parte en trozos.</strong> Cada palabra, con un hueco a cada lado, se corta en trozos de una, dos y tres letras. «el» da <code>e</code>, <code>l</code>, <code>_e</code>, <code>el</code>, <code>l_</code>, <code>_el</code> y <code>el_</code>. El guion bajo marca el principio o el final de la palabra, que dice mucho: en español muchas palabras acaban en <code>os_</code>, y en inglés muchas empiezan por <code>_th</code>.</p>
@@ -79,20 +79,21 @@ python proyectos/adivina-el-idioma/idiomas.py --examen                 # ¿con c
 <p>La columna de la derecha es el mismo método con palabras enteras en vez de trozos. Pierde con frases cortas porque casi todas sus palabras son nuevas para él. Los trozos se repiten aunque la palabra no: si nunca ha visto «zapatillas», sí ha visto <code>_za</code>, <code>ill</code> y <code>as_</code>.</p>
 <p><strong>Lo que más confunde son los vecinos.</strong> Con unas 20 letras, de cada 100 frases en gallego cree que 15 son español y 9 portugués. Con el portugués pasa algo parecido, y el italiano a veces le parece latín.</p>
 <h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Solo ha leído leyes.</strong> Con doce frases de todos los días en español («¿Dónde está el baño?», «Quiero un café con leche»…) acierta 8. Las otras cuatro las cree portugués, francés, catalán y gallego. En inglés acierta las doce. El español de una declaración de derechos tiene poca «y», poca «ñ» y ningún «hoy».</p>
-<p><strong>Está seguro aunque falle.</strong> Como trata cada trozo por separado, cuenta la misma pista varias veces: <code>_th</code>, <code>th</code> y <code>the</code> son casi lo mismo, y los suma como tres pruebas. Por eso dice 100 % casi siempre, también cuando se equivoca. Ese exceso de confianza es típico de naive Bayes.</p>
+<p><strong>Solo ha leído leyes.</strong> En el examen, con doce frases de todos los días en español («¿Dónde está el baño?», «Quiero un café con leche»…) acierta 8. Las otras cuatro las cree portugués, francés, catalán y gallego. En inglés acierta las doce. El español de una declaración de derechos tiene poca «y», poca «ñ» y ningún «hoy».</p>
+<p><strong>Está seguro aunque falle.</strong> Como trata cada trozo por separado, cuenta la misma pista varias veces: <code>_th</code>, <code>th</code> y <code>the</code> son casi lo mismo, y los suma como tres pruebas. Por eso dice 100 % a menudo, también cuando se equivoca. Ese exceso de confianza es típico de naive Bayes.</p>
+<p><strong>Aprender de ti cuesta.</strong> Lo que le enseñas se suma a las cuentas como cualquier otro texto. Unas pocas frases apenas mueven nada.</p>
 <p><strong>Mezclas.</strong> Si escribes medio en español y medio en inglés, tiene que elegir uno.</p>
-<p><strong>Solo alfabeto latino.</strong> Con griego, ruso o japonés no tiene ni un trozo conocido y no puede decir nada.</p>
+<p><strong>Solo alfabeto latino.</strong> Con griego, ruso o japonés no tiene ni un trozo conocido, y lo dice.</p>
 <h2 id="para-seguir">Para seguir</h2>
 <ul>
-<li><strong>Sin programar.</strong> Escribe «Quiero un café con leche», mira qué dice, elige «español» y pulsa «Enséñale esta frase». Con dos o tres frases tuyas deja de equivocarse con las de casa.</li>
+<li><strong>Sin programar.</strong> Escribe «Quiero un café con leche», mira qué dice, elige «español» y pulsa «Enséñale esta frase». Esa frase la acierta ya, pero otras parecidas casi no mejoran: tres frases pesan poco al lado de un texto entero. Para arreglarlo de verdad haría falta leer mucho español de todos los días.</li>
 <li>Añade un idioma: en <code>IDIOMAS</code> pon el nombre de su archivo dentro del zip y ejecuta <code>--entrenar</code>.</li>
 <li>Usa solo trozos de tres letras, o añade de cuatro, y repite el examen.</li>
 <li>Cambia <code>SUAVIZADO</code> de 0,5 a 0,01 o a 5. ¿Qué pasa con las frases cortas?</li>
 </ul>
 <p>Textos: la Declaración Universal de los Derechos Humanos, del corpus UDHR de NLTK. El programa la descarga; no se incluye en el repositorio. Las cuentas, que son el modelo, sí.</p>
 <p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-el-idioma">Ver el código de este proyecto</a></p></article></div>
-<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 13 proyectos</b></a><a href="agente-de-archivos.html"><span>Siguiente proyecto</span><b>Agente de archivos</b></a></div></nav>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 14 proyectos</b></a><a href="corrige-mis-faltas.html"><span>Siguiente proyecto</span><b>Corrige mis faltas</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/idiomas.js"></script>

@@ -114,7 +114,7 @@ class Clasificador:
         for g in trozos(texto):
             if any(g in c for c in self.cuentas.values()):
                 aporte[g] += self.logp(a, g) - self.logp(b, g)
-        return aporte.most_common(n)
+        return [(g, v) for g, v in aporte.most_common(n) if v > 0]
 
 
 def palabras(texto: str) -> list[str]:
@@ -178,6 +178,8 @@ def main():
     if not a.frase:
         return None if a.entrenar else ap.print_help()
     modelo = Clasificador(json.loads(MODELO.read_text(encoding="utf-8")))
+    if not any(g in modelo.vocabulario for g in trozos(a.frase)):
+        return print("No conoce ni una de estas letras: solo ha leído idiomas con alfabeto latino.")
     p = modelo.puntuar(a.frase)
     (uno, x), (dos, _) = list(p.items())[:2]
     print(f"{uno} ({x:.0%})" + "".join(f", {i} {v:.0%}" for i, v in list(p.items())[1:3] if v >= 0.01))

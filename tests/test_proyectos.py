@@ -492,3 +492,17 @@ def test_idiomas_igual_en_python_y_en_el_navegador(modulo, tmp_path):
                  "const a = f.map(t => r(c.puntuar(t))), b = f.map(t => m.trozos(t)); c.aprender('Quiero un café con leche', 'español');"
                  "console.log(JSON.stringify([a, b, r(c.puntuar('Quiero un café con leche'))]))")
     assert js == [py, py_trozos, tras]
+
+
+def test_corrector_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/corrige-mis-faltas/corrector.py")
+    cuentas = json.loads((RAIZ / "docs/datos/palabras.json").read_text(encoding="utf-8"))
+    assert cuentas == json.loads((RAIZ / "proyectos/corrige-mis-faltas/palabras.json").read_text(encoding="utf-8"))
+    palabras = ["tambien", "nesecito", "aprobechar", "cojer", "hechar", "qijote", "zzzzzzzzzz", "a", "ñu", "desicion", "lapiz", "vuestra"]
+    c = m.Corrector(cuentas)
+    py = [[[w, t, round(v, 9)] for w, t, v in c.candidatas(p)[:4]] for p in palabras]
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/corrector.js').as_uri()}'), p = {json.dumps(palabras)};"
+                 f"const c = new m.Corrector(JSON.parse(fs.readFileSync('{RAIZ / 'docs/datos/palabras.json'}', 'utf8')));"
+                 "console.log(JSON.stringify(p.map(x => c.candidatas(x).slice(0, 4).map(([w, t, v]) => [w, t, Math.round(v * 1e9) / 1e9]))))")
+    assert js == py
+    assert m.sonido("hechar") == m.sonido("echar") and m.sonido("cojer") == m.sonido("coger")

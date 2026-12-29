@@ -15,7 +15,7 @@ python proyectos/adivina-el-idioma/idiomas.py "Bon dia, com estàs?"   # catalá
 python proyectos/adivina-el-idioma/idiomas.py --examen                 # ¿con cuántas letras acierta?
 ```
 
-La primera vez descarga los textos (1,2 MB). El examen tarda unos segundos.
+El examen descarga los textos la primera vez (1,2 MB) y tarda unos segundos.
 
 ## Cómo funciona
 
@@ -47,17 +47,19 @@ La columna de la derecha es el mismo método con palabras enteras en vez de troz
 
 ## Dónde falla
 
-**Solo ha leído leyes.** Con doce frases de todos los días en español («¿Dónde está el baño?», «Quiero un café con leche»…) acierta 8. Las otras cuatro las cree portugués, francés, catalán y gallego. En inglés acierta las doce. El español de una declaración de derechos tiene poca «y», poca «ñ» y ningún «hoy».
+**Solo ha leído leyes.** En el examen, con doce frases de todos los días en español («¿Dónde está el baño?», «Quiero un café con leche»…) acierta 8. Las otras cuatro las cree portugués, francés, catalán y gallego. En inglés acierta las doce. El español de una declaración de derechos tiene poca «y», poca «ñ» y ningún «hoy».
 
-**Está seguro aunque falle.** Como trata cada trozo por separado, cuenta la misma pista varias veces: `_th`, `th` y `the` son casi lo mismo, y los suma como tres pruebas. Por eso dice 100 % casi siempre, también cuando se equivoca. Ese exceso de confianza es típico de naive Bayes.
+**Está seguro aunque falle.** Como trata cada trozo por separado, cuenta la misma pista varias veces: `_th`, `th` y `the` son casi lo mismo, y los suma como tres pruebas. Por eso dice 100 % a menudo, también cuando se equivoca. Ese exceso de confianza es típico de naive Bayes.
+
+**Aprender de ti cuesta.** Lo que le enseñas se suma a las cuentas como cualquier otro texto. Unas pocas frases apenas mueven nada.
 
 **Mezclas.** Si escribes medio en español y medio en inglés, tiene que elegir uno.
 
-**Solo alfabeto latino.** Con griego, ruso o japonés no tiene ni un trozo conocido y no puede decir nada.
+**Solo alfabeto latino.** Con griego, ruso o japonés no tiene ni un trozo conocido, y lo dice.
 
 ## Para seguir
 
-- **Sin programar.** Escribe «Quiero un café con leche», mira qué dice, elige «español» y pulsa «Enséñale esta frase». Con dos o tres frases tuyas deja de equivocarse con las de casa.
+- **Sin programar.** Escribe «Quiero un café con leche», mira qué dice, elige «español» y pulsa «Enséñale esta frase». Esa frase la acierta ya, pero otras parecidas casi no mejoran: tres frases pesan poco al lado de un texto entero. Para arreglarlo de verdad haría falta leer mucho español de todos los días.
 - Añade un idioma: en `IDIOMAS` pon el nombre de su archivo dentro del zip y ejecuta `--entrenar`.
 - Usa solo trozos de tres letras, o añade de cuatro, y repite el examen.
 - Cambia `SUAVIZADO` de 0,5 a 0,01 o a 5. ¿Qué pasa con las frases cortas?

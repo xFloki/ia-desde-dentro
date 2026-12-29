@@ -17,7 +17,7 @@ export class Clasificador {
   }
   pistas(texto, a, b, n = 6) {
     const aporte = new Map(); for (const g of trozos(texto)) if (this.vistos.has(g)) aporte.set(g, (aporte.get(g) ?? 0) + this.logp(a, g) - this.logp(b, g));
-    return [...aporte].sort((x, y) => y[1] - x[1]).slice(0, n);
+    return [...aporte].filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]).slice(0, n);
   }
   // Enseñarle una frase: se suman sus trozos a las cuentas de ese idioma.
   aprender(texto, idioma) { const c = this.cuentas[idioma]; for (const g of trozos(texto)) c.set(g, (c.get(g) ?? 0) + 1); this.recontar(); }
