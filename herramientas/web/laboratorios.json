@@ -248,5 +248,10 @@
     "¿Cuál es la página más importante?",
     "Dibuja una web y suelta surfistas que pinchan enlaces al azar.",
     "pagerank grafo enlaces web google buscador importancia surfista azar markov"
+  ],
+  "cifra": [
+    "Descifra el mensaje",
+    "Rompe un cifrado sin la clave, sabiendo solo qué letras van juntas.",
+    "cifrado criptografia descifrar clave sustitucion metropolis montecarlo markov bigramas"
   ]
 }

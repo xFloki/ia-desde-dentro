@@ -8,7 +8,7 @@
     ["Fronteras", "Lo que más se está moviendo: razonar, mirar dentro, escuchar y crecer.", 23, 26],
     ["Otros datos", "Redes de amigos, catálogos, escenas, calendarios, hojas de cálculo y mundos que se imaginan.", 27, 33]
   ],
-  "proyectos": ["coche-que-aprende", "adivina-mi-dibujo", "serpiente-que-aprende", "compone-una-melodia", "ensena-tus-gestos", "inventa-cifras", "lee-tu-letra", "cuatro-en-raya", "chat-con-documentos", "tu-propio-gpt", "clasificador-de-mensajes", "adivina-el-idioma", "corrige-mis-faltas", "paleta-de-tu-foto", "adivina-tu-animal", "pagina-mas-importante", "agente-de-archivos"],
+  "proyectos": ["coche-que-aprende", "adivina-mi-dibujo", "serpiente-que-aprende", "compone-una-melodia", "ensena-tus-gestos", "inventa-cifras", "lee-tu-letra", "cuatro-en-raya", "chat-con-documentos", "tu-propio-gpt", "clasificador-de-mensajes", "adivina-el-idioma", "corrige-mis-faltas", "paleta-de-tu-foto", "adivina-tu-animal", "pagina-mas-importante", "descifra-el-mensaje", "agente-de-archivos"],
   "rutas": {
     "chat": ["Entender cómo funciona un chat", [1, 2, 4, 5, 6, 7, 8, 9]],
     "documentos": ["Buscar en mis documentos", [5, 11, 12, 13, 14, 20]],

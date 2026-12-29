@@ -152,3 +152,10 @@
 
 /* Con el dedo, todo lo que se pulsa mide al menos 44 px de alto */
 @media (pointer:coarse){.ejemplos .boton,.archivo,.tabla-gestos input,.palabra-corregida{min-height:2.75rem}}
+
+/* Descifra el mensaje: el cifrado y lo descifrado, en letra de máquina; lo que aún está mal, marcado. */
+.etiqueta-cifra { margin: .8rem 0 .2rem; font: 600 .9rem var(--fuente-titulo); color: var(--tinta-suave); }
+.texto-cifrado, .texto-descifrado { margin: 0; font-family: var(--fuente-codigo); font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
+.texto-cifrado { color: var(--tinta-suave); }
+.texto-descifrado { margin-bottom: 1rem; }
+.texto-descifrado mark { background: var(--marcador); color: var(--marcador-tinta, var(--tinta)); }

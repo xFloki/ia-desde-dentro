@@ -637,3 +637,24 @@ def test_pagerank_lee_enlaces_y_es_igual_en_python_y_en_el_navegador(modulo, tmp
                  "const nodos = Object.keys(f), g = new Map(nodos.map(x => [x, new Set(f[x])])), r = m.pagerank(nodos, g);"
                  "console.log(JSON.stringify([r.vueltas, ...[...nodos].sort().map(x => [x, Math.round(r.p.get(x) * 1e9) / 1e9])]))")
     assert js == py
+
+
+def test_cifra_descifra_y_es_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/descifra-el-mensaje/cifra.py")
+    cuentas = json.loads((RAIZ / "proyectos/descifra-el-mensaje/parejas.json").read_text(encoding="utf-8"))
+    assert cuentas == json.loads((RAIZ / "docs/datos/cifra.json").read_text(encoding="utf-8"))
+    modelo = m.Modelo(cuentas)
+    assert m.normalizar("¡Él NIÑO, pingüino!") == "el niño pinguino"
+    assert modelo.nota("querida lucia") > modelo.nota("zhqerida lhcia")
+    texto = m.frases_de_prueba()[:500]
+    cifrado, clave = m.cifrar(texto, 3)
+    assert sorted(clave.values()) == sorted(m.LETRAS) and cifrado != texto
+    assert m.aciertos(texto, m.aplicar(cifrado, m.resolver(cifrado, modelo, 8000, 1))) > 0.9
+    g = m.descifrar(cifrado[:200], modelo, 600, 5, cada=200)
+    py = [[p, t] for p, t, _ in g]
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/cifra.js').as_uri()}');"
+                 f"const mod = new m.Modelo(JSON.parse(fs.readFileSync('{(RAIZ / 'docs/datos/cifra.json').as_posix()}', 'utf8')));"
+                 f"const [c] = m.cifrar({json.dumps(texto)}, 3), r = [];"
+                 "for (const x of m.descifrar(c.slice(0, 200), mod, 600, 5, 200)) r.push([x.paso, m.aplicar(c.slice(0, 200), x.mejor)]);"
+                 "console.log(JSON.stringify([c, m.normalizar('¡Él NIÑO, pingüino!'), r]))")
+    assert js == [cifrado, "el niño pinguino", py]

@@ -10,6 +10,8 @@ El modelo no escribe. Lo único que hace es mirar un texto y repartir probabilid
 
 El texto lo escribe quien elige a partir de esas probabilidades. Con el mismo modelo, una forma de elegir da bucles, otra da prosa y otra da ruido.
 
+Esas probabilidades también sirven para lo contrario: juzgar si un texto suena a español. El proyecto [Descifra el mensaje](../../proyectos/descifra-el-mensaje/README.md) rompe un cifrado así, con un modelo que solo sabe qué letra suele ir detrás de cuál.
+
 <!-- pregunta: apuesta -->
 **Si eligiéramos siempre la letra más probable, ¿qué saldría?**
 
