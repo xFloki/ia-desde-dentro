@@ -248,6 +248,11 @@ def exportar_rag():
         print(clave, sum(p[1] in ts[f[0]][1] for p, f in zip(salida["preguntas"], filas)), sum(any(p[1] in ts[i][1] for i in f) for p, f in zip(salida["preguntas"], filas)))
 
 
+def exportar_idiomas():
+    """Las cuentas del proyecto adivina-el-idioma, tal cual (las escribe idiomas.py --entrenar)."""
+    (DESTINO / "idiomas.json").write_bytes((RAIZ / "proyectos" / "adivina-el-idioma" / "modelo.json").read_bytes())
+
+
 def exportar_tokenizador():
     bpe = BPE().entrenar(texto[:200_000], 800)
     (DESTINO / "bpe.json").write_text(json.dumps([list(par) for par in bpe.fusiones]), encoding="utf-8")
@@ -258,6 +263,6 @@ if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
                  textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
                  vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica, lora=exportar_lora, clip=exportar_clip,
-                 dibujos=exportar_dibujos, rag=exportar_rag)
+                 dibujos=exportar_dibujos, rag=exportar_rag, idiomas=exportar_idiomas)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

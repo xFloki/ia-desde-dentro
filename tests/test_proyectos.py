@@ -471,3 +471,24 @@ def test_serpiente_igual_en_python_y_en_el_navegador(modulo, tmp_path):
     assert js == [c["estado"] for c in casos] and len(casos) > 10
     cerebro, comidas = m.entrenar(400, np.random.default_rng(1))
     assert np.mean(comidas[-100:]) > 5 * max(np.mean(comidas[:20]), 0.5)  # aprende
+
+
+def test_idiomas_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/adivina-el-idioma/idiomas.py")
+    cuentas = json.loads((RAIZ / "docs/datos/idiomas.json").read_text(encoding="utf-8"))
+    assert cuentas == json.loads((RAIZ / "proyectos/adivina-el-idioma/modelo.json").read_text(encoding="utf-8"))
+    frases = ["Mañana voy a la playa", "Bon dia, com estàs?", "İstanbul'da güzel", "Größe: 3,5 m²", "ÇA VA ?", "x", "", "œuvre l'été"]
+    c = m.Clasificador(cuentas)
+    py = [[[i, round(v, 9)] for i, v in list(c.puntuar(f).items())[:3]] for f in frases]
+    py_trozos = [m.trozos(f) for f in frases]
+    c.cuentas["español"] = dict(c.cuentas["español"])
+    for g in m.trozos("Quiero un café con leche"):
+        c.cuentas["español"][g] = c.cuentas["español"].get(g, 0) + 1
+    c2 = m.Clasificador(c.cuentas)
+    tras = [[i, round(v, 9)] for i, v in list(c2.puntuar("Quiero un café con leche").items())[:3]]
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/idiomas.js').as_uri()}'), f = {json.dumps(frases)};"
+                 f"const c = new m.Clasificador(JSON.parse(fs.readFileSync('{RAIZ / 'docs/datos/idiomas.json'}', 'utf8')));"
+                 "const r = x => x.slice(0, 3).map(([i, v]) => [i, Math.round(v * 1e9) / 1e9]);"
+                 "const a = f.map(t => r(c.puntuar(t))), b = f.map(t => m.trozos(t)); c.aprender('Quiero un café con leche', 'español');"
+                 "console.log(JSON.stringify([a, b, r(c.puntuar('Quiero un café con leche'))]))")
+    assert js == [py, py_trozos, tras]

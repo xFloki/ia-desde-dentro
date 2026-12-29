@@ -223,5 +223,10 @@
     "Habla con un servidor MCP",
     "Escribe tú la petición JSON-RPC y mira qué contesta.",
     "mcp protocolo json-rpc herramientas servidor cliente tools"
+  ],
+  "idiomas": [
+    "Escribe y adivina el idioma",
+    "Entre 17 idiomas, mientras escribes, y aprende si le corriges.",
+    "idioma lenguas naive bayes trozos ngramas letras clasificar traducir"
   ]
 }
