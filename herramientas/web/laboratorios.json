@@ -110,5 +110,21 @@
   "pendulo": [
     "Un péndulo que imagina",
     "Mira los futuros que se inventa antes de cada movimiento."
+  ],
+  "migpt": [
+    "Tu propio GPT",
+    "Dale un texto y mira cómo pasa de letras al azar a palabras."
+  ],
+  "clasificador": [
+    "Clasificador que aprende de ti",
+    "Escribe un mensaje, corrígele si falla y vuelve a preguntarle."
+  ],
+  "documentos": [
+    "Pregunta a tus documentos",
+    "Suelta unos archivos y busca la frase que responde."
+  ],
+  "ordenar": [
+    "Agente con permiso",
+    "Deja que ordene una carpeta, dile que no y deshaz lo que ha hecho."
   ]
 }

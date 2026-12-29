@@ -4,6 +4,12 @@ Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la r
 
 ## Pruébalo
 
+<!-- laboratorio: documentos -->
+**Laboratorio.** [Suelta unos archivos y pregúntales](https://xfloki.github.io/ia-desde-dentro/proyectos/chat-con-documentos.html#laboratorio)
+<!-- /laboratorio -->
+
+En el navegador no hay modelo de lenguaje: copia la frase que mejor responde. El programa hace lo mismo, y con `--claude` además redacta:
+
 ```bash
 python proyectos/chat-con-documentos/chat.py                       # con los documentos de ejemplo
 python proyectos/chat-con-documentos/chat.py mi_carpeta --claude   # con los tuyos y un modelo de verdad

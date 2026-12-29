@@ -79,10 +79,10 @@ class Arbol:
     def texto(self, nombres, nodo=None, sangria="") -> str:
         nodo = nodo or self.raiz
         if len(nodo) == 2:
-            return f"{sangria}→ sigue el {nodo[0]:.0%} ({nodo[1]} personas)"
-        c, corte, izq, der = nodo
-        return (f"{sangria}¿{nombres[c]} ≤ {corte:.1f}?\n{self.texto(nombres, izq, sangria + '   sí  ')}\n"
-                f"{self.texto(nombres, der, sangria + '   no  ')}")
+            return f"→ sigue el {nodo[0]:.0%} ({nodo[1]} personas)"
+        c, corte, *ramas = nodo
+        return f"¿{nombres[c]} ≤ {corte:.1f}?" + "".join(
+            f"\n{sangria}   {si}  {self.texto(nombres, rama, sangria + '       ')}" for si, rama in zip(("sí", "no"), ramas))
 
 
 # --- muchos árboles ------------------------------------------------------------------------------------------

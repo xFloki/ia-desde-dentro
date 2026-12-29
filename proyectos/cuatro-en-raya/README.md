@@ -38,6 +38,21 @@ El aprendizaje es un círculo ([`entrenar.py`](entrenar.py)):
 
 Nadie le dice que el centro es bueno o que hay que tapar tres en raya. Lo único que recibe es el resultado de cada partida ([módulo 19](../../modulos/19-refuerzo/README.md)).
 
+## Qué tal lo hace
+
+La que viene con el proyecto jugó unas 200.000 partidas contra sí misma, en algo menos de una hora y con dos núcleos. Cien partidas contra cada rival, la mitad empezando ella:
+
+| Rival | Solo intuición | Mirando 200 posiciones |
+|---|---|---|
+| Juega al azar | gana 98, empata 1 | gana 100 |
+| Calcula 2 jugadas | gana 81, empata 7 | gana 95, empata 3 |
+| Calcula 4 jugadas | gana 71, empata 7 | gana 92, empata 2 |
+| Calcula 6 jugadas | gana 72, empata 6 | **gana 91, empata 3** |
+
+La columna de la izquierda es lo llamativo: sin calcular nada, solo mirando el tablero, gana siete de cada diez partidas a un programa que examina todas las jugadas hasta seis más adelante. Buscar le da el resto.
+
+Con cien partidas por casilla, tres o cuatro arriba o abajo no significan nada. Y estos rivales calculan, pero no entienden: más allá de lo que ven, todas las posiciones les parecen iguales.
+
 ## Dónde falla
 
 **Sin buscar, se despista.** Elige «Nada: solo intuición» y prepárale una amenaza doble. La red ve patrones, no calcula.

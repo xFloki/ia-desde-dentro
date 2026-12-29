@@ -11,14 +11,40 @@
   <p class="todo" id="todo"></p>
 </div></section>
 
-<section class="ancho tocar" id="tocar" aria-labelledby="t-tocar">
-  <h2 id="t-tocar">Prueba dos redes ya entrenadas</h2>
-  <p>Funcionan en tu navegador, y lo que dibujes no sale de él.</p>
-  <div class="pareja">
-    <div><figure class="lamina mini" data-lab="letra"><p>Dibuja una cifra y una red la lee. Necesita JavaScript.</p></figure>
-    <p class="mas"><a href="proyectos/lee-tu-letra.html">Mira qué ve la red por dentro</a></p></div>
-    <div><figure class="lamina mini" data-lab="raya"><p>Juega al cuatro en raya contra una red. Necesita JavaScript.</p></figure>
-    <p class="mas"><a href="proyectos/cuatro-en-raya.html">Mira cómo piensa cada jugada</a></p></div>
+<section class="ancho escena" id="proyectos" aria-labelledby="t-proyectos">
+  <h2 id="t-proyectos">Seis proyectos para usar de verdad</h2>
+  <p>Pruébalos aquí mismo. Funcionan en tu navegador, y lo que escribas o dibujes no sale de él.</p>
+  <div class="tablado" id="tablado">
+    <section class="acto" id="proyecto-letra" data-nombre="Dibuja una cifra" data-frase="Una red pequeña la lee mientras la dibujas.">
+      <h3>Dibuja una cifra</h3>
+      <figure class="lamina mini" data-lab="letra"><p>Una red pequeña la lee mientras la dibujas. Aquí necesita JavaScript.</p></figure>
+      <p class="mas"><a href="proyectos/lee-tu-letra.html">Mira qué ve la red por dentro</a></p>
+    </section>
+    <section class="acto" id="proyecto-raya" data-nombre="Juega al cuatro en raya" data-frase="Contra una red que aprendió jugando sola.">
+      <h3>Juega al cuatro en raya</h3>
+      <figure class="lamina mini" data-lab="raya"><p>Contra una red que aprendió jugando sola. Aquí necesita JavaScript.</p></figure>
+      <p class="mas"><a href="proyectos/cuatro-en-raya.html">Mira cómo aprendió a jugar</a></p>
+    </section>
+    <section class="acto" id="proyecto-documentos" data-nombre="Pregunta a tus documentos" data-frase="Cada respuesta trae la frase que la respalda.">
+      <h3>Pregunta a tus documentos</h3>
+      <figure class="lamina mini" data-lab="documentos"><p>Cada respuesta trae la frase que la respalda. Aquí necesita JavaScript.</p></figure>
+      <p class="mas"><a href="proyectos/chat-con-documentos.html">Mira cómo comprueba las citas</a></p>
+    </section>
+    <section class="acto" id="proyecto-migpt" data-nombre="Entrena tu propio GPT" data-frase="Dale un texto y descubre si aprende o copia.">
+      <h3>Entrena tu propio GPT</h3>
+      <figure class="lamina mini" data-lab="migpt"><p>Dale un texto y descubre si aprende o copia. Aquí necesita JavaScript.</p></figure>
+      <p class="mas"><a href="proyectos/tu-propio-gpt.html">Entrénalo a fondo en tu ordenador</a></p>
+    </section>
+    <section class="acto" id="proyecto-clasificador" data-nombre="Clasifica mensajes" data-frase="Reparte, explica por qué y aprende si le corriges.">
+      <h3>Clasifica mensajes</h3>
+      <figure class="lamina mini" data-lab="clasificador"><p>Reparte, explica por qué y aprende si le corriges. Aquí necesita JavaScript.</p></figure>
+      <p class="mas"><a href="proyectos/clasificador-de-mensajes.html">Úsalo con tus propios mensajes</a></p>
+    </section>
+    <section class="acto" id="proyecto-ordenar" data-nombre="Ordena una carpeta" data-frase="Un agente que pide permiso antes de tocar nada.">
+      <h3>Ordena una carpeta</h3>
+      <figure class="lamina mini" data-lab="ordenar"><p>Un agente que pide permiso antes de tocar nada. Aquí necesita JavaScript.</p></figure>
+      <p class="mas"><a href="proyectos/agente-de-archivos.html">Dáselo a una carpeta de verdad</a></p>
+    </section>
   </div>
 </section>
 
@@ -28,12 +54,6 @@
   <div class="segmentos" role="group" aria-label="Rutas" id="rutas"></div>
   <p class="ruta-lectura" id="ruta-lectura" role="status"></p>
   <div id="bloques">{{bloques}}</div>
-</section>
-
-<section class="ancho temario" id="proyectos" aria-labelledby="t-proyectos">
-  <h2 id="t-proyectos">Proyectos para usar de verdad</h2>
-  <p class="entrada">Programas completos que juntan varios módulos. Están pensados para que les des tus propios datos.</p>
-  <ul class="modulos">{{proyectos}}</ul>
 </section>
 
 <section class="ancho" aria-labelledby="t-guias">

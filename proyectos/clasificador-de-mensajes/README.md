@@ -4,6 +4,10 @@ Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuand
 
 ## Pruébalo
 
+<!-- laboratorio: clasificador -->
+**Laboratorio.** [Escribe un mensaje y corrígele si falla](https://xfloki.github.io/ia-desde-dentro/proyectos/clasificador-de-mensajes.html#laboratorio)
+<!-- /laboratorio -->
+
 ```bash
 python proyectos/clasificador-de-mensajes/clasificar.py                           # mide todo
 python proyectos/clasificador-de-mensajes/clasificar.py "no me llega el paquete"  # clasifica uno

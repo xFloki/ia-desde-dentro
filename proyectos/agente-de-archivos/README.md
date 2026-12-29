@@ -4,6 +4,12 @@ Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que
 
 ## Pruébalo
 
+<!-- laboratorio: ordenar -->
+**Laboratorio.** [Encárgale una carpeta, dale permiso y deshaz](https://xfloki.github.io/ia-desde-dentro/proyectos/agente-de-archivos.html#laboratorio)
+<!-- /laboratorio -->
+
+En el navegador la carpeta es de mentira y el modelo sigue reglas. Con tus archivos:
+
 ```bash
 python proyectos/agente-de-archivos/agente_archivos.py --demo            # carpeta de prueba, sin red
 python proyectos/agente-de-archivos/agente_archivos.py --demo --claude   # la misma, con un modelo de verdad

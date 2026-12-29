@@ -95,7 +95,7 @@ Mil abonados inventados para aprender y otros cinco mil para el examen:
 | Modelo | Entrenamiento | Examen | Pérdida |
 |---|---|---|---|
 | Regresión logística | 76,0 % | 76,7 % | 0,504 |
-| Árbol de 3 preguntas | 81,6 % | 80,4 % | 0,432 |
+| Árbol de 3 preguntas por persona | 81,6 % | 80,4 % | 0,432 |
 | Árbol sin límite | 100,0 % | 75,9 % | 3,332 |
 | Red neuronal de dos capas | 84,8 % | 80,5 % | 0,456 |
 | Bosque de 100 árboles | 96,2 % | 83,4 % | 0,397 |
@@ -103,7 +103,7 @@ Mil abonados inventados para aprender y otros cinco mil para el examen:
 
 La pérdida del árbol sin límite es enorme porque nunca duda: siempre dice 0 % o 100 %, y cuando se equivoca lo paga caro.
 
-La red no es mala, y con más ajuste se acercaría. Pero a los árboles les salió a la primera, en un segundo y sin preparar los datos. Estos datos además les favorecen: tienen escalones, como los de verdad, y a una red le cuesta dibujar escalones.
+La red no es mala, pero aquí no los alcanza: hacerla más pequeña no la mejora, y entrenarla más la empeora. A los árboles les salió a la primera, en un segundo y sin preparar los datos. Estos datos además les favorecen: tienen escalones, como los de verdad, y a una red le cuesta dibujar escalones.
 
 ## Dónde falla
 
@@ -118,7 +118,7 @@ La red no es mala, y con más ajuste se acercaría. Pero a los árboles les sali
 
 Lo normal es vigilar un grupo aparte y parar cuando deja de mejorar.
 
-**La importancia de las columnas engaña.** [Favorece a las que tienen muchos valores distintos](https://epub.ub.uni-muenchen.de/1858/1/paper_490.pdf), aunque no informen. En la tabla hay un número de taquilla puesto al azar. El árbol sin límite le atribuye un 7 % del mérito, más que a ir a clases en grupo, que sí influye. Con tantos valores, siempre hay algún corte que cuadra por casualidad. Es más fiable barajar la columna en datos nuevos y ver cuánto empeora: con la taquilla, nada.
+**La importancia de las columnas engaña.** [Favorece a las que tienen muchos valores distintos](https://epub.ub.uni-muenchen.de/1858/1/paper_490.pdf), aunque no informen. En la tabla hay un número de taquilla puesto al azar. El árbol sin límite le atribuye un 7 % del mérito, más que a ir a clases en grupo, que sí influye. Con tantos valores, siempre hay algún corte que cuadra por casualidad. Es más fiable barajar la columna en datos nuevos y ver cuánto empeora: con la taquilla, nada. Tampoco es perfecto: si dos columnas dicen casi lo mismo, las dos parecerán poco importantes.
 
 **No sabe extrapolar.** Un árbol contesta con medias de lo que ha visto. Si todos sus pisos costaban menos de un millón, nunca dirá dos.
 

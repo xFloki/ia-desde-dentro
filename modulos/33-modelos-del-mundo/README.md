@@ -41,7 +41,7 @@ Se entrena como cualquier otra: hay una respuesta correcta, que es lo que pasó.
 
 **Planear.** Se inventan cien planes de veinte acciones al azar y se viven por dentro con el modelo. Se cogen los diez que acaban mejor, se inventan otros cien parecidos a ellos, y otra vez. Se llama método de la entropía cruzada.
 
-**Dar un paso y volver a pensar.** Del plan ganador se hace solo la primera acción. Se mira qué ha pasado de verdad y se planea desde cero. Así un error del modelo no arrastra a los siguientes. Se llama **control predictivo**.
+**Dar un paso y volver a pensar.** Del plan ganador se hace solo la primera acción. Se mira qué ha pasado de verdad y se planea desde cero. Así un error, del modelo o del plan, no arrastra a los siguientes. Se llama **control predictivo**.
 
 <!-- animacion: imaginar -->
 <img alt="Un agente aprende a predecir qué pasa tras cada acción, imagina varios planes sin moverse, elige el mejor, da un solo paso y vuelve a imaginar. Al alargar lo imaginado, el error se acumula." src="../../docs/animaciones/gif/imaginar.gif" width="640">
@@ -55,7 +55,7 @@ Se entrena como cualquier otra: hay una respuesta correcta, que es lo que pasó.
 
 ### En grande
 
-Un péndulo son tres números. Con una cámara, cada observación son millones, y predecir cada píxel es carísimo y casi todo inútil: da igual cómo se mueva cada hoja del árbol. Hay varias salidas, y a todas se les llama «modelo del mundo», aunque hacen cosas distintas. Las dos primeras sirven para decidir, la tercera para entender y la cuarta para generar:
+Un péndulo son tres números. Con una cámara, cada observación son millones, y predecir cada píxel es carísimo y casi todo inútil: da igual cómo se mueva cada hoja del árbol. Hay varias salidas, y a todas se les llama «modelo del mundo», aunque hacen cosas distintas. Las dos primeras nacieron para decidir, la tercera para entender (aunque ya se usa también para planear) y la cuarta para generar:
 
 - **Imaginar en resumen.** Se comprime la imagen a un vector y se predice el siguiente vector. **Dreamer** aprende así, y practica dentro de lo que imagina.
 - **Predecir solo lo que sirve para decidir.** **MuZero**, heredero de AlphaZero, no reconstruye el tablero: predice jugadas, premios y quién gana. Es el [cuatro en raya](../../proyectos/cuatro-en-raya/README.md) sin darle las reglas.
@@ -82,7 +82,7 @@ python modulos/33-modelos-del-mundo/mundo.py
 
 Lo aprendido iguala a la física exacta (las dos centésimas son azar del planificador). Y es una red de 4.700 números que nunca ha oído hablar de la gravedad.
 
-La primera partida es al azar y casi no sale de abajo. En las siguientes ya intenta subir, y al fallar visita sitios nuevos, que son justo los que le faltaban. **Sus errores le traen los datos que necesita.**
+La primera partida es al azar y casi no sale de abajo. En las siguientes ya intenta subir, y al fallar visita sitios nuevos, que son justo los que le faltaban. **Sus errores le traen los datos que necesita.** Con cinco partidas jugadas al azar, el premio se queda alrededor de 0,5.
 
 ## Dónde falla
 
@@ -102,7 +102,7 @@ La primera partida es al azar y casi no sale de abajo. En las siguientes ya inte
 | 20 pasos | cada 5 | 0,99 |
 | 20 pasos | cada 20 | 0,47 |
 
-La última fila es la más útil: con el mismo modelo, fiarse del plan entero reduce el premio a la mitad.
+La última fila es la más útil: con el mismo modelo, fiarse del plan entero reduce el premio a la mitad. Y no es culpa del modelo: con las leyes exactas pasa lo mismo, 0,51. El plan es aproximado, y arriba cualquier descuido se paga si no vuelves a mirar.
 
 **El planificador busca los agujeros del modelo.** Si en un rincón donde nunca ha estado el modelo cree, por error, que hay premio, irá allí. Es [optimizar la medida en vez del objetivo](../19-refuerzo/README.md), pero dentro de la propia cabeza. Se combate entrenando varios modelos y desconfiando de donde no se ponen de acuerdo.
 

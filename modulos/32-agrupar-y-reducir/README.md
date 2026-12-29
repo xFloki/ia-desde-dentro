@@ -19,7 +19,7 @@ El problema es que no hay respuesta correcta con la que comparar. Siempre saldr�
 
 <details><summary>Respuesta</summary>
 
-**C.** El 37 %, y repartiendo al azar saldría un 28 %. La información está en los vectores, y el clasificador lo demuestra. Pero los mensajes también se parecen por el tono, la longitud o las palabras, y nadie le ha dicho que lo que importa es el tema.
+**C.** Entre el 35 % y el 49 % según cómo empiece, y repartiendo al azar saldría un 28 %. La información está en los vectores, y el clasificador lo demuestra. Pero los mensajes también se parecen por el tono, la longitud o las palabras, y nadie le ha dicho que lo que importa es el tema.
 
 </details>
 <!-- /pregunta -->
@@ -71,7 +71,7 @@ Todo está programado desde cero en [`agrupar.py`](agrupar.py), t-SNE incluido.
 
 **Los mensajes.** Se usan los vectores del [clasificador de mensajes](../../proyectos/clasificador-de-mensajes/README.md). Algunos grupos tienen sentido: en uno, 24 de 36 son devoluciones, y en otro, 20 de 35 son de cuenta. Otros son un revoltijo.
 
-**Cuántos números hacen falta.** Los vectores tienen 384. Con 100 se conserva el 92 % de la variación y con 30, el 60 %. Sirve para que las búsquedas vayan más rápido. Lo que se tira no es siempre lo que sobra: PCA conserva lo que más varía, que puede no ser lo que te interesa.
+**Cuántos números hacen falta.** Los vectores tienen 384. Con 100 se conserva el 92 % de la variación y con 30, el 60 %. Pero ojo, eso es en los mismos mensajes con los que se calcularon los ejes. Calculándolos con 120 y mirando los otros 60, con 100 queda solo el 57 %. Para resumir bien hacen falta muchos más ejemplos que ejes. Entonces sí sirve para que las búsquedas vayan más rápido. Lo que se tira no es siempre lo que sobra: PCA conserva lo que más varía, que puede no ser lo que te interesa.
 
 **Encontrar lo raro.** Entre 2.000 pagos hay 20 extraños. Cada una de sus medidas es normal por separado, pero juntas no casan, como una compra pequeña con el horario y el lugar de una grande:
 
@@ -81,13 +81,13 @@ Todo está programado desde cero en [`agrupar.py`](agrupar.py), t-SNE incluido.
 | La distancia a la media | 0 |
 | **Lo que PCA no sabe reconstruir** | **15** |
 
-PCA aprende cómo suelen ir juntas las medidas. Al comprimir y descomprimir un pago raro, no sale lo mismo que entró. Es la idea del [autoencoder](../03-arquitecturas-clasicas/README.md). Otra muy usada, el **bosque de aislamiento**, corta los datos al azar con [árboles](../31-arboles-y-tablas/README.md): lo raro se queda solo en pocos cortes.
+PCA aprende cómo suelen ir juntas las medidas. Al comprimir y descomprimir un pago raro, no sale lo mismo que entró. No es la única forma: la distancia de Mahalanobis, que también mira cómo van juntas, acierta aquí un poco más. Y el resultado cambia mucho con los datos, de 2 a 20 aciertos en veinte repeticiones. Es la idea del [autoencoder](../03-arquitecturas-clasicas/README.md). Otra muy usada, el **bosque de aislamiento**, corta los datos al azar con [árboles](../31-arboles-y-tablas/README.md): lo raro se queda solo en pocos cortes.
 
-No hay un método que gane siempre. En una [comparación con 57 conjuntos de datos](https://arxiv.org/abs/2206.09426), ninguno sin etiquetas destacó, y con un 1 % de casos raros ya señalados, la mayoría de los que aprovechan esas etiquetas los superaba. Etiquetar unos pocos compensa más que cambiar de algoritmo.
+No hay un método que gane siempre. En una [comparación con 57 conjuntos de datos](https://arxiv.org/abs/2206.09426), ninguno sin etiquetas destacó, y con un 1 % de casos raros ya señalados, la mayoría de los que mezclan esas pocas etiquetas con los datos sin etiquetar los superaba. Etiquetar unos pocos compensa más que cambiar de algoritmo.
 
 ## Dónde falla
 
-**Hay que decirle cuántos grupos.** La **silueta** ayuda a elegir: mide si cada punto está más cerca de los suyos que del grupo de al lado, de −1 a 1. Aquí no pasa de 0,045 con ningún número de grupos. Traducido: no hay montones separados, sino una nube continua que cada $k$ corta por un sitio.
+**Hay que decirle cuántos grupos.** La **silueta** ayuda a elegir: mide si cada punto está más cerca de los suyos que del grupo de al lado, de −1 a 1. Aquí no pasa de 0,045 con ningún número de grupos, así que no ayuda a elegir. Cuidado con leer más de la cuenta: con cientos de dimensiones todas las distancias se parecen, y la silueta sale baja aunque haya grupos. Con cinco grupos inventados que k-medias separa sin un fallo, no llega a 0,1.
 
 Quizá te enseñen el **método del codo**: dibujar el error para cada $k$ y elegir donde se dobla la curva. [Mejor no usarlo](https://arxiv.org/abs/2212.12189): la curva se dobla parecido aunque no haya grupos.
 
@@ -99,7 +99,7 @@ Quizá te enseñen el **método del codo**: dibujar el error para cada $k$ y ele
 | En el mapa de PCA | 0,34 |
 | En el mapa de t-SNE | 0,34 a 0,37 |
 
-En el mapa parecen mucho más reales, y no hay nada. Agrupa en el espacio original y usa el mapa solo para enseñarlo.
+En el mapa parecen mucho más reales, y no hay nada. Es cosa de las dos dimensiones: puntos al azar creados directamente en un plano dan 0,33. Agrupa en el espacio original y usa el mapa solo para enseñarlo.
 
 **Busca bolas.** k-medias parte el espacio con líneas rectas. Con dos lunas entrelazadas acierta el 80 %, y un método por densidad, **DBSCAN**, el 100 %. Pero DBSCAN pide un radio, y no perdona: con la mitad ve 10 grupos, y con más del doble, uno solo.
 

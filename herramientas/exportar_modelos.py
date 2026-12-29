@@ -7,6 +7,7 @@ cuarta parte que en 32 bits y casi no pierden calidad (el programa lo mide). Es 
     python herramientas/exportar_modelos.py raya     # solo uno
 """
 
+import csv
 import json
 import sys
 from pathlib import Path
@@ -124,6 +125,26 @@ def exportar_gpt():
     print(f"GPT: {len(datos) / 1024:.0f} KB, pérdida {antes:.3f} en 32 bits y {despues:.3f} en 8 bits")
 
 
+def exportar_textos():
+    """Dos textos para entrenar un GPT en el navegador: el Quijote y el propio código del curso."""
+    (DESTINO / "texto-quijote.txt").write_text(texto[:220_000], encoding="utf-8", newline="\n")
+    codigo = "\n\n".join(p.read_text(encoding="utf-8") for p in sorted((RAIZ / "modulos").glob("*/*.py")))
+    (DESTINO / "texto-codigo.txt").write_text(codigo[:220_000], encoding="utf-8", newline="\n")
+
+
+def exportar_mensajes():
+    """Los mensajes de ejemplo del clasificador."""
+    with (RAIZ / "proyectos" / "clasificador-de-mensajes" / "mensajes.csv").open(encoding="utf-8", newline="") as f:
+        filas = [[x["texto"], x["etiqueta"]] for x in csv.DictReader(f)]
+    (DESTINO / "mensajes.json").write_text(json.dumps(filas, ensure_ascii=False), encoding="utf-8")
+
+
+def exportar_documentos():
+    """La carpeta de ejemplo del chat, tal cual."""
+    carpeta = {r.name: r.read_text(encoding="utf-8") for r in sorted((RAIZ / "datos" / "barataria").glob("*.md"))}
+    (DESTINO / "barataria.json").write_text(json.dumps(carpeta, ensure_ascii=False), encoding="utf-8")
+
+
 def exportar_tokenizador():
     bpe = BPE().entrenar(texto[:200_000], 800)
     (DESTINO / "bpe.json").write_text(json.dumps([list(par) for par in bpe.fusiones]), encoding="utf-8")
@@ -132,6 +153,7 @@ def exportar_tokenizador():
 
 if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
+                 textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
                  vision=exportar_vision, mundo=exportar_mundo)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

@@ -1,10 +1,27 @@
 # IA desde dentro
 
-Un curso abierto y en español para entender la inteligencia artificial construyéndola. Son 33 módulos, desde ajustar una recta hasta un agente que usa herramientas, con el código escrito desde cero, resultados medidos y una web donde tocarlo todo.
+Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, seis proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
 
-**[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
+**[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Proyectos](#proyectos) · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
 
-<img alt="Una consulta, varias claves y sus valores: la atención calcula el parecido, lo convierte en porcentajes y mezcla los valores." src="docs/animaciones/gif/atencion.gif" width="720">
+## Proyectos
+
+Seis programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
+
+<img alt="Los proyectos en la web: un GPT pasa de letras al azar a palabras mientras se entrena, un agente ordena una carpeta pidiendo permiso, un buscador marca la frase que responde y un clasificador aprende al corregirle." src="docs/proyectos.gif" width="800">
+
+<!-- proyectos -->
+
+| Proyecto | Qué hace |
+|---|---|
+| [Lee tu letra](proyectos/lee-tu-letra/README.md) | Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso. |
+| [Cuatro en raya](proyectos/cuatro-en-raya/README.md) | Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella. |
+| [Chat con tus documentos](proyectos/chat-con-documentos/README.md) | Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa. |
+| [Tu propio GPT](proyectos/tu-propio-gpt/README.md) | Entrena un modelo de lenguaje con el texto que quieras y descubre si aprende o copia. |
+| [Clasificador de mensajes](proyectos/clasificador-de-mensajes/README.md) | Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda. |
+| [Agente de archivos](proyectos/agente-de-archivos/README.md) | Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho. |
+
+<!-- /proyectos -->
 
 ## Qué tiene de particular
 
@@ -124,24 +141,7 @@ Redes de amigos, catálogos, escenas, calendarios, hojas de cálculo y mundos qu
 
 <!-- /temario -->
 
-## Proyectos
-
-Programas completos que juntan varios módulos, pensados para que les des tus propios datos.
-
-<!-- proyectos -->
-
-| Proyecto | Qué hace |
-|---|---|
-| [Lee tu letra](proyectos/lee-tu-letra/README.md) | Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso. |
-| [Cuatro en raya](proyectos/cuatro-en-raya/README.md) | Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella. |
-| [Chat con tus documentos](proyectos/chat-con-documentos/README.md) | Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa. |
-| [Tu propio GPT](proyectos/tu-propio-gpt/README.md) | Entrena un modelo de lenguaje con el texto que quieras y descubre si aprende o copia. |
-| [Clasificador de mensajes](proyectos/clasificador-de-mensajes/README.md) | Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda. |
-| [Agente de archivos](proyectos/agente-de-archivos/README.md) | Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho. |
-
-<!-- /proyectos -->
-
-Además, hay una guía de [impacto y regulación](guias/impacto-y-regulacion.md) y un [proyecto final](guias/proyecto-final.md) que junta varios módulos.
+Hay también una guía de [impacto y regulación](guias/impacto-y-regulacion.md) y un [proyecto final](guias/proyecto-final.md) que junta varios módulos.
 
 ## Por dónde empezar
 
@@ -151,8 +151,8 @@ Además, hay una guía de [impacto y regulación](guias/impacto-y-regulacion.md)
 | Buscar en tus documentos | 5, 11, 12, 13, 14, 20 |
 | Construir agentes | 8, 11, 13, 15, 16, 20, 22 |
 | Trabajar con imágenes | 1, 2, 3, 29, 17, 18 |
-| Predecir y recomendar en una empresa | 1, 2, 5, 20, 28, 30 |
-| Asomarte a la investigación | 7, 10, 19, 23, 24, 26 |
+| Predecir y recomendar en una empresa | 1, 2, 5, 31, 32, 20, 28, 30 |
+| Asomarte a la investigación | 7, 10, 19, 33, 23, 24, 26 |
 
 Las rutas van a lo esencial. Si un módulo nombra algo que no conoces, al principio de cada uno pone cuáles conviene haber leído antes.
 

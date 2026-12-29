@@ -45,6 +45,19 @@ export function boton(textContent, alPulsar, principal = false) {
   const b = el("button", { type: "button", className: "boton" + (principal ? " boton-principal" : ""), textContent });
   b.addEventListener("click", alPulsar); return b;
 }
+// Botón que abre el selector de archivos. alElegir recibe una lista de File.
+export function elegirArchivo(texto, { accept, multiple = false }, alElegir) {
+  const entrada = el("input", { type: "file", accept, multiple, hidden: true }), b = boton(texto, () => entrada.click());
+  entrada.addEventListener("change", () => { const f = [...entrada.files]; entrada.value = ""; if (f.length) alElegir(f); }); b.append(entrada); return b;
+}
+// Lee un archivo de texto, también los que guarda Windows sin UTF-8.
+export async function leerTexto(f) { const b = new Uint8Array(await f.arrayBuffer()); try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch { return new TextDecoder("windows-1252").decode(b); } }
+// Deja soltar archivos encima de la lámina.
+export function soltarEn(nodo, alSoltar) {
+  let n = 0; const marca = v => { n = Math.max(0, n + v); nodo.classList.toggle("sueltalo", n > 0); }, trae = e => e.dataTransfer?.types.includes("Files");
+  nodo.addEventListener("dragenter", e => { if (trae(e)) { e.preventDefault(); marca(1); } }); nodo.addEventListener("dragleave", e => { if (trae(e)) marca(-1); }); nodo.addEventListener("dragover", e => { if (trae(e)) e.preventDefault(); });
+  nodo.addEventListener("drop", e => { if (!trae(e)) return; e.preventDefault(); n = 0; marca(0); alSoltar([...e.dataTransfer.files]); });
+}
 export const fila = (...hijos) => el("div", { className: "fila" }, ...hijos);
 export function segmentos(etiqueta, opciones, inicial, alCambiar) {
   const g = el("div", { className: "segmentos" }); g.setAttribute("role", "group"); g.setAttribute("aria-label", etiqueta);

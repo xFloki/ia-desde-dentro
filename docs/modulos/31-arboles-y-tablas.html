@@ -80,7 +80,7 @@ F += <span class="cod-n">4</span> * self.ritmo * a.predecir(X)</code></pre>
 <td class="num">0,504</td>
 </tr>
 <tr>
-<td>Árbol de 3 preguntas</td>
+<td>Árbol de 3 preguntas por persona</td>
 <td class="num">81,6 %</td>
 <td class="num">80,4 %</td>
 <td class="num">0,432</td>
@@ -112,7 +112,7 @@ F += <span class="cod-n">4</span> * self.ritmo * a.predecir(X)</code></pre>
 </tbody>
 </table></div>
 <p>La pérdida del árbol sin límite es enorme porque nunca duda: siempre dice 0 % o 100 %, y cuando se equivoca lo paga caro.</p>
-<p>La red no es mala, y con más ajuste se acercaría. Pero a los árboles les salió a la primera, en un segundo y sin preparar los datos. Estos datos además les favorecen: tienen escalones, como los de verdad, y a una red le cuesta dibujar escalones.</p>
+<p>La red no es mala, pero aquí no los alcanza: hacerla más pequeña no la mejora, y entrenarla más la empeora. A los árboles les salió a la primera, en un segundo y sin preparar los datos. Estos datos además les favorecen: tienen escalones, como los de verdad, y a una red le cuesta dibujar escalones.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Más árboles acaban sobrando.</strong> En un bosque no pasa nada por añadir. En la potenciación, sí: a partir de cierto punto corrige el ruido.</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla: Dónde falla"><table>
@@ -147,7 +147,7 @@ F += <span class="cod-n">4</span> * self.ritmo * a.predecir(X)</code></pre>
 </tbody>
 </table></div>
 <p>Lo normal es vigilar un grupo aparte y parar cuando deja de mejorar.</p>
-<p><strong>La importancia de las columnas engaña.</strong> <a href="https://epub.ub.uni-muenchen.de/1858/1/paper_490.pdf">Favorece a las que tienen muchos valores distintos</a>, aunque no informen. En la tabla hay un número de taquilla puesto al azar. El árbol sin límite le atribuye un 7 % del mérito, más que a ir a clases en grupo, que sí influye. Con tantos valores, siempre hay algún corte que cuadra por casualidad. Es más fiable barajar la columna en datos nuevos y ver cuánto empeora: con la taquilla, nada.</p>
+<p><strong>La importancia de las columnas engaña.</strong> <a href="https://epub.ub.uni-muenchen.de/1858/1/paper_490.pdf">Favorece a las que tienen muchos valores distintos</a>, aunque no informen. En la tabla hay un número de taquilla puesto al azar. El árbol sin límite le atribuye un 7 % del mérito, más que a ir a clases en grupo, que sí influye. Con tantos valores, siempre hay algún corte que cuadra por casualidad. Es más fiable barajar la columna en datos nuevos y ver cuánto empeora: con la taquilla, nada. Tampoco es perfecto: si dos columnas dicen casi lo mismo, las dos parecerán poco importantes.</p>
 <p><strong>No sabe extrapolar.</strong> Un árbol contesta con medias de lo que ha visto. Si todos sus pisos costaban menos de un millón, nunca dirá dos.</p>
 <p><strong>Predecir no es entender la causa.</strong> Que quien va a clases se quede más no significa que obligar a ir retenga a nadie. Para eso hace falta un experimento.</p>
 <h3 id="con-las-herramientas-de-verdad">Con las herramientas de verdad</h3>

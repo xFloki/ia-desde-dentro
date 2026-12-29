@@ -22,9 +22,31 @@
   .candidatas li:first-child button{min-height:var(--linea-visor)}
   .visor-lado{grid-area:2/1;padding-top:1.4rem;padding-right:3rem}
 }
-.tocar>h2{margin-top:4.5rem}.tocar>p{max-width:36em}
-.tocar .pareja{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr));gap:2.4rem 2rem;margin-top:1.8rem}
-.tocar .pareja>div{min-width:0;display:flex;flex-direction:column}.tocar .mini{flex:1}.tocar .pareja p.mas{margin:.9rem 0 0}
+.portada .ancho{padding-bottom:1.6rem}
+.vuela{position:fixed;z-index:9;font-family:var(--fuente-texto);font-weight:600;line-height:1;color:var(--marcador-tinta);pointer-events:none}
+.escena>h2{margin-top:clamp(2.4rem,5vw,3.6rem)}.escena>p{max-width:44em}
+.acto .mas{margin:1rem 0 0}.acto{min-width:0;margin-top:2rem}
+.escena .mini{min-height:33rem}
+.con-pestanas{display:grid;gap:1.2rem;margin-top:1.8rem}
+.con-pestanas .acto{margin:0}.con-pestanas .acto[hidden],.con-pestanas .acto>h3{display:none}
+.pestanas{position:relative;display:flex;gap:.3rem;overflow-x:auto;margin-inline:-1.25rem;padding:.3rem 1.25rem;scrollbar-width:none;scroll-padding:1.25rem}
+.pestanas button{position:relative;flex:none;min-height:2.9rem;padding:.4rem 1rem;border:0;background:none;color:var(--tinta);text-align:left;cursor:pointer;border-radius:var(--radio);font:500 1.05rem/1.3 var(--fuente-titulo)}
+.pestanas b{font-weight:600}.pestanas button span{display:none}
+.pestanas button:hover b{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:4px;text-underline-offset:.2em}
+.pestanas [aria-selected=true]{color:var(--marcador-tinta)}.pestanas [aria-selected=true]:hover b{text-decoration:none}
+.pestanas button:focus-visible{outline-offset:-3px}
+.resalte{position:absolute;inset:0 auto auto 0;background:var(--marcador);border-radius:var(--radio)}
+.viva .resalte{transition:translate .28s cubic-bezier(.2,.8,.3,1),width .28s,height .28s}
+@media (min-width:64rem){
+  .con-pestanas{grid-template-columns:19rem minmax(0,1fr);gap:0 1.2rem;align-items:start}
+  .pestanas{flex-direction:column;overflow:visible;margin:0;padding:0;position:sticky;top:5.5rem}
+  .pestanas button{padding:.75rem 1.1rem}.pestanas b{display:block;font-size:1.25rem}
+  .pestanas button span{display:block;margin-top:.15rem;font:400 1rem/1.4 var(--fuente-texto);color:var(--tinta-suave)}.pestanas [aria-selected=true] span{color:inherit}
+  .escena [data-lab=raya] .lamina-vista{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:end}
+  .escena [data-lab=raya] .detalle{display:block;margin:0}.escena [data-lab=raya] .control.detalle{display:grid}.escena [data-lab=raya] .leyenda-lab{gap:.2rem 1rem}
+}
+@media (forced-colors:active){.resalte{display:none}.pestanas [aria-selected=true]{outline:2px solid}}
+@media (prefers-reduced-motion:reduce){.viva .resalte{transition:none}}
 .temario>h2{margin-top:5rem}
 .temario .entrada{max-width:36em}
 .ruta-lectura{margin:1.2rem 0 2rem;min-height:1.62em}
@@ -35,3 +57,5 @@
 :root[data-theme=dark] .portada .candidatas .b{background:var(--marcador)}
 :root[data-theme=dark] .portada .candidatas button:hover{background:var(--panel-2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .portada .candidatas .b{background:var(--marcador)}:root:not([data-theme=light]) .portada .candidatas button:hover{background:var(--panel-2)}}
+.temario .n{background:linear-gradient(var(--marcador),var(--marcador)) no-repeat 0/0 100%;transition:background-size .22s ease-out,color .1s}
+.temario[data-ruta] li.en-ruta .n{background:linear-gradient(var(--marcador),var(--marcador)) no-repeat 0/100% 100%;transition-delay:calc(var(--orden,0)*55ms)}

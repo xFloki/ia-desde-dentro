@@ -206,6 +206,58 @@ def test_clasificador_lee_el_csv_de_excel(modulo, tmp_path):
         m.cargar(tmp_path / "no-existe.csv")
 
 
+def test_clasificador_en_el_navegador(modulo, tmp_path):
+    """Los mismos ejemplos dan las mismas probabilidades en Python y en JavaScript."""
+    m = modulo("proyectos/clasificador-de-mensajes/clasificar.py")
+    textos, etiquetas = m.cargar()
+    prueba = ["No me llega el paquete", "¿Cómo cambio la contraseña?", "me habéis cobrado dos veces dos veces"]
+    ruta = (RAIZ / "docs/js/clasificar.js").as_uri()
+    ejemplos = json.dumps([dict(texto=t, etiqueta=e) for t, e in zip(textos, etiquetas)])
+    js = en_node(tmp_path, f"const m = (await import('{ruta}')).entrenar({ejemplos});"
+                 f"console.log(JSON.stringify({json.dumps(prueba)}.map(m.probabilidades)))")
+    np.testing.assert_allclose(js, m.Clasificador().ajustar(textos, etiquetas).probabilidades(prueba), atol=1e-6)
+
+
+def test_gpt_del_navegador_calcula_bien_su_gradiente(tmp_path):
+    ruta = (RAIZ / "docs/js/gpt-que-aprende.js").as_uri()
+    js = en_node(tmp_path, f"const {{ GPT }} = await import('{ruta}');" """
+        const m = new GPT([..."abcdefg"], { d: 16, capas: 2, cabezas: 4, T: 4, B: 4 }), r = [];
+        for (let i = 0; i < m.w.S.length; i++) m.w.S[i] = .3 * m.normal();
+        const x = Uint16Array.from({ length: 16 }, () => m.azar() * 7), y = Uint16Array.from({ length: 16 }, () => m.azar() * 7);
+        m.perdida(x, y); m.atras(x); const G = m.GR.slice();
+        for (const k in m.w) { const w = m.w[k], o = (w.byteOffset - m.W.byteOffset) / 4; let a = 0, b = 0, c = 0;
+          for (let n = 0; n < 30; n++) { const i = Math.floor(m.azar() * w.length), v = w[i], e = 1e-2;
+            w[i] = v + e; const p = m.perdida(x, y); w[i] = v - e; const f = (p - m.perdida(x, y)) / 2 / e; w[i] = v; a += f * G[o + i]; b += f * f; c += G[o + i] ** 2; }
+          r.push(a / Math.sqrt(b * c)); }
+        console.log(JSON.stringify(r));""")
+    assert min(js) > 0.99  # el gradiente escrito a mano apunta adonde dicen las diferencias finitas
+
+
+def test_documentos_en_el_navegador(chat, tmp_path):
+    """La web responde lo mismo que el copista de Python a las preguntas del examen."""
+    preguntas = [p["pregunta"] for p in json.loads((RAIZ / "proyectos/chat-con-documentos/examen.json").read_text(encoding="utf-8"))]
+    ruta, datos = (RAIZ / "docs/js/documentos.js").as_uri(), (RAIZ / "docs/datos/barataria.json").read_text(encoding="utf-8")
+    js = en_node(tmp_path, f"const {{ Indice }} = await import('{ruta}'), d = {datos}, x = new Indice(Object.entries(d));"
+                 f"console.log(JSON.stringify({json.dumps(preguntas)}.map(p => {{ const r = x.responder(p);"
+                 "return r.consta ? [r.texto, d[r.nombre].startsWith(r.texto, r.desde)] : null; })))")
+    bot = chat.Chat(chat.Indice(chat.cargar(RAIZ / "datos" / "barataria")), Simulado(chat.copista), 0.3)
+    for pregunta, suya in zip(preguntas, js):
+        bot.historial.clear()
+        mia = bot.preguntar(pregunta)
+        assert (suya is not None) == mia.consta, pregunta
+        if suya:
+            assert suya[1] and " ".join(suya[0].split()) == mia.citas[0][1], pregunta
+
+
+@pytest.mark.parametrize("ruta, pasa", [("a/b.txt", True), ("a/../b.txt", True), ("../b.txt", False), ("a/../../b.txt", False),
+                                        ("/etc/b.txt", False), ("C:\\b.txt", False), (".oculto", False), ("..\\b.txt", False)])
+def test_la_valla_del_navegador(tmp_path, ruta, pasa):
+    js = en_node(tmp_path, f"const {{ Taller }} = await import('{(RAIZ / 'docs/js/taller.js').as_uri()}');"
+                 f"const t = new Taller({{ 'notas.txt': 'x' }}); let ok = true; try {{ t.mover('notas.txt', {json.dumps(ruta)}); }}"
+                 "catch { ok = false; } console.log(JSON.stringify([ok, t.listar()]));")
+    assert js[0] == pasa and (pasa or js[1] == ["notas.txt"])
+
+
 def test_vision_en_el_navegador(tmp_path):
     """El detector y la U-Net del módulo 29 contestan lo mismo en Python y en JavaScript."""
     muestra = json.loads((RAIZ / "tests" / "vision-muestra.json").read_text())

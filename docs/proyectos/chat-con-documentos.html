@@ -6,7 +6,7 @@
 <meta name="description" content="Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa.">
 <meta property="og:title" content="Chat con tus documentos | ia desde dentro"><meta property="og:description" content="Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -23,8 +23,12 @@
 <header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Chat con tus documentos</h1>
 <p class="pregunta">Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa.</p></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Suelta unos archivos y pregúntales.</p>
+<figure class="lamina" data-lab="documentos"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>En el navegador no hay modelo de lenguaje: copia la frase que mejor responde. El programa hace lo mismo, y con <code>--claude</code> además redacta:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/chat-con-documentos/chat.py                       # con los documentos de ejemplo
 python proyectos/chat-con-documentos/chat.py mi_carpeta --claude   # con los tuyos y un modelo de verdad
 python proyectos/chat-con-documentos/chat.py --examen              # mide cuánto acierta</code></pre>
@@ -96,5 +100,5 @@ El error E-417 significa que un pedido no tiene coordenadas válidas. Se resuelv
 <p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/chat-con-documentos">Ver el código de este proyecto</a></p></article></div>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/documentos.js"></script>
 </body></html>

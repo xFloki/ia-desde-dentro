@@ -23,7 +23,7 @@
 <header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Cuatro en raya</h1>
 <p class="pregunta">Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.</p></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <h3 id="laboratorio">Laboratorio</h3>
 <p>Juega contra la red y mira lo que piensa.</p>
@@ -46,6 +46,41 @@ python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero</
 <li>Con mejor intuición, la búsqueda llega más lejos. Vuelta al paso 1.</li>
 </ol>
 <p>Nadie le dice que el centro es bueno o que hay que tapar tres en raya. Lo único que recibe es el resultado de cada partida (<a href="../modulos/19-refuerzo.html">módulo 19</a>).</p>
+<h2 id="que-tal-lo-hace">Qué tal lo hace</h2>
+<p>La que viene con el proyecto jugó unas 200.000 partidas contra sí misma, en algo menos de una hora y con dos núcleos. Cien partidas contra cada rival, la mitad empezando ella:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Qué tal lo hace"><table>
+<thead>
+<tr>
+<th scope="col">Rival</th>
+<th scope="col">Solo intuición</th>
+<th scope="col">Mirando 200 posiciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Juega al azar</td>
+<td>gana 98, empata 1</td>
+<td>gana 100</td>
+</tr>
+<tr>
+<td>Calcula 2 jugadas</td>
+<td>gana 81, empata 7</td>
+<td>gana 95, empata 3</td>
+</tr>
+<tr>
+<td>Calcula 4 jugadas</td>
+<td>gana 71, empata 7</td>
+<td>gana 92, empata 2</td>
+</tr>
+<tr>
+<td>Calcula 6 jugadas</td>
+<td>gana 72, empata 6</td>
+<td><strong>gana 91, empata 3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>La columna de la izquierda es lo llamativo: sin calcular nada, solo mirando el tablero, gana siete de cada diez partidas a un programa que examina todas las jugadas hasta seis más adelante. Buscar le da el resto.</p>
+<p>Con cien partidas por casilla, tres o cuatro arriba o abajo no significan nada. Y estos rivales calculan, pero no entienden: más allá de lo que ven, todas las posiciones les parecen iguales.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Sin buscar, se despista.</strong> Elige «Nada: solo intuición» y prepárale una amenaza doble. La red ve patrones, no calcula.</p>
 <p><strong>No es perfecta.</strong> El cuatro en raya de 7×6 está resuelto desde 1988: quien empieza por el centro gana si no falla nunca. Esta red puede fallar, y un programa que calcule hasta el final le gana siempre que empiece él.</p>

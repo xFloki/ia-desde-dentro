@@ -4,6 +4,12 @@ Entrena un modelo de lenguaje con el texto que quieras y descubre si aprende o c
 
 ## Pruébalo
 
+<!-- laboratorio: migpt -->
+**Laboratorio.** [Entrena un GPT con tu texto, aquí mismo](https://xfloki.github.io/ia-desde-dentro/proyectos/tu-propio-gpt.html#laboratorio)
+<!-- /laboratorio -->
+
+El del navegador es más pequeño y aprende en un par de minutos. Para uno mejor, usa el programa:
+
 ```bash
 python proyectos/tu-propio-gpt/mi_gpt.py entrenar mi_texto.txt --minutos 10
 python proyectos/tu-propio-gpt/mi_gpt.py escribir "Había una vez"
