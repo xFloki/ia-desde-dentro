@@ -22,6 +22,6 @@ function pintar() {
   cuenta = { pesos: n * b / 1e9, una: gb(capas, kv, dim, t, b) }; cuenta.caben = Math.max(0, Math.floor((GPU - cuenta.pesos) / cuenta.una)); V.pintar();
   const una = `Cada conversación de ${miles(t)} tokens necesita ${num(cuenta.una, cuenta.una < 10 ? 2 : 1)} GB`;
   if (cuenta.pesos > GPU) return L.leer(`Ni siquiera caben los pesos: ocupan ${num(cuenta.pesos, 0)} GB. Hacen falta varias GPU, o números de menos bits.`);
-  L.leer(`${una}: ${kv === 1 ? "un solo par de clave y valor por capa y token" : `${kv} pares de clave y valor por capa y token`}. Después de los ${num(cuenta.pesos, 0)} GB de pesos caben ${cuenta.caben === 0 ? "ninguna" : miles(cuenta.caben)} a la vez.${forma.valor !== "mha" ? ` Con una por cabeza serían ${miles(Math.max(0, Math.floor((GPU - cuenta.pesos) / gb(capas, cabezas, dim, t, b))))}.` : ""}`);
+  L.leer(`${una}: ${kv === 1 ? "un solo par de clave y valor por capa y token" : `${kv} pares de clave y valor por capa y token`}. Después de los ${num(cuenta.pesos, 0)} GB de pesos ${cuenta.caben === 0 ? "no cabe ninguna" : cuenta.caben === 1 ? "cabe una sola" : `caben ${miles(cuenta.caben)} a la vez`}.${forma.valor !== "mha" ? ` Con una por cabeza serían ${miles(Math.max(0, Math.floor((GPU - cuenta.pesos) / gb(capas, cabezas, dim, t, b))))}.` : ""}`);
 }
 pintar();

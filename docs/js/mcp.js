@@ -4,14 +4,14 @@ const RESPONSABLES = { rocinante: "Sansón Carrasco", rucio: "Dorotea Micomicona
 export const HERRAMIENTAS = [{ name: "responsable_de", description: "Devuelve quién dirige un equipo de Ínsula Barataria.", inputSchema: { type: "object", properties: { equipo: { type: "string" } }, required: ["equipo"], additionalProperties: false } }];
 class ErrorRPC extends Error { constructor(code, message, data) { super(message); this.error = { code, message, ...(data ? { data } : {}) }; } }
 function atender(metodo, params) {
-  const version = params._meta?.[CLAVE_VERSION] ?? null;
+  const meta = params._meta && typeof params._meta === "object" ? params._meta : {}, version = meta[CLAVE_VERSION] ?? null;
   if (version !== VERSION) throw new ErrorRPC(-32022, "Unsupported protocol version", { supported: [VERSION], requested: version });
   if (metodo === "server/discover") return { supportedVersions: [VERSION], capabilities: { tools: {} }, ttlMs: 3600000, cacheScope: "public" };
   if (metodo === "tools/list") return { tools: HERRAMIENTAS, ttlMs: 60000, cacheScope: "public" };
   if (metodo === "tools/call") {
     if (params.name !== "responsable_de") throw new ErrorRPC(-32602, `Unknown tool: ${params.name ?? "None"}`);
-    const equipo = String(params.arguments?.equipo ?? "").toLowerCase();
-    if (equipo in RESPONSABLES) return { content: [{ type: "text", text: RESPONSABLES[equipo] }], isError: false };
+    const args = params.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments) ? params.arguments : {}, equipo = String(args.equipo ?? "").toLowerCase();
+    if (Object.hasOwn(RESPONSABLES, equipo)) return { content: [{ type: "text", text: RESPONSABLES[equipo] }], isError: false };
     return { content: [{ type: "text", text: `No existe el equipo '${equipo}'. Equipos: ${Object.keys(RESPONSABLES).join(", ")}` }], isError: true };
   }
   throw new ErrorRPC(-32601, `Method not found: ${metodo}`);

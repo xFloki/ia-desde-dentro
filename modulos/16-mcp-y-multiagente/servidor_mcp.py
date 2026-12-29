@@ -30,7 +30,8 @@ class ErrorRPC(Exception):
 
 
 def atender(metodo: str, params: dict) -> dict:
-    version = params.get("_meta", {}).get(CLAVE_VERSION)
+    meta = params.get("_meta") if isinstance(params.get("_meta"), dict) else {}
+    version = meta.get(CLAVE_VERSION)
     if version != VERSION:
         raise ErrorRPC(-32022, "Unsupported protocol version",
                        {"supported": [VERSION], "requested": version})
@@ -42,7 +43,8 @@ def atender(metodo: str, params: dict) -> dict:
     if metodo == "tools/call":
         if params.get("name") != "responsable_de":
             raise ErrorRPC(-32602, f"Unknown tool: {params.get('name')}")
-        equipo = str(params.get("arguments", {}).get("equipo", "")).lower()
+        argumentos = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
+        equipo = str(argumentos.get("equipo", "")).lower()
         if equipo in RESPONSABLES:
             return {"content": [{"type": "text", "text": RESPONSABLES[equipo]}], "isError": False}
         # Error de la herramienta, no del protocolo: el modelo debe leerlo y corregir.

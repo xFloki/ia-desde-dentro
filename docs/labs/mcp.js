@@ -37,8 +37,8 @@ function enviar() {
   const corto = s => s.length > 260 ? s.slice(0, 257) + "…" : s;
   diario.prepend(el("li", {}, el("p", { className: "sale-mcp" }, el("b", { textContent: "→ " }), el("code", { textContent: corto(compacto(texto.value)) })),
     el("p", { className: r?.error || r?.result?.isError ? "entra-mcp mal" : "entra-mcp" }, el("b", { textContent: "← " }), el("code", { textContent: r === null ? "(nada)" : corto(JSON.stringify(r)) }))));
-  while (diario.children.length > 4) diario.lastChild.remove();
-  L.leer(explicar(r)); preparar();
+  while (diario.children.length > 3) diario.lastChild.remove();
+  L.leer(explicar(r) + (r?.error?.code === -32700 ? " Corrige el texto y vuelve a enviarlo." : "")); if (r?.error?.code !== -32700) preparar();
 }
 const compacto = s => { try { return JSON.stringify(JSON.parse(s)); } catch { return s.replace(/\s+/g, " "); } };
 preparar(); L.leer("Pulsa «Enviar»: la petición va al servidor del módulo, que corre aquí mismo, y verás su respuesta. Luego prueba otra versión, un equipo que no existe o rompe el JSON a mano.");

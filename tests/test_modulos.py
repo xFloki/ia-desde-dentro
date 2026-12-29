@@ -337,7 +337,10 @@ def test_mcp_igual_en_python_y_en_el_navegador(modulo, tmp_path):
         ("server/discover", {}), ("tools/list", {}), ("tools/call", {"name": "responsable_de", "arguments": {"equipo": "Rocinante"}}),
         ("tools/call", {"name": "responsable_de", "arguments": {"equipo": "babieca"}}), ("tools/call", {"name": "otra"}), ("prompts/list", {})])]
     mensajes += ['{"jsonrpc": "2.0", "id": 9, "method": "tools/list", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2025-06-18"}}}',
-                 '{"jsonrpc": "2.0", "id": 10, "method": "tools/list"}', '{"jsonrpc": "2.0", "method": "tools/list"}', '{"id": 3', '[1, 2]', '{"id": 4}']
+                 '{"jsonrpc": "2.0", "id": 10, "method": "tools/list"}', '{"jsonrpc": "2.0", "method": "tools/list"}', '{"id": 3', '[1, 2]', '{"id": 4}',
+                 '{"id": 5, "method": "tools/call", "params": {"name": "responsable_de", "arguments": "x", "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}}}',
+                 '{"id": 6, "method": "tools/list", "params": {"_meta": "x"}}',
+                 '{"id": 7, "method": "tools/call", "params": {"name": "responsable_de", "arguments": {"equipo": "constructor"}, "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28"}}}']
     js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/mcp.js').as_uri()}');"
                  f"console.log(JSON.stringify({json.dumps(mensajes)}.map(x => m.responder(x))))")
     assert js == [m.responder(x) for x in mensajes]
