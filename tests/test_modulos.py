@@ -347,15 +347,8 @@ def test_mcp_igual_en_python_y_en_el_navegador(modulo, tmp_path):
 
 
 def test_cada_laboratorio_lee_datos_que_existen():
-    """Dos laboratorios no pueden pisarse el mismo archivo de datos, y el que piden tiene que estar."""
+    """El archivo de datos que pide cada laboratorio tiene que estar."""
     import re
-    usos = {}
     for lab in (RAIZ / "docs" / "labs").glob("*.js"):
         for ruta in re.findall(r'"\.\./datos/([\w.-]+)"', lab.read_text(encoding="utf-8")):
             assert (RAIZ / "docs" / "datos" / ruta).exists(), (lab.name, ruta)
-            usos.setdefault(ruta, set()).add(lab.name)
-    escritores = {}
-    for py in (RAIZ / "herramientas").glob("*.py"):
-        for ruta in re.findall(r'"([\w-]+\.json)"', py.read_text(encoding="utf-8")):
-            escritores.setdefault(ruta, set()).add(py.name)
-    assert all(len(v) == 1 for k, v in escritores.items() if k in usos), escritores

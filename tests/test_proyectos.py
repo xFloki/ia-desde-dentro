@@ -496,13 +496,26 @@ def test_idiomas_igual_en_python_y_en_el_navegador(modulo, tmp_path):
 
 def test_corrector_igual_en_python_y_en_el_navegador(modulo, tmp_path):
     m = modulo("proyectos/corrige-mis-faltas/corrector.py")
-    cuentas = json.loads((RAIZ / "docs/datos/palabras.json").read_text(encoding="utf-8"))
+    cuentas = json.loads((RAIZ / "docs/datos/corrector.json").read_text(encoding="utf-8"))
     assert cuentas == json.loads((RAIZ / "proyectos/corrige-mis-faltas/palabras.json").read_text(encoding="utf-8"))
-    palabras = ["tambien", "nesecito", "aprobechar", "cojer", "hechar", "qijote", "zzzzzzzzzz", "a", "ñu", "desicion", "lapiz", "vuestra"]
+    palabras = ["tambien", "nesecito", "aprobechar", "cojer", "hechar", "qijote", "zzzzzzzzzz", "a", "ñu", "desicion", "lapiz", "vuestra",
+                "se", "huevos", "supercalifragilisticoespialidoso", "tienpo"]
     c = m.Corrector(cuentas)
     py = [[[w, t, round(v, 9)] for w, t, v in c.candidatas(p)[:4]] for p in palabras]
     js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/corrector.js').as_uri()}'), p = {json.dumps(palabras)};"
-                 f"const c = new m.Corrector(JSON.parse(fs.readFileSync('{RAIZ / 'docs/datos/palabras.json'}', 'utf8')));"
+                 f"const c = new m.Corrector(JSON.parse(fs.readFileSync('{RAIZ / 'docs/datos/corrector.json'}', 'utf8')));"
                  "console.log(JSON.stringify(p.map(x => c.candidatas(x).slice(0, 4).map(([w, t, v]) => [w, t, Math.round(v * 1e9) / 1e9]))))")
     assert js == py
     assert m.sonido("hechar") == m.sonido("echar") and m.sonido("cojer") == m.sonido("coger")
+
+
+def test_los_datos_de_la_web_no_se_pisan():
+    """Dos laboratorios con el mismo nombre de archivo se borran los datos sin avisar. Ya pasó dos veces."""
+    import re
+    palabras = json.loads((RAIZ / "docs" / "datos" / "palabras.json").read_text(encoding="utf-8"))
+    assert {"palabras", "grupos", "xy", "similitud"} <= palabras.keys()  # módulo de embeddings
+    lectores = {}
+    for lab in (RAIZ / "docs" / "labs").glob("*.js"):
+        for dato in set(re.findall(r"datos/([\w-]+\.\w+)", lab.read_text(encoding="utf-8"))):
+            lectores.setdefault(dato, []).append(lab.name)
+    assert {d: sorted(v) for d, v in lectores.items() if len(v) > 1} == {}

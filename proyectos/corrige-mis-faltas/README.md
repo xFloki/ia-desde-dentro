@@ -12,7 +12,7 @@ En tu ordenador no descarga nada:
 
 ```bash
 python proyectos/corrige-mis-faltas/corrector.py "tambien quiero hechar una siesta asta las cinco"
-python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arregla? Unos segundos
+python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arregla y cuántas estropea? Unos segundos
 ```
 
 ## Cómo funciona
@@ -37,30 +37,27 @@ Es la idea con la que se hicieron los correctores durante décadas: un **canal c
 
 ## ¿Acierta?
 
-Dos exámenes. En el primero se estropean 300 palabras comunes con un cambio al azar. En el segundo hay 29 faltas de verdad, de las que se ven a diario.
+Tres exámenes. En el primero se estropean 300 palabras comunes con un cambio al azar. En el segundo hay 29 faltas de verdad, de las que se ven a diario. En el tercero, doce frases corrientes sin ninguna falta: ahí solo puede estropear.
 
-| Quién corrige | Faltas fabricadas | Faltas de verdad |
-|---|---|---|
-| Nadie: lo deja como está | 0 % | 0 % |
-| La palabra más parecida, sin contar nada | 88 % | 59 % |
-| La parecida que más veces ha leído | 94 % | 62 % |
-| Y además sabe qué letras suenan igual | 94 % | **79 %** |
+| Quién corrige | Faltas fabricadas | Faltas de verdad | Frases sin faltas: palabras que estropea |
+|---|---|---|---|
+| Nadie: lo deja como está | 0 % | 0 % | 0 de 91 |
+| La palabra más parecida, sin contar nada | 88 % | 59 % | 16 de 91 |
+| La parecida que más veces ha leído | 94 % | 62 % | 16 de 91 |
+| Y además sabe qué letras suenan igual | 94 % | 79 % | 16 de 91 |
+| Y además se fía un poco de las palabras que no conoce | **94 %** | **76 %** | **8 de 91** |
+| Lo mismo, fiándose diez veces más | 37 % | 69 % | 4 de 91 |
+| Lo mismo, fiándose cien veces más | 3 % | 38 % | 1 de 91 |
 
-Contar palabras ayuda en los dos exámenes. Saber qué suena igual no cambia nada con las faltas fabricadas, porque el azar no se equivoca como las personas. Con las de verdad, sube del 62 al 79 %. Un modelo del error bien hecho vale tanto como un buen modelo del idioma.
+Contar palabras ayuda. Saber qué suena igual no cambia nada con las faltas fabricadas, porque el azar no se equivoca como las personas, pero con las de verdad sube del 62 al 79 %. Un buen modelo del error vale tanto como un buen modelo del idioma.
 
-## Dónde falla
+**El tercer examen es el que más duele.** Sin más, estropea 16 de 91 palabras bien escritas: «autobús» se convierte en «autores» y «huevos» en «nuevos», porque no las ha leído nunca. Por eso tiene una última pieza: la posibilidad de que una palabra desconocida esté bien escrita. Cuanto más se fía de eso, menos estropea, pero también menos corrige. No hay un punto que gane en todo: hay que elegir, y el laboratorio deja moverlo. El programa usa el de la fila en negrita.
 
-**Solo conoce lo que ha leído.** «necesito», «excepción», «lápiz» y «ojalá» no salen ni en el Quijote ni en el curso. Para él no existen: «nesecito» lo deja como está, y «lapiz» lo cambia por «lópez».
-
-**No mira alrededor.** «cojer» lo cambia por «comer», que ha leído muchas más veces que «coger». Y «a ver» y «haber» suenan igual, pero solo el resto de la frase dice cuál es. Un modelo que mire las palabras vecinas lo resolvería, y es lo que hacen los correctores de los móviles.
-
-**Las palabras bien escritas no se tocan.** «ves» y «vez» existen las dos. Si escribes «otra ves», no dice nada.
-
-**Las probabilidades de los errores son inventadas.** Están puestas a ojo. Lo correcto es medirlas con miles de faltas reales y sus correcciones.
+Una palabra que sí ha leído nunca la cambia, aunque otra parecida sea más frecuente. Si no, «sé» se convertiría en «se».
 
 ## Para seguir
 
-- **Sin programar.** En el laboratorio, apaga «Sabe qué letras suenan igual» y vuelve a escribir «hechar» y «asta».
+- **Sin programar.** En el laboratorio, apaga «Sabe qué letras suenan igual» y vuelve a escribir «hechar» y «asta». Luego escribe una frase sin faltas y mueve «Cuánto se fía».
 - Añade un texto tuyo a `textos()`, vuelve a contar con `--entrenar` y repite el examen. ¿Aprende «necesito»?
 - Cambia las probabilidades de `COSTE`. ¿Cuánto puedes subir «una letra» antes de que empiece a estropear palabras?
 - Haz que mire la palabra anterior: cuenta parejas de palabras y usa la frecuencia de la pareja en vez de la de la palabra sola.

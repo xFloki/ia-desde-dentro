@@ -12,6 +12,7 @@ import json
 import math
 import random
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -24,6 +25,14 @@ TILDES = {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "úü", "n": "ñ"}
 COSTE = {"bien escrita": math.log(0.95), "tilde": math.log(0.1), "suena igual": math.log(0.05), "una letra": math.log(0.01),
          "dos letras": math.log(0.0001)}
 PALABRA = re.compile(r"[a-záéíóúüñ]+")
+# Lo probable que es una palabra que no ha leído nunca, pero que está bien escrita. Si es alto, corrige menos.
+NUEVA = 1e-7
+# Frases sin faltas: un buen corrector no debe tocarlas.
+BIEN = ["Mañana cogemos el autobús para ir a ver a la abuela", "Los huevos fritos me gustan con patatas",
+        "Esta tarde vamos al cine con unos amigos", "Llueve tanto que no podemos salir al parque",
+        "Mi vecino arregla bicicletas en su garaje", "Ya sé que se ha hecho tarde", "Pásame la sal, por favor",
+        "El tren de las ocho siempre llega con retraso", "Compramos pan, leche y fruta en el mercado",
+        "Tengo una cita con el dentista el jueves", "Los niños juegan al fútbol en el patio", "Hoy hace un día precioso"]
 # Faltas de verdad, de las que se ven a diario. Solo para el examen.
 FALTAS = [("tambien", "también"), ("nesecito", "necesito"), ("aprobechar", "aprovechar"), ("tienpo", "tiempo"),
           ("dificil", "difícil"), ("ultimo", "último"), ("enpezar", "empezar"), ("haci", "así"),
@@ -67,8 +76,8 @@ def a_un_cambio(p: str) -> set[str]:
 
 
 class Corrector:
-    def __init__(self, cuentas: dict[str, int], oido=True):
-        self.cuentas, self.oido = cuentas, oido
+    def __init__(self, cuentas: dict[str, int], oido=True, nueva=NUEVA):
+        self.cuentas, self.oido, self.nueva = cuentas, oido, nueva
         self.total = sum(cuentas.values())
         self.por_tildes, self.por_sonido = {}, {}
         for w in sorted(cuentas):
@@ -89,19 +98,25 @@ class Corrector:
             tipo[w] = "tilde"
         if p in self.cuentas:
             tipo[p] = "bien escrita"
-        if not tipo:  # solo si no hay nada más cerca: son decenas de miles de pruebas
+        if not tipo and len(p) <= 12:  # solo si no hay nada más cerca: son decenas de miles de pruebas
             for w in {e for u in uno if len(u) > 1 for e in a_un_cambio(u)}:
                 if w in self.cuentas:
                     tipo[w] = "dos letras"
         notas = [(w, t, math.log(self.cuentas[w] / self.total) + COSTE[t]) for w, t in tipo.items()]
-        return sorted(notas, key=lambda x: (-x[2], x[0]))
+        if p not in self.cuentas and self.nueva:
+            notas.append((p, "palabra nueva", math.log(self.nueva) + COSTE["bien escrita"]))
+        # Una palabra que existe no se toca, aunque otra parecida sea más frecuente: «sé» no es una falta de «se».
+        return sorted(notas, key=lambda x: (x[1] != "bien escrita", -x[2], x[0]))
 
     def corregir(self, p: str) -> str:
-        c = self.candidatas(p.lower())
+        c = self.candidatas(unicodedata.normalize("NFC", p.lower()))
         return c[0][0] if c else p
 
     def frase(self, texto: str) -> str:
-        return PALABRA.sub(lambda m: self.corregir(m.group()), texto.lower())
+        def una(m):
+            w, nueva = m.group(), self.corregir(m.group())
+            return nueva[0].upper() + nueva[1:] if w[0].isupper() and nueva != w.lower() else w if nueva == w.lower() else nueva
+        return re.sub(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", una, unicodedata.normalize("NFC", texto))
 
 
 def la_mas_parecida(corrector: Corrector, p: str) -> str:
@@ -115,7 +130,7 @@ def la_mas_parecida(corrector: Corrector, p: str) -> str:
 
 def examen():
     cuentas = contar(textos())
-    c, sordo = Corrector(cuentas), Corrector(cuentas, oido=False)
+    c, sordo = Corrector(cuentas), Corrector(cuentas, oido=False, nueva=0)
     print(f"Ha leído {c.total:,} palabras; {len(cuentas):,} distintas.\n".replace(",", "."))
     rng = random.Random(0)
     # Faltas fabricadas: palabras comunes de más de tres letras, con un cambio al azar.
@@ -126,11 +141,15 @@ def examen():
         while mal == w or mal in cuentas:
             mal = rng.choice(sorted(a_un_cambio(w) | ({sin_tildes(w)} if sin_tildes(w) != w else set())))
         fabricadas.append((mal, w))
-    print(f"{'quién corrige':<36}{'faltas fabricadas':>20}{'faltas de verdad':>18}")
+    bien = [w for f in BIEN for w in PALABRA.findall(f.lower())]
+    print(f"{'quién corrige':<36}{'faltas fabricadas':>20}{'faltas de verdad':>18}{'texto sin faltas, estropea':>30}")
     for nombre, f in (("nadie (lo deja como está)", lambda p: p), ("la palabra más parecida", lambda p: la_mas_parecida(sordo, p)),
-                      ("la parecida más frecuente", sordo.corregir), ("y además sabe qué suena igual", c.corregir)):
-        bien = [sum(f(m) == b for m, b in lista) / len(lista) for lista in (fabricadas, FALTAS)]
-        print(f"{nombre:<36}{bien[0]:>20.0%}{bien[1]:>18.0%}")
+                      ("la parecida más frecuente", sordo.corregir), ("y además sabe qué suena igual", Corrector(cuentas, nueva=0).corregir),
+                      *((f"y se fía de las nuevas: {n:g}", Corrector(cuentas, nueva=n).corregir) for n in (1e-7, 1e-6, 1e-5))):
+        nota = [sum(f(m) == b for m, b in lista) / len(lista) for lista in (fabricadas, FALTAS)]
+        roto = sum(f(w) != w for w in bien)
+        print(f"{nombre:<36}{nota[0]:>20.0%}{nota[1]:>18.0%}{f'{roto} de {len(bien)} palabras':>30}")
+    print("\nLas palabras bien escritas que cambia: " + ", ".join(f"{w} por {c.corregir(w)}" for w in dict.fromkeys(bien) if c.corregir(w) != w))
     print(f"\nLas faltas de verdad que no arregla, de {len(FALTAS)}:")
     for m, b in FALTAS:
         if c.corregir(m) != b:
