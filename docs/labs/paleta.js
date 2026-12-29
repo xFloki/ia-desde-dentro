@@ -42,6 +42,6 @@ function fin(n) {
   const parado = !paso.nuevo.every((x, i) => x === paso.colores[i]);
   const cabecera = parado ? `Paro en ${n} vueltas, aunque algún píxel aún cambia de grupo: el resto ya casi no se mueve.` : `Listo en ${n} ${n === 1 ? "vuelta" : "vueltas"}: ya nadie cambia de grupo.`;
   if (distintos <= k.valor) return L.leer(`${cabecera} ${quien} solo tenía ${distintos === 1 ? "un color" : `${distintos} colores distintos`}: con ${k.valor} no hay nada que resumir. Prueba con una foto de verdad.`);
-  L.leer(`${cabecera} ${quien} tenía ${miles(distintos)} colores distintos y ahora ${k.valor}. Cada píxel ya no necesita 24 bits, le bastan ${bits}: ocupa un ${pct(bits / 24)} de lo que ocupaba. Nadie le dijo qué colores buscar.
+  L.leer(`${cabecera} ${quien} tenía ${miles(distintos)} colores distintos y ahora ${k.valor}. Cada píxel ya no necesita 24 bits, le bastan ${bits}: ocupa un ${pct(bits / 24)} de lo que ocupaba. Nadie le dijo qué colores buscar.`);
 }
 buscar(1, true); // al abrir se ve el resultado; las vueltas se ven al pedirlas

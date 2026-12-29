@@ -352,3 +352,19 @@ def test_cada_laboratorio_lee_datos_que_existen():
     for lab in (RAIZ / "docs" / "labs").glob("*.js"):
         for ruta in re.findall(r'"\.\./datos/([\w.-]+)"', lab.read_text(encoding="utf-8")):
             assert (RAIZ / "docs" / "datos" / ruta).exists(), (lab.name, ruta)
+
+
+def test_el_javascript_de_la_web_se_puede_leer():
+    """Un error de sintaxis deja un laboratorio en blanco sin que nada más falle."""
+    import shutil
+    import subprocess
+
+    import pytest
+    if not shutil.which("node"):
+        pytest.skip("sin Node.js")
+    malos = []
+    for f in sorted(Path("docs").rglob("*.js")):
+        r = subprocess.run(["node", "--input-type=module", "--check"], stdin=f.open("rb"), capture_output=True)
+        if r.returncode:
+            malos.append(f"{f}: {r.stderr.decode(errors='replace').strip().splitlines()[-1]}")
+    assert not malos, "\n".join(malos)
