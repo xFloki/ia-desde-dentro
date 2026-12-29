@@ -147,7 +147,7 @@ def en_node(tmp_path, guion):
     if not shutil.which("node"):
         pytest.skip("hace falta Node")
     (tmp_path / "p.mjs").write_text(NODO + guion, encoding="utf-8")
-    return json.loads(subprocess.run(["node", tmp_path / "p.mjs"], capture_output=True, text=True, check=True).stdout)
+    return json.loads(subprocess.run(["node", tmp_path / "p.mjs"], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
 
 
 def test_cifras_en_el_navegador(modulo, tmp_path):
@@ -487,7 +487,7 @@ def test_idiomas_igual_en_python_y_en_el_navegador(modulo, tmp_path):
     c2 = m.Clasificador(c.cuentas)
     tras = [[i, round(v, 9)] for i, v in list(c2.puntuar("Quiero un café con leche").items())[:3]]
     js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/idiomas.js').as_uri()}'), f = {json.dumps(frases)};"
-                 f"const c = new m.Clasificador(JSON.parse(fs.readFileSync('{RAIZ / 'docs/datos/idiomas.json'}', 'utf8')));"
+                 f"const c = new m.Clasificador(JSON.parse(fs.readFileSync('{(RAIZ / 'docs/datos/idiomas.json').as_posix()}', 'utf8')));"
                  "const r = x => x.slice(0, 3).map(([i, v]) => [i, Math.round(v * 1e9) / 1e9]);"
                  "const a = f.map(t => r(c.puntuar(t))), b = f.map(t => m.trozos(t)); c.aprender('Quiero un café con leche', 'español');"
                  "console.log(JSON.stringify([a, b, r(c.puntuar('Quiero un café con leche'))]))")
@@ -503,7 +503,7 @@ def test_corrector_igual_en_python_y_en_el_navegador(modulo, tmp_path):
     c = m.Corrector(cuentas)
     py = [[[w, t, round(v, 9)] for w, t, v in c.candidatas(p)[:4]] for p in palabras]
     js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/corrector.js').as_uri()}'), p = {json.dumps(palabras)};"
-                 f"const c = new m.Corrector(JSON.parse(fs.readFileSync('{RAIZ / 'docs/datos/corrector.json'}', 'utf8')));"
+                 f"const c = new m.Corrector(JSON.parse(fs.readFileSync('{(RAIZ / 'docs/datos/corrector.json').as_posix()}', 'utf8')));"
                  "console.log(JSON.stringify(p.map(x => c.candidatas(x).slice(0, 4).map(([w, t, v]) => [w, t, Math.round(v * 1e9) / 1e9]))))")
     assert js == py
     assert m.sonido("hechar") == m.sonido("echar") and m.sonido("cojer") == m.sonido("coger")

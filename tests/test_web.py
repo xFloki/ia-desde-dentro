@@ -74,7 +74,7 @@ globalThis.fetch = async u => {{ const b = fs.readFileSync(u); return {{ json: a
 const m = await import({json.dumps((DOCS / 'js' / 'modelo-gpt.js').as_uri())});
 console.log(JSON.stringify([...m.softmax(m.lectura("En un lugar de la ").logits)]));
 """, encoding="utf-8")
-    js = np.array(json.loads(subprocess.run(["node", guion], capture_output=True, text=True, check=True).stdout))
+    js = np.array(json.loads(subprocess.run(["node", guion], capture_output=True, text=True, encoding="utf-8", check=True).stdout))
     t = modulo("modulos/07-transformer/transformer.py")
     modelo, vocab = t.GPT.cargar(RAIZ / "datos" / "gpt-quijote.npz")
     z = modelo(vocab.codificar("En un lugar de la ")[None]).datos[0, -1]
