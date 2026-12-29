@@ -151,7 +151,8 @@ def cargar(ruta=MENSAJES):
         texto = crudo.decode("cp1252", errors="replace")
     cabecera = texto.partition("\n")[0]
     separa = ";" if cabecera.count(";") > cabecera.count(",") else ","  # Excel en español usa punto y coma
-    filas = list(csv.DictReader(io.StringIO(texto, newline=""), delimiter=separa))
+    filas = [{(c or "").strip().lower(): v for c, v in f.items()}
+             for f in csv.DictReader(io.StringIO(texto, newline=""), delimiter=separa)]
     if not filas or not {"texto", "etiqueta"} <= set(filas[0]):
         raise SystemExit("El CSV necesita las columnas texto y etiqueta")
     filas = [(f["texto"].strip(), f["etiqueta"].strip()) for f in filas if f["texto"] and f["etiqueta"]]

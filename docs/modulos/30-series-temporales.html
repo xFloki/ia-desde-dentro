@@ -21,7 +21,7 @@
 </div></header>
 <main id="contenido">
 <header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo 30 de 30</p>
+  <p class="numero">Módulo 30 de 33</p>
   <h1>Series temporales</h1>
   <p class="pregunta">¿Cuánto pan hay que hornear el sábado que viene? Predecir el futuro a partir del pasado parece el problema más natural del aprendizaje automático, y es donde más fácil resulta engañarse.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a> y <a href="../modulos/20-evaluacion.html">Evaluación</a>.</p>
 </div></header>
@@ -31,7 +31,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>Una panadería apunta lo que vende cada día. Hay un dibujo que se repite: el sábado se vende más que el martes. Hay otro más lento, porque en verano sube, y una tendencia de fondo. Y encima, ruido.</p>
 <p>La forma más simple de predecir el sábado que viene es mirar el sábado pasado. No aprende nada y no cuesta nada. Todo lo demás tiene que ganarle a eso.</p>
-<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Probamos tres modelos en diez panaderías. ¿Cuál predice mejor las dos semanas siguientes?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Una red neuronal que mira los últimos 28 días</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Una regresión lineal sobre esos mismos 28 días</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Un suavizado exponencial, un método de 1960 que cabe en cinco líneas</span></label></div><div class="respuesta"><p>El suavizado comete un 13 % menos de error que repetir la semana pasada; la regresión, un 6 % menos, y la red, un 3 % menos. Con una serie de tres años hay solo unos mil datos, y muy parecidos entre sí. Un método que ya sabe que existen las semanas parte con ventaja.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Probamos tres modelos en diez panaderías. ¿Cuál predice mejor las dos semanas siguientes?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Una red neuronal que mira los últimos 28 días</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Una regresión lineal sobre esos mismos 28 días</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Un suavizado exponencial, un método de 1960 que cabe en cinco líneas</span></label></div><div class="respuesta"><p>El suavizado comete un 13 % menos de error que repetir la semana pasada; la regresión, un 6 % menos, y la red, un 3 % menos. Con una serie de tres años hay solo unos mil datos, y muy parecidos entre sí. Un método que ya sabe que existen las semanas parte con ventaja, y más aquí, porque los datos se inventaron con esa misma forma.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="el-rival-minimo">El rival mínimo</h3>
 <p>Un error de 12 panes no dice nada por sí solo. Se compara con el del <strong>pronóstico ingenuo</strong>, el de repetir la última semana:</p>
@@ -49,7 +49,7 @@
 <p>En los demás módulos los datos se barajan antes de separar el examen. Aquí eso es hacer trampa: si el martes está en el examen y el lunes y el miércoles en el entrenamiento, la respuesta ya se ha visto. Se entrena con todo lo anterior a una fecha, se examina con lo que viene después, se mueve la fecha y se repite.</p>
 <ia-animacion nombre="prueba-temporal" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/prueba-temporal.gif" alt="Una serie en el tiempo. La ventana de entrenamiento avanza, se predice el tramo siguiente, se mide el error y se vuelve a avanzar. Barajar los días deja que el modelo vea el futuro."></noscript>
 <h3 id="decir-cuanto-te-puedes-equivocar">Decir cuánto te puedes equivocar</h3>
-<p>Quien hornea no necesita solo un número, sino saber si puede ser el doble. La forma más sencilla de dar una banda es mirar cuánto falló el modelo antes, y ensancharla lo justo para haber acertado el 80 % de las veces. Se llama <strong>predicción conforme</strong> y sirve para cualquier modelo.</p>
+<p>Quien hornea no necesita solo un número, sino saber si puede ser el doble. La forma más sencilla de dar una banda es mirar cuánto falló el modelo antes, y ensancharla lo justo para haber acertado el 80 % de las veces. Se llama <strong>predicción conforme</strong> y sirve para cualquier modelo, siempre que el futuro se parezca al pasado con el que se midió.</p>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/30-series-temporales/series.py</code></pre>
 <p>Todo está en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/30-series-temporales/series.py"><code>series.py</code></a>. Diez panaderías inventadas, tres años y doce exámenes en cada una:</p>
@@ -87,7 +87,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>El mismo modelo, examinado de dos maneras, parece dos modelos distintos:</p>
+<p>Probemos otro más, que predice cada día con la media de los cuatro días conocidos más cercanos, corregida por el día de la semana. Examinado de dos maneras, parece dos modelos distintos:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
@@ -98,15 +98,15 @@
 <tbody>
 <tr>
 <td>Barajando los días</td>
-<td class="num">1,01</td>
+<td class="num">0,64</td>
 </tr>
 <tr>
 <td>Por fechas</td>
-<td class="num">1,48</td>
+<td class="num">0,86</td>
 </tr>
 </tbody>
 </table></div>
-<p>La primera cifra es la que verías en tu ordenador. La segunda, la que tendrías en la panadería.</p>
+<p>La primera cifra lo haría el mejor de todos, con mucha diferencia. Es la que verías en tu ordenador. Al barajar, casi siempre conoce el día de antes y el de después, así que no predice: rellena huecos. En la panadería el día de después no existe, y se queda empatado con el suavizado.</p>
 <p>Las bandas se comprueban igual que todo lo demás. Con el suavizado bastó un ±10,3 % de la venta media para prometer un 80 %, y acertó el 77 % de los días. Se queda corta por poco: el futuro no era exactamente como el pasado con el que se calculó.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Nadie ve venir lo que no ha pasado nunca.</strong> Abren otra panadería enfrente y las ventas caen un 35 %:</p>
@@ -145,7 +145,7 @@
 <p><strong>El error en porcentaje se rompe con los ceros.</strong> Si un producto no se vende todos los días, dividir entre las ventas del día da infinito. Usa el error relativo.</p>
 <h3 id="y-los-modelos-gigantes">¿Y los modelos gigantes?</h3>
 <p>Existen modelos fundacionales de series, entrenados con millones de ellas, que predicen la tuya sin volver a entrenar: Chronos, TimesFM, TiRex. De media ganan a repetir la temporada. Contra un método clásico bueno, depende: en unas <a href="https://arxiv.org/abs/2612.08361">ventas semanales de comercio</a>, los mejores de los dos tipos quedaron empatados. Lo que cambia es la comodidad, porque con miles de series no hay que ajustar cada una.</p>
-<p>Aquí no se prueba ninguno: pesan cientos de megas. Los números son de esos estudios, no nuestros.</p>
+<p>Aquí no se prueba ninguno: hay que descargarlos, y ocupan de unas decenas a cientos de megas. Los números son de esos estudios, no nuestros.</p>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -154,11 +154,11 @@
 </li>
 <li>
 <p>Haz la media del suavizado y de la regresión lineal. ¿Le gana a los dos?</p>
-<details><summary>Pista</summary><p>Mezclar modelos que se equivocan de forma distinta suele ser la mejora más barata que existe.</p></details>
+<details><summary>Pista</summary><p>Mezclar ayuda cuando los modelos se equivocan de forma distinta y aciertan parecido. Aquí sale 0,89: mejora a la regresión, pero no al suavizado.</p></details>
 </li>
 <li>
 <p>Dale a la regresión un dato que sí se conoce de antemano: qué día de la semana es cada uno de los que predice.</p>
-<details><summary>Pista</summary><p>Siete columnas con ceros y un uno. El calendario, los festivos y las ofertas son el futuro que sí se sabe.</p></details>
+<details><summary>Pista</summary><p>Siete columnas con ceros y un uno. El error baja a 0,86 y alcanza al suavizado. El calendario, los festivos y las ofertas son el futuro que sí se sabe.</p></details>
 </li>
 </ol>
 <h2 id="para-saber-mas">Para saber más</h2>
@@ -171,7 +171,7 @@
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/30-series-temporales">Ver el código de este módulo</a></p>
 </article></div>
-<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="29-deteccion-y-segmentacion.html"><span>Anterior</span><b>Detección y segmentación</b></a></div></nav>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="29-deteccion-y-segmentacion.html"><span>Anterior</span><b>Detección y segmentación</b></a><a href="31-arboles-y-tablas.html"><span>Siguiente</span><b>Árboles y datos en tablas</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/series.js"></script>

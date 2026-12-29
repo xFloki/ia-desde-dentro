@@ -12,7 +12,7 @@ const METODOS = {
   },
 };
 const cual = segmentos("Método", [["semana", "Repetir la semana pasada"], ["media", "Media de cuatro semanas"], ["suave", "Suavizado exponencial"]], "semana", () => ver());
-const alfa = rango("Cuánto caso hace a lo último (α)", { min: .02, max: .9, paso: .02, valor: .16, formato: v => num(v) }, () => ver());
+const alfa = rango("Peso de lo último (α)", { min: .02, max: .9, paso: .02, valor: .16, formato: v => num(v) }, () => ver());
 const corte = rango("Último día que conoce", { min: 56, max: DIAS - H, valor: 112, formato: v => "día " + v }, () => ver());
 const mundo = segmentos("Qué pasa el día 120", [["no", "Nada"], ["si", "Abren otra panadería enfrente"]], "no", () => { crear(); ver(); });
 function crear() { const R = azar(semilla); let r = 0; y = Array.from({ length: DIAS }, (_, t) => { r = .6 * r + R.normal() * .05; return 200 * (1 + .0006 * t) * [.85, .8, .85, .95, 1.1, 1.35, 1.1][t % 7] * (1 + r) * (mundo.valor === "si" && t >= 120 ? .65 : 1); }); }
@@ -25,9 +25,10 @@ const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? .75 : .42, maximo: 76
   const linea = (puntos, color, raya = []) => { g.strokeStyle = color; g.lineWidth = 3; g.setLineDash(raya); g.lineJoin = "round"; g.beginPath(); puntos.forEach(([t, v]) => g.lineTo(X(t), Y(v))); g.stroke(); g.setLineDash([]); };
   linea(y.slice(desde, c).map((v, i) => [desde + i, v]), T.tinta); linea(y.slice(c - 1, c + H).map((v, i) => [c - 1 + i, v]), T.tinta, [2, 6]);
   linea([[c - 1, y[c - 1]], ...METODOS[cual.valor](y.slice(0, c)).map((v, i) => [c + i, v])], T.d4);
-  if (mundo.valor === "si" && desde < 120 && desde + n > 120) { g.strokeStyle = T.d1; g.lineWidth = 2; g.beginPath(); g.moveTo(X(119.5), 8); g.lineTo(X(119.5), Y(0)); g.stroke(); }
+  if (mundo.valor === "si" && desde < 120 && desde + n > 120) { g.strokeStyle = T.d1; g.lineWidth = 2; g.beginPath(); g.moveTo(X(119.5), 8); g.lineTo(X(119.5), Y(0)); g.stroke();
+    const izquierda = X(119.5) > W / 2; g.fillStyle = T.tinta; g.textAlign = izquierda ? "right" : "left"; g.fillText("Abren enfrente", X(119.5) + (izquierda ? -7 : 7), 19); }
 });
-L.vista.append(leyenda([["tinta", "Ventas (con puntos, lo que aún no conoce)"], [4, "Predicción"]]));
+L.vista.append(leyenda([["tinta", "Ventas (a puntos, las que no conoce)"], [4, "Predicción"]]));
 const error = (m, c) => { const p = METODOS[m](y.slice(0, c)); return p.reduce((s, v, i) => s + Math.abs(v - y[c + i]), 0) / H; };
 function ver() {
   alfa.nodo.hidden = cual.valor !== "suave"; const c = corte.valor, m = cual.valor, real = y.slice(c, c + H).reduce((a, b) => a + b) / H;

@@ -21,7 +21,7 @@
 </div></header>
 <main id="contenido">
 <header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo 27 de 30</p>
+  <p class="numero">Módulo 27 de 33</p>
   <h1>Redes de grafos</h1>
   <p class="pregunta">¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula? Dejando que cada punto pregunte a sus vecinos.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a> y <a href="../modulos/06-atencion.html">Atención</a>.</p>
 </div></header>
@@ -35,7 +35,7 @@
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="paso-de-mensajes">Paso de mensajes</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Paso de mensajes"><img class="solo-claro" src="../diagramas/27-paso-de-mensajes-claro.svg" alt="El nodo A tiene tres vecinos, B, C y D, con vectores 0,9 y 0,1; 0,6 y 0,4; 0,3 y 0,7. Su media es 0,6 y 0,4. Se mezcla a partes iguales con el vector de A, 0,2 y 0,8, y el nuevo vector de A es 0,4 y 0,6." width="640" height="420" loading="lazy"><img class="solo-oscuro" src="../diagramas/27-paso-de-mensajes-oscuro.svg" alt="El nodo A tiene tres vecinos, B, C y D, con vectores 0,9 y 0,1; 0,6 y 0,4; 0,3 y 0,7. Su media es 0,6 y 0,4. Se mezcla a partes iguales con el vector de A, 0,2 y 0,8, y el nuevo vector de A es 0,4 y 0,6." width="640" height="420" loading="lazy"></div></figure>
-<p>Cada nodo empieza con un vector, por ejemplo sus palabras. En cada vuelta hace tres cosas: recibe los vectores de sus vecinos, los resume y actualiza el suyo. La versión más conocida, la GCN, lo resume casi todo en una media:</p>
+<p>Cada nodo empieza con un vector, por ejemplo sus palabras. En cada vuelta hace tres cosas: recibe los vectores de sus vecinos, los resume y actualiza el suyo. La versión más conocida, la GCN, lo resume casi todo en una media (la original pondera un poco distinto, según cuántos vecinos tiene cada extremo):</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>H</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mtext>relu</mtext><mo stretchy="false">&#x00028;</mo><mover accent="true"><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover><mspace width="0.167em" /><mi>H</mi><mspace width="0.167em" /><mi>W</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math> tiene una fila por nodo. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>A</mi></mrow><mo>&#x0005E;</mo></mover></mrow></math> es la tabla de enlaces, con cada nodo contado como vecino de sí mismo, y dividida para que cada fila sume 1. Multiplicar por ella es hacer la media de los vecinos. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> son los pesos que se aprenden, los mismos para todos los nodos.</p>
 <p>Con una vuelta, cada nodo sabe de sus vecinos. Con dos, de los vecinos de sus vecinos.</p>
@@ -44,7 +44,7 @@
 <p>Etiqueta dos nodos y mira cómo se contagia.</p>
 <figure class="lamina" data-lab="grafo"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="lo-que-ya-conocias-era-un-grafo">Lo que ya conocías era un grafo</h3>
-<p>Una convolución es paso de mensajes en una rejilla, donde los vecinos de un píxel son los que tiene alrededor. La atención lo es en un grafo donde todos están unidos con todos, y donde además se aprende a quién hacer caso. Lo que cambia entre arquitecturas es quién habla con quién.</p>
+<p>Una convolución es paso de mensajes en una rejilla, donde los vecinos de un píxel son los que tiene alrededor y cada posición tiene su propio peso. La atención lo es en un grafo donde todos están unidos con todos, y donde además se aprende a quién hacer caso. Lo que cambia entre arquitecturas es quién habla con quién.</p>
 <h3 id="tres-preguntas-distintas">Tres preguntas distintas</h3>
 <ul>
 <li><strong>Sobre un nodo.</strong> ¿De qué tema es este artículo? ¿Es falsa esta cuenta?</li>
@@ -124,14 +124,14 @@ h = capa(h)                    <span class="cod-c"># y sacar algo en claro</span
 </tbody>
 </table></div>
 <p>Se llama sobresuavizado. Hay otro problema parecido que no es el mismo: lo que llega de miles de nodos lejanos tiene que caber en un vector de tamaño fijo, y se pierde.</p>
-<p><strong>Hay grafos que no distingue.</strong> Un anillo de seis nodos y dos anillos de tres le parecen idénticos: en los dos casos cada nodo ve dos vecinos iguales a él. El programa lo comprueba y salen los mismos números hasta el último decimal. En química eso importa, porque son moléculas distintas.</p>
-<p><strong>El examen se contamina con facilidad.</strong> Los nodos no son independientes. Si una cuenta del examen está unida a otra del entrenamiento, parte de la respuesta ya se ha visto.</p>
+<p><strong>Hay grafos que no distingue.</strong> Si los nodos empiezan todos iguales, un anillo de seis y dos anillos de tres le parecen idénticos: en los dos casos cada nodo ve dos vecinos iguales a él. El programa lo comprueba y salen los mismos números hasta el último decimal. En química eso importa, porque son moléculas distintas.</p>
+<p><strong>El examen se contamina con facilidad.</strong> Los nodos no son independientes. Si una cuenta del examen está unida a otra del entrenamiento, el modelo recibe una pista. Eso solo vale si al usarlo de verdad también tendrá esos enlaces.</p>
 <p><strong>No siempre hace falta el modelo de moda.</strong> Los transformers de grafos unen todos los nodos con todos y añaden pistas sobre la posición. Pero cuando a las redes clásicas de este módulo se les ajustan bien los detalles, igualan o ganan en <a href="https://arxiv.org/abs/2406.08993">17 de 18 conjuntos de nodos</a>.</p>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
 <p>Baja las etiquetas de 5 a 1 por tema. ¿Quién aguanta mejor, la red o el contagio de etiquetas?</p>
-<details><summary>Pista</summary><p>Es el argumento <code>por_tema</code> de <code>repartir</code>. Con tan pocos ejemplos, tener menos cosas que aprender es una ventaja.</p></details>
+<details><summary>Pista</summary><p>Es el argumento <code>por_tema</code> de <code>repartir</code>. La red gana por poco: 74 % contra 71 % con una, y 85 % contra 81 % con dos. Mira además las palabras de cada artículo, y el contagio solo los enlaces. Prueba varias semillas, porque con un ejemplo por tema importa mucho cuál toca.</p></details>
 </li>
 <li>
 <p>Cambia la media por una suma en <code>normalizar</code>. ¿Qué pasa con los nodos que tienen muchos vecinos?</p>

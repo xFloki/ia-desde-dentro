@@ -167,7 +167,8 @@ class Respuesta:
 
     @property
     def consta(self) -> bool:
-        return NO_CONSTA not in self.texto
+        """«No aparece. Pero yo creo que son 900 €» no es callarse: solo vale si es la respuesta entera."""
+        return _plano(self.texto) != _plano(NO_CONSTA)
 
 
 def _plano(texto: str) -> str:
@@ -190,7 +191,7 @@ def comprobar(bruto: str, encontrados: list[Trozo]) -> Respuesta:
             citas.append((encontrados[n - 1], frase.strip(" «»\"")))
     marcadas = {int(n) for n in re.findall(r"\[(\d+)\]", texto)}
     con_cita = {int(n) for n in re.findall(r"^\s*CITA (\d+):", bruto, re.M)}
-    if NO_CONSTA not in texto:
+    if _plano(texto) != _plano(NO_CONSTA):
         # Un número inventado es el error más caro y el más fácil de pillar: tiene que estar en alguna cita.
         cifras = set(re.findall(r"\d+(?:[.,:]\d+)*", re.sub(r"\[\d+\]", "", texto)))
         respaldo = " ".join(f for _, f in citas)

@@ -6,12 +6,12 @@ Conviene haber leído antes [Embeddings](../05-embeddings/README.md) y [Búsqued
 
 ## La idea
 
-Imagina una tabla con una fila por persona y una columna por película. En cada casilla, la nota que le puso. Casi todas están vacías: aquí se conoce el 8 %, y en un servicio real mucho menos del 1 %. Recomendar es adivinar los huecos y enseñar los mejores.
+Imagina una tabla con una fila por persona y una columna por película. En cada casilla, la nota que le puso. Casi todas están vacías: aquí se conoce el 8 %, y en un servicio grande suele ser menos del 1 %. Recomendar es adivinar los huecos y enseñar los mejores.
 
 El truco es que la tabla no es arbitraria. Si a ti y a otra persona os han gustado las mismas diez películas, la undécima que le gustó a ella es buena apuesta para ti. No hace falta saber de qué trata.
 
 <!-- pregunta: apuesta -->
-**Le damos al sistema tres estrategias para elegir diez películas para cada persona. ¿Cuál acierta menos?**
+**Tres estrategias para elegir diez películas para cada persona. ¿Cuál acierta menos?**
 
 - **A.** Enseñar a todo el mundo las más vistas
 - **B.** Enseñar a todo el mundo las que tienen mejor nota media
@@ -19,7 +19,7 @@ El truco es que la tabla no es arbitraria. Si a ti y a otra persona os han gusta
 
 <details><summary>Respuesta</summary>
 
-**A.** Las más vistas aciertan 1,1 de cada 10. Las de mejor nota, 3,8, y las parecidas, 3,0. Que algo sea popular dice que llegó a mucha gente, no que te vaya a gustar a ti.
+**A.** Las más vistas aciertan 2,3 de cada 10. Es el doble que elegir al azar, porque lo bueno suele hacerse más famoso, pero pierde contra las de mejor nota, 3,0, y las parecidas, 3,3. Aun así, con datos reales es un rival serio y hay que probarlo siempre.
 
 </details>
 <!-- /pregunta -->
@@ -55,11 +55,11 @@ Nadie dice qué significa cada número. A veces se puede leer uno como «cuánta
 
 Con millones de artículos no se puede puntuar todo en cada visita. Se hace en dos fases, igual que en el [RAG avanzado](../14-rag-avanzado/README.md): primero una búsqueda vectorial saca unos cientos de candidatos y después un modelo más caro los ordena.
 
-Los vectores ya no se guardan en una tabla. Los calcula una red a partir de lo que se sabe: tu historial por un lado, el texto y la categoría del artículo por otro. Así un artículo nuevo tiene vector desde el primer minuto.
+Los vectores ya no salen solo de una tabla. Los calcula una red a partir de lo que se sabe: tu historial por un lado, el texto y la categoría del artículo por otro. Así un artículo nuevo tiene un vector útil desde el primer minuto.
 
 ### De estrellas a clics
 
-Casi nadie pone notas. Lo que hay son señales implícitas: qué has visto, cuánto rato, qué has comprado. Falta la otra mitad, porque **que no hayas pulsado algo no significa que no te guste**. Puede que no lo vieras. Por eso los sistemas actuales no adivinan notas: aprenden a poner lo que elegiste por encima de lo que no.
+Casi nadie pone notas. Lo que hay son señales implícitas: qué has visto, cuánto rato, qué has comprado. Falta la otra mitad, porque **que no hayas pulsado algo no significa que no te guste**. Puede que no lo vieras. Por eso los sistemas actuales rara vez adivinan notas: aprenden a poner lo que elegiste por encima de lo que no, o a predecir la probabilidad de que pulses.
 
 ### Hacia dónde va
 
@@ -83,30 +83,32 @@ El mundo es inventado: 500 personas y 300 películas con gustos que conocemos. E
 
 | | Error en la nota | Aciertos de 10 | Catálogo que se enseña |
 |---|---|---|---|
-| Las más vistas | | 1,1 | 8 % |
-| Las de mejor nota media | 0,89 | 3,8 | 5 % |
-| Películas parecidas | 0,87 | 3,0 | 99 % |
-| Factores, 2 números | 0,81 | 4,0 | 23 % |
-| **Factores, 8 números** | **0,78** | **4,4** | 44 % |
-| Factores, 64 números y sin freno | 0,86 | 3,8 | 64 % |
+| Diez al azar | | 1,1 | 100 % |
+| Las más vistas | | 2,3 | 10 % |
+| Las de mejor nota media | 0,85 | 3,0 | 7 % |
+| Películas parecidas | 0,80 | 3,3 | 95 % |
+| Factores, 2 números | 0,78 | 3,6 | 21 % |
+| Factores, 8 números | 0,75 | 4,8 | 41 % |
+| **Factores, 64 números** | **0,73** | **5,3** | 52 % |
+| Factores, 64 números y sin freno | 0,83 | 3,8 | 58 % |
 
-Mira la segunda y la tercera fila. «Películas parecidas» adivina mejor las notas y, sin embargo, su lista es peor. **Acertar notas y ordenar bien no son lo mismo**, y lo que la gente ve es la lista.
+Compara «factores, 2 números» con la última fila. La última adivina peor las notas y, sin embargo, su lista es mejor. **Acertar notas y ordenar bien no son lo mismo**, y lo que la gente ve es la lista.
 
-La última fila es [sobreajuste](../01-aprender-de-datos/README.md): con 64 números por película se memorizan las notas en vez de los gustos.
+Compara también las dos últimas. Tienen el mismo tamaño, y lo único que cambia es el **freno**, que tira de los vectores hacia cero. Sin él hay [sobreajuste](../01-aprender-de-datos/README.md): se memorizan las notas en vez de los gustos. El problema no era tener 64 números, sino dejarlos sueltos.
 
 ## Dónde falla
 
-**Arranque en frío.** Una película que nadie ha visto no tiene notas, así que tampoco vector. La salida es deducirlo de su ficha. Aquí, cinco películas nuevas elegidas al azar gustan 3,35 de 5, y elegidas por su ficha, 3,95. Con una persona nueva pasa lo mismo, y por eso te preguntan tus gustos al registrarte.
+**Arranque en frío.** Una película que nadie ha visto no tiene notas, así que tampoco vector. La salida es deducirlo de su ficha. Aquí, cinco películas nuevas elegidas al azar gustan 3,35 de 5, y elegidas por su ficha, 3,86. Con una persona nueva pasa lo mismo, y por eso te preguntan tus gustos al registrarte.
 
 **Se alimenta de sí mismo.** El sistema aprende de lo que la gente ve, y la gente ve lo que el sistema enseña. Después de quince rondas así:
 
 | Parte elegida al azar | Gusto medio | Películas que casi nadie ha visto |
 |---|---|---|
-| 0 % | 3,92 | 45 % |
-| 10 % | 3,90 | 22 % |
-| 30 % | 3,82 | 0 % |
+| 0 % | 3,89 | 50 % |
+| 10 % | 3,90 | 34 % |
+| 30 % | 3,81 | 0 % |
 
-Sin explorar, casi la mitad del catálogo queda enterrada, y nunca se sabrá si era buena. Dedicar un 10 % al azar costó dos centésimas de gusto y redujo ese olvido a la mitad. Es el mismo dilema entre explorar y aprovechar del [refuerzo](../19-refuerzo/README.md).
+«Casi nadie» son menos de 20 personas de 500. Sin explorar, la mitad del catálogo queda enterrada, y nunca se sabrá si era buena. Dedicar un 10 % al azar no costó nada de gusto, y enterró un tercio menos. Con un 30 % ya se nota el precio. Es el mismo dilema entre explorar y aprovechar del [refuerzo](../19-refuerzo/README.md).
 
 **Optimiza lo que mides.** Si se premia el tiempo de pantalla, aprenderá a retener, que no es lo mismo que gustar. Elegir la medida es una decisión sobre personas, no solo técnica.
 
@@ -134,7 +136,7 @@ Sin explorar, casi la mitad del catálogo queda enterrada, y nunca se sabrá si 
 
    <details><summary>Pista</summary>
 
-   Se llama BPR. Para cada par, el error es `1 - sigmoide(nota_vista - nota_no_vista)`, y tira de los tres vectores.
+   Se llama BPR. Para cada par, el error es `1 - sigmoide(nota_vista - nota_no_vista)`, y tira de los tres vectores. Mira qué recomienda después: lo muy visto sale mucho en los pares, así que aprende también la fama.
 
    </details>
 

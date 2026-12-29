@@ -7,7 +7,7 @@ Pega cada bloque tal cual. Las rutas son relativas al README de cada módulo.
 ```html
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/00-mapa-del-curso-oscuro.svg">
-  <img alt="Mapa de los 30 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción, Fronteras y Otros datos." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
+  <img alt="Mapa de los 33 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción, Fronteras y Otros datos." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
 </picture>
 ```
 
@@ -665,5 +665,41 @@ Pega cada bloque tal cual. Las rutas son relativas al README de cada módulo.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/30-validacion-temporal-oscuro.svg">
   <img alt="Doce meses en tres cortes. En cada corte la ventana de entrenamiento crece: cinco, siete y nueve meses. Le sigue un mes de hueco y dos de prueba. Debajo, tachado, un reparto al azar que mezcla meses de prueba entre los de entrenamiento." src="../../docs/diagramas/30-validacion-temporal-claro.svg" width="640">
+</picture>
+```
+
+## 31-arboles-y-tablas · Un árbol de decisión
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/31-arbol-de-decision-oscuro.svg">
+  <img alt="De 200 personas, 120 van cuatro veces al mes o más. De ellas, con seis meses de alta o más siguen 72 de 80, el 90 por ciento; con menos, 26 de 40, el 65. De las 80 que van menos, con doce meses o más siguen 18 de 30, el 60 por ciento; con menos, 10 de 50, el 20, y el árbol predice que se irán. Datos de ejemplo." src="../../docs/diagramas/31-arbol-de-decision-claro.svg" width="640">
+</picture>
+```
+
+## 31-arboles-y-tablas · Bosque o potenciación
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/31-bosque-y-potenciacion-oscuro.svg">
+  <img alt="A la izquierda, un bosque: cuatro árboles independientes, cada uno con una muestra distinta de los datos, votan sí, no, sí y sí, y gana sí. A la derecha, la potenciación: el valor real es 10; el primer árbol predice 7, el segundo aprende el error, 3, y aporta 2, y el tercero aprende el error que queda, 1, y aporta 0,7. La suma es 9,7." src="../../docs/diagramas/31-bosque-y-potenciacion-claro.svg" width="640">
+</picture>
+```
+
+## 32-agrupar-y-reducir · PCA: quedarse con la dirección que más varía
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/32-pca-oscuro.svg">
+  <img alt="Una nube de puntos alargada en diagonal. El primer eje sigue la dirección en la que más varía. Cada punto se proyecta sobre ese eje: su posición a lo largo es lo que se guarda, y la distancia hasta el eje, en línea discontinua, lo que se pierde." src="../../docs/diagramas/32-pca-claro.svg" width="640">
+</picture>
+```
+
+## 33-modelos-del-mundo · Imaginar antes de actuar
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/33-modelo-del-mundo-oscuro.svg">
+  <img alt="La observación entra en un modelo que predice el estado siguiente. Con él se imaginan tres planes de tres acciones, con resultados 3, 8 y 5. Se elige el plan 2, se ejecuta solo su primera acción en el mundo real y lo que pasa de verdad vuelve como observación y como dato para mejorar el modelo." src="../../docs/diagramas/33-modelo-del-mundo-claro.svg" width="640">
 </picture>
 ```

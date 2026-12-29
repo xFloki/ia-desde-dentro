@@ -2,7 +2,7 @@
 import { lamina, segmentos, rango, boton, fila, lienzo, azar, el, num, plural, pct, limitar, mezclar, leyenda } from "./base.js";
 import { detectar, sinRepetir, segmentar, solape, CLASES } from "../js/modelo-vision.js";
 const L = lamina("deteccion", "Coloca figuras y mira qué ve la red");
-const PAPEL = ["d1", "d4", "d3"], R = azar(7); let figuras = [], imagen = new Float32Array(1024), cajas = [], crudas = [], mapa = null, ruido = 0, agarrada = -1;
+const PAPEL = ["d1", "d4", "d3"], R = azar(7); let figuras = [], imagen = new Float32Array(1024), cajas = [], crudas = [], mapa = null, ruido = 0, agarrada = -1, elegida = 0;
 const V = lienzo(L.vista, { proporcion: 1, maximo: 440, etiqueta: "Imagen de 32 por 32 píxeles con figuras que se pueden arrastrar" }, (g, W, H, T) => {
   const k = W / 32, colores = PAPEL.map(p => T[p]);
   for (let i = 0; i < 1024; i++) { const v = limitar(imagen[i], 0, 1), m = mapa?.[i]; g.fillStyle = m ? mezclar(T.fondo, colores[m - 1], .55 + .45 * v) : mezclar(T.fondo, T.tinta, v * .75); g.fillRect(i % 32 * k, Math.floor(i / 32) * k, k + .5, k + .5); }
@@ -12,15 +12,17 @@ const V = lienzo(L.vista, { proporcion: 1, maximo: 440, etiqueta: "Imagen de 32 
     g.strokeStyle = colores[c.clase]; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
     if (cajas.length < 9) { const w = g.measureText(t).width + 8, x = Math.min(x0 - 1.5, W - w); g.fillStyle = colores[c.clase]; g.fillRect(x, y - 19, w, 19); g.fillStyle = T.fondo; g.fillText(t, x + 4, y - 2); }
   }
+  const f = figuras[elegida]; // la que mueven las flechas
+  if (f && V.c.matches(":focus-visible")) { g.setLineDash([5, 4]); g.lineWidth = 3; g.strokeStyle = T.tinta; g.strokeRect((f.x - f.r - 1.5) * k, (f.y - f.r - 1.5) * k, (2 * f.r + 3) * k, (2 * f.r + 3) * k); g.setLineDash([]); }
   g.strokeStyle = T.fuerte; g.lineWidth = 2; g.strokeRect(1, 1, W - 2, H - 2);
 });
-L.vista.append(leyenda([[1, "Círculo"], [4, "Cuadrado"], [3, "Cruz"]]));
+L.vista.append(leyenda([[1, "Círculo"], [4, "Cuadrado"], [3, "Cruz"]]), el("p", { className: "ayuda-lab", id: "ayuda-deteccion", textContent: "Arrastra las figuras. Con teclado: Intro elige otra, las flechas la mueven y Supr la quita." }));
 const toca = (f, x, y, r = f.r) => { const a = Math.abs(x - f.x), b = Math.abs(y - f.y); return f.clase === 0 ? a * a + b * b < r * r : f.clase === 1 ? Math.max(a, b) < r : Math.max(a, b) < r && Math.min(a, b) < r / 3; };
 const modo = segmentos("Qué hace la red", [["cajas", "Detectar: cajas"], ["pixeles", "Segmentar: píxeles"]], "cajas", () => ver());
 const quien = segmentos("Cómo se entrenó", [["todas", "Avisan todas las casillas"], ["centro", "Avisa solo la del centro"]], "todas", () => ver());
 const limpiar = segmentos("Cajas repetidas", [["no", "Dejarlas"], ["si", "Quitarlas con NMS"]], "no", () => ver());
 const minimo = rango("Confianza mínima", { min: .1, max: .95, paso: .05, valor: .5, formato: v => num(v) }, () => ver());
-const tope = rango("Solape a partir del cual son repetidas", { min: .1, max: .9, paso: .05, valor: .5, formato: v => num(v) }, () => ver());
+const tope = rango("Solape para ser repetidas", { min: .1, max: .9, paso: .05, valor: .5, formato: v => num(v) }, () => ver());
 const nieve = rango("Ruido de la imagen", { min: 0, max: .6, paso: .05, valor: .15, formato: v => num(v) }, v => { ruido = v; ver(); }); ruido = nieve.valor;
 const granos = Float32Array.from({ length: 1024 }, () => R.normal());
 function ver() {
@@ -46,11 +48,23 @@ const nuevaFigura = clase => { const r = 4 + Math.floor(R() * 3); return { clase
 const choca = f => figuras.some(g => solape([f.x - f.r, f.y - f.r, f.x + f.r, f.y + f.r], [g.x - g.r, g.y - g.r, g.x + g.r, g.y + g.r]) > .05);
 function anadir(clase) { let f; for (let i = 0; i < 40; i++) if (!choca(f = nuevaFigura(clase))) break; if (figuras.length > 5) figuras.shift(); figuras.push(f); ver(); }
 function escena() { figuras = []; const n = 2 + Math.floor(R() * 2); for (let i = 0; i < n; i++) { let f; for (let k = 0; k < 40; k++) if (!choca(f = nuevaFigura(Math.floor(R() * 3)))) break; figuras.push(f); } ver(); }
-V.c.addEventListener("pointerdown", e => { const [x, y] = V.punto(e).map(v => v * 32); agarrada = figuras.findLastIndex(f => Math.max(Math.abs(x - f.x), Math.abs(y - f.y)) < f.r + 1); if (agarrada >= 0) { V.c.setPointerCapture(e.pointerId); e.preventDefault(); } });
+V.c.addEventListener("pointerdown", e => { const [x, y] = V.punto(e).map(v => v * 32); agarrada = figuras.findLastIndex(f => Math.max(Math.abs(x - f.x), Math.abs(y - f.y)) < f.r + 1); if (agarrada >= 0) { elegida = agarrada; V.c.setPointerCapture(e.pointerId); e.preventDefault(); } });
 V.c.addEventListener("touchstart", e => { const r = V.c.getBoundingClientRect(), t = e.touches[0], x = (t.clientX - r.left) / r.width * 32, y = (t.clientY - r.top) / r.height * 32; if (figuras.some(f => Math.max(Math.abs(x - f.x), Math.abs(y - f.y)) < f.r + 1)) e.preventDefault(); }, { passive: false });
-V.c.addEventListener("pointermove", e => { if (agarrada < 0) return; const f = figuras[agarrada], [x, y] = V.punto(e).map(v => v * 32); f.x = limitar(Math.round(x), f.r - 1, 33 - f.r); f.y = limitar(Math.round(y), f.r - 1, 33 - f.r); ver(); });
+V.c.addEventListener("pointermove", e => { if (agarrada < 0) return; mover(figuras[agarrada], ...V.punto(e).map(v => v * 32)); });
 for (const t of ["pointerup", "pointercancel"]) V.c.addEventListener(t, () => agarrada = -1);
 V.c.style.cursor = "grab";
+const mover = (f, x, y) => { f.x = limitar(Math.round(x), Math.ceil(f.r), Math.floor(32 - f.r)); f.y = limitar(Math.round(y), Math.ceil(f.r), Math.floor(32 - f.r)); ver(); };
+V.c.tabIndex = 0; V.c.setAttribute("role", "application"); V.c.setAttribute("aria-describedby", "ayuda-deteccion");
+for (const t of ["focus", "blur"]) V.c.addEventListener(t, () => V.pintar());
+V.c.addEventListener("keydown", e => {
+  const paso = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!figuras.length || e.ctrlKey || e.metaKey || e.altKey) return;
+  elegida = Math.min(elegida, figuras.length - 1); const f = figuras[elegida];
+  if (paso) mover(f, f.x + paso[0], f.y + paso[1]);
+  else if (e.key === "Enter" || e.key === " ") { elegida = (elegida + 1) % figuras.length; L.leer(`Mueves la figura ${elegida + 1} de ${figuras.length}: ${CLASES[figuras[elegida].clase]}.`); V.pintar(); }
+  else if (e.key === "Delete" || e.key === "Backspace") { figuras.splice(elegida, 1); elegida = 0; ver(); }
+  else return;
+  e.preventDefault();
+});
 const con = (t, c) => el("div", { className: "control ancho-total" }, t, c.nodo);
 L.controles.append(con("Qué hace la red", modo), con("Cómo se entrenó", quien), con("Cajas repetidas", limpiar), minimo.nodo, tope.nodo, nieve.nodo,
   fila(boton("Otra escena", escena, true), ...CLASES.map((c, i) => boton(`Añadir ${c}`, () => anadir(i))), boton("Quitar todo", () => { figuras = []; ver(); })));

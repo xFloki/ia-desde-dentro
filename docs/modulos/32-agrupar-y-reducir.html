@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agrupar y reducir | ia desde dentro</title>
+<meta name="description" content="¿Qué se puede aprender de unos datos si nadie ha dicho qué significan? Se pueden buscar grupos, resumir muchos números en unos pocos y señalar lo que no encaja.">
+<meta property="og:title" content="Agrupar y reducir | ia desde dentro"><meta property="og:description" content="¿Qué se puede aprender de unos datos si nadie ha dicho qué significan? Se pueden buscar grupos, resumir muchos números en unos pocos y señalar lo que no encaja.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="32-agrupar-y-reducir">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 32 de 33</p>
+  <h1>Agrupar y reducir</h1>
+  <p class="pregunta">¿Qué se puede aprender de unos datos si nadie ha dicho qué significan? Se pueden buscar grupos, resumir muchos números en unos pocos y señalar lo que no encaja.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Te dan 180 mensajes de clientes y nadie los ha clasificado. ¿Hay temas? Si cada mensaje es un punto en el espacio, como en el <a href="../modulos/05-embeddings.html">módulo 5</a>, los que hablan de lo mismo deberían caer cerca. Buscar grupos es buscar montones.</p>
+<p>El problema es que no hay respuesta correcta con la que comparar. Siempre saldrán grupos, porque se los has pedido. Que signifiquen algo es otra cosa.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Un clasificador con etiquetas acierta el tema del 79 % de estos mensajes. Si agrupamos los mismos vectores sin decirle cuáles son los cinco temas, ¿cuánto coincidirán los grupos con ellos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Cerca del 80 %: los vectores son los mismos</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Alrededor del 60 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Alrededor del 40 %</span></label></div><div class="respuesta"><p>El 37 %, y repartiendo al azar saldría un 28 %. La información está en los vectores, y el clasificador lo demuestra. Pero los mensajes también se parecen por el tono, la longitud o las palabras, y nadie le ha dicho que lo que importa es el tema.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="k-medias-dos-pasos-que-se-repiten">k-medias: dos pasos que se repiten</h3>
+<p>Se colocan <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> centros. Cada punto se apunta al centro más cercano. Cada centro se muda a la media de sus puntos. Se repite hasta que nadie se mueve.</p>
+<ia-animacion nombre="k-medias" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/k-medias.gif" alt="Unos centros puestos al azar. Cada punto elige el más cercano, cada centro va a la media de los suyos y se repite hasta que nada cambia. Un mal comienzo se queda atascado."></noscript>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Coloca los centros y mira dónde acaban.</p>
+<figure class="lamina" data-lab="grupos"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>El final depende del principio. Con cuatro nubes clarísimas, empezando al azar las encuentra el 66 % de las veces. La mejora habitual, <strong>k-means++</strong>, pone cada centro nuevo lejos de los que ya hay, y sube al 94 %. Aun así, lo normal es repetir diez veces y quedarse con la mejor.</p>
+<h3 id="pca-quedarse-con-lo-que-mas-varia">PCA: quedarse con lo que más varía</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: PCA: quedarse con lo que más varía"><img class="solo-claro" src="../diagramas/32-pca-claro.svg" alt="Una nube de puntos alargada en diagonal. El primer eje sigue la dirección en la que más varía. Cada punto se proyecta sobre ese eje: su posición a lo largo es lo que se guarda, y la distancia hasta el eje, en línea discontinua, lo que se pierde." width="640" height="368" loading="lazy"><img class="solo-oscuro" src="../diagramas/32-pca-oscuro.svg" alt="Una nube de puntos alargada en diagonal. El primer eje sigue la dirección en la que más varía. Cada punto se proyecta sobre ese eje: su posición a lo largo es lo que se guarda, y la distancia hasta el eje, en línea discontinua, lo que se pierde." width="640" height="368" loading="lazy"></div></figure>
+<p>Si mides la altura y la envergadura de mucha gente, casi te sobra una de las dos, porque van juntas. El <strong>análisis de componentes principales</strong> (PCA) encuentra la dirección en la que los datos más varían, luego la siguiente, y tira las que casi no cambian. Sale directamente de la SVD:</p>
+<pre tabindex="0"><code>_, s, V = np.linalg.svd(X - self.media, full_matrices=<span class="cod-k">False</span>)</code></pre>
+<p>Las filas de <code>V</code> son los ejes, y los cuadrados de <code>s</code> dicen cuánta variación lleva cada uno.</p>
+<h3 id="t-sne-y-umap-mapas-para-mirar">t-SNE y UMAP: mapas para mirar</h3>
+<p>PCA solo sabe girar y aplastar. <strong>t-SNE</strong> y <strong>UMAP</strong> hacen otra cosa: colocan los puntos en un papel intentando que cada uno conserve a sus vecinos. Salen mapas muy vistosos. Úsalos para mirar y hacerte preguntas, no para medir: ni el tamaño de los montones ni la distancia entre ellos se pueden leer. Se dice a menudo que UMAP sí conserva la forma general, pero <a href="https://dkobak.github.io/pdfs/kobak2021initialization.pdf">la diferencia venía de cómo empieza cada uno</a>. Empezando al azar, la pierden los dos.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/32-agrupar-y-reducir/agrupar.py</code></pre>
+<p>Todo está programado desde cero en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/32-agrupar-y-reducir/agrupar.py"><code>agrupar.py</code></a>, t-SNE incluido.</p>
+<p><strong>Los mensajes.</strong> Se usan los vectores del <a href="../proyectos/clasificador-de-mensajes.html">clasificador de mensajes</a>. Algunos grupos tienen sentido: en uno, 24 de 36 son devoluciones, y en otro, 20 de 35 son de cuenta. Otros son un revoltijo.</p>
+<p><strong>Cuántos números hacen falta.</strong> Los vectores tienen 384. Con 100 se conserva el 92 % de la variación y con 30, el 60 %. Sirve para que las búsquedas vayan más rápido. Lo que se tira no es siempre lo que sobra: PCA conserva lo que más varía, que puede no ser lo que te interesa.</p>
+<p><strong>Encontrar lo raro.</strong> Entre 2.000 pagos hay 20 extraños. Cada una de sus medidas es normal por separado, pero juntas no casan, como una compra pequeña con el horario y el lugar de una grande:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Qué se mira</th>
+<th class="num" scope="col">Raros entre los 20 más sospechosos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El valor más extremo</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td>La distancia a la media</td>
+<td class="num">0</td>
+</tr>
+<tr>
+<td><strong>Lo que PCA no sabe reconstruir</strong></td>
+<td class="num"><strong>15</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>PCA aprende cómo suelen ir juntas las medidas. Al comprimir y descomprimir un pago raro, no sale lo mismo que entró. Es la idea del <a href="../modulos/03-arquitecturas-clasicas.html">autoencoder</a>. Otra muy usada, el <strong>bosque de aislamiento</strong>, corta los datos al azar con <a href="../modulos/31-arboles-y-tablas.html">árboles</a>: lo raro se queda solo en pocos cortes.</p>
+<p>No hay un método que gane siempre. En una <a href="https://arxiv.org/abs/2206.09426">comparación con 57 conjuntos de datos</a>, ninguno sin etiquetas destacó, y con un 1 % de casos raros ya señalados, la mayoría de los que aprovechan esas etiquetas los superaba. Etiquetar unos pocos compensa más que cambiar de algoritmo.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Hay que decirle cuántos grupos.</strong> La <strong>silueta</strong> ayuda a elegir: mide si cada punto está más cerca de los suyos que del grupo de al lado, de −1 a 1. Aquí no pasa de 0,045 con ningún número de grupos. Traducido: no hay montones separados, sino una nube continua que cada <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> corta por un sitio.</p>
+<p>Quizá te enseñen el <strong>método del codo</strong>: dibujar el error para cada <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> y elegir donde se dobla la curva. <a href="https://arxiv.org/abs/2212.12189">Mejor no usarlo</a>: la curva se dobla parecido aunque no haya grupos.</p>
+<p><strong>En dos dimensiones, el azar parece tener grupos.</strong> Hemos hecho puntos de puro ruido en 30 dimensiones y hemos buscado ocho grupos:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Dónde falla"><table>
+<thead>
+<tr>
+<th scope="col">Dónde se buscan</th>
+<th scope="col">Silueta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>En las 30 dimensiones</td>
+<td>0,03</td>
+</tr>
+<tr>
+<td>En el mapa de PCA</td>
+<td>0,34</td>
+</tr>
+<tr>
+<td>En el mapa de t-SNE</td>
+<td>0,34 a 0,37</td>
+</tr>
+</tbody>
+</table></div>
+<p>En el mapa parecen mucho más reales, y no hay nada. Agrupa en el espacio original y usa el mapa solo para enseñarlo.</p>
+<p><strong>Busca bolas.</strong> k-medias parte el espacio con líneas rectas. Con dos lunas entrelazadas acierta el 80 %, y un método por densidad, <strong>DBSCAN</strong>, el 100 %. Pero DBSCAN pide un radio, y no perdona: con la mitad ve 10 grupos, y con más del doble, uno solo.</p>
+<p><strong>Los grupos no traen nombre.</strong> Alguien tiene que leer unos cuantos de cada uno y decidir si sirven. Hoy se le pide un primer nombre a un modelo de lenguaje, y se revisa.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Agrupa los mensajes en 20 grupos y ponles nombre a mano. ¿Tardas menos que etiquetando los 180 uno a uno?</p>
+<details><summary>Pista</summary><p>Imprime los tres mensajes más cercanos a cada centro. Es la forma más barata de conocer unos datos nuevos.</p></details>
+</li>
+<li>
+<p>Multiplica por 100 una de las dos coordenadas de las cuatro nubes y vuelve a agrupar. ¿Qué pasa?</p>
+<details><summary>Pista</summary><p>La distancia solo ve la coordenada grande. Por eso se escalan las columnas antes de agrupar, salvo que tengan ya las mismas unidades.</p></details>
+</li>
+<li>
+<p>En la búsqueda de pagos raros, cambia el número de ejes de PCA de 2 a 1 y a 5.</p>
+<details><summary>Pista</summary><p>Los datos se crearon con dos causas ocultas. Con un eje no puede explicar lo normal; con cinco explica también lo raro.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf">k-means++: The Advantages of Careful Seeding</a> (Arthur y Vassilvitskii, 2007). Empezar bien, con garantías.</li>
+<li><a href="https://www.jmlr.org/papers/v9/vandermaaten08a.html">Visualizing Data using t-SNE</a> (Van der Maaten y Hinton, 2008). El método, contado por sus autores.</li>
+<li><a href="https://distill.pub/2016/misread-tsne/">How to Use t-SNE Effectively</a> (Wattenberg, Viégas y Johnson, 2016). Un artículo interactivo sobre cómo no dejarse engañar.</li>
+<li><a href="https://arxiv.org/abs/1802.03426">UMAP</a> (McInnes, Healy y Melville, 2018). La alternativa más usada hoy.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/32-agrupar-y-reducir">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="31-arboles-y-tablas.html"><span>Anterior</span><b>Árboles y datos en tablas</b></a><a href="33-modelos-del-mundo.html"><span>Siguiente</span><b>Modelos del mundo</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/grupos.js"></script>
+</body></html>

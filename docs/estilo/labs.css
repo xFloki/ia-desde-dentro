@@ -74,6 +74,7 @@
 .grafo button{position:absolute;width:2.5rem;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--linea-fuerte);padding:0;cursor:pointer;font:700 1.05rem/1 var(--fuente-titulo);color:var(--tinta);transition:background .25s}
 .grafo .fija{border:4px solid var(--tinta)}
 @media (max-width:40rem){.grafo{aspect-ratio:1}.grafo button{width:2.1rem}}
-.peli{padding-block:.45rem;border-bottom:1px solid var(--linea)}.peli>span{display:block;font:600 1rem/1.3 var(--fuente-titulo);margin-bottom:.3rem}
-.recomendadas{margin:0;padding-left:1.4rem;font-size:1.1rem;line-height:1.7}
+.peli{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-block:.3rem;border-bottom:1px solid var(--linea)}.peli>span{font:600 1rem/1.3 var(--fuente-titulo)}.peli .segmentos{flex:none;flex-wrap:nowrap}.peli+.rotulo{margin-top:1.4rem}
+.ayuda-lab{margin:.6rem 0 0;font-size:1rem;color:var(--tinta-suave)}
+.recomendadas{margin:0;padding-left:1.8rem;font-size:1.1rem;line-height:1.7}
 .ptinta{--c:var(--tinta)}

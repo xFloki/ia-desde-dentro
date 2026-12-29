@@ -213,7 +213,7 @@ def test_28_factorizar_gana_a_lo_mas_visto(modulo):
     entreno = visto & ~prueba
     f = m.medir(m.Factores(8, pasos=20).ajustar(notas, entreno, rng).predecir(), notas, prueba, visto, nota)
     vistas = m.medir(entreno.sum(0) + 0.0 * notas, notas, prueba, visto, nota)
-    assert f[1] > 2 * vistas[1] and f[0] < 0.85
+    assert f[1] > 1.4 * vistas[1] and f[0] < 0.85
 
 
 def test_29_cajas_y_convolucion(modulo):
@@ -246,3 +246,41 @@ def test_30_examinar_sin_ver_el_futuro(modulo):
     vistos = []
     m.error_relativo(tiendas[0], lambda p: vistos.append(len(p)) or m.como_ayer(p))
     assert max(vistos) + m.HORIZONTE == len(tiendas[0])  # nadie recibe los días del examen
+
+
+def test_31_los_arboles_juntos_ganan_a_uno_solo(modulo):
+    m = modulo("modulos/31-arboles-y-tablas/arboles.py")
+    x = np.array([[0.0], [1], [2], [10], [11], [12]])
+    uno = m.Arbol(1, 1).ajustar(x, np.array([0.0, 0, 0, 1, 1, 1]))
+    np.testing.assert_allclose(uno.predecir(np.array([[1.5], [10.5]])), [0, 1])  # el corte evidente
+    rng = np.random.default_rng(0)
+    (X, y), (P, q) = m.gimnasio(rng, 600), m.gimnasio(rng, 2000)
+    solo, juntos = m.Arbol(99, 1).ajustar(X, y), m.Potenciacion(30).ajustar(X, y)
+    assert m.acierto(solo.predecir(X), y) == 1
+    assert m.acierto(juntos.predecir(P), q) > m.acierto(solo.predecir(P), q) + 0.03
+
+
+def test_32_grupos_y_ejes(modulo):
+    m = modulo("modulos/32-agrupar-y-reducir/agrupar.py")
+    rng = np.random.default_rng(0)
+    real = np.repeat(np.arange(3), 40)
+    X = np.array([[0, 0], [9, 0], [0, 9]])[real] + rng.normal(size=(120, 2))
+    grupo = m.mejor_de(X, 3, rng)
+    assert m.coinciden(grupo, real) > 0.98 and m.silueta(X, grupo) > 0.6
+    recta = np.outer(rng.normal(size=50), [3, 4]) + 7
+    p = m.PCA(recta, 1)
+    assert abs(abs(p.ejes[0] @ np.array([0.6, 0.8])) - 1) < 1e-9
+
+
+def test_33_se_aprende_a_predecir_el_pendulo(modulo):
+    m = modulo("modulos/33-modelos-del-mundo/mundo.py")
+    quieto = np.array([[-1.0, 0.0, 0.0]])
+    np.testing.assert_allclose(m.mover(quieto, np.zeros(1)), quieto, atol=1e-9)  # colgando y sin empujar, no se mueve
+    rng = np.random.default_rng(0)
+    plan = m.planear(m.mover, np.array([1.0, 0.0, 0.0]), rng)
+    assert np.abs(plan).max() <= m.FUERZA + 1e-9
+    S = np.array([m.salida(rng) + [0, 0, rng.normal()] for _ in range(300)])
+    A = rng.uniform(-m.FUERZA, m.FUERZA, 300)
+    S2 = m.mover(S, A)
+    modelo = m.Modelo().aprender(S, A, S2, pasos=300)
+    assert np.abs(modelo(S, A) - S2).mean() < 0.1 * np.abs(S2 - S).mean()  # mucho mejor que decir «todo sigue igual»

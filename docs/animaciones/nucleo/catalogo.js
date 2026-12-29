@@ -30,4 +30,7 @@ export const CATALOGO = {
   factorizacion: { titulo: 'Rellenar los huecos', modulo: '28-recomendacion' },
   detector: { titulo: 'De muchas cajas a la buena', modulo: '29-deteccion-y-segmentacion' },
   'prueba-temporal': { titulo: 'Probar sin mirar el futuro', modulo: '30-series-temporales' },
+  arbol: { titulo: 'Un árbol de decisión', modulo: '31-arboles-y-tablas' },
+  'k-medias': { titulo: 'Agrupar con k-medias', modulo: '32-agrupar-y-reducir' },
+  imaginar: { titulo: 'Imaginar antes de moverse', modulo: '33-modelos-del-mundo' },
 };

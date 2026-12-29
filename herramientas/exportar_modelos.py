@@ -17,6 +17,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 for modulo in ("07-transformer", "04-tokenizacion"):
     sys.path.insert(0, str(RAIZ / "modulos" / modulo))
 sys.path.insert(0, str(RAIZ / "modulos" / "29-deteccion-y-segmentacion"))
+sys.path.insert(0, str(RAIZ / "modulos" / "33-modelos-del-mundo"))
 for proyecto in ("lee-tu-letra", "cuatro-en-raya"):
     sys.path.insert(0, str(RAIZ / "proyectos" / proyecto))
 
@@ -91,6 +92,26 @@ def exportar_vision():
     (RAIZ / "tests" / "vision-muestra.json").write_text(json.dumps(muestra))
 
 
+def exportar_mundo():
+    """El modelo del péndulo del módulo 33 tras 1, 3 y 8 partidas."""
+    from mundo import Modelo, episodio, juntar, nota
+    rng, sueltos, normas = np.random.default_rng(0), [], []
+    vivido, _ = episodio(rng)
+    for partida in range(1, 9):
+        modelo = Modelo(partida).aprender(*juntar(vivido))
+        vivido += episodio(rng, modelo)[0]
+        if partida in (1, 3, 8):
+            sueltos.append(modelo)
+    datos, formas = empaquetar([p for m in sueltos for p in m.red.parametros()])
+    for m in sueltos:
+        normas.append(dict(media=m.media.tolist(), ancho=m.ancho.tolist()))
+    print(f"Péndulo: {len(datos) / 1024:.0f} KB, premio en 8 bits tras 1, 3 y 8 partidas: "
+          + ", ".join(f"{nota(m):.2f}" for m in sueltos))
+    s, a = np.array([[0.6, 0.8, -1.5]]), np.array([1.2])
+    (DESTINO / "mundo.bin").write_bytes(datos)
+    (DESTINO / "mundo.json").write_text(json.dumps(dict(formas=formas, normas=normas, prueba=[m(s, a)[0].tolist() for m in sueltos])))
+
+
 def exportar_gpt():
     modelo, vocab = GPT.cargar(RAIZ / "datos" / "gpt-quijote.npz")
     prueba = vocab.codificar(texto)[-20_000:]
@@ -111,6 +132,6 @@ def exportar_tokenizador():
 
 if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
-                 vision=exportar_vision)
+                 vision=exportar_vision, mundo=exportar_mundo)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

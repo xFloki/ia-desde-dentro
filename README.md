@@ -1,6 +1,6 @@
 # IA desde dentro
 
-Un curso abierto y en español para entender la inteligencia artificial construyéndola. Son 30 módulos, desde ajustar una recta hasta un agente que usa herramientas, con el código escrito desde cero, resultados medidos y una web donde tocarlo todo.
+Un curso abierto y en español para entender la inteligencia artificial construyéndola. Son 33 módulos, desde ajustar una recta hasta un agente que usa herramientas, con el código escrito desde cero, resultados medidos y una web donde tocarlo todo.
 
 **[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
 
@@ -35,7 +35,7 @@ El último comando pone a escribir al GPT del Quijote. Para ver la web en tu ord
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/00-mapa-del-curso-oscuro.svg">
-  <img alt="Mapa de los 30 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción, Fronteras y Otros datos." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
+  <img alt="Mapa de los 33 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción, Fronteras y Otros datos." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
 </picture>
 
 <!-- temario -->
@@ -110,7 +110,7 @@ Lo que más se está moviendo: razonar, mirar dentro, escuchar y crecer.
 
 ### Otros datos
 
-Redes de amigos, catálogos, escenas y calendarios: lo que no es texto seguido.
+Redes de amigos, catálogos, escenas, calendarios, hojas de cálculo y mundos que se imaginan.
 
 | | Módulo | Pregunta |
 |---|---|---|
@@ -118,6 +118,9 @@ Redes de amigos, catálogos, escenas y calendarios: lo que no es texto seguido.
 | 28 | [Sistemas de recomendación](modulos/28-recomendacion/README.md) | ¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella? |
 | 29 | [Detección y segmentación](modulos/29-deteccion-y-segmentacion/README.md) | ¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? |
 | 30 | [Series temporales](modulos/30-series-temporales/README.md) | ¿Cuánto pan hay que hornear el sábado que viene? |
+| 31 | [Árboles y datos en tablas](modulos/31-arboles-y-tablas/README.md) | ¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo? |
+| 32 | [Agrupar y reducir](modulos/32-agrupar-y-reducir/README.md) | ¿Qué se puede aprender de unos datos si nadie ha dicho qué significan? |
+| 33 | [Modelos del mundo](modulos/33-modelos-del-mundo/README.md) | ¿Se puede aprender a hacer algo casi sin practicarlo? |
 
 <!-- /temario -->
 

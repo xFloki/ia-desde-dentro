@@ -95,23 +95,24 @@ def error_relativo(y, predice, cuantos=12):
     return suyo / ingenuo
 
 
-def examen_con_trampa(y, vecinos=3, mira=28, semilla=0):
-    """El mismo modelo examinado de dos formas: ventanas barajadas y ventanas que vienen después.
+def por_cercania(y, conocidos, cuales, vecinos=4):
+    """Predice un día a partir de los días conocidos más cercanos en el calendario, corregidos por el día de la semana."""
+    semana = np.array([y[conocidos[conocidos % 7 == d]].mean() for d in range(7)]) / y[conocidos].mean()
+    nivel = y / semana[np.arange(len(y)) % 7]
+    cerca = conocidos[np.argsort(np.abs(cuales[:, None] - conocidos), 1)[:, :vecinos]]
+    return nivel[cerca].mean(1) * semana[cuales % 7]
 
-    Predice copiando lo que pasó tras las ventanas más parecidas. Si el examen se baraja, las más
-    parecidas son las de la víspera y la mañana siguiente, que comparten casi toda la respuesta.
-    """
-    X, Y = ventanas(y, mira)
-    n, rng = len(X), np.random.default_rng(semilla)
-    barajado = rng.permutation(n)
-    repartos = {"al azar": (barajado[n // 5:], barajado[:n // 5]),
-                "por fechas": (np.arange(n - n // 5 - HORIZONTE), np.arange(n - n // 5, n))}
-    ingenuo, notas = np.abs(y[7:] - y[:-7]).mean(), {}
-    for nombre, (e, p) in repartos.items():
-        d = ((X[p][:, None] - X[e][None]) ** 2).sum(2)
-        cerca = np.argsort(d, 1)[:, :vecinos]
-        notas[nombre] = float(np.abs(Y[e][cerca].mean(1) - Y[p]).mean() / ingenuo)
-    return notas
+
+def examen_con_trampa(y, semilla=0):
+    """El mismo modelo con dos exámenes. En uno, los días se barajan; en el otro, el examen siempre es posterior."""
+    def por_fechas(pasado):
+        c = len(pasado)
+        return por_cercania(np.append(pasado, np.zeros(HORIZONTE)), np.arange(c), np.arange(c, c + HORIZONTE))
+
+    dias = np.random.default_rng(semilla).permutation(np.arange(7, len(y)))
+    examen, conocidos = dias[:len(dias) // 5], np.sort(dias[len(dias) // 5:])
+    al_azar = np.abs(por_cercania(y, conocidos, examen) - y[examen]).mean() / np.abs(y[examen - 7] - y[examen]).mean()
+    return {"al azar": float(al_azar), "por fechas": float(error_relativo(y, por_fechas))}
 
 
 def bandas(y, predice, confianza=0.8, cuantos=40, paso=14):

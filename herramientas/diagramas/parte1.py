@@ -15,8 +15,8 @@ def diagrama(ident, modulo):
 
 @diagrama("00-mapa-del-curso", "00")
 def mapa():
-    L = Lienzo("Mapa del curso", "Siete bloques y 30 módulos, en el orden recomendado.", 706,
-               "Mapa de los 30 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, "
+    L = Lienzo("Mapa del curso", "Siete bloques y 33 módulos, en el orden recomendado.", 706,
+               "Mapa de los 33 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, "
                "Llevarlo a producción, Fronteras y Otros datos.")
     bloques = [
         ("Fundamentos", ["01 Aprender\nde datos", "02 Redes\nneuronales", "03 Arquitecturas\nclásicas"]),
@@ -28,7 +28,7 @@ def mapa():
         ("Llevarlo a producción", ["20 Evaluación", "21 Inferencia", "22 Seguridad"]),
         ("Fronteras", ["23 Razonamiento", "24 Interpretar", "25 Audio", "26 Preentrenar"]),
         ("Otros datos", ["27 Redes\nde grafos", "28 Sistemas de\nrecomendación", "29 Detección y\nsegmentación",
-                         "30 Series\ntemporales"]),
+                         "30 Series\ntemporales", "31 Árboles y\ndatos en tablas", "32 Agrupar\ny reducir", "33 Modelos\ndel mundo"]),
     ]
     y, antes = 82, None
     for nombre, mods in bloques:

@@ -23,7 +23,7 @@ function pintar() {
   const fuerza = Math.max(...valor.map(Math.abs), 1e-9);
   nodos.forEach((b, i) => {
     const v = valor[i], sabe = Math.abs(v) > 1e-9, p = Math.round((.25 + .75 * Math.min(1, Math.abs(v) / (modo.valor === "si" ? fuerza : 1))) * 100);
-    b.style.background = sabe ? `color-mix(in srgb,var(--dato-${v < 0 ? 1 : 3}) ${p}%,var(--fondo))` : "var(--fondo)"; b.classList.toggle("fija", fija[i] !== null); b.textContent = fija[i] === null ? "" : "AB"[fija[i]];
+    b.style.background = sabe ? `color-mix(in srgb,var(--dato-${v < 0 ? 1 : 3}) ${p}%,var(--fondo))` : "var(--fondo)"; b.classList.toggle("fija", fija[i] !== null); b.style.color = `var(--${sabe && p > 60 ? "fondo" : "tinta"})`; b.textContent = fija[i] === null ? "" : "AB"[fija[i]];
     b.setAttribute("aria-label", `Nodo ${i + 1}: ${fija[i] !== null ? "etiqueta puesta, " : ""}${!sabe ? "no se sabe" : `${v < 0 ? "tema A" : "tema B"}, ${num(Math.abs(v))}`}`);
   });
   const puestas = fija.filter(f => f !== null).length, sinSaber = valor.filter(v => Math.abs(v) < 1e-9).length, bien = valor.filter((v, i) => Math.abs(v) > 1e-9 && (v > 0) === !!bando[i]).length, abanico = Math.max(...valor) - Math.min(...valor);

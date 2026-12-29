@@ -10,7 +10,7 @@ def mundo(rng):
     P, Q = rng.normal(0, 1, (GENTE, GUSTOS)), rng.normal(0, 1, (PELIS, GUSTOS))
     exigente, buena = rng.normal(0, 0.4, (GENTE, 1)), rng.normal(0, 0.4, PELIS)
     nota = np.clip(3.4 + exigente + buena + 0.35 * P @ Q.T, 1, 5)
-    fama = np.exp(1.1 * rng.normal(size=PELIS))  # unas pocas las ve casi todo el mundo
+    fama = np.exp(buena / 0.4 + 0.8 * rng.normal(size=PELIS))  # lo bueno suele ser más famoso, pero no siempre
     return nota, fama / fama.sum(), Q
 
 
@@ -100,17 +100,19 @@ def main():
     cuenta = entreno.sum(0)
     mejor8 = Factores(8).ajustar(notas, entreno, rng)
     modelos = {
+        "diez al azar": 3 + rng.random(notas.shape),
         "las más vistas": 3 + cuenta / 300 + 0 * notas,
         "las de mejor nota media": (notas[entreno].mean() * 5 + (notas * entreno).sum(0)) / (5 + cuenta) + 0 * notas,
         "películas parecidas": parecidas(notas, entreno),
         "factores, 2 números": Factores(2).ajustar(notas, entreno, rng).predecir(),
         "factores, 8 números": mejor8.predecir(),
+        "factores, 64 números": Factores(64).ajustar(notas, entreno, rng).predecir(),
         "factores, 64 números, sin freno": Factores(64, freno=0).ajustar(notas, entreno, rng).predecir(),
     }
     print(f"{'':<34}{'error en la nota':>17}{'aciertos de 10':>16}{'catálogo usado':>16}")
     for nombre, p in modelos.items():
         error, aciertos, usado = medir(p, notas, prueba, visto, nota)
-        print(f"{nombre:<34}{'—' if 'vistas' in nombre else f'{error:.2f}':>17}{aciertos:>16.1f}{usado:>16.0%}")
+        print(f"{nombre:<34}{'—' if nombre in ('diez al azar', 'las más vistas') else f'{error:.2f}':>17}{aciertos:>16.1f}{usado:>16.0%}")
 
     print("\nPelículas recién llegadas, sin una sola nota")
     viejas, nuevas = np.arange(PELIS - 40), np.arange(PELIS - 40, PELIS)

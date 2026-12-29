@@ -53,6 +53,9 @@ def test_chat_pide_citas_con_sustancia(chat):
     trozos = [chat.Trozo("a.md:1", "", "El límite es de 120 euros al mes.")]
     assert "demasiado corta" in chat.comprobar("Son 500 euros [1].\nCITA 1: «el»", trozos).problemas[0]
     assert "500" in chat.comprobar("Son 500 euros [1].\nCITA 1: «El límite es de 120 euros»", trozos).problemas[0]
+    habla = chat.comprobar(f"{chat.NO_CONSTA} Pero yo creo que son 900 euros.", trozos)
+    assert habla.consta and habla.problemas  # decir que no consta y opinar no es callarse
+    assert not chat.comprobar(chat.NO_CONSTA, trozos).consta
 
 
 def test_chat_lee_archivos_de_verdad(chat, tmp_path):
@@ -192,7 +195,7 @@ def test_agente_pregunta_con_nombres_limpios(taller):
 def test_clasificador_lee_el_csv_de_excel(modulo, tmp_path):
     m = modulo("proyectos/clasificador-de-mensajes/clasificar.py")
     filas = "".join(f"envío {i};reparto\nseñal {i};teléfono\n" for i in range(6))
-    (tmp_path / "x.csv").write_bytes(f"texto;etiqueta\n{filas}solo uno;rara\nsin etiqueta;\n".encode("cp1252"))
+    (tmp_path / "x.csv").write_bytes(f"Texto; Etiqueta\n{filas}solo uno;rara\nsin etiqueta;\n".encode("cp1252"))
     textos, etiquetas = m.cargar(tmp_path / "x.csv")
     assert set(etiquetas) == {"reparto", "teléfono"} and len(textos) == 12
     for malo in ("texto,etiqueta\na,b\n", "a,b\n1,2\n"):
@@ -211,6 +214,14 @@ def test_vision_en_el_navegador(tmp_path):
                  "console.log(JSON.stringify([m.rejilla(x, 'centro').flatMap(v => [...v]).slice(0, 64), [...m.segmentar(x)]]))")
     np.testing.assert_allclose(js[0], muestra["centro"], atol=0.01)
     assert np.mean(np.array(js[1]) == muestra["pixeles"]) > 0.999
+
+
+def test_pendulo_en_el_navegador(tmp_path):
+    """Los tres modelos del módulo 33 predicen lo mismo en Python y en JavaScript."""
+    ruta = (RAIZ / "docs/js/modelo-mundo.js").as_uri()
+    js = en_node(tmp_path, f"const m = await import('{ruta}');"
+                 "console.log(JSON.stringify([m.prueba, [0, 1, 2].map(k => m.aprendido(k)([.6, .8, -1.5], 1.2))]))")
+    np.testing.assert_allclose(js[0], js[1], atol=0.03)
 
 
 # --- cuatro en raya -----------------------------------------------------------------------------------

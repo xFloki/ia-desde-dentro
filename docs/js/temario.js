@@ -168,7 +168,7 @@ export const BLOQUES = [
  ],
  [
   "Otros datos",
-  "Redes de amigos, catálogos, escenas y calendarios: lo que no es texto seguido.",
+  "Redes de amigos, catálogos, escenas, calendarios, hojas de cálculo y mundos que se imaginan.",
   [
    [
     "27-redes-de-grafos",
@@ -189,6 +189,21 @@ export const BLOQUES = [
     "30-series-temporales",
     "Series temporales",
     "¿Cuánto pan hay que hornear el sábado que viene?"
+   ],
+   [
+    "31-arboles-y-tablas",
+    "Árboles y datos en tablas",
+    "¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo?"
+   ],
+   [
+    "32-agrupar-y-reducir",
+    "Agrupar y reducir",
+    "¿Qué se puede aprender de unos datos si nadie ha dicho qué significan?"
+   ],
+   [
+    "33-modelos-del-mundo",
+    "Modelos del mundo",
+    "¿Se puede aprender a hacer algo casi sin practicarlo?"
    ]
   ]
  ]
@@ -247,6 +262,8 @@ export const RUTAS = {
    1,
    2,
    5,
+   31,
+   32,
    20,
    28,
    30
@@ -258,6 +275,7 @@ export const RUTAS = {
    7,
    10,
    19,
+   33,
    23,
    24,
    26

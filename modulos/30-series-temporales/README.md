@@ -19,7 +19,7 @@ La forma más simple de predecir el sábado que viene es mirar el sábado pasado
 
 <details><summary>Respuesta</summary>
 
-**C.** El suavizado comete un 13 % menos de error que repetir la semana pasada; la regresión, un 6 % menos, y la red, un 3 % menos. Con una serie de tres años hay solo unos mil datos, y muy parecidos entre sí. Un método que ya sabe que existen las semanas parte con ventaja.
+**C.** El suavizado comete un 13 % menos de error que repetir la semana pasada; la regresión, un 6 % menos, y la red, un 3 % menos. Con una serie de tres años hay solo unos mil datos, y muy parecidos entre sí. Un método que ya sabe que existen las semanas parte con ventaja, y más aquí, porque los datos se inventaron con esa misma forma.
 
 </details>
 <!-- /pregunta -->
@@ -63,7 +63,7 @@ En los demás módulos los datos se barajan antes de separar el examen. Aquí es
 
 ### Decir cuánto te puedes equivocar
 
-Quien hornea no necesita solo un número, sino saber si puede ser el doble. La forma más sencilla de dar una banda es mirar cuánto falló el modelo antes, y ensancharla lo justo para haber acertado el 80 % de las veces. Se llama **predicción conforme** y sirve para cualquier modelo.
+Quien hornea no necesita solo un número, sino saber si puede ser el doble. La forma más sencilla de dar una banda es mirar cuánto falló el modelo antes, y ensancharla lo justo para haber acertado el 80 % de las veces. Se llama **predicción conforme** y sirve para cualquier modelo, siempre que el futuro se parezca al pasado con el que se midió.
 
 ## En el código
 
@@ -82,14 +82,14 @@ Todo está en [`series.py`](series.py). Diez panaderías inventadas, tres años 
 | Regresión lineal sobre 28 días | 0,94 |
 | **Suavizado exponencial** | **0,87** |
 
-El mismo modelo, examinado de dos maneras, parece dos modelos distintos:
+Probemos otro más, que predice cada día con la media de los cuatro días conocidos más cercanos, corregida por el día de la semana. Examinado de dos maneras, parece dos modelos distintos:
 
 | Reparto | Error relativo |
 |---|---|
-| Barajando los días | 1,01 |
-| Por fechas | 1,48 |
+| Barajando los días | 0,64 |
+| Por fechas | 0,86 |
 
-La primera cifra es la que verías en tu ordenador. La segunda, la que tendrías en la panadería.
+La primera cifra lo haría el mejor de todos, con mucha diferencia. Es la que verías en tu ordenador. Al barajar, casi siempre conoce el día de antes y el de después, así que no predice: rellena huecos. En la panadería el día de después no existe, y se queda empatado con el suavizado.
 
 Las bandas se comprueban igual que todo lo demás. Con el suavizado bastó un ±10,3 % de la venta media para prometer un 80 %, y acertó el 77 % de los días. Se queda corta por poco: el futuro no era exactamente como el pasado con el que se calculó.
 
@@ -113,7 +113,7 @@ Al principio fallan todos. Después gana el más olvidadizo, y el que mira más 
 
 Existen modelos fundacionales de series, entrenados con millones de ellas, que predicen la tuya sin volver a entrenar: Chronos, TimesFM, TiRex. De media ganan a repetir la temporada. Contra un método clásico bueno, depende: en unas [ventas semanales de comercio](https://arxiv.org/abs/2612.08361), los mejores de los dos tipos quedaron empatados. Lo que cambia es la comodidad, porque con miles de series no hay que ajustar cada una.
 
-Aquí no se prueba ninguno: pesan cientos de megas. Los números son de esos estudios, no nuestros.
+Aquí no se prueba ninguno: hay que descargarlos, y ocupan de unas decenas a cientos de megas. Los números son de esos estudios, no nuestros.
 
 ## Ejercicios
 
@@ -129,7 +129,7 @@ Aquí no se prueba ninguno: pesan cientos de megas. Los números son de esos est
 
    <details><summary>Pista</summary>
 
-   Mezclar modelos que se equivocan de forma distinta suele ser la mejora más barata que existe.
+   Mezclar ayuda cuando los modelos se equivocan de forma distinta y aciertan parecido. Aquí sale 0,89: mejora a la regresión, pero no al suavizado.
 
    </details>
 
@@ -137,7 +137,7 @@ Aquí no se prueba ninguno: pesan cientos de megas. Los números son de esos est
 
    <details><summary>Pista</summary>
 
-   Siete columnas con ceros y un uno. El calendario, los festivos y las ofertas son el futuro que sí se sabe.
+   Siete columnas con ceros y un uno. El error baja a 0,86 y alcanza al suavizado. El calendario, los festivos y las ofertas son el futuro que sí se sabe.
 
    </details>
 

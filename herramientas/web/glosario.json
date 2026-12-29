@@ -805,5 +805,94 @@
   "definicion": "Modelo entrenado con muchísimas series distintas que puede predecir una nueva sin volver a entrenarse.",
   "modulo": "30-series-temporales",
   "ingles": "time series foundation model"
+ },
+ {
+  "termino": "Árbol de decisión",
+  "definicion": "Un modelo que llega a la respuesta con una cadena de preguntas de sí o no sobre las columnas.",
+  "modulo": "31-arboles-y-tablas",
+  "ingles": "decision tree"
+ },
+ {
+  "termino": "Bosque aleatorio",
+  "definicion": "Muchos árboles entrenados con datos y columnas algo distintos, que votan o hacen la media.",
+  "modulo": "31-arboles-y-tablas",
+  "ingles": "random forest"
+ },
+ {
+  "termino": "Potenciación de gradiente",
+  "definicion": "Forma de boosting en la que cada árbol nuevo aprende a corregir el error que dejan los anteriores.",
+  "modulo": "31-arboles-y-tablas",
+  "ingles": "gradient boosting"
+ },
+ {
+  "termino": "Importancia de una variable",
+  "definicion": "Una medida de cuánto usa el modelo una columna. No indica que esa columna sea la causa del resultado.",
+  "modulo": "31-arboles-y-tablas",
+  "ingles": "feature importance"
+ },
+ {
+  "termino": "Modelo fundacional de tablas",
+  "definicion": "Modelo ya entrenado con muchísimas tablas que lee la tuya como contexto y predice sin ajustar sus pesos.",
+  "modulo": "31-arboles-y-tablas",
+  "ingles": "tabular foundation model"
+ },
+ {
+  "termino": "K-medias",
+  "definicion": "Reparte los datos en k grupos moviendo cada centro a la media de los puntos que tiene más cerca, hasta que nada cambia.",
+  "modulo": "32-agrupar-y-reducir",
+  "ingles": "k-means"
+ },
+ {
+  "termino": "Silueta",
+  "definicion": "Nota entre -1 y 1 que compara lo cerca que está un punto de su grupo con lo cerca que está del grupo vecino.",
+  "modulo": "32-agrupar-y-reducir",
+  "ingles": "silhouette"
+ },
+ {
+  "termino": "PCA",
+  "definicion": "Busca las direcciones en las que más varían los datos y se queda con unas pocas. Resume muchas columnas en menos.",
+  "modulo": "32-agrupar-y-reducir",
+  "ingles": "principal component analysis"
+ },
+ {
+  "termino": "t-SNE y UMAP",
+  "definicion": "Métodos que dibujan datos de muchas dimensiones en un plano conservando quién es vecino de quién. Las distancias entre grupos y sus tamaños no son fiables.",
+  "modulo": "32-agrupar-y-reducir"
+ },
+ {
+  "termino": "Detección de anomalías",
+  "definicion": "Encontrar los datos que no se parecen al resto, casi siempre con pocos ejemplos etiquetados o ninguno.",
+  "modulo": "32-agrupar-y-reducir",
+  "ingles": "anomaly detection"
+ },
+ {
+  "termino": "Modelo del mundo",
+  "definicion": "Modelo que predice cómo cambiará un entorno según lo que se haga en él.",
+  "modulo": "33-modelos-del-mundo",
+  "ingles": "world model"
+ },
+ {
+  "termino": "Planificar",
+  "definicion": "Probar varias acciones dentro de un modelo del entorno antes de elegir una en la realidad.",
+  "modulo": "33-modelos-del-mundo",
+  "ingles": "planning"
+ },
+ {
+  "termino": "Espacio latente",
+  "definicion": "La representación interna y comprimida en la que trabaja un modelo, en vez de hacerlo con los píxeles o el texto originales.",
+  "modulo": "33-modelos-del-mundo",
+  "ingles": "latent space"
+ },
+ {
+  "termino": "JEPA",
+  "definicion": "Arquitectura que aprende prediciendo la representación de la parte que falta, y no sus píxeles.",
+  "modulo": "33-modelos-del-mundo",
+  "ingles": "joint-embedding predictive architecture"
+ },
+ {
+  "termino": "VLA",
+  "definicion": "Modelo que recibe imágenes y una orden escrita y devuelve los movimientos de un robot.",
+  "modulo": "33-modelos-del-mundo",
+  "ingles": "vision-language-action model"
  }
 ]

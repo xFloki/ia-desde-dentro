@@ -21,7 +21,7 @@
 </div></header>
 <main id="contenido">
 <header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo 28 de 30</p>
+  <p class="numero">Módulo 28 de 33</p>
   <h1>Sistemas de recomendación</h1>
   <p class="pregunta">¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella? Porque has dejado pistas, y porque hay gente que se parece a ti.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a> y <a href="../modulos/12-busqueda-vectorial.html">Búsqueda vectorial</a>.</p>
 </div></header>
@@ -29,9 +29,9 @@
 <nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
-<p>Imagina una tabla con una fila por persona y una columna por película. En cada casilla, la nota que le puso. Casi todas están vacías: aquí se conoce el 8 %, y en un servicio real mucho menos del 1 %. Recomendar es adivinar los huecos y enseñar los mejores.</p>
+<p>Imagina una tabla con una fila por persona y una columna por película. En cada casilla, la nota que le puso. Casi todas están vacías: aquí se conoce el 8 %, y en un servicio grande suele ser menos del 1 %. Recomendar es adivinar los huecos y enseñar los mejores.</p>
 <p>El truco es que la tabla no es arbitraria. Si a ti y a otra persona os han gustado las mismas diez películas, la undécima que le gustó a ella es buena apuesta para ti. No hace falta saber de qué trata.</p>
-<fieldset class="pregunta-caja" data-correcta="a"><legend>Antes de seguir, apuesta. Le damos al sistema tres estrategias para elegir diez películas para cada persona. ¿Cuál acierta menos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Enseñar a todo el mundo las más vistas</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Enseñar a todo el mundo las que tienen mejor nota media</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Buscar películas parecidas a las que ya puntuó</span></label></div><div class="respuesta"><p>Las más vistas aciertan 1,1 de cada 10. Las de mejor nota, 3,8, y las parecidas, 3,0. Que algo sea popular dice que llegó a mucha gente, no que te vaya a gustar a ti.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="a"><legend>Antes de seguir, apuesta. Tres estrategias para elegir diez películas para cada persona. ¿Cuál acierta menos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Enseñar a todo el mundo las más vistas</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Enseñar a todo el mundo las que tienen mejor nota media</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Buscar películas parecidas a las que ya puntuó</span></label></div><div class="respuesta"><p>Las más vistas aciertan 2,3 de cada 10. Es el doble que elegir al azar, porque lo bueno suele hacerse más famoso, pero pierde contra las de mejor nota, 3,0, y las parecidas, 3,3. Aun así, con datos reales es un rival serio y hay que probarlo siempre.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="factorizar-la-tabla">Factorizar la tabla</h3>
 <p>Cada persona recibe un vector y cada película también. La nota que se espera es su producto, más dos correcciones, porque hay gente exigente y películas buenas para todos:</p>
@@ -45,9 +45,9 @@
 <h3 id="dos-torres-y-una-segunda-fase">Dos torres y una segunda fase</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Dos torres y una segunda fase"><img class="solo-claro" src="../diagramas/28-dos-torres-claro.svg" alt="La torre de la persona convierte su historial y la edad de su cuenta en un vector. La torre del artículo hace lo mismo con su texto y su categoría. El producto de los dos vectores elige unos cientos de candidatos entre todo el catálogo, y un modelo más preciso los ordena para mostrar diez." width="640" height="404" loading="lazy"><img class="solo-oscuro" src="../diagramas/28-dos-torres-oscuro.svg" alt="La torre de la persona convierte su historial y la edad de su cuenta en un vector. La torre del artículo hace lo mismo con su texto y su categoría. El producto de los dos vectores elige unos cientos de candidatos entre todo el catálogo, y un modelo más preciso los ordena para mostrar diez." width="640" height="404" loading="lazy"></div></figure>
 <p>Con millones de artículos no se puede puntuar todo en cada visita. Se hace en dos fases, igual que en el <a href="../modulos/14-rag-avanzado.html">RAG avanzado</a>: primero una búsqueda vectorial saca unos cientos de candidatos y después un modelo más caro los ordena.</p>
-<p>Los vectores ya no se guardan en una tabla. Los calcula una red a partir de lo que se sabe: tu historial por un lado, el texto y la categoría del artículo por otro. Así un artículo nuevo tiene vector desde el primer minuto.</p>
+<p>Los vectores ya no salen solo de una tabla. Los calcula una red a partir de lo que se sabe: tu historial por un lado, el texto y la categoría del artículo por otro. Así un artículo nuevo tiene un vector útil desde el primer minuto.</p>
 <h3 id="de-estrellas-a-clics">De estrellas a clics</h3>
-<p>Casi nadie pone notas. Lo que hay son señales implícitas: qué has visto, cuánto rato, qué has comprado. Falta la otra mitad, porque <strong>que no hayas pulsado algo no significa que no te guste</strong>. Puede que no lo vieras. Por eso los sistemas actuales no adivinan notas: aprenden a poner lo que elegiste por encima de lo que no.</p>
+<p>Casi nadie pone notas. Lo que hay son señales implícitas: qué has visto, cuánto rato, qué has comprado. Falta la otra mitad, porque <strong>que no hayas pulsado algo no significa que no te guste</strong>. Puede que no lo vieras. Por eso los sistemas actuales rara vez adivinan notas: aprenden a poner lo que elegiste por encima de lo que no, o a predecir la probabilidad de que pulses.</p>
 <h3 id="hacia-donde-va">Hacia dónde va</h3>
 <p>Un historial es una secuencia, y predecir lo siguiente es lo que hace un <a href="../modulos/07-transformer.html">GPT</a>. Los sistemas <strong>generativos</strong> dan a cada artículo un código de varias piezas y un transformer escribe el código del próximo. Ya funcionan en empresas grandes, casi siempre junto a las dos fases de siempre.</p>
 <h2 id="en-el-codigo">En el código</h2>
@@ -68,47 +68,59 @@ np.add.at(self.Q, b, self.ritmo * (error[:, <span class="cod-k">None</span>] * p
 </thead>
 <tbody>
 <tr>
-<td>Las más vistas</td>
+<td>Diez al azar</td>
 <td></td>
 <td class="num">1,1</td>
-<td class="num">8 %</td>
+<td class="num">100 %</td>
+</tr>
+<tr>
+<td>Las más vistas</td>
+<td></td>
+<td class="num">2,3</td>
+<td class="num">10 %</td>
 </tr>
 <tr>
 <td>Las de mejor nota media</td>
-<td>0,89</td>
-<td class="num">3,8</td>
-<td class="num">5 %</td>
+<td>0,85</td>
+<td class="num">3,0</td>
+<td class="num">7 %</td>
 </tr>
 <tr>
 <td>Películas parecidas</td>
-<td>0,87</td>
-<td class="num">3,0</td>
-<td class="num">99 %</td>
+<td>0,80</td>
+<td class="num">3,3</td>
+<td class="num">95 %</td>
 </tr>
 <tr>
 <td>Factores, 2 números</td>
-<td>0,81</td>
-<td class="num">4,0</td>
-<td class="num">23 %</td>
+<td>0,78</td>
+<td class="num">3,6</td>
+<td class="num">21 %</td>
 </tr>
 <tr>
-<td><strong>Factores, 8 números</strong></td>
-<td><strong>0,78</strong></td>
-<td class="num"><strong>4,4</strong></td>
-<td class="num">44 %</td>
+<td>Factores, 8 números</td>
+<td>0,75</td>
+<td class="num">4,8</td>
+<td class="num">41 %</td>
+</tr>
+<tr>
+<td><strong>Factores, 64 números</strong></td>
+<td><strong>0,73</strong></td>
+<td class="num"><strong>5,3</strong></td>
+<td class="num">52 %</td>
 </tr>
 <tr>
 <td>Factores, 64 números y sin freno</td>
-<td>0,86</td>
+<td>0,83</td>
 <td class="num">3,8</td>
-<td class="num">64 %</td>
+<td class="num">58 %</td>
 </tr>
 </tbody>
 </table></div>
-<p>Mira la segunda y la tercera fila. «Películas parecidas» adivina mejor las notas y, sin embargo, su lista es peor. <strong>Acertar notas y ordenar bien no son lo mismo</strong>, y lo que la gente ve es la lista.</p>
-<p>La última fila es <a href="../modulos/01-aprender-de-datos.html">sobreajuste</a>: con 64 números por película se memorizan las notas en vez de los gustos.</p>
+<p>Compara «factores, 2 números» con la última fila. La última adivina peor las notas y, sin embargo, su lista es mejor. <strong>Acertar notas y ordenar bien no son lo mismo</strong>, y lo que la gente ve es la lista.</p>
+<p>Compara también las dos últimas. Tienen el mismo tamaño, y lo único que cambia es el <strong>freno</strong>, que tira de los vectores hacia cero. Sin él hay <a href="../modulos/01-aprender-de-datos.html">sobreajuste</a>: se memorizan las notas en vez de los gustos. El problema no era tener 64 números, sino dejarlos sueltos.</p>
 <h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Arranque en frío.</strong> Una película que nadie ha visto no tiene notas, así que tampoco vector. La salida es deducirlo de su ficha. Aquí, cinco películas nuevas elegidas al azar gustan 3,35 de 5, y elegidas por su ficha, 3,95. Con una persona nueva pasa lo mismo, y por eso te preguntan tus gustos al registrarte.</p>
+<p><strong>Arranque en frío.</strong> Una película que nadie ha visto no tiene notas, así que tampoco vector. La salida es deducirlo de su ficha. Aquí, cinco películas nuevas elegidas al azar gustan 3,35 de 5, y elegidas por su ficha, 3,86. Con una persona nueva pasa lo mismo, y por eso te preguntan tus gustos al registrarte.</p>
 <p><strong>Se alimenta de sí mismo.</strong> El sistema aprende de lo que la gente ve, y la gente ve lo que el sistema enseña. Después de quince rondas así:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla: Dónde falla"><table>
 <thead>
@@ -121,22 +133,22 @@ np.add.at(self.Q, b, self.ritmo * (error[:, <span class="cod-k">None</span>] * p
 <tbody>
 <tr>
 <td class="num">0 %</td>
-<td class="num">3,92</td>
-<td class="num">45 %</td>
+<td class="num">3,89</td>
+<td class="num">50 %</td>
 </tr>
 <tr>
 <td class="num">10 %</td>
 <td class="num">3,90</td>
-<td class="num">22 %</td>
+<td class="num">34 %</td>
 </tr>
 <tr>
 <td class="num">30 %</td>
-<td class="num">3,82</td>
+<td class="num">3,81</td>
 <td class="num">0 %</td>
 </tr>
 </tbody>
 </table></div>
-<p>Sin explorar, casi la mitad del catálogo queda enterrada, y nunca se sabrá si era buena. Dedicar un 10 % al azar costó dos centésimas de gusto y redujo ese olvido a la mitad. Es el mismo dilema entre explorar y aprovechar del <a href="../modulos/19-refuerzo.html">refuerzo</a>.</p>
+<p>«Casi nadie» son menos de 20 personas de 500. Sin explorar, la mitad del catálogo queda enterrada, y nunca se sabrá si era buena. Dedicar un 10 % al azar no costó nada de gusto, y enterró un tercio menos. Con un 30 % ya se nota el precio. Es el mismo dilema entre explorar y aprovechar del <a href="../modulos/19-refuerzo.html">refuerzo</a>.</p>
 <p><strong>Optimiza lo que mides.</strong> Si se premia el tiempo de pantalla, aprenderá a retener, que no es lo mismo que gustar. Elegir la medida es una decisión sobre personas, no solo técnica.</p>
 <p><strong>Lo complicado no siempre gana.</strong> De 18 recomendadores con redes publicados en congresos importantes, <a href="https://arxiv.org/abs/1907.06902">solo 7 se pudieron reproducir, y 6 perdían a menudo contra métodos sencillos</a>. Un producto entre vectores bien ajustado sigue siendo un rival serio.</p>
 <h2 id="ejercicios">Ejercicios</h2>
@@ -151,7 +163,7 @@ np.add.at(self.Q, b, self.ritmo * (error[:, <span class="cod-k">None</span>] * p
 </li>
 <li>
 <p>Convierte las notas en clics: vale 1 lo visto y no hay más datos. Entrena para que lo visto quede por encima de algo no visto elegido al azar.</p>
-<details><summary>Pista</summary><p>Se llama BPR. Para cada par, el error es <code>1 - sigmoide(nota_vista - nota_no_vista)</code>, y tira de los tres vectores.</p></details>
+<details><summary>Pista</summary><p>Se llama BPR. Para cada par, el error es <code>1 - sigmoide(nota_vista - nota_no_vista)</code>, y tira de los tres vectores. Mira qué recomienda después: lo muy visto sale mucho en los pares, así que aprende también la fama.</p></details>
 </li>
 </ol>
 <h2 id="para-saber-mas">Para saber más</h2>

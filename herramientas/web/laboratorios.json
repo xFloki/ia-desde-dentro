@@ -98,5 +98,17 @@
   "series": [
     "Pronóstico de ventas",
     "Predice dos semanas, cambia el mundo a mitad y mira quién se entera antes."
+  ],
+  "arbol": [
+    "Dibuja un árbol",
+    "Pon puntos de dos colores y mira qué preguntas hace para separarlos."
+  ],
+  "grupos": [
+    "Buscar grupos",
+    "Coloca los centros y descubre por qué el principio decide el final."
+  ],
+  "pendulo": [
+    "Un péndulo que imagina",
+    "Mira los futuros que se inventa antes de cada movimiento."
   ]
 }

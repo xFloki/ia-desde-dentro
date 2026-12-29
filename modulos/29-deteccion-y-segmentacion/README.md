@@ -37,7 +37,7 @@ Una caja casi nunca coincide exacta, así que hace falta decir cuánto se parece
 
 $$\text{IoU} = \frac{\text{superficie común}}{\text{superficie total}}$$
 
-Vale 1 si son iguales y 0 si no se tocan. Lo normal es dar por buena una caja a partir de 0,5. Para los píxeles de una clase se calcula igual.
+Vale 1 si son iguales y 0 si no se tocan. Lo clásico es dar por buena una caja a partir de 0,5. Las comparativas actuales repiten la cuenta con topes de 0,5 a 0,95 y hacen la media: es el **mAP** que verás en todas partes. Para los píxeles de una clase se calcula igual.
 
 ### Detectar: una rejilla que levanta la mano
 
@@ -57,7 +57,7 @@ Como las casillas no se ponen de acuerdo entre ellas, al final se limpia con **N
 
 ### Sin limpieza final
 
-Hay otra salida: enseñar a la red a levantar la mano una sola vez por objeto. Durante el entrenamiento solo se premia a la casilla del centro, y las demás aprenden a callarse. Es la idea de los detectores recientes. DETR la llevó más lejos con un [transformer](../07-transformer/README.md) que reparte los objetos entre sus respuestas, una para cada uno.
+Hay otra salida: enseñar a la red a levantar la mano una sola vez por objeto. Durante el entrenamiento solo se premia a la casilla del centro, y las demás aprenden a callarse. Es una versión sencilla de lo que hacen los detectores recientes. [YOLOv10](https://arxiv.org/abs/2405.14458), por ejemplo, entrena a la vez con muchas casillas por objeto, para aprender mejor, y con una sola, para no repetirse. DETR la llevó más lejos con un [transformer](../07-transformer/README.md) que reparte los objetos entre sus respuestas, una para cada uno.
 
 ### Segmentar: bajar y volver a subir
 
@@ -68,7 +68,7 @@ Hay otra salida: enseñar a la red a levantar la mano una sola vez por objeto. D
 
 Hay dos necesidades que chocan. Para saber que un píxel es de un círculo y no de un cuadrado hay que ver la figura entera, y eso se consigue reduciendo la imagen. Pero al reducirla se pierde el borde exacto.
 
-La **U-Net** hace las dos cosas. Baja para entender, sube para señalar, y unos atajos llevan el detalle de la bajada directamente a la subida. Es también la red que limpia el ruido en muchos modelos de [difusión](../17-difusion/README.md).
+La **U-Net** hace las dos cosas. Baja para entender, sube para señalar, y unos atajos llevan el detalle de la bajada directamente a la subida. La del dibujo es de libro; la del programa es la mitad de grande, con imágenes de 32 por 32 y de 12 a 48 canales. Es también la red que limpia el ruido en muchos modelos de [difusión](../17-difusion/README.md), aunque los más recientes suelen usar un transformer.
 
 ## En el código
 

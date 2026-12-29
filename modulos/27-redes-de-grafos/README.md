@@ -33,7 +33,7 @@ Eso es un **grafo**: puntos, que se llaman nodos, unidos por líneas, que se lla
   <img alt="El nodo A tiene tres vecinos, B, C y D, con vectores 0,9 y 0,1; 0,6 y 0,4; 0,3 y 0,7. Su media es 0,6 y 0,4. Se mezcla a partes iguales con el vector de A, 0,2 y 0,8, y el nuevo vector de A es 0,4 y 0,6." src="../../docs/diagramas/27-paso-de-mensajes-claro.svg" width="640">
 </picture>
 
-Cada nodo empieza con un vector, por ejemplo sus palabras. En cada vuelta hace tres cosas: recibe los vectores de sus vecinos, los resume y actualiza el suyo. La versión más conocida, la GCN, lo resume casi todo en una media:
+Cada nodo empieza con un vector, por ejemplo sus palabras. En cada vuelta hace tres cosas: recibe los vectores de sus vecinos, los resume y actualiza el suyo. La versión más conocida, la GCN, lo resume casi todo en una media (la original pondera un poco distinto, según cuántos vecinos tiene cada extremo):
 
 $$H' = \text{relu}(\hat{A}\,H\,W)$$
 
@@ -53,7 +53,7 @@ Con una vuelta, cada nodo sabe de sus vecinos. Con dos, de los vecinos de sus ve
 
 ### Lo que ya conocías era un grafo
 
-Una convolución es paso de mensajes en una rejilla, donde los vecinos de un píxel son los que tiene alrededor. La atención lo es en un grafo donde todos están unidos con todos, y donde además se aprende a quién hacer caso. Lo que cambia entre arquitecturas es quién habla con quién.
+Una convolución es paso de mensajes en una rejilla, donde los vecinos de un píxel son los que tiene alrededor y cada posición tiene su propio peso. La atención lo es en un grafo donde todos están unidos con todos, y donde además se aprende a quién hacer caso. Lo que cambia entre arquitecturas es quién habla con quién.
 
 ### Tres preguntas distintas
 
@@ -100,9 +100,9 @@ Fíjate también en la segunda fila: contagiar etiquetas por los enlaces, sin en
 
 Se llama sobresuavizado. Hay otro problema parecido que no es el mismo: lo que llega de miles de nodos lejanos tiene que caber en un vector de tamaño fijo, y se pierde.
 
-**Hay grafos que no distingue.** Un anillo de seis nodos y dos anillos de tres le parecen idénticos: en los dos casos cada nodo ve dos vecinos iguales a él. El programa lo comprueba y salen los mismos números hasta el último decimal. En química eso importa, porque son moléculas distintas.
+**Hay grafos que no distingue.** Si los nodos empiezan todos iguales, un anillo de seis y dos anillos de tres le parecen idénticos: en los dos casos cada nodo ve dos vecinos iguales a él. El programa lo comprueba y salen los mismos números hasta el último decimal. En química eso importa, porque son moléculas distintas.
 
-**El examen se contamina con facilidad.** Los nodos no son independientes. Si una cuenta del examen está unida a otra del entrenamiento, parte de la respuesta ya se ha visto.
+**El examen se contamina con facilidad.** Los nodos no son independientes. Si una cuenta del examen está unida a otra del entrenamiento, el modelo recibe una pista. Eso solo vale si al usarlo de verdad también tendrá esos enlaces.
 
 **No siempre hace falta el modelo de moda.** Los transformers de grafos unen todos los nodos con todos y añaden pistas sobre la posición. Pero cuando a las redes clásicas de este módulo se les ajustan bien los detalles, igualan o ganan en [17 de 18 conjuntos de nodos](https://arxiv.org/abs/2406.08993).
 
@@ -112,7 +112,7 @@ Se llama sobresuavizado. Hay otro problema parecido que no es el mismo: lo que l
 
    <details><summary>Pista</summary>
 
-   Es el argumento `por_tema` de `repartir`. Con tan pocos ejemplos, tener menos cosas que aprender es una ventaja.
+   Es el argumento `por_tema` de `repartir`. La red gana por poco: 74 % contra 71 % con una, y 85 % contra 81 % con dos. Mira además las palabras de cada artículo, y el contagio solo los enlaces. Prueba varias semillas, porque con un ejemplo por tema importa mucho cuál toca.
 
    </details>
 

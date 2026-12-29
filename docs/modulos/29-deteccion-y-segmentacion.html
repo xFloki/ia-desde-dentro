@@ -21,7 +21,7 @@
 </div></header>
 <main id="contenido">
 <header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo 29 de 30</p>
+  <p class="numero">Módulo 29 de 33</p>
   <h1>Detección y segmentación</h1>
   <p class="pregunta">¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? Dejando que conteste en cada sitio de la imagen, y no una sola vez al final.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a>.</p>
 </div></header>
@@ -37,7 +37,7 @@
 <h3 id="medir-el-solape">Medir el solape</h3>
 <p>Una caja casi nunca coincide exacta, así que hace falta decir cuánto se parecen dos. Se usa el <strong>IoU</strong>: lo que comparten entre lo que ocupan juntas.</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>IoU</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>superficie&#x000A0;común</mtext></mrow><mrow><mtext>superficie&#x000A0;total</mtext></mrow></mfrac></mrow></math></div>
-<p>Vale 1 si son iguales y 0 si no se tocan. Lo normal es dar por buena una caja a partir de 0,5. Para los píxeles de una clase se calcula igual.</p>
+<p>Vale 1 si son iguales y 0 si no se tocan. Lo clásico es dar por buena una caja a partir de 0,5. Las comparativas actuales repiten la cuenta con topes de 0,5 a 0,95 y hacen la media: es el <strong>mAP</strong> que verás en todas partes. Para los píxeles de una clase se calcula igual.</p>
 <h3 id="detectar-una-rejilla-que-levanta-la-mano">Detectar: una rejilla que levanta la mano</h3>
 <p>La red reduce la imagen de 32×32 a una rejilla de 8×8. Cada casilla contesta tres cosas: si hay algo, qué es, y a qué distancia quedan los cuatro bordes. Todo sale de una pasada.</p>
 <p>Como las casillas no se ponen de acuerdo entre ellas, al final se limpia con <strong>NMS</strong>: quédate con la caja más segura, tira las que la pisan mucho, y repite con las que quedan.</p>
@@ -46,11 +46,11 @@
 <p>Coloca figuras y mira qué ve el detector.</p>
 <figure class="lamina" data-lab="deteccion"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="sin-limpieza-final">Sin limpieza final</h3>
-<p>Hay otra salida: enseñar a la red a levantar la mano una sola vez por objeto. Durante el entrenamiento solo se premia a la casilla del centro, y las demás aprenden a callarse. Es la idea de los detectores recientes. DETR la llevó más lejos con un <a href="../modulos/07-transformer.html">transformer</a> que reparte los objetos entre sus respuestas, una para cada uno.</p>
+<p>Hay otra salida: enseñar a la red a levantar la mano una sola vez por objeto. Durante el entrenamiento solo se premia a la casilla del centro, y las demás aprenden a callarse. Es una versión sencilla de lo que hacen los detectores recientes. <a href="https://arxiv.org/abs/2405.14458">YOLOv10</a>, por ejemplo, entrena a la vez con muchas casillas por objeto, para aprender mejor, y con una sola, para no repetirse. DETR la llevó más lejos con un <a href="../modulos/07-transformer.html">transformer</a> que reparte los objetos entre sus respuestas, una para cada uno.</p>
 <h3 id="segmentar-bajar-y-volver-a-subir">Segmentar: bajar y volver a subir</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Segmentar: bajar y volver a subir"><img class="solo-claro" src="../diagramas/29-u-net-claro.svg" alt="La imagen de 64 por 64 baja a 32 por 32 y a 16 por 16 mientras los canales pasan de 16 a 32 y 64. Después sube otra vez hasta 64 por 64. Dos atajos copian los mapas de la bajada a la subida del mismo tamaño. La salida da una clase por píxel." width="640" height="432" loading="lazy"><img class="solo-oscuro" src="../diagramas/29-u-net-oscuro.svg" alt="La imagen de 64 por 64 baja a 32 por 32 y a 16 por 16 mientras los canales pasan de 16 a 32 y 64. Después sube otra vez hasta 64 por 64. Dos atajos copian los mapas de la bajada a la subida del mismo tamaño. La salida da una clase por píxel." width="640" height="432" loading="lazy"></div></figure>
 <p>Hay dos necesidades que chocan. Para saber que un píxel es de un círculo y no de un cuadrado hay que ver la figura entera, y eso se consigue reduciendo la imagen. Pero al reducirla se pierde el borde exacto.</p>
-<p>La <strong>U-Net</strong> hace las dos cosas. Baja para entender, sube para señalar, y unos atajos llevan el detalle de la bajada directamente a la subida. Es también la red que limpia el ruido en muchos modelos de <a href="../modulos/17-difusion.html">difusión</a>.</p>
+<p>La <strong>U-Net</strong> hace las dos cosas. Baja para entender, sube para señalar, y unos atajos llevan el detalle de la bajada directamente a la subida. La del dibujo es de libro; la del programa es la mitad de grande, con imágenes de 32 por 32 y de 12 a 48 canales. Es también la red que limpia el ruido en muchos modelos de <a href="../modulos/17-difusion.html">difusión</a>, aunque los más recientes suelen usar un transformer.</p>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/29-deteccion-y-segmentacion/vision.py</code></pre>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/29-deteccion-y-segmentacion/vision.py"><code>vision.py</code></a> entrena cinco redes a la vez, alrededor de un minuto, con dibujos que se inventa sobre la marcha: círculos, cuadrados y cruces con ruido. El atajo de la U-Net es pegar dos mapas del mismo tamaño:</p>
