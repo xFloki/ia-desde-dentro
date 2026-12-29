@@ -48,7 +48,7 @@
   .escena [data-lab=raya] .detalle{display:block;margin:0}.escena [data-lab=raya] .control.detalle{display:grid}.escena [data-lab=raya] .leyenda-lab{gap:.2rem 1rem}
 }
 /* En pantallas bajas, solo el proyecto elegido enseña su frase: así cabe la lista entera */
-@media (min-width:64rem) and (max-height:52rem){.pestanas button{padding-block:.6rem}.pestanas button:not([aria-selected=true]) span{display:none}}
+@media (min-width:64rem) and (max-height:62rem){.pestanas button{padding-block:.6rem}.pestanas button:not([aria-selected=true]) span{display:none}}
 @media (forced-colors:active){.resalte{display:none}.pestanas [aria-selected=true]{outline:2px solid}}
 @media (prefers-reduced-motion:reduce){.viva .resalte{transition:none}}
 .temario>h2{margin-top:5rem}

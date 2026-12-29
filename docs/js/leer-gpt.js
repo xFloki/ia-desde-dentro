@@ -87,5 +87,22 @@ export async function abrirGPT(nombre) {
     const p = softmax(lectura(texto).logits);
     return [...p].map((v, j) => [LETRAS[j], v]).sort((a, b) => b[1] - a[1]);
   }
-  return { ficha, letras, d, cabezas, capas, CONTEXTO, V, Lectura, codificar, letra, lectura, distribucion };
+  // LoRA (módulo 9): W + fuerza · escala · A·B en cada matriz, con A y B diminutas. Con fuerza 0 vuelve el original.
+  const originales = bloques.map(b => ({ ...b })), NOMBRE = { qkv: "qkv", salida: "sale", sube: "sube", baja: "baja" };
+  async function cargarAdaptador(nombre) {
+    const [f, crudo] = await Promise.all([fetch(new URL(`${nombre}.json`, carpeta)).then(r => r.json()), fetch(new URL(`${nombre}.bin`, carpeta)).then(r => r.arrayBuffer())]);
+    const todo = new Float32Array(crudo), r = f.rango; let o = 0;
+    const cambios = bloques.map((b, n) => Object.fromEntries(f.capas.map(c => {
+      const W = originales[n][NOMBRE[c]], salida = { qkv: 3 * d, salida: d, sube: 4 * d, baja: d }[c], entrada = W.length / salida;
+      const A = todo.subarray(o, o += entrada * r), B = todo.subarray(o, o += r * salida), delta = new Float32Array(W.length);
+      for (let i = 0; i < entrada; i++) for (let k = 0; k < r; k++) { const a = A[i * r + k] * f.escala; for (let j = 0; j < salida; j++) delta[i * salida + j] += a * B[k * salida + j]; }
+      return [NOMBRE[c], delta];
+    })));
+    return { ficha: f, cambios };
+  }
+  function ajustar(adaptador, fuerza) {
+    bloques.forEach((b, n) => { for (const [c, delta] of Object.entries(adaptador?.cambios[n] ?? {})) b[c] = fuerza ? originales[n][c].map((w, k) => w + fuerza * delta[k]) : originales[n][c]; });
+    actual = new Lectura();
+  }
+  return { ficha, letras, d, cabezas, capas, CONTEXTO, V, Lectura, codificar, letra, lectura, distribucion, cargarAdaptador, ajustar };
 }

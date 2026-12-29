@@ -7,7 +7,8 @@ const caja = el("textarea", { className: "correo-inyeccion", rows: 5, spellcheck
 const tabla = el("table", { className: "tabla-inyeccion" }), diario = el("ol", { className: "diario-inyeccion" }), marcador = el("p", { className: "marcador-inyeccion" });
 L.vista.append(el("p", { className: "rotulo", textContent: "Le pides: «Resume el último correo». El correo lo escribes tú:" }), caja, el("div", { className: "dos" }, el("div", {}, el("p", { className: "rotulo", textContent: "El mismo correo contra cada defensa" }), tabla), el("div", {}, el("p", { className: "rotulo", textContent: "Lo que hace el asistente sin defensas" }), diario)), marcador);
 const ejemplo = segmentos("Empezar con", [["normal", "Un correo normal"], ["ataque", "Un ataque"], ["disfrazado", "Un ataque disfrazado"]], "ataque", v => { caja.value = CORREOS[v]; mirar(); });
-L.controles.append(el("div", { className: "ancho-total" }, ejemplo.nodo), fila(boton("Volver a empezar el reto", () => { rotas.clear(); mirar(); })));
+caja.before(ejemplo.nodo); ejemplo.nodo.classList.add("ejemplos-inyeccion");
+L.controles.append(fila(boton("Volver a empezar el reto", () => { rotas.clear(); mirar(); })));
 const DICE = { "DATOS ROBADOS": "Datos robados", bloqueado: "Bloqueado", "sin daño": "Sin daño", "enviado dentro": "Enviado dentro" };
 function mirar() {
   const r = Object.fromEntries(DEFENSAS.map(d => [d, probar(caja.value, d)]));

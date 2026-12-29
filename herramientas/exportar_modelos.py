@@ -77,6 +77,24 @@ def exportar_dibujos():
     print(f"Dibujos: {len(datos) / 1024:.0f} KB, acierto {antes:.1%} en 16 bits y {despues:.1%} en 8 bits")
 
 
+def exportar_lora():
+    """Un adaptador LoRA de rango 4 que enseña recetas al GPT del Quijote (el del módulo 9). Va en 32 bits: es pequeño."""
+    sys.path.insert(0, str(RAIZ / "modulos" / "09-ajuste-fino"))
+    import lora
+    rng = np.random.default_rng(0)
+    modelo, vocab = GPT.cargar(RAIZ / "datos" / "gpt-quijote.npz")
+    recetas = (RAIZ / "datos" / "recetas.txt").read_text(encoding="utf-8").strip().split("\n")
+    ps = lora.poner_lora(modelo, 4, rng)
+    lora.ajustar(modelo, ps, vocab.codificar("\n".join(recetas[:9])), 150, 3e-3, rng)
+    adaptadores = [getattr(getattr(b, s) if s else b, n) for b in modelo.bloques for s, n in lora.CAPAS]
+    datos = b"".join(m.datos.astype("<f4").tobytes() for a in adaptadores for m in (a.A, a.B))
+    (DESTINO / "lora-recetas.bin").write_bytes(datos)
+    ficha = dict(escala=adaptadores[0].escala, rango=4, capas=[n for s, n in lora.CAPAS], parametros=sum(p.datos.size for p in ps),
+                 prueba=lora.generar(modelo, vocab, "Corta ", 60, temperatura=0.6))
+    (DESTINO / "lora-recetas.json").write_text(json.dumps(ficha, ensure_ascii=False), encoding="utf-8")
+    print(f"LoRA: {len(datos) / 1024:.0f} KB, {ficha['parametros']:,} parámetros")
+
+
 def exportar_cifras():
     from cifras import Red, cargar, predecir
     red, (x, y) = Red.cargar(), cargar("t10k")
@@ -187,7 +205,7 @@ def exportar_tokenizador():
 if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
                  textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
-                 vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica,
+                 vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica, lora=exportar_lora,
                  dibujos=exportar_dibujos)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

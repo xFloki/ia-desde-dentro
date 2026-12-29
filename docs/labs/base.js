@@ -21,6 +21,11 @@ export function lamina(nombre, titulo) {
   lectura.setAttribute("role", "status");
   figura.setAttribute("aria-labelledby", id);
   figura.replaceChildren(el("span", { className: "lamina-titulo", id, textContent: titulo }), vista, lectura, controles);
+  // En pantallas pequeñas los mandos quedan lejos de la figura: al pulsar uno, si no se ve ni la mitad, la página sube hasta ella.
+  controles.addEventListener("click", e => { if (!e.detail || !e.target.closest("button")) return; requestAnimationFrame(() => {
+    const c = vista.querySelector(".lienzo"), r = c?.getBoundingClientRect(); if (!r?.height) return;
+    if (Math.min(innerHeight, r.bottom) - Math.max(70, r.top) < r.height / 2) c.scrollIntoView({ block: "nearest", behavior: quieto() ? "auto" : "smooth" });
+  }); });
   return { figura, vista, lectura, controles, leer: texto => { if (lectura.textContent !== texto) lectura.textContent = texto; } };
 }
 

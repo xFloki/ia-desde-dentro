@@ -95,6 +95,12 @@ def __call__(self, x):
 
 LoRA generaliza mejor aquí, probablemente porque tiene menos margen para memorizar nueve recetas. En su texto se nota que ha memorizado menos: «Corta el calabaza y córtala en deja reposar…». El ajuste completo, en cambio, recita frases enteras de las recetas.
 
+<!-- laboratorio: lora -->
+**Laboratorio.** [El mismo GPT, con y sin el adaptador de recetas, escribiendo a la vez](https://xfloki.github.io/ia-desde-dentro/modulos/09-ajuste-fino.html#laboratorio)
+<!-- /laboratorio -->
+
+El adaptador del laboratorio se entrena igual: rango 4 y 150 pasos con las nueve primeras recetas. Lo hace `herramientas/exportar_modelos.py lora`, en unos veinte segundos.
+
 [`dpo.py`](dpo.py) parte de un modelo que imita a internet y usa 2.000 comparaciones entre parejas de respuestas:
 
 | Tipo de respuesta | Antes | β = 2 | β = 0,5 |

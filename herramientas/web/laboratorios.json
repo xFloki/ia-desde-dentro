@@ -193,5 +193,10 @@
     "Cuela una orden en un correo",
     "Escribe un correo con trampa y mira qué defensas la paran.",
     "seguridad prompt injection ataque juego reto agente"
+  ],
+  "lora": [
+    "Enséñale a cocinar",
+    "El GPT del Quijote con y sin un adaptador LoRA de recetas, escribiendo a la vez.",
+    "lora ajuste fino fine-tuning adaptador recetas gpt"
   ]
 }

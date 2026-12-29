@@ -63,15 +63,17 @@ const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? .62 : .32, maximo: 90
   g.fillStyle = T.tinta; g.font = "600 15px Gabarito, sans-serif"; g.textAlign = "left"; let hasta = -99; for (const a of acordes) { const x = X(a.t), [, r, q] = acorde(a.f), n = NOTAS[r] + (q ?? ""); if (x > W || x < hasta) continue; g.fillText(n, x, H - 11); hasta = x + g.measureText(n).width + 8; }
   if (!notas.length) { g.fillStyle = T.suave; g.textAlign = "center"; g.font = "600 17px Gabarito, sans-serif"; g.fillText(graba ? "Toca unas notas en el piano" : "Aquí irá apareciendo la melodía", W / 2, H / 2 - 10); }
 });
-const TECLAS = "awsedftgyhujkolpñ", blancas = []; for (let a = BAJA; a <= ALTA; a++) if (!NEGRA.has(a % 12)) blancas.push(a);
+const TECLAS = "awsedftgyhujkolpñ", todas = []; for (let a = BAJA; a <= ALTA; a++) if (!NEGRA.has(a % 12)) todas.push(a);
+// Para tocar con el dedo, en móvil se quedan solo las diez teclas de arriba, que así son el doble de anchas.
+const teclado = () => graba && P.c.clientWidth < 500 ? todas.filter(a => a >= BAJA + 12) : todas;
 const P = lienzo(L.vista, { proporcion: innerWidth < 640 ? .3 : .13, maximo: 900, etiqueta: "Piano. Con el teclado del ordenador, la fila de la A toca las teclas blancas y la de la W, las negras." }, (g, W, H, T) => {
-  const l = W / blancas.length, p = toca >= 0 ? notas[toca]?.p : null, suena = pulsada ?? (corre && toca >= 0 ? notas[toca].a : null), m = p ? Math.max(...Object.values(p)) : 1;
+  const blancas = teclado(), l = W / blancas.length, p = toca >= 0 ? notas[toca]?.p : null, suena = pulsada ?? (corre && toca >= 0 ? notas[toca].a : null), m = p ? Math.max(...Object.values(p)) : 1;
   const tinta = (a, base) => a === suena ? T.marcador : p?.[a] ? mezclar(base, T.d1, .15 + .75 * p[a] / m) : base;
   blancas.forEach((a, i) => { g.fillStyle = tinta(a, "#ffffff"); g.fillRect(i * l + 1, 0, l - 2, H); if (a % 12 === 0) { g.fillStyle = "#3a4668"; g.font = "600 12px Gabarito, sans-serif"; g.textAlign = "center"; g.fillText("Do", i * l + l / 2, H - 6); } });
   blancas.forEach((a, i) => { if (a < ALTA && NEGRA.has((a + 1) % 12)) { g.fillStyle = tinta(a + 1, "#1b2340"); g.fillRect((i + 1) * l - l * .3, 0, l * .6, H * .6); } });
 });
 P.c.classList.add("piano"); P.c.tabIndex = 0; P.c.setAttribute("role", "application");
-const tecla = ([x, y]) => { const l = 1 / blancas.length, i = Math.min(blancas.length - 1, Math.floor(x / l)); if (y < .6) for (const j of [i - 1, i]) if (blancas[j] !== undefined && blancas[j] < ALTA && NEGRA.has((blancas[j] + 1) % 12) && Math.abs(x - (j + 1) * l) < l * .3) return blancas[j] + 1; return blancas[i]; };
+const tecla = ([x, y]) => { const blancas = teclado(), l = 1 / blancas.length, i = Math.min(blancas.length - 1, Math.floor(x / l)); if (y < .6) for (const j of [i - 1, i]) if (blancas[j] !== undefined && blancas[j] < ALTA && NEGRA.has((blancas[j] + 1) % 12) && Math.abs(x - (j + 1) * l) < l * .3) return blancas[j] + 1; return blancas[i]; };
 async function pulsar(a) {
   await encender(); if (corre) parar(); pulsada = a; suena(audio, salida, audio.currentTime, a, .5, .3); P.pintar();
   if (graba) { const t = audio.currentTime; if (ultima && notas.length) ajustar((t - ultima) / tick()); ultima = t; let f = `${a}:12`; if (!SITIO.has(f)) f = fichas.find(x => x.startsWith(a + ":")) ?? f; if (SITIO.has(f)) { poner(f, true); toca = notas.length - 1; compasear(); } V.pintar(); L.leer(`${notas.length === 1 ? "Una nota" : `${notas.length} notas`}. Cuando tengas cinco o seis, pulsa «Que siga él».`); listo(); }

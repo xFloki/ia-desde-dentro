@@ -14,13 +14,13 @@ const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? .8 : .48, etiqueta: "
   if (reto) { g.strokeStyle = T.d3; g.lineWidth = 2.5; g.setLineDash([7, 6]); g.beginPath(); g.moveTo(46, py(META)); g.lineTo(W - 16, py(META)); g.stroke(); g.setLineDash([]); }
   curva(C, T.tinta, 3); const m = mejor(C), n = tam.valor; disco(g, px(m), py(perdida(m, C)), 7, T.fondo, T.tinta); g.lineWidth = 2.5; disco(g, px(n), py(perdida(n, C)), 11, T.marcador, T.tinta);
 });
-const datos = el("dl", { className: "cuentas-escala" }); L.vista.append(leyenda([["marcador", "tu modelo. El círculo vacío es el mejor tamaño para ese cómputo"]]), datos);
+const datos = el("dl", { className: "cuentas-escala" }); L.vista.append(leyenda([["marcador", "Tu modelo. El círculo vacío es el mejor tamaño para ese cómputo"]]));
 const gpus = rango("GPU", { min: 2, max: 5, paso: .05, valor: 2, formato: x => miles(+(10 ** x).toPrecision(2)) }, () => pintar()), dias = rango("Días", { min: 1, max: 120, valor: 10 }, () => pintar());
 const tam = rango("Tamaño del modelo", { min: LO, max: HI, paso: .02, valor: 11.3, formato: x => cant(10 ** x), ayuda: "Más parámetros caben más cosas, pero con el mismo cómputo leen menos texto." }, () => pintar());
 const cual = segmentos("Qué quieres hacer", [["libre", "Probar"], ["reto", "Reto: bueno y barato"]], "libre", v => { reto = v === "reto"; record = Infinity; pintar(); });
 const sube = boton("Llevarlo al mejor tamaño", () => { const meta = mejor(computo()), ini = tam.valor, t0 = performance.now(); if (quieto()) { tam.valor = meta; return pintar(); } const tic = t => { const q = Math.min(1, (t - t0) / 600), s = q * q * (3 - 2 * q); tam.valor = ini + (meta - ini) * s; pintar(); if (q < 1) requestAnimationFrame(tic); }; requestAnimationFrame(tic); });
 const probar = boton("Entrenar este", () => { const c = coste(), y = perdida(tam.valor, computo()); if (y > META) return L.leer(`Se queda en ${num(y, 3)} y hacía falta ${num(META)}. Has gastado ${dinero(c)} para nada.`); const mejora = c < record; record = Math.min(record, c); const x = c / barato; L.leer(`¡Lo consigue! Ha costado ${dinero(c)}${mejora ? "" : `, y tu récord es ${dinero(record)}`}. ${x < 1.05 ? "No se puede hacer más barato: has encontrado el reparto justo." : `Se puede hacer por ${num(x, x < 3 ? 2 : 1)} veces menos.`}`); }, true);
-L.controles.append(el("div", { className: "ancho-total" }, cual.nodo), gpus.nodo, dias.nodo, tam.nodo, fila(probar, sube));
+L.controles.append(el("div", { className: "ancho-total" }, cual.nodo), gpus.nodo, dias.nodo, tam.nodo, fila(probar, sube), el("div", { className: "ancho-total" }, datos));
 const horas = () => +(10 ** gpus.valor).toPrecision(2) * dias.valor * 24, computo = () => Math.log10(horas() * 3600 * OPS), coste = () => horas() * EUROS;
 function pintar() {
   const C = computo(), n = tam.valor, D = 10 ** (C - n) / 6, m = mejor(C), y = perdida(n, C), z = perdida(m, C), veces = D / 10 ** n;
