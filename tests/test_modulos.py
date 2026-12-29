@@ -368,3 +368,10 @@ def test_el_javascript_de_la_web_se_puede_leer():
         if r.returncode:
             malos.append(f"{f}: {r.stderr.decode(errors='replace').strip().splitlines()[-1]}")
     assert not malos, "\n".join(malos)
+
+
+def test_los_programas_escriben_en_utf8():
+    """En Windows, `programa.py > salida.txt` escribe en cp1252 y se rompe con →, √ o █."""
+    faltan = [str(p) for c in ("modulos", "proyectos", "guias", "herramientas") for p in Path(c).rglob("*.py")
+              if '__name__ == "__main__"' in (t := p.read_text(encoding="utf-8")) and "reconfigure(encoding=\"utf-8\")" not in t]
+    assert not faltan, faltan
