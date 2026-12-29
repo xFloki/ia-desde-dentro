@@ -16,12 +16,12 @@ const FIN = '{"nombre":"Ana","edad":34}';
 export default {
   titulo: 'Salida estructurada',
   entradilla: 'Cómo se obliga a un modelo a escribir un JSON que tu programa pueda leer siempre.',
-  descripcion: 'Antes de cada elección del modelo, un esquema tacha las fichas que romperían el formato. El modelo elige entre las que quedan y el JSON se completa ficha a ficha.',
+  descripcion: 'Antes de cada elección del modelo, un esquema tacha los tokens que romperían el formato. El modelo elige entre los que quedan y el JSON se completa token a token.',
   pasos: [
-    { titulo: 'Pedirlo por favor no basta', dur: 2.4, texto: 'Le pedimos a un modelo los datos de una persona en JSON. Su ficha favorita para empezar es «Claro», de «Claro, aquí tienes…». La frase es amable, pero el programa que espera un JSON fallará.' },
-    { titulo: 'El esquema dice qué puede venir', dur: 2.2, texto: 'El esquema exige un nombre de tipo texto y una edad de tipo número. De él se saca, para cada punto de la escritura, la lista de fichas que no rompen el formato.' },
-    { titulo: 'Se tachan las que no valen', dur: 2.4, texto: 'Antes de elegir, la probabilidad de las fichas prohibidas se pone a cero y el resto se reparte el 100 %. El modelo es el mismo: solo se le han quitado opciones.' },
-    { titulo: 'Se repite con cada ficha', dur: 9, texto: 'Las reglas cambian según lo que ya hay escrito. Mira la edad: el modelo prefería "34" entre comillas, que sería un texto, y el filtro le hace escribir el número.' },
+    { titulo: 'Pedirlo por favor no basta', dur: 2.4, texto: 'Le pedimos a un modelo los datos de una persona en JSON. Su token favorito para empezar es «Claro», de «Claro, aquí tienes…». La frase es amable, pero el programa que espera un JSON fallará.' },
+    { titulo: 'El esquema dice qué puede venir', dur: 2.2, texto: 'El esquema exige un nombre de tipo texto y una edad de tipo número. De él se saca, para cada punto de la escritura, la lista de tokens que no rompen el formato.' },
+    { titulo: 'Se tachan los que no valen', dur: 2.4, texto: 'Antes de elegir, la probabilidad de los tokens prohibidos se pone a cero y el resto se reparte el 100 %. El modelo es el mismo: solo se le han quitado opciones.' },
+    { titulo: 'Se repite con cada token', dur: 9, texto: 'Las reglas cambian según lo que ya hay escrito. Mira la edad: el modelo prefería "34" entre comillas, que sería un texto, y el filtro le hace escribir el número.' },
     { titulo: 'Forma garantizada, contenido no', dur: 2, texto: 'El resultado siempre cumple el esquema, salvo que se corte por longitud. Pero que la edad sea un número no significa que sea la correcta: los datos hay que comprobarlos igual.' },
   ],
   alto: (W) => (W < 560 ? 430 : 350),
@@ -51,7 +51,7 @@ export default {
     // Candidatas
     const wB = est ? W - 8 : W * 0.55 - 10, xN = 4, wN = est ? 90 : 104, a0 = 1 - tramo(fin, 0, 0.3);
     if (a0 > 0) {
-      g.texto('Fichas que propone el modelo', 4, 100, { tam: 13, color: 'suave', alfa: a0 });
+      g.texto('Tokens que propone el modelo', 4, 100, { tam: 13, color: 'suave', alfa: a0 });
       t.c.forEach(([s, p, ok], i) => {
         const y = 130 + i * 38, a = (k === 0 ? turno(f(0), i, 4) : 1) * a0 * (ok ? 1 : 1 - 0.55 * filtro), q = p + (t.q[i] - p) * filtro, gana = i === t.gana ? elige : 0;
         g.ficha(s.trim(), xN, y - 14, wN, 28, { mono: true, tam: 14, alfa: a, relleno: gana > 0.5 ? 'marcador' : 'panel', tinta: gana > 0.5 ? 'marcadorTinta' : 'tinta', color: ok || !filtro ? 'lineaFuerte' : 'mal' });

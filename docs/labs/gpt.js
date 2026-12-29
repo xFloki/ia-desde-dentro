@@ -16,7 +16,7 @@ function pintar() {
   const l = lectura(texto), n = l.ids.length, i = limitar(sel ?? n - 1, 0, n - 1), foco = [...zona.children].indexOf(document.activeElement);
   const w = l.atencion[i][+capa.valor][+cabeza.valor], max = Math.max(...w);
   zona.replaceChildren(...l.ids.map((id, j) => {
-    const b = el("button", { type: "button", textContent: letra(id) === "\n" ? "⏎\n" : letra(id) });
+    const b = el("span", { textContent: letra(id) === "\n" ? "⏎\n" : letra(id) }); b.setAttribute("role", "button"); // span y no button: un button corta la línea en mitad de palabra
     if (j <= i) b.style.backgroundColor = `color-mix(in srgb, var(--dato-2) ${Math.round(Math.sqrt(w[j] / max) * 62 * (w[j] > .01))}%, transparent)`;
     if (j === i) b.setAttribute("aria-current", "true");
     b.setAttribute("aria-label", `${visible(letra(id))}${j <= i ? `, ${Math.round(w[j] * 100)} %` : ""}`);
@@ -33,7 +33,7 @@ function pintar() {
   L.leer(`En la capa ${+capa.valor + 1}, la cabeza ${+cabeza.valor + 1} mira desde ${nombre(l.ids[i])} sobre todo hacia ${tres.filter(t => t[0] > .03).map(([v, j]) => `${donde(j)} (${Math.round(v * 100)} %)`).join(", ")}.${codificar(texto).length > CONTEXTO ? ` Solo ve las últimas ${n} letras: lo anterior ya lo ha olvidado.` : ""}`);
   return p;
 }
-zona.addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); sel = limitar((sel ?? zona.children.length - 1) + d, 0, zona.children.length - 1); pintar(); });
+zona.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); return document.activeElement.click(); } const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); sel = limitar((sel ?? zona.children.length - 1) + d, 0, zona.children.length - 1); pintar(); });
 function escribir() { const l = lectura(texto), p = [...softmax(l.logits)].map((v, j) => [letra(j), v]).sort((a, b) => b[1] - a[1]); texto += sortear(ajustar(p, { temperatura: T.valor })); entrada.value = texto; sel = null; pintar(); return texto.length < 1500; }
 const solo = boton("Que escriba solo", () => {}, true);
 const caja = el("label", { className: "control ancho-total" }, "Tu texto", entrada);

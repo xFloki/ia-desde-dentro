@@ -111,7 +111,7 @@ Ojo al usarlo con modelos comerciales: algunos ya no aceptan estos ajustes y ges
 
    </details>
 
-2. Dibuja la entropía de cada paso al generar. ¿En qué puntos duda más el modelo?
+2. Dibuja la entropía de cada paso al generar, es decir, cuánto duda en bits: 0 si está seguro, 1 si duda entre dos opciones iguales y 2 si duda entre cuatro. ¿En qué puntos duda más el modelo?
 
    <details><summary>Pista</summary>
 

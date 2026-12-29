@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -32,7 +33,7 @@
 <p>Un <strong>agente</strong> es un modelo dentro de un bucle. Lee la situación, elige una herramienta, el programa la ejecuta, el modelo lee el resultado y vuelve a decidir. Termina cuando cree que ya puede contestar, o cuando se le acaba el permiso.</p>
 <fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Un agente acierta el 95 % de sus pasos. ¿Cuántas veces termina bien una tarea de 20 pasos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El 95 %</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Alrededor del 75 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Alrededor del 36 %</span></label></div><div class="respuesta"><p>Los aciertos se multiplican: 0,95 elevado a 20 es 0,36. Si cada paso se comprueba sin equivocarse y se puede repetir una vez, sube al 95 %. Verificar vale más que un modelo un poco mejor.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/15-bucle-de-agente-claro.svg" alt="El objetivo entra en el contexto. El LLM decide entre usar una herramienta o responder. Si pide una herramienta, el programa valida la llamada, la ejecuta y añade el resultado o el error al contexto. Hay un límite de pasos." width="640" height="432" loading="lazy"><img class="solo-oscuro" src="../diagramas/15-bucle-de-agente-oscuro.svg" alt="El objetivo entra en el contexto. El LLM decide entre usar una herramienta o responder. Si pide una herramienta, el programa valida la llamada, la ejecuta y añade el resultado o el error al contexto. Hay un límite de pasos." width="640" height="432" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/15-bucle-de-agente-claro.svg" alt="El objetivo entra en el contexto. El LLM decide entre usar una herramienta o responder. Si pide una herramienta, el programa valida la llamada, la ejecuta y añade el resultado o el error al contexto. Hay un límite de pasos." width="640" height="432" loading="lazy"><img class="solo-oscuro" src="../diagramas/15-bucle-de-agente-oscuro.svg" alt="El objetivo entra en el contexto. El LLM decide entre usar una herramienta o responder. Si pide una herramienta, el programa valida la llamada, la ejecuta y añade el resultado o el error al contexto. Hay un límite de pasos." width="640" height="432" loading="lazy"></div></figure>
 <ia-animacion nombre="agente" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/agente.gif" alt="Un modelo lee el contexto, pide una herramienta, el programa la ejecuta y el resultado vuelve al contexto. El bucle se repite hasta que el modelo responde."></noscript>
 <p>El modelo nunca ejecuta nada. <strong>Pide</strong> ejecutar algo, escribiendo un nombre de herramienta y unos argumentos en JSON. Tu programa valida, ejecuta y devuelve el resultado como texto. Ahí está el control, y por eso las reglas importantes van en el programa y no en el prompt.</p>
 <h3 id="laboratorio">Laboratorio</h3>
@@ -42,7 +43,7 @@
 <p>Lo que el modelo sabe de una herramienta es su nombre, su descripción y sus parámetros. Escríbelos como para una persona nueva en el equipo. Que haga una sola cosa, que devuelva poco texto y que, cuando falle, explique cómo arreglarlo.</p>
 <h3 id="agente-o-programa">¿Agente o programa?</h3>
 <p>Muchas veces no hace falta un agente. Si sabes los pasos de antemano, escríbelos:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: ¿Agente o programa?"><table>
 <thead>
 <tr>
 <th scope="col">Forma</th>
@@ -75,10 +76,10 @@
 </table></div>
 <h3 id="el-contexto-es-un-recurso">El contexto es un recurso</h3>
 <p>En cada vuelta el modelo relee <strong>todo</strong> lo anterior. Con veinte llamadas que devuelven 1.500 tokens cada una, lo que se lee en total no son 30.000 tokens, sino diez veces más.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/15-compactar-contexto-claro.svg" alt="Antes, la ventana de contexto está casi llena de instrucciones, pasos antiguos y pasos recientes. Después, los pasos antiguos se sustituyen por un resumen corto y queda espacio libre." width="640" height="302" loading="lazy"><img class="solo-oscuro" src="../diagramas/15-compactar-contexto-oscuro.svg" alt="Antes, la ventana de contexto está casi llena de instrucciones, pasos antiguos y pasos recientes. Después, los pasos antiguos se sustituyen por un resumen corto y queda espacio libre." width="640" height="302" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: El contexto es un recurso"><img class="solo-claro" src="../diagramas/15-compactar-contexto-claro.svg" alt="Antes, la ventana de contexto está casi llena de instrucciones, pasos antiguos y pasos recientes. Después, los pasos antiguos se sustituyen por un resumen corto y queda espacio libre." width="640" height="302" loading="lazy"><img class="solo-oscuro" src="../diagramas/15-compactar-contexto-oscuro.svg" alt="Antes, la ventana de contexto está casi llena de instrucciones, pasos antiguos y pasos recientes. Después, los pasos antiguos se sustituyen por un resumen corto y queda espacio libre." width="640" height="302" loading="lazy"></div></figure>
 <p>Para que no se desborde se recortan los resultados antiguos, se toman notas fuera del contexto o se resume lo hecho. Ojo: cambiar el historial invalida la <a href="../modulos/21-inferencia.html">caché de prefijo</a>, así que conviene hacerlo de vez en cuando y no en cada vuelta.</p>
 <h3 id="habilidades">Habilidades</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/15-habilidades-claro.svg" alt="Nivel 1: el nombre y la descripción de cada habilidad están siempre en el contexto. Nivel 2: las instrucciones se leen si la tarea encaja. Nivel 3: los archivos y scripts se abren solo cuando hacen falta." width="640" height="362" loading="lazy"><img class="solo-oscuro" src="../diagramas/15-habilidades-oscuro.svg" alt="Nivel 1: el nombre y la descripción de cada habilidad están siempre en el contexto. Nivel 2: las instrucciones se leen si la tarea encaja. Nivel 3: los archivos y scripts se abren solo cuando hacen falta." width="640" height="362" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Habilidades"><img class="solo-claro" src="../diagramas/15-habilidades-claro.svg" alt="Nivel 1: el nombre y la descripción de cada habilidad están siempre en el contexto. Nivel 2: las instrucciones se leen si la tarea encaja. Nivel 3: los archivos y scripts se abren solo cuando hacen falta." width="640" height="362" loading="lazy"><img class="solo-oscuro" src="../diagramas/15-habilidades-oscuro.svg" alt="Nivel 1: el nombre y la descripción de cada habilidad están siempre en el contexto. Nivel 2: las instrucciones se leen si la tarea encaja. Nivel 3: los archivos y scripts se abren solo cuando hacen falta." width="640" height="362" loading="lazy"></div></figure>
 <p>Las instrucciones para tareas concretas tampoco tienen que estar siempre presentes. En el formato abierto <strong>Agent Skills</strong>, cada habilidad es una carpeta con un <code>SKILL.md</code>. El modelo ve solo el nombre y para qué sirve, y carga el resto si la necesita.</p>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/15-agentes/agente.py            # guion simulado, sin red
@@ -103,7 +104,7 @@ python modulos/15-agentes/contexto.py</code></pre>
 Respuesta: Puedes gastar hasta 608 €…</code></pre>
 <p>El error no rompe el programa. Se le devuelve al modelo como un resultado más, y el modelo lo corrige.</p>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/15-agentes/contexto.py"><code>contexto.py</code></a> calcula lo que cuesta el historial en una tarea de 20 llamadas:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Estrategia</th>
@@ -130,7 +131,7 @@ Respuesta: Puedes gastar hasta 608 €…</code></pre>
 </tbody>
 </table></div>
 <p>Y cómo se acumulan los fallos:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Acierto por paso</th>

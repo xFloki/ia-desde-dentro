@@ -39,7 +39,7 @@ El **gradiente** dice hacia dónde crece la pérdida si mueves cada número. Par
 
 $$w \leftarrow w - \eta\,\frac{\partial L}{\partial w} \qquad b \leftarrow b - \eta\,\frac{\partial L}{\partial b}$$
 
-La letra $\eta$ es la **tasa de aprendizaje**, el tamaño del paso. Es el ajuste que más estropea entrenamientos: demasiado pequeña y no llegas, demasiado grande y cada paso te deja más lejos que el anterior.
+La letra $\eta$ es la **tasa de aprendizaje**, el tamaño del paso. Es el ajuste que más estropea entrenamientos: demasiado pequeña y no llegas, demasiado grande y cada paso te deja más lejos que el anterior. Un truco para no atascarse en los baches es la **inercia**: conservar parte del movimiento del paso anterior, como una bola que rueda.
 
 <!-- animacion: descenso-gradiente -->
 <img alt="Una bola baja por la curva del error dando pasos proporcionales a la pendiente, y al lado se dibuja el error de cada paso." src="../../docs/animaciones/gif/descenso-gradiente.gif" width="640">

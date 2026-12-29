@@ -7,6 +7,7 @@ figure { margin: 0; padding: clamp(1rem, 2.6vw, 2rem); background: var(--_fondo)
 figcaption { display: grid; gap: .25rem; margin-bottom: 1.1rem; }
 figcaption strong { font: 600 1.25rem/1.25 var(--fuente-titulo, system-ui, sans-serif); }
 figcaption span { color: var(--_suave); font-size: 1rem; line-height: 1.45; max-width: 38em; }
+.marco { overflow: hidden; }
 canvas { display: block; width: 100%; touch-action: manipulation; }
 input[type=range] { appearance: none; -webkit-appearance: none; background: none; height: 2.75rem; width: 100%; margin: 0; cursor: pointer; display: block; }
 input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--_lineaFuerte); }
@@ -20,7 +21,7 @@ input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; backgro
 .marcas i { flex: 1; height: 8px; border-right: 3px solid var(--_fondo); }
 .marcas i:last-child { border: 0; }
 .explicacion { min-height: 7.6em; }
-h4 { margin: 0; font: 600 1.15rem/1.3 var(--fuente-titulo, system-ui, sans-serif); }
+h3 { margin: 0; font: 600 1.15rem/1.3 var(--fuente-titulo, system-ui, sans-serif); }
 .explicacion p { margin: .35rem 0 0; font-size: 1.0625rem; line-height: 1.55; max-width: 36em; }
 .mandos { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
 .numero { color: var(--_suave); font: 500 1rem/1 var(--fuente-titulo, system-ui, sans-serif); margin-left: .4rem; font-variant-numeric: tabular-nums; }

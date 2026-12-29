@@ -18,7 +18,7 @@ La lista de nombres, con el módulo al que acompaña cada una, está en [`nucleo
 
 ## Cómo está hecho
 
-Cada escena es una función pura del tiempo: `dibujar(g, { W, H, T, f, v, d })` pinta un fotograma completo en un `canvas`. `T` se mide en pasos (2,4 es el 40 % del tercer paso) y `f(k)` es el avance del paso `k`, de 0 a 1. Por eso se puede ir a cualquier instante, probarlo o exportarlo a vídeo.
+Cada escena es una función pura del tiempo: `dibujar(g, { W, H, T, f, v, d })` pinta un fotograma completo en un `canvas`. `T` se mide en pasos (2,4 es el 40 % del tercer paso) y `f(k)` es el avance del paso `k`, de 0 a 1. Por eso se puede ir a cualquier instante, probarlo o exportarlo a vídeo. En pantallas estrechas el motor mide hasta dónde dibuja cada paso y recorta el alto que sobra.
 
 | Archivo | Qué hace |
 |---|---|

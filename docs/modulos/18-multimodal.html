@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -30,18 +31,18 @@
 <h2 id="la-idea">La idea</h2>
 <p>Tienes diez mil fotos sin etiquetar y quieres las que muestran «un triángulo amarillo». Un clasificador normal no sirve: solo conoce las categorías con las que lo entrenaron.</p>
 <p>Pero si una red convierte imágenes en vectores, otra convierte frases en vectores, y las dos se entrenan para que cada foto quede cerca de su descripción, buscar es medir distancias. Y clasificar también: escribes las categorías como frases y miras cuál queda más cerca. Aunque te las acabes de inventar.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El modelo ha visto cruces verdes y círculos rojos, pero ninguna cruz roja. ¿La reconoce?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, porque ya conoce el rojo y las cruces</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Nunca</span></label></div><div class="respuesta"><p>Acierta el 45 % de las combinaciones que no vio, frente al 99 % de las que sí. Reconoce por separado el color (96 %) y la forma (97 %), y aun así le cuesta juntarlos en algo nuevo.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El modelo ha visto cruces verdes y círculos rojos, pero ninguna cruz roja. ¿La reconoce?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, porque ya conoce el rojo y las cruces</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Nunca</span></label></div><div class="respuesta"><p>Con las combinaciones que sí vio acierta el 99 %. Con las nuevas depende de la suerte: al entrenarlo seis veces, cambiando solo el azar inicial, acierta entre el 45 % y el 95 %. Reconoce bien por separado el color y la forma, y aun así no siempre los junta en algo nuevo.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="clip-el-mismo-mapa-para-imagenes-y-textos">CLIP: el mismo mapa para imágenes y textos</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/18-clip-claro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-clip-oscuro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: CLIP: el mismo mapa para imágenes y textos"><img class="solo-claro" src="../diagramas/18-clip-claro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-clip-oscuro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"></div></figure>
 <p>En cada paso entran <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> parejas de imagen y texto. Se calcula el parecido de todas con todas, que es una tabla de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x000D7;</mo><mi>N</mi></mrow></math>. Las parejas verdaderas están en la diagonal, y la pérdida pide que ganen en su fila y en su columna:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo minsize="1.2em" maxsize="1.2em">[</mo><mtext>EC</mtext><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mrow><mi>s</mi></mrow></msup><mspace width="0.167em" /><mi>I</mi><mspace width="0.167em" /><msup><mi>T</mi><mo>&#x022A4;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mtext>EC</mtext><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mrow><mi>s</mi></mrow></msup><mspace width="0.167em" /><mi>T</mi><mspace width="0.167em" /><msup><mi>I</mi><mo>&#x022A4;</mo></msup><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
 <p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> son las matrices con los vectores de las imágenes y de los textos, EC es la entropía cruzada con la diagonal como respuesta correcta y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> una escala que también se aprende. Nadie tiene que etiquetar a mano: internet está llena de fotos con un texto al lado, aunque muchos sean malos y haya que filtrarlos.</p>
 <ia-animacion nombre="clip" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/clip.gif" alt="Cuatro imágenes y cuatro frases se convierten en vectores. Una tabla compara todas con todas y, al entrenar, los parecidos altos se quedan en la diagonal. Después se clasifica una imagen nueva."></noscript>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/18-zero-shot-claro.svg" alt="Una imagen de un perro se codifica y se compara con tres frases: una foto de un gato, de un perro y de un coche. La similitud mayor es la de perro y esa es la clase elegida. Valores de ejemplo." width="640" height="356" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-zero-shot-oscuro.svg" alt="Una imagen de un perro se codifica y se compara con tres frases: una foto de un gato, de un perro y de un coche. La similitud mayor es la de perro y esa es la clase elegida. Valores de ejemplo." width="640" height="356" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: CLIP: el mismo mapa para imágenes y textos"><img class="solo-claro" src="../diagramas/18-zero-shot-claro.svg" alt="Una imagen de un perro se codifica y se compara con tres frases: una foto de un gato, de un perro y de un coche. La similitud mayor es la de perro y esa es la clase elegida. Valores de ejemplo." width="640" height="356" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-zero-shot-oscuro.svg" alt="Una imagen de un perro se codifica y se compara con tres frases: una foto de un gato, de un perro y de un coche. La similitud mayor es la de perro y esa es la clase elegida. Valores de ejemplo." width="640" height="356" loading="lazy"></div></figure>
 <h3 id="una-imagen-dentro-de-un-modelo-de-lenguaje">Una imagen dentro de un modelo de lenguaje</h3>
 <p>CLIP compara, pero no conversa. Para que un modelo de lenguaje «vea», hay que darle la imagen en su idioma, que son los tokens:</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/18-imagen-en-un-llm-claro.svg" alt="Una imagen se corta en nueve parches. Un codificador visual y una proyección los convierten en tokens que se colocan junto a los tokens de la pregunta. El LLM lee la secuencia completa y responde." width="640" height="358" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-imagen-en-un-llm-oscuro.svg" alt="Una imagen se corta en nueve parches. Un codificador visual y una proyección los convierten en tokens que se colocan junto a los tokens de la pregunta. El LLM lee la secuencia completa y responde." width="640" height="358" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Una imagen dentro de un modelo de lenguaje"><img class="solo-claro" src="../diagramas/18-imagen-en-un-llm-claro.svg" alt="Una imagen se corta en nueve parches. Un codificador visual y una proyección los convierten en tokens que se colocan junto a los tokens de la pregunta. El LLM lee la secuencia completa y responde." width="640" height="358" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-imagen-en-un-llm-oscuro.svg" alt="Una imagen se corta en nueve parches. Un codificador visual y una proyección los convierten en tokens que se colocan junto a los tokens de la pregunta. El LLM lee la secuencia completa y responde." width="640" height="358" loading="lazy"></div></figure>
 <ol>
 <li>La imagen se corta en <strong>parches</strong> cuadrados, como un mosaico.</li>
 <li>Un codificador visual convierte cada parche en un vector.</li>
@@ -56,36 +57,41 @@ python modulos/18-multimodal/parches.py</code></pre>
 y = np.arange(len(frases))
 <span class="cod-k">return</span> (entropia_cruzada(s, y) + entropia_cruzada(s.transponer(<span class="cod-n">1</span>, <span class="cod-n">0</span>), y)) * <span class="cod-n">0.5</span></code></pre>
 <p>Con dibujos de 10×10 píxeles, eligiendo entre 16 descripciones (al azar, un 6 %):</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Prueba</th>
-<th class="num" scope="col">Acierto</th>
+<th scope="col">Acierto</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Combinaciones vistas al entrenar</td>
-<td class="num">99 %</td>
+<td>99 %</td>
 </tr>
 <tr>
 <td>Combinaciones nuevas</td>
-<td class="num">45 %</td>
+<td>45 %</td>
+</tr>
+<tr>
+<td>Combinaciones nuevas, media de seis entrenamientos</td>
+<td>70 % (entre 45 % y 95 %)</td>
 </tr>
 <tr>
 <td>Solo el color</td>
-<td class="num">96 %</td>
+<td>96 %</td>
 </tr>
 <tr>
 <td>Solo la forma</td>
-<td class="num">97 %</td>
+<td>97 %</td>
 </tr>
 </tbody>
 </table></div>
+<p>La segunda fila sola habría engañado: es el peor de los seis entrenamientos. Cuando un resultado cambia tanto con la semilla, una cifra suelta no dice nada.</p>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/18-multimodal/parches.py"><code>parches.py</code></a> construye un modelo mínimo que responde preguntas sobre imágenes y enseña el recorrido:</p>
 <pre tabindex="0"><code>imagen (2, 10, 10, 3) -&gt; parches (2, 4, 75) -&gt; tokens visuales (2, 4, 32) -&gt; con la pregunta (2, 5, 32)</code></pre>
 <p>Acierta el color el 100 % de las veces y la forma el 97 %, con la misma imagen y distinta pregunta. También calcula por qué las fotos grandes salen caras, con parches de 14×14:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Imagen</th>

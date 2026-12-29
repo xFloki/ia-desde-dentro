@@ -19,7 +19,7 @@ La respuesta está en el manual de teletrabajo: 45 euros al mes para electricida
 
 <details><summary>Respuesta</summary>
 
-**B.** No comparten la palabra clave, pero sí el significado. El caso contrario también existe: con un código como «B-204», el buscador de palabras acierta y el de embeddings duda.
+**B.** No comparten la palabra clave, pero sí el significado. El caso contrario también existe: con códigos y referencias, el buscador de palabras no falla, mientras que para el de embeddings «E-417» y «E-471» son casi lo mismo (se parecen un 0,94 sobre 1).
 
 </details>
 <!-- /pregunta -->
@@ -67,6 +67,8 @@ La suma recorre las listas $l$, y $k$ (normalmente 60) evita que el primer puest
 python modulos/13-rag/rag.py
 python modulos/13-rag/rag.py --claude "¿La empresa me paga la factura de la luz?"
 ```
+
+Sin argumentos mide el buscador y enseña el prompt que recibiría el modelo. Con una pregunta y sin `--claude`, contesta copiando el mejor fragmento.
 
 La fusión, el paso que parece más misterioso, es esto ([`rag.py`](rag.py)):
 
@@ -119,7 +121,7 @@ Los embeddings son de E5 pequeño multilingüe y vienen ya calculados, para que 
 
    <details><summary>Pista</summary>
 
-   Las notas de E5 se mueven en una franja estrecha, y un umbral fijo es frágil. Compara la nota del primero con la del segundo.
+   Usa `modo="lexico"`, porque una pregunta nueva no tiene vector guardado (para eso está `calcular_embeddings.py`). La nota de BM25 no tiene escala fija: «¿Cuál es el límite de hotel en Tokio?» saca un 6,3 y no tiene respuesta, y «¿Cuántos días de vacaciones tengo?» saca un 4,0 y sí la tiene. El proyecto [Chat con tus documentos](../../proyectos/chat-con-documentos/README.md) mide justo esto.
 
    </details>
 

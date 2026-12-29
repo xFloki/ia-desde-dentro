@@ -62,6 +62,12 @@ La gracia es el precio. Calcular el gradiente de **todos** los pesos cuesta más
 **Laboratorio.** [Entrena una red y mira cómo dobla el plano](https://xfloki.github.io/ia-desde-dentro/modulos/02-redes-neuronales.html#laboratorio)
 <!-- /laboratorio -->
 
+### Medir el error y dar el paso
+
+Para clasificar, la pérdida habitual es la **entropía cruzada**: $L = -\log p$, donde $p$ es la probabilidad que el modelo daba a la respuesta correcta. Si le daba un 90 %, la pérdida es 0,1. Si le daba un 1 %, es 4,6. Estar muy seguro y equivocarse sale caro.
+
+Con el gradiente en la mano falta decidir cuánto se mueve cada peso. El descenso puro usa el mismo paso para todos. **Adam** lleva dos cuentas por cada peso: la media de sus últimos gradientes, que da inercia, y la media de sus cuadrados, que dice cómo de grandes suelen ser. Divide la primera entre la raíz de la segunda, y así un peso con gradientes diminutos avanza a un ritmo parecido al de los demás. Son diez líneas en [`capas.py`](../../minia/capas.py), y es lo que usan casi todos los módulos.
+
 ## En el código
 
 ```bash
@@ -112,7 +118,7 @@ El programa termina dibujando en la terminal la frontera que ha aprendido la red
 
    </details>
 
-2. ¿Cuál es la red más pequeña que separa las espirales? Prueba una capa de 8, 16 y 64 neuronas, y dos capas de 8.
+2. ¿Cuál es la red más pequeña que separa las espirales? Prueba una capa de 2, 3, 4 y 8 neuronas, y dos capas de 3.
 
    <details><summary>Pista</summary>
 
@@ -124,7 +130,7 @@ El programa termina dibujando en la terminal la frontera que ha aprendido la red
 
    <details><summary>Pista</summary>
 
-   Basta con `p.datos -= lr * p.grad` para cada parámetro, y después poner `p.grad = None`. Tendrás que volver a buscar la tasa de aprendizaje.
+   Para quitarlo basta con `p.datos -= lr * p.grad` para cada parámetro, y después poner `p.grad = None`. Tendrás que volver a buscar la tasa de aprendizaje.
 
    </details>
 

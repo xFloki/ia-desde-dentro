@@ -27,6 +27,8 @@ pip install -e .
 python modulos/08-generacion/muestreo.py
 ```
 
+En Windows, si guardas la salida de un programa en un archivo, define antes `PYTHONUTF8=1` para que las tildes salgan bien.
+
 El último comando pone a escribir al GPT del Quijote. Para ver la web en tu ordenador, ejecuta `python -m http.server -d docs` y abre `http://localhost:8000`.
 
 ## Temario
@@ -108,6 +110,23 @@ Lo que más se está moviendo: razonar, mirar dentro, escuchar y crecer.
 
 <!-- /temario -->
 
+## Proyectos
+
+Programas completos que juntan varios módulos, pensados para que les des tus propios datos.
+
+<!-- proyectos -->
+
+| Proyecto | Qué hace |
+|---|---|
+| [Lee tu letra](proyectos/lee-tu-letra/README.md) | Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso. |
+| [Cuatro en raya](proyectos/cuatro-en-raya/README.md) | Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella. |
+| [Chat con tus documentos](proyectos/chat-con-documentos/README.md) | Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa. |
+| [Tu propio GPT](proyectos/tu-propio-gpt/README.md) | Entrena un modelo de lenguaje con el texto que quieras y descubre si aprende o copia. |
+| [Clasificador de mensajes](proyectos/clasificador-de-mensajes/README.md) | Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda. |
+| [Agente de archivos](proyectos/agente-de-archivos/README.md) | Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho. |
+
+<!-- /proyectos -->
+
 Además, hay una guía de [impacto y regulación](guias/impacto-y-regulacion.md) y un [proyecto final](guias/proyecto-final.md) que junta varios módulos.
 
 ## Por dónde empezar
@@ -119,6 +138,8 @@ Además, hay una guía de [impacto y regulación](guias/impacto-y-regulacion.md)
 | Construir agentes | 8, 11, 13, 15, 16, 20, 22 |
 | Generar imágenes | 1, 2, 3, 17, 18 |
 | Asomarte a la investigación | 7, 10, 19, 23, 24, 26 |
+
+Las rutas van a lo esencial. Si un módulo nombra algo que no conoces, al principio de cada uno pone cuáles conviene haber leído antes.
 
 Si no sabes nada, empieza por el 1 y sigue el orden. Se da por sabido algo de Python y las matemáticas de bachillerato. Cada fórmula viene explicada símbolo a símbolo.
 
@@ -147,6 +168,7 @@ export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_
 | Carpeta | Contenido |
 |---|---|
 | [`modulos/`](modulos) | Un directorio por módulo, con su explicación y sus programas |
+| [`proyectos/`](proyectos) | Seis programas completos para usar con tus datos |
 | [`minia/`](minia) | El motor: tensores con gradiente, capas, optimizador y acceso a modelos |
 | [`datos/`](datos) | El Quijote, los documentos de una empresa inventada, vectores y pesos |
 | [`guias/`](guias) | Textos que cruzan varios módulos |

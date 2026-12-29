@@ -2,7 +2,7 @@
 import { el, color } from "../js/web.js";
 export { el, color };
 export const num = (x, decimales = 2) => x.toFixed(decimales).replace(".", ",");
-export const pct = (x, decimales = 0) => num(x * 100, decimales) + " %";
+export const pct = (x, decimales = 0) => num(x * 100, decimales) + "\u00a0%";
 export const miles = n => Math.round(n).toLocaleString("es-ES", { useGrouping: "always" });
 export const plural = (n, uno, varios) => `${miles(n)} ${n === 1 ? uno : varios}`;
 export const limitar = (x, a, b) => Math.min(b, Math.max(a, x));

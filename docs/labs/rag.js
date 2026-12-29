@@ -28,11 +28,21 @@ const trocear = segmentos("Troceado", [["frase", "Por frases"], ["parrafo", "Por
 const modo = segmentos("Búsqueda", [["lexico", "Por palabras"], ["semantico", "Por significado"], ["hibrido", "Híbrida"]], "semantico", () => pintar());
 const k = rango("Trozos que se envían", { min: 1, max: 5, valor: 3 }, () => pintar());
 const luz = preguntas.findIndex(p => /luz/.test(p.pregunta)); if (luz >= 0) cual.valor = luz;
+// Enseña unas 420 letras; en el trozo bueno, siempre las que rodean al dato, con su frase marcada.
+function extracto(t, clave) {
+  const s = el("span", { className: "cuerpo-pasaje" }), corta = (x, n = 420) => x.length > n ? x.slice(0, n).replace(/\s+\S*$/, "") + "…" : x;
+  if (!clave) { s.append(corta(t)); return s; }
+  const frases = t.match(/[^.;\n]+(?:[.;](?!\s|$)[^.;\n]*)*[.;]?\s*/g), n = frases.findIndex(f => f.includes(clave));
+  if (n < 0) { s.append(corta(t)); return s; }
+  const antes = frases.slice(0, n).join(""), lejos = antes.length > 200;
+  s.append(lejos ? "…" + frases[n - 1] : antes, el("mark", { textContent: frases[n].trimEnd() }), " " + corta(frases.slice(n + 1).join(""), lejos ? 160 : 420));
+  return s;
+}
 function pintar() {
   const propia = cual.valor === "propia", P = propia ? null : preguntas[+cual.valor], q = propia ? texto.value : P.pregunta, m = propia ? "lexico" : modo.valor, T = trozos[trocear.valor];
   [...modo.nodo.children].forEach(b => { b.disabled = propia && b.dataset.v !== "lexico"; b.setAttribute("aria-pressed", b.dataset.v === m); });
   const todo = buscar(q, P, T, m), mejores = todo.slice(0, k.valor), bueno = t => P && t.doc === P.doc && t.texto.includes(P.clave);
-  ul.replaceChildren(...mejores.map(([nota, i], n) => el("li", { className: bueno(T[i]) ? "bueno" : "" }, el("span", { className: "meta" }, el("b", { textContent: `[${n + 1}] ${T[i].titulo}` }), el("span", { textContent: `${bueno(T[i]) ? "✓ Contiene el dato. " : ""}Nota ${num(nota, m === "hibrido" ? 4 : 2)}` })), T[i].texto.length > 420 ? T[i].texto.slice(0, 420) + "…" : T[i].texto)));
+  ul.replaceChildren(...mejores.map(([nota, i], n) => el("li", { className: bueno(T[i]) ? "bueno" : "" }, el("span", { className: "meta" }, el("b", { textContent: `[${n + 1}] ${T[i].titulo}` }), el("span", { textContent: `${bueno(T[i]) ? "✓ Contiene el dato. " : ""}Nota ${num(nota, m === "hibrido" ? 4 : 2)}` })), extracto(T[i].texto, bueno(T[i]) ? P.clave : ""))));
   if (!mejores.length) ul.replaceChildren(el("li", { textContent: "Ningún trozo comparte palabras con la pregunta." }));
   prompt.textContent = `Responde solo con los fragmentos. Cita cada afirmación con su número. Si la respuesta no está, dilo.\n\n${mejores.map(([, i], n) => `<fragmento id="${n + 1}" fuente="${T[i].doc}">\n${T[i].texto}\n</fragmento>`).join("\n")}\n\nPregunta: ${q}`;
   const puesto = P ? todo.findIndex(([, i]) => bueno(T[i])) + 1 : 0, letras = mejores.reduce((a, [, i]) => a + T[i].texto.length, 0);

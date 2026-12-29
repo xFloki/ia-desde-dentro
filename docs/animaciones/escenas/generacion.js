@@ -19,7 +19,7 @@ const elegir = (q, r) => { let s = 0; for (let i = 0; i < q.length; i++) { s += 
 
 export default {
   titulo: 'Generación de texto',
-  entradilla: 'Un modelo de lenguaje escribe eligiendo una ficha cada vez, con un sorteo trucado.',
+  entradilla: 'Un modelo de lenguaje escribe eligiendo un token cada vez, con un sorteo trucado.',
   descripcion: 'Un modelo puntúa siete continuaciones para una frase. Las puntuaciones pasan a probabilidades según la temperatura, se descarta la cola, un sorteo elige una palabra y el proceso se repite.',
   controles: [
     { id: 'T', etiqueta: 'Temperatura', tipo: 'rango', min: 0.2, max: 2, paso: 0.1, valor: 1, formato: (x) => num(x, 1) },
@@ -39,11 +39,11 @@ export default {
     return { ...a, c, bola, i, frase, cien };
   },
   pasos: (v, d) => [
-    { titulo: 'El modelo puntúa todas las fichas', dur: 2.2, texto: 'Para cada ficha de su vocabulario saca una puntuación que dice cuánto encaja a continuación. Aquí se ven siete palabras; un modelo real puntúa decenas de miles de fichas.' },
+    { titulo: 'El modelo puntúa todos los tokens', dur: 2.2, texto: 'Para cada token de su vocabulario saca una puntuación que dice cuánto encaja a continuación. Aquí se ven siete palabras; un modelo real puntúa decenas de miles de tokens.' },
     { titulo: `Temperatura ${num(v.T, 1)}: de puntos a probabilidades`, dur: 2.6, texto: `Las puntuaciones se dividen entre la temperatura y se pasan por softmax. ${v.T < 0.7 ? 'Con una temperatura baja casi todo se lo lleva la favorita y el texto sale previsible.' : v.T > 1.3 ? 'Con una temperatura alta las opciones raras ganan terreno: más variedad y más disparates.' : 'Bájala y la favorita arrasará; súbela y las raras tendrán su oportunidad.'}` },
     { titulo: `Top-p ${num(v.P)}: fuera la cola`, dur: 2.4, texto: `Se conservan las palabras más probables hasta sumar el ${num(100 * v.P, 0)} %. ${d.queda.includes(false) ? `Quedan ${d.queda.filter(Boolean).length} y las demás no pueden salir. Lo que tenían se reparte entre las que quedan.` : 'Con este valor no se descarta ninguna.'}` },
     { titulo: 'Se sortea una', dur: 3.2, texto: `Cada palabra ocupa un trozo de la barra según su probabilidad y se tira un número al azar entre 0 y 1. Ha salido ${num(d.bola)}, que cae en «${d.c[d.i][0]}».` },
-    { titulo: 'Se añade a la frase y vuelta a empezar', dur: 4, texto: `La palabra elegida pasa a formar parte del texto y el modelo vuelve a puntuar con la frase más larga. Así sale «${CONTEXTO} ${d.frase.join(' ')}». Nunca escribe la frase de golpe: sale una ficha cada vez.` },
+    { titulo: 'Se añade a la frase y vuelta a empezar', dur: 4, texto: `La palabra elegida pasa a formar parte del texto y el modelo vuelve a puntuar con la frase más larga. Así sale «${CONTEXTO} ${d.frase.join(' ')}». Nunca escribe la frase de golpe: sale un token cada vez.` },
     { titulo: 'Cien sorteos con el mismo texto', dur: 3, texto: `Si se repite el sorteo cien veces, «${d.c[0][0]}» sale ${d.cien[0]}. Por eso la misma pregunta puede dar respuestas distintas. Cambia la temperatura y mira cómo cambia el reparto.` },
   ],
   alto: (W) => (W < 560 ? 440 : 400),

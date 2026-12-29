@@ -107,7 +107,7 @@ with ThreadPoolExecutor(paralelo) as grupo:
 
    <details><summary>Pista</summary>
 
-   Una entrada más en `HERRAMIENTAS` y una rama más en `atender`. Cuida la descripción: es todo lo que verá el modelo.
+   Una entrada más en `HERRAMIENTAS` y una rama más en `atender`. Para importar el buscador, añade la carpeta del módulo 13 a `sys.path`, como hace `agente.py`. Cuida la descripción: es todo lo que verá el modelo.
 
    </details>
 

@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -37,7 +38,7 @@
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>precisión</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>fraudes&#x000A0;detectados</mtext></mrow><mrow><mtext>alarmas</mtext></mrow></mfrac><mspace width="2em" /><mtext>cobertura</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>fraudes&#x000A0;detectados</mtext></mrow><mrow><mtext>fraudes&#x000A0;que&#x000A0;había</mtext></mrow></mfrac></mrow></math></div>
 <p>Casi nunca puedes tener las dos al máximo. Cuál importa más depende de lo que cueste cada error.</p>
 <h3 id="cuanto-baila-el-numero">Cuánto baila el número</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/20-intervalos-claro.svg" alt="Intervalos de confianza del 95 por ciento (Wilson) para una tasa de acierto del 80 por ciento con 20, 100 y 1000 ejemplos. Cuantos más ejemplos, más estrecho es el intervalo." width="640" height="294" loading="lazy"><img class="solo-oscuro" src="../diagramas/20-intervalos-oscuro.svg" alt="Intervalos de confianza del 95 por ciento (Wilson) para una tasa de acierto del 80 por ciento con 20, 100 y 1000 ejemplos. Cuantos más ejemplos, más estrecho es el intervalo." width="640" height="294" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cuánto baila el número"><img class="solo-claro" src="../diagramas/20-intervalos-claro.svg" alt="Intervalos de confianza del 95 por ciento (Wilson) para una tasa de acierto del 80 por ciento con 20, 100 y 1000 ejemplos. Cuantos más ejemplos, más estrecho es el intervalo." width="640" height="294" loading="lazy"><img class="solo-oscuro" src="../diagramas/20-intervalos-oscuro.svg" alt="Intervalos de confianza del 95 por ciento (Wilson) para una tasa de acierto del 80 por ciento con 20, 100 y 1000 ejemplos. Cuantos más ejemplos, más estrecho es el intervalo." width="640" height="294" loading="lazy"></div></figure>
 <p>Con otras 100 preguntas del mismo tipo, el resultado habría sido otro. El <strong>bootstrap</strong> lo estima sin fórmulas: vuelve a sortear tus casos miles de veces, con repetición, y mira entre qué valores se mueve la media.</p>
 <ia-animacion nombre="evaluacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/evaluacion.gif" alt="Dos modelos responden al mismo examen. Se repite el examen con preguntas sorteadas y la diferencia de notas forma un histograma que dice si la ventaja es real."></noscript>
 <h3 id="laboratorio">Laboratorio</h3>
@@ -46,7 +47,7 @@
 <h3 id="comparar-con-las-mismas-preguntas">Comparar con las mismas preguntas</h3>
 <p>Si haces a los dos sistemas las <strong>mismas</strong> preguntas y restas caso a caso, desaparece el ruido de que unas preguntas sean más difíciles que otras. Es gratis y, si los dos suelen fallar en las mismas preguntas, equivale a tener muchos más datos.</p>
 <h3 id="un-modelo-como-juez">Un modelo como juez</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/20-juez-llm-claro.svg" alt="Dos respuestas A y B se presentan al juez en los dos órdenes. Si gana la misma en ambos, el veredicto vale; si cambia, se cuenta como empate." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/20-juez-llm-oscuro.svg" alt="Dos respuestas A y B se presentan al juez en los dos órdenes. Si gana la misma en ambos, el veredicto vale; si cambia, se cuenta como empate." width="640" height="380" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Un modelo como juez"><img class="solo-claro" src="../diagramas/20-juez-llm-claro.svg" alt="Dos respuestas A y B se presentan al juez en los dos órdenes. Si gana la misma en ambos, el veredicto vale; si cambia, se cuenta como empate." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/20-juez-llm-oscuro.svg" alt="Dos respuestas A y B se presentan al juez en los dos órdenes. Si gana la misma en ambos, el veredicto vale; si cambia, se cuenta como empate." width="640" height="380" loading="lazy"></div></figure>
 <p>Para textos libres no hay respuesta exacta, y a menudo se pide a otro modelo que ponga nota. Funciona, con dos cautelas: los jueces automáticos tienden a preferir la respuesta que leen primero y la más larga. Hay que preguntar en los dos órdenes y comprobar contra personas.</p>
 <p>Para eso último, el porcentaje de acuerdo engaña. Si el 85 % de las respuestas son buenas, un juez que aprueba todo coincide el 85 % de las veces. La <strong>kappa</strong> de Cohen descuenta el acuerdo que saldría por azar:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>p</mi><mrow><mtext>observado</mtext></mrow></msub><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mtext>azar</mtext></mrow></msub></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mtext>azar</mtext></mrow></msub></mrow></mfrac></mrow></math></div>
@@ -58,7 +59,7 @@
 cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <span class="cod-k">return</span> tuple(float(q) <span class="cod-k">for</span> q <span class="cod-k">in</span> np.quantile(medias, [cola, <span class="cod-n">1</span> - cola]))</code></pre>
 <p><strong>La exactitud engaña.</strong> Con un 1 % de fraude:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Detector</th>
@@ -83,7 +84,7 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 </tbody>
 </table></div>
 <p><strong>Emparejar multiplica los datos.</strong> Frecuencia con la que se detecta una mejora real del 76 % al 80 %:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Preguntas</th>
@@ -110,7 +111,7 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 </tbody>
 </table></div>
 <p><strong>El juez tiene manías.</strong> Dos sistemas de calidad idéntica, uno de ellos más hablador. Lo justo sería el 50 %:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Cómo se pregunta</th>

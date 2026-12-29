@@ -107,7 +107,7 @@ afinidad = self.V[pregunta] @ self.V[pasaje].T
 return float(afinidad.max(1).mean())
 ```
 
-En [`avanzado.py`](avanzado.py), al buscar «¿cuántos días de vacaciones tengo?» entre frases con copias repetidas, el orden por relevancia trae tres veces la misma. Con MMR trae los 26 días, el máximo de 30 por motivos fiscales y cómo se solicitan. Y el grafo responde a la pregunta de Clavileño: salta por «Rocinante» y llega a Sansón Carrasco.
+En [`avanzado.py`](avanzado.py), al buscar «¿cuántos días de vacaciones tengo?» entre frases con copias repetidas, el orden por relevancia trae tres veces la misma. Con MMR (`equilibrio=0.9`) trae los 26 días, el máximo de 30 por motivos fiscales y cómo se solicitan. Y el grafo responde a la pregunta de Clavileño: salta por «Rocinante» y llega a Sansón Carrasco.
 
 En producción, el reordenador suele ser un modelo específico (un *cross-encoder*), y los grafos los construye un LLM que extrae entidades y relaciones.
 
@@ -127,15 +127,15 @@ En producción, el reordenador suele ser un modelo específico (un *cross-encode
 
    <details><summary>Pista</summary>
 
-   Crea el recuperador con `Precalculados()` y usa `modo="semantico"`. Parte de un 93 %, así que queda poco margen.
+   Crea el recuperador con `Precalculados()` y usa `modo="semantico"`. Parte de un 93 % y baja al 79 % al reordenar. Un segundo paso solo ayuda si juzga mejor que el primero, y aquí no es el caso.
 
    </details>
 
-2. Haz que el grafo dé dos saltos (`saltos=2`). ¿Cuántos trozos trae? ¿Cuántos sirven?
+2. El trozo de teletrabajo que menciona a «Personas» debería llevar al que dice quién dirige ese departamento, y no lleva a ninguno. ¿Por qué? Arréglalo.
 
    <details><summary>Pista</summary>
 
-   Las entidades que salen en todas partes, como el nombre de la empresa, conectan todo con todo. Prueba a ignorar las que aparecen en más de cuatro trozos.
+   `extraer` descarta la mayúscula que abre una frase, y el otro trozo empieza justo por «Personas». Haz dos pasadas: reúne primero los nombres de todos los trozos y después busca cada nombre en todos.
 
    </details>
 
@@ -143,7 +143,7 @@ En producción, el reordenador suele ser un modelo específico (un *cross-encode
 
    <details><summary>Pista</summary>
 
-   Con 1 solo cuenta la relevancia y con 0 solo la diversidad. El valor útil depende de lo repetitivos que sean tus documentos.
+   Con 1 solo cuenta la relevancia y con 0 solo la diversidad. Aquí, con 0,7 ya se cuelan trozos que no responden. El valor útil depende de lo repetitivos que sean tus documentos.
 
    </details>
 

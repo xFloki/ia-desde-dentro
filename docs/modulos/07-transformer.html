@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -35,7 +36,7 @@
 <p>No dice nada, y a la vez ha aprendido muchísimo. Nadie le explicó qué es una palabra, una coma ni un verbo. Solo se le pidió, millones de veces, que adivinara la letra siguiente.</p>
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. ¿Qué parte del transformer combina la información de unas posiciones con otras?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Todas un poco</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Solo la atención</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>La red densa que hay en cada bloque</span></label></div><div class="respuesta"><p>La atención es el único sitio donde las posiciones se comunican. La red densa trabaja con cada posición por separado, como si las demás no existieran. Un bloque es eso: primero hablar, luego pensar.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/07-transformer-claro.svg" alt="De abajo arriba: tokens, embedding con posición, N bloques con normalización, atención con máscara causal, suma residual, normalización, red densa y suma residual; al final, normalización, capa lineal y softmax que dan la probabilidad del siguiente token." width="640" height="734" loading="lazy"><img class="solo-oscuro" src="../diagramas/07-transformer-oscuro.svg" alt="De abajo arriba: tokens, embedding con posición, N bloques con normalización, atención con máscara causal, suma residual, normalización, red densa y suma residual; al final, normalización, capa lineal y softmax que dan la probabilidad del siguiente token." width="640" height="734" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/07-transformer-claro.svg" alt="De abajo arriba: tokens, embedding con posición, N bloques con normalización, atención con máscara causal, suma residual, normalización, red densa y suma residual; al final, normalización, capa lineal y softmax que dan la probabilidad del siguiente token." width="640" height="734" loading="lazy"><img class="solo-oscuro" src="../diagramas/07-transformer-oscuro.svg" alt="De abajo arriba: tokens, embedding con posición, N bloques con normalización, atención con máscara causal, suma residual, normalización, red densa y suma residual; al final, normalización, capa lineal y softmax que dan la probabilidad del siguiente token." width="640" height="734" loading="lazy"></div></figure>
 <p>De abajo arriba:</p>
 <ol>
 <li><strong>Embedding.</strong> Cada letra se cambia por su vector, y se le suma otro que indica la posición, porque la atención no sabe de orden.</li>
@@ -59,13 +60,13 @@
 <figure class="lamina" data-lab="gpt"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/07-transformer/transformer.py</code></pre>
-<p>La versión corta tarda un par de minutos. Los pesos ya entrenados están en <code>datos/gpt-quijote.npz</code>, y los usan los módulos 8, 9, 11, 21 y 24, el laboratorio de arriba y la portada de la web.</p>
+<p>La versión corta tarda un par de minutos y solo da para chapurrear: la pérdida se queda en 1,95 y casi ninguna palabra existe. Para llegar al modelo del curso hacen falta unos 16 minutos con <code>--pasos 5000 --d 96 --capas 3 --contexto 96</code>. Los pesos ya entrenados están en <code>datos/gpt-quijote.npz</code>, y los usan los módulos 8, 9, 11, 21 y 24, el laboratorio de arriba y la portada de la web.</p>
 <p>Un bloque entero es esto (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/07-transformer/transformer.py"><code>transformer.py</code></a>):</p>
 <pre tabindex="0"><code><span class="cod-k">def</span> __call__(self, x: Tensor) -&gt; Tensor:
     x = x + self.atencion(self.norma1(x))
     <span class="cod-k">return</span> x + self.baja(self.sube(self.norma2(x)).relu())</code></pre>
 <p>La pérdida mide la sorpresa: cuánto le extraña la letra que de verdad venía. Así baja en texto que no ha visto:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Momento</th>
@@ -78,6 +79,11 @@
 <td>Sin entrenar</td>
 <td class="num">4,33</td>
 <td>76 letras, todas</td>
+</tr>
+<tr>
+<td>Versión corta (600 pasos, 2 capas)</td>
+<td class="num">1,95</td>
+<td>unas 7 letras</td>
 </tr>
 <tr>
 <td>Final (5.000 pasos, 16 minutos de CPU)</td>
@@ -96,7 +102,7 @@
 <ol>
 <li>
 <p>Quita las sumas residuales del bloque y entrena 600 pasos. Haz lo mismo quitando la normalización. ¿Cuál se nota más?</p>
-<details><summary>Pista</summary><p>Con dos capas el daño es moderado. Prueba con seis, que es donde se ve para qué sirven.</p></details>
+<details><summary>Pista</summary><p>Sin sumas residuales, ni dos capas aprenden: la pérdida se queda en 2,9 en lugar de 1,9 y el texto son letras al azar. Sin normalización apenas cambia con dos capas. Prueba con seis.</p></details>
 </li>
 <li>
 <p>Elimina la máscara causal. La pérdida cae casi a cero. ¿Por qué el texto generado es peor?</p>

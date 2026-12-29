@@ -1,5 +1,5 @@
 // Punto de entrada único: registra <ia-animacion nombre="…"> y carga cada escena bajo demanda.
-import { Lienzo, limitar } from './nucleo/lienzo.js';
+import { Lienzo, limitar, mezcla, tramo } from './nucleo/lienzo.js';
 import { CATALOGO } from './nucleo/catalogo.js';
 import { ESTILO } from './nucleo/estilo.js';
 
@@ -77,9 +77,10 @@ class IAAnimacion extends HTMLElement {
     this.reproduciendo = false;
 
     this.lienzoDom = h('canvas', { role: 'img', 'aria-label': e.descripcion });
+    this.marco = h('div', { className: 'marco' }, this.lienzoDom);
     this.g = new Lienzo(this.lienzoDom);
     this.numero = h('span', { className: 'numero' });
-    this.titulo = h('h4', {});
+    this.titulo = h('h3', {});
     this.texto = h('p', {});
     const explicacion = h('div', { className: 'explicacion', 'aria-live': 'polite' }, this.titulo, this.texto);
 
@@ -94,7 +95,7 @@ class IAAnimacion extends HTMLElement {
 
     this.raiz = h('figure', { tabIndex: -1 },
       h('figcaption', {}, h('strong', { textContent: e.titulo }), h('span', { textContent: e.entradilla })),
-      this.lienzoDom,
+      this.marco,
       h('div', { className: 'tiempo' }, this.barra, this.marcas),
       explicacion,
       h('div', { className: 'mandos' }, this.bAtras, this.bSigue, this.numero, this.bPlay),
@@ -153,6 +154,7 @@ class IAAnimacion extends HTMLElement {
     this.valores = { ...this.valores, [id]: valor };
     this.controles?.[id]?.(valor);
     this.preparar();
+    this.medirPasos();
     this.ir(this.T);
   }
 
@@ -183,7 +185,19 @@ class IAAnimacion extends HTMLElement {
     if (!ancho || !this.pasos) return;
     const alto = Math.round(this.escena.alto(ancho, this.datos));
     if (ancho !== this.g.W || alto !== this.g.H) this.g.medida(ancho, alto);
+    this.medirPasos();
     this.ir(this.T);
+  }
+
+  /** En pantallas estrechas cada paso ocupa solo lo que dibuja, para que el texto no quede lejos. */
+  medirPasos() {
+    this.altos = null;
+    if (!this.g.W || this.g.W >= 560) return;
+    let max = 0;
+    this.altos = this.pasos.map((_, k) => {
+      for (const q of [0.25, 0.5, 0.75, 1]) { this.dibujar(k + q); max = Math.max(max, this.g.fondo + 16); }
+      return this.g.H - max < 50 ? this.g.H : max;
+    });
   }
 
   get paso() { return limitar(Math.ceil(this.T) - 1, 0, this.n - 1); }
@@ -210,8 +224,15 @@ class IAAnimacion extends HTMLElement {
 
   pintar() {
     if (!this.g.W) return;
+    this.dibujar(this.T);
+    // El marco crece al empezar el paso que necesita más sitio.
+    const a = this.altos, k = this.paso;
+    this.marco.style.height = a ? `${mezcla(a[Math.max(0, k - 1)], a[k], tramo(this.T - k, 0, 0.15))}px` : '';
+  }
+
+  dibujar(T) {
     this.g.empezar();
-    this.escena.dibujar(this.g, { W: this.g.W, H: this.g.H, T: this.T, f: (k) => limitar(this.T - k, 0, 1), v: this.valores, d: this.datos });
+    this.escena.dibujar(this.g, { W: this.g.W, H: this.g.H, T, f: (k) => limitar(T - k, 0, 1), v: this.valores, d: this.datos });
   }
 
   siguiente() {

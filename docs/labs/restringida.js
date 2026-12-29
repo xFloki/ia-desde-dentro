@@ -11,8 +11,9 @@ function pintar() {
   const lista = [...new Set(ops.value.split(",").map(s => s.trim()).filter(Boolean))], raras = lista.filter(o => codificar(o).length !== [...o].length);
   if (!lista.length || raras.length) { t.replaceChildren(); return L.leer(raras.length ? `El modelo no conoce todas las letras de «${raras[0]}». Solo ha visto las que salen en el Quijote.` : "Escribe al menos una opción."); }
   let escrito = "", libre = texto.value; const filas = [];
-  while (!lista.includes(escrito) && filas.length < 40) {
-    const d = distribucion(texto.value + escrito), ok = new Set(lista.filter(o => o.startsWith(escrito)).map(o => [...o][[...escrito].length])), [quiere, pq] = d[0], [pone, pp] = d.find(([l]) => ok.has(l)), suma = d.filter(([l]) => ok.has(l)).reduce((a, x) => a + x[1], 0);
+  while (filas.length < 40) {
+    const d = distribucion(texto.value + escrito), ok = new Set(lista.filter(o => o.startsWith(escrito) && o !== escrito).map(o => [...o][[...escrito].length])), [quiere, pq] = d[0], [pone, pp] = d.find(([l]) => ok.has(l)) ?? [], suma = d.filter(([l]) => ok.has(l)).reduce((a, x) => a + x[1], 0);
+    if (lista.includes(escrito) && suma < .5) break; // «Sancho» puede seguir hasta «Sancho Panza» si el modelo lo ve más probable que parar
     filas.push([quiere, pq, [...ok], pone, pp / suma]); escrito += pone;
   }
   for (let i = 0; i < 24; i++) libre += distribucion(libre)[0][0];

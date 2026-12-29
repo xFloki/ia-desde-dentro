@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu propio GPT | ia desde dentro</title>
+<meta name="description" content="Entrena un modelo de lenguaje con el texto que quieras y descubre si aprende o copia.">
+<meta property="og:title" content="Tu propio GPT | ia desde dentro"><meta property="og:description" content="Entrena un modelo de lenguaje con el texto que quieras y descubre si aprende o copia.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Tu propio GPT</h1>
+<p class="pregunta">Entrena un modelo de lenguaje con el texto que quieras y descubre si aprende o copia.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<pre class="terminal" tabindex="0"><code>python proyectos/tu-propio-gpt/mi_gpt.py entrenar mi_texto.txt --minutos 10
+python proyectos/tu-propio-gpt/mi_gpt.py escribir "Había una vez"
+python proyectos/tu-propio-gpt/mi_gpt.py examinar mi_texto.txt</code></pre>
+<p>Necesitas un archivo de texto con al menos 20.000 letras, y mejor si pasa de 200.000. Sirven tus diarios, las letras de un grupo, un libro sin derechos o tus mensajes exportados. Si no tienes nada a mano, usa <code>datos/quijote.txt</code>. Todo ocurre en tu ordenador.</p>
+<p>Le das un tiempo en vez de un número de pasos, porque el tiempo es lo que tienes. Si te quedas corto, <code>--seguir</code> continúa donde lo dejaste.</p>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p>El modelo es el del <a href="../modulos/07-transformer.html">módulo 7</a>: lee 96 letras y adivina la siguiente. El programa añade lo que hace falta para usarlo con cualquier texto:</p>
+<ul>
+<li><strong>Limpia.</strong> Quita las letras que salen menos de 20 veces, que ocupan sitio y no da tiempo a aprender.</li>
+<li><strong>Reserva un examen.</strong> Aparta un 5 % repartido por todo el texto. Si apartara solo el final, y el final fuera distinto, la nota engañaría.</li>
+<li><strong>Guarda el mejor.</strong> Si a mitad empieza a memorizar, la nota del examen empeora y se conserva el de antes.</li>
+<li><strong>Se compara con un rival tonto.</strong> Un programa que cuenta qué letra suele venir detrás de las últimas cinco, sin red ninguna.</li>
+</ul>
+<h2 id="que-tal-lo-hace">Qué tal lo hace</h2>
+<p>Con el Quijote y dos núcleos de un ordenador normal. La pérdida mide la sorpresa, y a la derecha está traducida: entre cuántas letras duda.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Qué tal lo hace"><table>
+<thead>
+<tr>
+<th scope="col">Quién adivina</th>
+<th class="num" scope="col">Pérdida</th>
+<th scope="col">Duda entre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al azar</td>
+<td class="num">4,22</td>
+<td>68 letras</td>
+</tr>
+<tr>
+<td>Contar la letra anterior</td>
+<td class="num">2,24</td>
+<td>9,4 letras</td>
+</tr>
+<tr>
+<td>Contar las tres anteriores</td>
+<td class="num">1,54</td>
+<td>4,7 letras</td>
+</tr>
+<tr>
+<td>Contar las cinco anteriores</td>
+<td class="num">1,34</td>
+<td>3,8 letras</td>
+</tr>
+<tr>
+<td>Tu GPT, medio minuto (tamaño mini)</td>
+<td class="num">1,71</td>
+<td>5,6 letras</td>
+</tr>
+<tr>
+<td><strong>Tu GPT, 10 minutos</strong></td>
+<td class="num"><strong>1,32</strong></td>
+<td><strong>3,7 letras</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Diez minutos de entrenamiento le ganan por muy poco a contar. No es un fallo: contar cinco letras es un rival serio con un texto así, y conviene saberlo antes de presumir. La diferencia es que el contador no puede mejorar. Con más letras de contexto casi nunca ha visto la combinación exacta, mientras que la red sigue bajando si le das más tiempo y más texto.</p>
+<p>De lo que escribe, el 86 % de las palabras existen en el original. El trozo más largo copiado tal cual es « respondió don Quijote », así que no está recitando.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Ortografía sí, sentido no.</strong> Aprende a escribir palabras y a puntuar. No sabe de qué habla.</p>
+<p><strong>Con poco texto, copia.</strong> Si tu archivo es corto, mira qué dice <code>examinar</code> del trozo más largo copiado. Si pasa de una frase, está recitando.</p>
+<p><strong>Lo que lee, lo puede repetir.</strong> Si lo entrenas con mensajes privados, puede soltar trozos de ellos. No compartas el archivo del modelo si no compartirías el texto.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li>Entrena con dos autores distintos y pídele a cada modelo que continúe la misma frase.</li>
+<li>Da 30 minutos y compara. La pérdida sigue bajando, pero cada vez menos (<a href="../modulos/26-preentrenamiento-y-escala.html">módulo 26</a>).</li>
+<li>Prueba <code>--temperatura 0.3</code> y <code>1.2</code> (<a href="../modulos/08-generacion.html">módulo 8</a>).</li>
+</ul>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/tu-propio-gpt">Ver el código de este proyecto</a></p></article></div>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script>
+</body></html>

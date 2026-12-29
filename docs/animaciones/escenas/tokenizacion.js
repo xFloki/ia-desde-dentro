@@ -1,6 +1,6 @@
 import { tramo, turno, mezcla } from '../nucleo/lienzo.js';
 
-// BPE de verdad sobre un corpus diminuto: en cada vuelta se une la pareja de fichas más frecuente.
+// BPE de verdad sobre un corpus diminuto: en cada vuelta se une la pareja de tokens más frecuente.
 const CORPUS = ['bajo', 'bajito', 'trabajo', 'trabajar', 'trabajito', 'rebajar'], VUELTAS = 7;
 const unir = (fichas, a, b) => {
   const r = [];
@@ -21,13 +21,13 @@ const aprender = () => {
   }
   return { estados, reglas };
 };
-/** Para una palabra ya partida: en qué ficha cae cada letra. */
+/** Para una palabra ya partida: en qué token cae cada letra. */
 const grupos = (fichas) => fichas.flatMap((t, i) => [...t].map(() => i));
 
 export default {
   titulo: 'Tokenización BPE',
   entradilla: 'Cómo aprende un tokenizador a partir el texto en trozos que se repiten.',
-  descripcion: 'Seis palabras separadas en letras. En cada vuelta se unen las dos fichas vecinas que más se repiten, y con las reglas aprendidas se parte una palabra nueva.',
+  descripcion: 'Seis palabras separadas en letras. En cada vuelta se unen los dos tokens vecinos que más se repiten, y con las reglas aprendidas se parte una palabra nueva.',
   controles: [{ id: 'nueva', etiqueta: 'Palabra nueva', tipo: 'opciones', valor: 'trabajando', opciones: ['trabajando', 'rebajito', 'atajo', 'gato'].map((p) => [p, p]) }],
   preparar({ nueva }) {
     const { estados, reglas } = aprender(), fases = [[...nueva]];
@@ -38,10 +38,10 @@ export default {
   pasos: (v, { reglas: r, estados, fases, nueva }) => [
     { titulo: 'Todo empieza en letras', dur: 2, texto: 'Partimos de seis palabras de ejemplo separadas letra a letra. Un tokenizador real hace lo mismo con bytes y con gigas de texto.' },
     { titulo: 'Se cuentan las parejas de vecinas', dur: 2.2, texto: `La pareja que más se repite es «${r[0].a}» seguida de «${r[0].b}», que aparece ${r[0].veces} veces.` },
-    { titulo: 'La pareja ganadora se une', dur: 2, texto: `A partir de ahora «${r[0].a + r[0].b}» es una ficha más del vocabulario, y así se apunta la primera regla.` },
-    { titulo: 'Se vuelve a contar y a unir', dur: 9, texto: `Tras ${VUELTAS} vueltas han aparecido ${r.slice(1).map((q) => `«${q.a + q.b}»`).join(', ')}. Nadie le ha explicado qué es una raíz: salen de contar. De ${estados[0].flat().length} fichas hemos bajado a ${estados.at(-1).flat().length}.` },
-    { titulo: 'Las reglas parten palabras nuevas', dur: 4.5, texto: `«${nueva}» no estaba en los ejemplos. Se aplican las reglas en el mismo orden y queda en ${fases.at(-1).length} fichas: ${fases.at(-1).join(' + ')}. ${fases.at(-1).length >= nueva.length ? 'Ninguna regla le sirve, así que se queda en letras y sale más cara.' : 'Lo que no conoce se queda en letras.'}` },
-    { titulo: 'El modelo solo ve números', dur: 1.8, texto: 'Cada ficha se cambia por su posición en el vocabulario. Por eso a un modelo le cuesta contar las letras de una palabra: no las ve por separado.' },
+    { titulo: 'La pareja ganadora se une', dur: 2, texto: `A partir de ahora «${r[0].a + r[0].b}» es un token más del vocabulario, y así se apunta la primera regla.` },
+    { titulo: 'Se vuelve a contar y a unir', dur: 9, texto: `Tras ${VUELTAS} vueltas han aparecido ${r.slice(1).map((q) => `«${q.a + q.b}»`).join(', ')}. Nadie le ha explicado qué es una raíz: salen de contar. De ${estados[0].flat().length} tokens hemos bajado a ${estados.at(-1).flat().length}.` },
+    { titulo: 'Las reglas parten palabras nuevas', dur: 4.5, texto: `«${nueva}» no estaba en los ejemplos. Se aplican las reglas en el mismo orden y queda en ${fases.at(-1).length} tokens: ${fases.at(-1).join(' + ')}. ${fases.at(-1).length >= nueva.length ? 'Ninguna regla le sirve, así que se queda en letras y sale más cara.' : 'Lo que no conoce se queda en letras.'}` },
+    { titulo: 'El modelo solo ve números', dur: 1.8, texto: 'Cada token se cambia por su posición en el vocabulario. Por eso a un modelo le cuesta contar las letras de una palabra: no las ve por separado.' },
   ],
   alto: (W) => (W < 560 ? 520 : 316),
   dibujar(g, { W, H, f, d }) {

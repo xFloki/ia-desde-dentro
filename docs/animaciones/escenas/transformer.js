@@ -1,7 +1,7 @@
 import { tramo, turno, azar, normal, softmax, punto } from '../nucleo/lienzo.js';
 import { nodo } from '../nucleo/piezas.js';
 
-// Un bloque de transformer real pero diminuto: 4 fichas, vectores de 6 números y pesos al azar sin entrenar.
+// Un bloque de transformer real pero diminuto: 4 tokens, vectores de 6 números y pesos al azar sin entrenar.
 // Las predicciones finales están escritas a mano, porque un modelo sin entrenar no acertaría nada.
 const FICHAS = ['La', 'luna', 'brilla', 'de'], SIGUE = ['luna', 'brilla', 'de', 'noche'], D = 6;
 const r = azar(4), M = (a, b, e = 0.6) => [...Array(a)].map(() => [...Array(b)].map(() => normal(r) * e));
@@ -16,12 +16,12 @@ export default {
   entradilla: 'Qué le pasa a cada palabra desde que entra hasta que el modelo propone la siguiente.',
   descripcion: 'Cuatro palabras bajan en columnas por un bloque de transformer: se convierten en vectores, se mezclan en la atención, pasan por la red neuronal y cada una predice la palabra siguiente.',
   pasos: [
-    { titulo: 'Cada ficha se vuelve un vector', dur: 2.2, texto: 'La ficha se busca en una tabla que da su vector, y se le añade información sobre su posición. Azul es positivo y rojo, negativo. A partir de aquí el modelo solo mueve números.' },
-    { titulo: 'La atención mezcla columnas', dur: 3.2, texto: 'Es el único momento en que las fichas se comunican. Cada una recoge información de las anteriores; cuanto más gruesa es la línea, más atención. Nadie puede mirar hacia la derecha.' },
+    { titulo: 'Cada token se vuelve un vector', dur: 2.2, texto: 'El token se busca en una tabla que da su vector, y se le añade información sobre su posición. Azul es positivo y rojo, negativo. A partir de aquí el modelo solo mueve números.' },
+    { titulo: 'La atención mezcla columnas', dur: 3.2, texto: 'Es el único momento en que los tokens se comunican. Cada uno recoge información de los anteriores; cuanto más gruesa es la línea, más atención. Nadie puede mirar hacia la derecha.' },
     { titulo: 'El resultado se suma, no sustituye', dur: 2.4, texto: 'Lo que trae la atención se suma al vector que ya había. Ese camino directo (conexión residual) conserva lo aprendido antes y permite entrenar redes de muchas capas.' },
     { titulo: 'La red neuronal trabaja por separado', dur: 2.8, texto: 'Ahora cada columna pasa sola por la misma red neuronal, que transforma lo que ha reunido. También se suma al vector anterior.' },
     { titulo: 'El bloque se repite', dur: 2.4, texto: 'Atención y red neuronal forman un bloque. Un modelo grande encadena decenas de bloques iguales, cada uno con sus propios pesos. Antes de cada pieza los vectores se normalizan para que los números no se disparen.' },
-    { titulo: 'Cada columna predice la siguiente ficha', dur: 2.4, texto: 'El último vector se compara con todo el vocabulario. Al entrenar se aprovechan las cuatro predicciones; al generar solo interesa la última. Los pesos de este ejemplo son al azar y las palabras finales están puestas a mano.' },
+    { titulo: 'Cada columna predice el siguiente token', dur: 2.4, texto: 'El último vector se compara con todo el vocabulario. Al entrenar se aprovechan las cuatro predicciones; al generar solo interesa la última. Los pesos de este ejemplo son al azar y las palabras finales están puestas a mano.' },
   ],
   alto: () => 440,
   dibujar(g, { W, f }) {
@@ -34,7 +34,7 @@ export default {
     });
     const rotulo = (s, y, a) => { if (!est) g.parrafo(s, 2, y - (g.partir(s, mI - 14, { tam: 13 }).length - 1) * 8, mI - 14, { tam: 13, color: 'suave', alfa: a, interlinea: 16 }); };
     const p0 = tramo(f(0), 0.3, 1), pa = tramo(f(1), 0, 0.8), p2 = tramo(f(2), 0.2, 1), pm = tramo(f(3), 0, 0.45), p3 = tramo(f(3), 0.55, 1), pr = tramo(f(4), 0, 0.6), ps = f(5);
-    rotulo('Vectores', Y.e, p0); rotulo('Atención', (Y.at + Y.x1 - 24) / 2, tramo(f(1), 0, 0.3)); rotulo('Vector + atención', Y.x1, p2); rotulo('Red neuronal', Y.mlp + 14, pm); rotulo('Vector + red', Y.x2, p3); rotulo('Más bloques', Y.rep + 14, pr); rotulo('Siguiente ficha', Y.sal, tramo(ps, 0, 0.4));
+    rotulo('Vectores', Y.e, p0); rotulo('Atención', (Y.at + Y.x1 - 24) / 2, tramo(f(1), 0, 0.3)); rotulo('Vector + atención', Y.x1, p2); rotulo('Red neuronal', Y.mlp + 14, pm); rotulo('Vector + red', Y.x2, p3); rotulo('Más bloques', Y.rep + 14, pr); rotulo('Siguiente token', Y.sal, tramo(ps, 0, 0.4));
 
     // Conexiones residuales, por la izquierda de cada columna
     for (let i = 0; i < 4; i++) {

@@ -32,7 +32,7 @@ El método más usado se llama **BPE** (*byte pair encoding*) y se cuenta en una
 </picture>
 
 <!-- animacion: tokenizacion -->
-<img alt="Seis palabras separadas en letras. En cada vuelta se unen las dos fichas vecinas que más se repiten, y con las reglas aprendidas se parte una palabra nueva." src="../../docs/animaciones/gif/tokenizacion.gif" width="640">
+<img alt="Seis palabras separadas en letras. En cada vuelta se unen los dos tokens vecinos que más se repiten, y con las reglas aprendidas se parte una palabra nueva." src="../../docs/animaciones/gif/tokenizacion.gif" width="640">
 
 [Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/04-tokenizacion.html#animacion)
 <!-- /animacion -->

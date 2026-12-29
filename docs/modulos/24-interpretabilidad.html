@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -33,7 +34,7 @@
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El modelo tiene 12 cabezas de atención, 4 por bloque. Las apagas de una en una. ¿Cuáles hacen más daño al faltar?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Las del último bloque, que están junto a la salida</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Las del primero</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Todas por igual</span></label></div><div class="respuesta"><p>Apagar una del primer bloque empeora la pérdida entre 0,6 y 1,5. Las de los otros dos bloques, menos de 0,06. Todo lo demás se construye sobre lo que hace el primero.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="la-lente-de-logits">La lente de logits</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/24-lente-de-logits-claro.svg" alt="El texto el caballero andan pasa por cuatro capas. Tras cada una se aplica la misma capa de salida y se lee la letra más probable: espacio, d, t y t. La probabilidad de t sube del 4 al 81 por ciento. Valores de ejemplo." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-lente-de-logits-oscuro.svg" alt="El texto el caballero andan pasa por cuatro capas. Tras cada una se aplica la misma capa de salida y se lee la letra más probable: espacio, d, t y t. La probabilidad de t sube del 4 al 81 por ciento. Valores de ejemplo." width="640" height="440" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: La lente de logits"><img class="solo-claro" src="../diagramas/24-lente-de-logits-claro.svg" alt="El texto el caballero andan pasa por cuatro capas. Tras cada una se aplica la misma capa de salida y se lee la letra más probable: espacio, d, t y t. La probabilidad de t sube del 4 al 81 por ciento. Valores de ejemplo." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-lente-de-logits-oscuro.svg" alt="El texto el caballero andan pasa por cuatro capas. Tras cada una se aplica la misma capa de salida y se lee la letra más probable: espacio, d, t y t. La probabilidad de t sube del 4 al 81 por ciento. Valores de ejemplo." width="640" height="440" loading="lazy"></div></figure>
 <p>Entre bloque y bloque circula un vector al que cada pieza va sumando. Si lo pasas por la capa de salida antes de tiempo, ves lo que el modelo diría <strong>ya</strong>. Es como mirar los borradores.</p>
 <h3 id="ablacion-apagar-y-medir">Ablación: apagar y medir</h3>
 <p>Que una cabeza mire mucho a un sitio no prueba que importe. Para saberlo se apaga y se mide cuánto empeora. Es un experimento, no una impresión.</p>
@@ -41,14 +42,14 @@
 <p>Apaga cabezas de un GPT y mira qué se rompe.</p>
 <figure class="lamina" data-lab="cabezas"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="cabezas-de-induccion">Cabezas de inducción</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/24-cabeza-de-induccion-claro.svg" alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." width="640" height="296" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-cabeza-de-induccion-oscuro.svg" alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." width="640" height="296" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cabezas de inducción"><img class="solo-claro" src="../diagramas/24-cabeza-de-induccion-claro.svg" alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." width="640" height="296" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-cabeza-de-induccion-oscuro.svg" alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." width="640" height="296" loading="lazy"></div></figure>
 <ia-animacion nombre="induccion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/induccion.gif" alt="En una secuencia de símbolos, una primera capa anota junto a cada uno cuál lo precedía. La segunda busca la nota que coincide con el símbolo actual y copia el símbolo que la lleva."></noscript>
 <p>Un modelo puede aprender algo de la propia conversación, sin entrenarse. El mecanismo más sencillo que lo permite son dos piezas encadenadas: la primera anota junto a cada letra cuál la precedía, y la segunda busca dónde apareció antes la letra actual y copia la que vino después. Con una sola capa no se puede montar este mecanismo, aunque sí aprovechar pistas parciales.</p>
 <h3 id="superposicion-mas-ideas-que-neuronas">Superposición: más ideas que neuronas</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/24-superposicion-claro.svg" alt="Dos planos con dos neuronas como ejes. Con rasgos frecuentes solo caben dos, en ángulo recto y sin mezclarse. Con rasgos raros caben cinco, repartidos en un pentágono, a cambio de algo de interferencia." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-superposicion-oscuro.svg" alt="Dos planos con dos neuronas como ejes. Con rasgos frecuentes solo caben dos, en ángulo recto y sin mezclarse. Con rasgos raros caben cinco, repartidos en un pentágono, a cambio de algo de interferencia." width="640" height="374" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Superposición: más ideas que neuronas"><img class="solo-claro" src="../diagramas/24-superposicion-claro.svg" alt="Dos planos con dos neuronas como ejes. Con rasgos frecuentes solo caben dos, en ángulo recto y sin mezclarse. Con rasgos raros caben cinco, repartidos en un pentágono, a cambio de algo de interferencia." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-superposicion-oscuro.svg" alt="Dos planos con dos neuronas como ejes. Con rasgos frecuentes solo caben dos, en ángulo recto y sin mezclarse. Con rasgos raros caben cinco, repartidos en un pentágono, a cambio de algo de interferencia." width="640" height="374" loading="lazy"></div></figure>
 <p>Lo cómodo sería que cada neurona significara una cosa. Casi nunca pasa. Si hay 20 conceptos que rara vez coinciden y solo 5 números para guardarlos, compensa apretarlos en direcciones que se estorban un poco. Por eso una neurona se activa con cosas que no tienen nada que ver.</p>
 <p>Para deshacer la mezcla se entrena un <strong>autoencoder disperso</strong>: una capa mucho más ancha, obligada a usar pocas casillas a la vez. Muchas casillas corresponden a algo reconocible, y otras no.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/24-autoencoder-disperso-claro.svg" alt="Seis activaciones mezcladas de un modelo pasan por un codificador a una capa más ancha de dieciséis casillas, de las que solo dos se encienden, y un decodificador las reconstruye. Cada casilla encendida se puede estudiar como un rasgo." width="640" height="372" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-autoencoder-disperso-oscuro.svg" alt="Seis activaciones mezcladas de un modelo pasan por un codificador a una capa más ancha de dieciséis casillas, de las que solo dos se encienden, y un decodificador las reconstruye. Cada casilla encendida se puede estudiar como un rasgo." width="640" height="372" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Superposición: más ideas que neuronas"><img class="solo-claro" src="../diagramas/24-autoencoder-disperso-claro.svg" alt="Seis activaciones mezcladas de un modelo pasan por un codificador a una capa más ancha de dieciséis casillas, de las que solo dos se encienden, y un decodificador las reconstruye. Cada casilla encendida se puede estudiar como un rasgo." width="640" height="372" loading="lazy"><img class="solo-oscuro" src="../diagramas/24-autoencoder-disperso-oscuro.svg" alt="Seis activaciones mezcladas de un modelo pasan por un codificador a una capa más ancha de dieciséis casillas, de las que solo dos se encienden, y un decodificador las reconstruye. Cada casilla encendida se puede estudiar como un rasgo." width="640" height="372" loading="lazy"></div></figure>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/24-interpretabilidad/por_dentro.py
 python modulos/24-interpretabilidad/induccion.py      # algo menos de un minuto
@@ -66,15 +67,15 @@ tras el bloque 3  · _ c a b · l l e r o _ · e _ l a _ T r i s t e _ F i g u r
 <p>En texto que no ha visto, el acierto va subiendo: 5 %, 29 %, 40 % y 56 %.</p>
 <p>Al apagar cabezas, la más importante es la tercera del primer bloque. Dedica el 79 % de su atención a la letra inmediatamente anterior, y sin ella la pérdida sube 1,5. Con cada bloque se mira más lejos: 2 letras de media en el primero y más de 6 en el último.</p>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/24-interpretabilidad/induccion.py"><code>induccion.py</code></a> entrena con secuencias al azar que se repiten. Acierto en la parte repetida, a lo largo del entrenamiento:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Capas</th>
 <th class="num" scope="col">Empieza</th>
-<th class="num" scope="col"></th>
-<th class="num" scope="col"></th>
-<th class="num" scope="col"></th>
-<th class="num" scope="col"></th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 <th class="num" scope="col">Acaba</th>
 </tr>
 </thead>
@@ -100,7 +101,7 @@ tras el bloque 3  · _ c a b · l l e r o _ · e _ l a _ T r i s t e _ F i g u r
 </tbody>
 </table></div>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/24-interpretabilidad/superposicion.py"><code>superposicion.py</code></a> mete 20 rasgos en 5 dimensiones:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Cada rasgo falta el…</th>

@@ -71,7 +71,7 @@ Con una ventana de 96 letras no se aprende una predicción, sino 96: la segunda 
 python modulos/07-transformer/transformer.py
 ```
 
-La versión corta tarda un par de minutos. Los pesos ya entrenados están en `datos/gpt-quijote.npz`, y los usan los módulos 8, 9, 11, 21 y 24, el laboratorio de arriba y la portada de la web.
+La versión corta tarda un par de minutos y solo da para chapurrear: la pérdida se queda en 1,95 y casi ninguna palabra existe. Para llegar al modelo del curso hacen falta unos 16 minutos con `--pasos 5000 --d 96 --capas 3 --contexto 96`. Los pesos ya entrenados están en `datos/gpt-quijote.npz`, y los usan los módulos 8, 9, 11, 21 y 24, el laboratorio de arriba y la portada de la web.
 
 Un bloque entero es esto ([`transformer.py`](transformer.py)):
 
@@ -86,6 +86,7 @@ La pérdida mide la sorpresa: cuánto le extraña la letra que de verdad venía.
 | Momento | Pérdida | Equivale a dudar entre |
 |---|---|---|
 | Sin entrenar | 4,33 | 76 letras, todas |
+| Versión corta (600 pasos, 2 capas) | 1,95 | unas 7 letras |
 | Final (5.000 pasos, 16 minutos de CPU) | 1,40 | unas 4 letras |
 
 La última columna es $e^{\text{pérdida}}$ y se llama **perplejidad**. En producción se usa PyTorch o JAX, con GPU, pero las piezas son estas mismas.
@@ -106,7 +107,7 @@ La última columna es $e^{\text{pérdida}}$ y se llama **perplejidad**. En produ
 
    <details><summary>Pista</summary>
 
-   Con dos capas el daño es moderado. Prueba con seis, que es donde se ve para qué sirven.
+   Sin sumas residuales, ni dos capas aprenden: la pérdida se queda en 2,9 en lugar de 1,9 y el texto son letras al azar. Sin normalización apenas cambia con dos capas. Prueba con seis.
 
    </details>
 

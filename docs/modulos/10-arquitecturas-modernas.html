@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -37,12 +38,12 @@
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x027E8;</mi><msub><mi>R</mi><mi>i</mi></msub><mspace width="0.167em" /><mi>q</mi><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>R</mi><mi>j</mi></msub><mspace width="0.167em" /><mi>k</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>&#x027E8;</mi><mi>q</mi><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mi>i</mi></mrow></msub><mspace width="0.167em" /><mi>k</mi><mi>&#x027E9;</mi></mrow></math></div>
 <p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow></math> es el giro que toca a la posición <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math> una consulta y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> una clave. Dos palabras separadas por cuatro posiciones se relacionan igual al principio que en la página cien. Eso no basta para leer textos mucho más largos que los del entrenamiento: suele hacer falta ajustar los giros.</p>
 <h3 id="gqa-compartir-la-memoria">GQA: compartir la memoria</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/10-atencion-agrupada-claro.svg" alt="Comparación con ocho cabezas de consulta. En la atención multicabeza hay ocho pares K y V; en la agrupada, GQA, dos; en la de una sola consulta, MQA, uno. La caché ocupa 8, 2 y 1 partes respectivamente." width="640" height="344" loading="lazy"><img class="solo-oscuro" src="../diagramas/10-atencion-agrupada-oscuro.svg" alt="Comparación con ocho cabezas de consulta. En la atención multicabeza hay ocho pares K y V; en la agrupada, GQA, dos; en la de una sola consulta, MQA, uno. La caché ocupa 8, 2 y 1 partes respectivamente." width="640" height="344" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: GQA: compartir la memoria"><img class="solo-claro" src="../diagramas/10-atencion-agrupada-claro.svg" alt="Comparación con ocho cabezas de consulta. En la atención multicabeza hay ocho pares K y V; en la agrupada, GQA, dos; en la de una sola consulta, MQA, uno. La caché ocupa 8, 2 y 1 partes respectivamente." width="640" height="344" loading="lazy"><img class="solo-oscuro" src="../diagramas/10-atencion-agrupada-oscuro.svg" alt="Comparación con ocho cabezas de consulta. En la atención multicabeza hay ocho pares K y V; en la agrupada, GQA, dos; en la de una sola consulta, MQA, uno. La caché ocupa 8, 2 y 1 partes respectivamente." width="640" height="344" loading="lazy"></div></figure>
 <p>Al generar se guardan las claves y los valores de todo lo leído. La <strong>atención agrupada</strong> hace que varias cabezas de consulta compartan claves y valores. Con 8 grupos en lugar de 32 cabezas se necesita cuatro veces menos memoria, con muy poca pérdida de calidad.</p>
 <h3 id="moe-muchos-expertos-pocos-trabajando">MoE: muchos expertos, pocos trabajando</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/10-mezcla-de-expertos-claro.svg" alt="Un token entra en un enrutador que elige dos de cuatro expertos, con pesos 0,7 y 0,3. La salida es la suma ponderada de los dos; el resto no se calcula." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/10-mezcla-de-expertos-oscuro.svg" alt="Un token entra en un enrutador que elige dos de cuatro expertos, con pesos 0,7 y 0,3. La salida es la suma ponderada de los dos; el resto no se calcula." width="640" height="380" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: MoE: muchos expertos, pocos trabajando"><img class="solo-claro" src="../diagramas/10-mezcla-de-expertos-claro.svg" alt="Un token entra en un enrutador que elige dos de cuatro expertos, con pesos 0,7 y 0,3. La salida es la suma ponderada de los dos; el resto no se calcula." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/10-mezcla-de-expertos-oscuro.svg" alt="Un token entra en un enrutador que elige dos de cuatro expertos, con pesos 0,7 y 0,3. La salida es la suma ponderada de los dos; el resto no se calcula." width="640" height="380" loading="lazy"></div></figure>
 <p>La red densa de cada bloque se sustituye por varias, y un <strong>enrutador</strong> decide cuáles trabajan con cada token. El modelo sabe más sin calcular más. A cambio hay que tener todos los expertos en memoria y vigilar que el enrutador no se los mande todos al mismo.</p>
-<ia-animacion nombre="mezcla-expertos" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/mezcla-expertos.gif" alt="Cinco fichas llegan a un repartidor que puntúa cuatro redes expertas. Cada ficha se envía solo a las mejores y sus respuestas se combinan."></noscript>
+<ia-animacion nombre="mezcla-expertos" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/mezcla-expertos.gif" alt="Cinco tokens llegan a un repartidor que puntúa cuatro redes expertas. Cada token se envía solo a las mejores y sus respuestas se combinan."></noscript>
 <h3 id="ssm-memoria-de-tamano-fijo">SSM: memoria de tamaño fijo</h3>
 <p>Los <strong>modelos de espacio de estados</strong>, como Mamba, vuelven a la recurrencia del <a href="../modulos/03-arquitecturas-clasicas.html">módulo 3</a>, pero lineal:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>a</mi><mspace width="0.167em" /><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mi>b</mi><mspace width="0.167em" /><msub><mi>x</mi><mi>t</mi></msub><mspace width="2em" /><msub><mi>y</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>c</mi><mspace width="0.167em" /><msub><mi>h</mi><mi>t</mi></msub></mrow></math></div>
@@ -57,7 +58,7 @@ c, s = np.cos(angulo), np.sin(angulo)
 a, b = x[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], x[..., <span class="cod-n">1</span>::<span class="cod-n">2</span>]
 y[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], y[..., <span class="cod-n">1</span>::<span class="cod-n">2</span>] = a * c - b * s, a * s + b * c</code></pre>
 <p>La afinidad entre las posiciones 3 y 7 es +1,618. Entre la 103 y la 107, también. Entre la 3 y la 57 es otra.</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Memoria para 100.000 tokens (32 capas)</th>
@@ -79,7 +80,7 @@ y[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], y[..., <span
 </tr>
 </tbody>
 </table></div>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Función con cuatro comportamientos</th>

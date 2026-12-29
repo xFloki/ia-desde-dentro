@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -33,17 +34,17 @@
 <fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Tienes un presupuesto fijo de cómputo. ¿En qué lo gastas?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>En el modelo más grande que quepa</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>En el máximo de datos, con un modelo pequeño</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>En hacer crecer los dos a la vez</span></label></div><div class="respuesta"><p>Un modelo enorme con pocos datos sale peor que uno mediano bien alimentado. En el experimento de abajo, gastar todo en tamaño deja un error de dos a cuatro veces mayor que el del mejor reparto.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="los-datos-primero">Los datos primero</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/26-preparar-los-datos-claro.svg" alt="Las páginas web pasan por extracción de texto, filtros de calidad e idioma, eliminación de duplicados y tokenización antes de llegar al preentrenamiento." width="640" height="340" loading="lazy"><img class="solo-oscuro" src="../diagramas/26-preparar-los-datos-oscuro.svg" alt="Las páginas web pasan por extracción de texto, filtros de calidad e idioma, eliminación de duplicados y tokenización antes de llegar al preentrenamiento." width="640" height="340" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Los datos primero"><img class="solo-claro" src="../diagramas/26-preparar-los-datos-claro.svg" alt="Las páginas web pasan por extracción de texto, filtros de calidad e idioma, eliminación de duplicados y tokenización antes de llegar al preentrenamiento." width="640" height="340" loading="lazy"><img class="solo-oscuro" src="../diagramas/26-preparar-los-datos-oscuro.svg" alt="Las páginas web pasan por extracción de texto, filtros de calidad e idioma, eliminación de duplicados y tokenización antes de llegar al preentrenamiento." width="640" height="340" loading="lazy"></div></figure>
 <p>La web está llena de menús, publicidad y copias. Antes de entrenar se filtra lo que no parece texto de verdad, se separan los idiomas y se quitan los <strong>duplicados</strong>. Esto último importa más de lo que parece: lo repetido se memoriza, desperdicia cómputo y contamina los exámenes.</p>
 <p>Comparar cada documento con todos los demás es imposible. <strong>MinHash</strong> resume cada uno en unos cientos de números, elegidos para que la fracción que coincide estime el parecido. Después solo se comparan los que ya comparten algún grupo.</p>
 <h3 id="repartir-el-computo">Repartir el cómputo</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/26-repartir-el-computo-claro.svg" alt="Curva esquemática del error según el tamaño del modelo con un presupuesto de cómputo fijo. Con pocos parámetros el modelo se queda corto; con demasiados, no hay cómputo para suficientes datos. El mínimo está entre los dos extremos." width="640" height="340" loading="lazy"><img class="solo-oscuro" src="../diagramas/26-repartir-el-computo-oscuro.svg" alt="Curva esquemática del error según el tamaño del modelo con un presupuesto de cómputo fijo. Con pocos parámetros el modelo se queda corto; con demasiados, no hay cómputo para suficientes datos. El mínimo está entre los dos extremos." width="640" height="340" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Repartir el cómputo"><img class="solo-claro" src="../diagramas/26-repartir-el-computo-claro.svg" alt="Curva esquemática del error según el tamaño del modelo con un presupuesto de cómputo fijo. Con pocos parámetros el modelo se queda corto; con demasiados, no hay cómputo para suficientes datos. El mínimo está entre los dos extremos." width="640" height="340" loading="lazy"><img class="solo-oscuro" src="../diagramas/26-repartir-el-computo-oscuro.svg" alt="Curva esquemática del error según el tamaño del modelo con un presupuesto de cómputo fijo. Con pocos parámetros el modelo se queda corto; con demasiados, no hay cómputo para suficientes datos. El mínimo está entre los dos extremos." width="640" height="340" loading="lazy"></div></figure>
 <ia-animacion nombre="escala" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/escala.gif" alt="Una barra de longitud fija se reparte entre parámetros y datos. La curva de error es alta en los dos extremos y tiene el mínimo en medio. Con más presupuesto, el mínimo baja y se desplaza hacia modelos mayores."></noscript>
 <p>Las <strong>leyes de escala</strong> dicen que la pérdida baja como una potencia del cómputo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math>:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><msub><mi>L</mi><mo>&#x0221E;</mo></msub><mo>&#x0002B;</mo><mi>a</mi><mspace width="0.167em" /><msup><mi>C</mi><mrow><mo>&#x02212;</mo><mi>b</mi></mrow></msup></mrow></math></div>
 <p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mo>&#x0221E;</mo></msub></mrow></math> es lo que no se puede bajar, porque el propio lenguaje es en parte impredecible, y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> se ajustan con modelos pequeños. El trabajo conocido como <em>Chinchilla</em> concluyó en 2022 que modelo y datos deben crecer a la par, con unos 20 tokens por parámetro. Hoy muchos modelos se entrenan con bastantes más, porque uno pequeño y muy entrenado sale más barato de <strong>usar</strong>.</p>
 <h3 id="repartir-el-trabajo">Repartir el trabajo</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/26-paralelismo-claro.svg" alt="Paralelismo de datos: cada GPU tiene el modelo entero y ve datos distintos. De tubería: cada GPU tiene unas capas y pasa el resultado a la siguiente. De tensores: cada capa se parte entre las GPU." width="640" height="378" loading="lazy"><img class="solo-oscuro" src="../diagramas/26-paralelismo-oscuro.svg" alt="Paralelismo de datos: cada GPU tiene el modelo entero y ve datos distintos. De tubería: cada GPU tiene unas capas y pasa el resultado a la siguiente. De tensores: cada capa se parte entre las GPU." width="640" height="378" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Repartir el trabajo"><img class="solo-claro" src="../diagramas/26-paralelismo-claro.svg" alt="Paralelismo de datos: cada GPU tiene el modelo entero y ve datos distintos. De tubería: cada GPU tiene unas capas y pasa el resultado a la siguiente. De tensores: cada capa se parte entre las GPU." width="640" height="378" loading="lazy"><img class="solo-oscuro" src="../diagramas/26-paralelismo-oscuro.svg" alt="Paralelismo de datos: cada GPU tiene el modelo entero y ve datos distintos. De tubería: cada GPU tiene unas capas y pasa el resultado a la siguiente. De tensores: cada capa se parte entre las GPU." width="640" height="378" loading="lazy"></div></figure>
 <p>Ningún modelo grande cabe en una GPU, y entrenarlo en una llevaría décadas o siglos. Se combinan tres repartos: por datos, por capas y por trozos de cada capa. Buena parte de la ingeniería consiste en que las máquinas no pasen el tiempo esperándose.</p>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/26-preentrenamiento-y-escala/escala.py
@@ -51,7 +52,7 @@ python modulos/26-preentrenamiento-y-escala/limpiar_datos.py</code></pre>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/limpiar_datos.py"><code>limpiar_datos.py</code></a> esconde 40 copias retocadas y algo de basura entre 300 párrafos del Quijote. Hay 57.630 parejas posibles. Compara 40 y encuentra las 40. La firma de cada documento es una línea:</p>
 <pre tabindex="0"><code><span class="cod-k">return</span> ((self.a * x + self.b) % PRIMO).min(<span class="cod-n">1</span>)</code></pre>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/escala.py"><code>escala.py</code></a> reparte un presupuesto entre número de parámetros y número de datos en un problema sencillo:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Presupuesto</th>
@@ -94,7 +95,7 @@ python modulos/26-preentrenamiento-y-escala/limpiar_datos.py</code></pre>
 </table></div>
 <p>El tamaño ideal crece más o menos con la raíz del presupuesto: parámetros y datos, a la par.</p>
 <p>También se ha entrenado el GPT del Quijote en cinco tamaños, 1.500 pasos cada uno (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/26-preentrenamiento-y-escala/entrenar_escala.py"><code>entrenar_escala.py</code></a>, unos siete minutos):</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Parámetros</th>
@@ -126,7 +127,7 @@ python modulos/26-preentrenamiento-y-escala/limpiar_datos.py</code></pre>
 </table></div>
 <p>Fíjate en el último salto. Con el triple de parámetros casi no mejora. Lo más probable es que le falten pasos: el modelo ha crecido y el entrenamiento no. Son cinco puntos muy pequeños, así que ilustran la idea y no demuestran nada.</p>
 <p>Y unas cuentas gruesas con la regla de los 20 tokens, suponiendo 1.000 GPU a buen rendimiento:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Modelo</th>

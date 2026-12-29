@@ -38,7 +38,7 @@ Una respuesta tiene dos fases. Primero el modelo lee todo el prompt de golpe (*p
 Las claves y los valores de la atención no cambian para lo ya leído. Se guardan, y en cada paso solo se calcula lo nuevo. A cambio ocupa memoria, y con contextos largos puede ocupar más que el propio modelo.
 
 <!-- animacion: cache-kv -->
-<img alt="Una escalera de casillas muestra el trabajo de generar cada ficha. Sin caché se recalcula todo en cada paso; con caché solo se calcula la casilla nueva." src="../../docs/animaciones/gif/cache-kv.gif" width="640">
+<img alt="Una escalera de casillas muestra el trabajo de generar cada token. Sin caché se recalcula todo en cada paso; con caché solo se calcula la casilla nueva." src="../../docs/animaciones/gif/cache-kv.gif" width="640">
 
 [Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/21-inferencia.html#animacion)
 <!-- /animacion -->
@@ -93,7 +93,7 @@ if self.K[i] is not None:
     v = np.concatenate([self.V[i], v], 1)
 ```
 
-| | Tiempo por letra | Texto |
+| Versión | Tiempo por letra | Texto |
 |---|---|---|
 | Sin caché | 1,48 ms | …no se le había de descar en el cura… |
 | Con caché | 0,46 ms | el mismo |

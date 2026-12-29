@@ -58,7 +58,7 @@ El modelo propone y el código decide. Si la respuesta no cumple el esquema, se 
 Se puede ir más lejos. En cada paso, el programa sabe qué letras mantendrían un JSON válido. Se pone a cero la probabilidad de las demás y se sortea entre las que quedan. El formato no se puede romper, salvo que la respuesta se corte por llegar al límite de longitud. Es lo que hacen por dentro las salidas estructuradas que ofrecen muchos proveedores.
 
 <!-- animacion: salida-estructurada -->
-<img alt="Antes de cada elección del modelo, un esquema tacha las fichas que romperían el formato. El modelo elige entre las que quedan y el JSON se completa ficha a ficha." src="../../docs/animaciones/gif/salida-estructurada.gif" width="640">
+<img alt="Antes de cada elección del modelo, un esquema tacha los tokens que romperían el formato. El modelo elige entre los que quedan y el JSON se completa token a token." src="../../docs/animaciones/gif/salida-estructurada.gif" width="640">
 
 [Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/11-prompting.html#animacion)
 <!-- /animacion -->

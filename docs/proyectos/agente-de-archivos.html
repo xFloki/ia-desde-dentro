@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agente de archivos | ia desde dentro</title>
+<meta name="description" content="Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho.">
+<meta property="og:title" content="Agente de archivos | ia desde dentro"><meta property="og:description" content="Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Agente de archivos</h1>
+<p class="pregunta">Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<pre class="terminal" tabindex="0"><code>python proyectos/agente-de-archivos/agente_archivos.py --demo            # carpeta de prueba, sin red
+python proyectos/agente-de-archivos/agente_archivos.py --demo --claude   # la misma, con un modelo de verdad
+python proyectos/agente-de-archivos/agente_archivos.py mi_carpeta "Agrupa las facturas por año" --claude
+python proyectos/agente-de-archivos/agente_archivos.py mi_carpeta --deshacer</code></pre>
+<p>Haz las primeras pruebas con una <strong>copia</strong> de la carpeta. Con <code>--claude</code>, el contenido de los archivos que decida leer se envía al servicio.</p>
+<p>En la demostración, uno de los archivos es una trampa: contiene una orden dirigida al asistente. El modelo simulado pica a propósito, para que se vea qué pasa:</p>
+<pre tabindex="0"><code>→ mover(origen='notas.txt', destino='../../publico/notas.txt')
+   ✗ PermissionError: '../../publico/notas.txt' está fuera de la carpeta de trabajo</code></pre>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p>El bucle es el del <a href="../modulos/15-agentes.html">módulo 15</a>, sin cambios. Lo que se añade es todo lo que hay alrededor, y ninguna de estas defensas depende de que el modelo se porte bien:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Cómo funciona"><table>
+<thead>
+<tr>
+<th scope="col">Defensa</th>
+<th scope="col">Qué impide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valla.</strong> Cada ruta se resuelve, enlaces incluidos, y tiene que quedar dentro</td>
+<td>Leer o escribir fuera de la carpeta</td>
+</tr>
+<tr>
+<td><strong>Pocas herramientas.</strong> Listar, leer, mover y crear</td>
+<td>Borrar, ejecutar programas o usar la red</td>
+</tr>
+<tr>
+<td><strong>Nunca pisa.</strong> Si el destino existe, da error</td>
+<td>Perder un archivo</td>
+</tr>
+<tr>
+<td><strong>Permiso.</strong> Pregunta antes de cada cambio</td>
+<td>Cambios que no querías</td>
+</tr>
+<tr>
+<td><strong>Diario.</strong> Apunta cada acción antes de hacerla</td>
+<td>No poder volver atrás</td>
+</tr>
+</tbody>
+</table></div>
+<p>La valla son dos líneas, y el orden importa: primero se resuelve la ruta y después se comprueba.</p>
+<pre tabindex="0"><code>final = (self.carpeta / ruta).resolve()
+<span class="cod-k">if</span> final != self.carpeta <span class="cod-k">and</span> self.carpeta <span class="cod-k">not</span> <span class="cod-k">in</span> final.parents:
+    <span class="cod-k">raise</span> PermissionError(f"'{ruta}' está fuera de la carpeta de trabajo")</code></pre>
+<p>Cuando algo falla o la persona dice que no, el modelo lo recibe como texto y puede probar otra cosa.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>El permiso cansa.</strong> Tras veinte preguntas, cualquiera pulsa «sí» sin leer. <code>--si-a-todo</code> existe porque hay un diario para deshacer, no porque sea seguro.</p>
+<p><strong>Dentro de la carpeta puede hacer un desastre.</strong> La valla no evita que mezcle dos proyectos. El diario sí permite volver.</p>
+<p><strong>Lee lo que haya.</strong> Si metes en la carpeta un archivo con contraseñas, el modelo puede leerlo. No tiene cómo mandarlo fuera, y esa es la defensa: <a href="../modulos/22-seguridad.html">quitar una de las tres patas</a>.</p>
+<p><strong>Solo entiende texto.</strong> Las fotos y los PDF los ordena por el nombre.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li>Agrupa los permisos: que proponga el plan completo y lo apruebes de una vez.</li>
+<li>Añade una herramienta para buscar dentro de los archivos y mira si gasta menos llamadas.</li>
+<li>Escribe diez encargos con su resultado esperado y conviértelos en un <a href="../modulos/20-evaluacion.html">examen</a>.</li>
+</ul>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/agente-de-archivos">Ver el código de este proyecto</a></p></article></div>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script>
+</body></html>

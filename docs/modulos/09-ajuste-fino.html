@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -36,7 +37,7 @@
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Después de aprender cocina, ¿cómo se le da el Quijote?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Igual que antes, porque lo nuevo se suma a lo viejo</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Peor</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Mejor, porque ha leído más</span></label></div><div class="respuesta"><p>Su pérdida con el Quijote pasa de 1,40 a 3,25. Los pesos son los mismos para todo: al moverlos hacia la cocina se alejan de Cervantes. Se llama <strong>olvido catastrófico</strong>.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="lora-anadir-en-lugar-de-cambiar">LoRA: añadir en lugar de cambiar</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/09-lora-claro.svg" alt="La entrada x pasa por la matriz congelada W y, en paralelo, por dos matrices pequeñas A y B entrenables de rango r. Las dos salidas se suman. Con d igual a 4096 y r igual a 8, W tiene 16,8 millones de números y A más B 65.536." width="640" height="444" loading="lazy"><img class="solo-oscuro" src="../diagramas/09-lora-oscuro.svg" alt="La entrada x pasa por la matriz congelada W y, en paralelo, por dos matrices pequeñas A y B entrenables de rango r. Las dos salidas se suman. Con d igual a 4096 y r igual a 8, W tiene 16,8 millones de números y A más B 65.536." width="640" height="444" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: LoRA: añadir en lugar de cambiar"><img class="solo-claro" src="../diagramas/09-lora-claro.svg" alt="La entrada x pasa por la matriz congelada W y, en paralelo, por dos matrices pequeñas A y B entrenables de rango r. Las dos salidas se suman. Con d igual a 4096 y r igual a 8, W tiene 16,8 millones de números y A más B 65.536." width="640" height="444" loading="lazy"><img class="solo-oscuro" src="../diagramas/09-lora-oscuro.svg" alt="La entrada x pasa por la matriz congelada W y, en paralelo, por dos matrices pequeñas A y B entrenables de rango r. Las dos salidas se suman. Con d igual a 4096 y r igual a 8, W tiene 16,8 millones de números y A más B 65.536." width="640" height="444" loading="lazy"></div></figure>
 <p>En vez de tocar la matriz <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>, se congela y se le suma una corrección hecha con dos matrices estrechas:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>x</mi><mspace width="0.167em" /><mi>W</mi><mo>&#x0002B;</mo><mi>s</mi><mspace width="0.278em" /><mi>x</mi><mspace width="0.167em" /><mi>A</mi><mspace width="0.167em" /><mi>B</mi></mrow></math></div>
 <p>Si <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> mide <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x000D7;</mo><mi>d</mi></mrow></math>, entonces <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> mide <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x000D7;</mo><mi>r</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> mide <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x000D7;</mo><mi>d</mi></mrow></math>, con <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> muy pequeño. El número <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> regula cuánto pesa la corrección. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> empieza a cero, así que al principio el modelo se comporta exactamente igual.</p>
@@ -44,11 +45,11 @@
 <ia-animacion nombre="lora" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/lora.gif" alt="Una matriz grande de pesos queda congelada. A su lado, dos matrices estrechas se multiplican para formar una corrección del mismo tamaño que se suma a la original."></noscript>
 <h3 id="aprender-de-preferencias">Aprender de preferencias</h3>
 <p>Para muchas cosas no hay una respuesta correcta que copiar, pero sí es fácil decir cuál de dos gusta más. Con eso trabaja <strong>DPO</strong>:</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/09-dpo-claro.svg" alt="Cada ejemplo tiene una pregunta, una respuesta preferida y otra rechazada. El modelo que se entrena y una copia congelada de referencia puntúan ambas, y la pérdida DPO actualiza solo el modelo entrenado." width="640" height="366" loading="lazy"><img class="solo-oscuro" src="../diagramas/09-dpo-oscuro.svg" alt="Cada ejemplo tiene una pregunta, una respuesta preferida y otra rechazada. El modelo que se entrena y una copia congelada de referencia puntúan ambas, y la pérdida DPO actualiza solo el modelo entrenado." width="640" height="366" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Aprender de preferencias"><img class="solo-claro" src="../diagramas/09-dpo-claro.svg" alt="Cada ejemplo tiene una pregunta, una respuesta preferida y otra rechazada. El modelo que se entrena y una copia congelada de referencia puntúan ambas, y la pérdida DPO actualiza solo el modelo entrenado." width="640" height="366" loading="lazy"><img class="solo-oscuro" src="../diagramas/09-dpo-oscuro.svg" alt="Cada ejemplo tiene una pregunta, una respuesta preferida y otra rechazada. El modelo que se entrena y una copia congelada de referencia puntúan ambas, y la pérdida DPO actualiza solo el modelo entrenado." width="640" height="366" loading="lazy"></div></figure>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>log</mi><mspace width="0.167em" /><mi>&#x003C3;</mi><mo minsize="1.623em" maxsize="1.623em">(</mo><mi>&#x003B2;</mi><mspace width="0.167em" /><mo minsize="1.2em" maxsize="1.2em">[</mo><mi>&#x00394;</mi><mo stretchy="false">&#x00028;</mo><mtext>preferida</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x00394;</mi><mo stretchy="false">&#x00028;</mo><mtext>rechazada</mtext><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo><mo minsize="1.623em" maxsize="1.623em">)</mo></mrow></math></div>
 <p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi></mrow></math> es cuánto ha subido la probabilidad (en logaritmo) de una respuesta respecto al modelo original, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> es la función sigmoide y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math> dice cuánto cuesta alejarse de ese original. Para convertir un modelo que continúa textos en un asistente se le enseñan primero ejemplos de buenas respuestas, y después se afina con preferencias como estas.</p>
 <h3 id="ajustar-pedir-o-buscar">¿Ajustar, pedir o buscar?</h3>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: ¿Ajustar, pedir o buscar?"><table>
 <thead>
 <tr>
 <th scope="col">Necesitas…</th>
@@ -81,7 +82,7 @@ python modulos/09-ajuste-fino/dpo.py</code></pre>
 <pre tabindex="0"><code><span class="cod-k">def</span> __call__(self, x):
     <span class="cod-k">return</span> self.base(x) + x @ self.A @ self.B * self.escala</code></pre>
 <p>150 pasos con nueve recetas. La pérdida se mide con recetas que no ha visto:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Modelo</th>
@@ -113,7 +114,7 @@ python modulos/09-ajuste-fino/dpo.py</code></pre>
 </table></div>
 <p>LoRA generaliza mejor aquí, probablemente porque tiene menos margen para memorizar nueve recetas. En su texto se nota que ha memorizado menos: «Corta el calabaza y córtala en deja reposar…». El ajuste completo, en cambio, recita frases enteras de las recetas.</p>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/09-ajuste-fino/dpo.py"><code>dpo.py</code></a> parte de un modelo que imita a internet y usa 2.000 comparaciones entre parejas de respuestas:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Tipo de respuesta</th>

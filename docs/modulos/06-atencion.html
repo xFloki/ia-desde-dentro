@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -32,7 +33,7 @@
 <p>La <strong>atención</strong> es un buscador dentro de la red. Cada palabra lanza una consulta, cada palabra ofrece una clave, y donde consulta y clave se parecen, se recoge el valor. Es como un diccionario de Python, con una diferencia: si la clave no coincide del todo, devuelve una mezcla de las que más se acercan.</p>
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Tarea: lees «c4 a7 f1 b2 e0» y te preguntan por la «a». Un modelo sin atención, que solo puede hacer la media de lo que ha leído, ¿cuánto acierta? Al azar sería un 12,5 %.</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Lo mismo que al azar</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Un 36 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Casi siempre</span></label></div><div class="respuesta"><p>Con la media sabe qué números han salido, y eso ya descarta varios, pero no sabe cuál iba con la «a». Al añadir una sola capa de atención pasa al 100 %.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/06-atencion-qkv-claro.svg" alt="Los tokens X se proyectan en consultas Q, claves K y valores V. Q por K traspuesta se divide entre la raíz de d, se aplica la máscara causal y softmax para obtener los pesos, que multiplican a V y dan la salida." width="640" height="536" loading="lazy"><img class="solo-oscuro" src="../diagramas/06-atencion-qkv-oscuro.svg" alt="Los tokens X se proyectan en consultas Q, claves K y valores V. Q por K traspuesta se divide entre la raíz de d, se aplica la máscara causal y softmax para obtener los pesos, que multiplican a V y dan la salida." width="640" height="536" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/06-atencion-qkv-claro.svg" alt="Los tokens X se proyectan en consultas Q, claves K y valores V. Q por K traspuesta se divide entre la raíz de d, se aplica la máscara causal y softmax para obtener los pesos, que multiplican a V y dan la salida." width="640" height="536" loading="lazy"><img class="solo-oscuro" src="../diagramas/06-atencion-qkv-oscuro.svg" alt="Los tokens X se proyectan en consultas Q, claves K y valores V. Q por K traspuesta se divide entre la raíz de d, se aplica la máscara causal y softmax para obtener los pesos, que multiplican a V y dan la salida." width="640" height="536" loading="lazy"></div></figure>
 <p>A partir de cada vector se calculan otros tres, con tres matrices que se aprenden:</p>
 <ul>
 <li>La <strong>consulta</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math>: lo que esta posición está buscando.</li>
@@ -48,7 +49,7 @@
 <figure class="lamina" data-lab="atencion"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="por-que-se-divide-entre-d">Por qué se divide entre √d</h3>
 <p>Al multiplicar vectores largos salen números grandes, y un softmax con números grandes pone casi todo el peso en una sola opción. Entonces el gradiente desaparece y deja de aprender. Con la división, el peso máximo apenas depende del tamaño. Con vectores al azar:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Por qué se divide entre √d"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Dimensión</th>
@@ -76,7 +77,7 @@
 </table></div>
 <h3 id="no-mirar-al-futuro">No mirar al futuro</h3>
 <p>Un modelo que aprende a predecir la palabra siguiente no puede verla. La <strong>máscara causal</strong> tapa todo lo que queda a la derecha poniendo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mo>&#x0221E;</mo></mrow></math> antes del softmax.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/06-mascara-causal-claro.svg" alt="Matriz de pesos de atención para el gato negro duerme. Las celdas por encima de la diagonal están tapadas. Cada fila suma uno. Los pesos son un ejemplo." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/06-mascara-causal-oscuro.svg" alt="Matriz de pesos de atención para el gato negro duerme. Las celdas por encima de la diagonal están tapadas. Cada fila suma uno. Los pesos son un ejemplo." width="640" height="380" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: No mirar al futuro"><img class="solo-claro" src="../diagramas/06-mascara-causal-claro.svg" alt="Matriz de pesos de atención para el gato negro duerme. Las celdas por encima de la diagonal están tapadas. Cada fila suma uno. Los pesos son un ejemplo." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/06-mascara-causal-oscuro.svg" alt="Matriz de pesos de atención para el gato negro duerme. Las celdas por encima de la diagonal están tapadas. Cada fila suma uno. Los pesos son un ejemplo." width="640" height="380" loading="lazy"></div></figure>
 <h3 id="varias-cabezas">Varias cabezas</h3>
 <p>En lugar de una atención grande se hacen varias pequeñas en paralelo. Cada <strong>cabeza</strong> puede fijarse en algo distinto: una en la letra anterior, otra en el sujeto, otra en la última coma. En el <a href="../modulos/24-interpretabilidad.html">módulo 24</a> se apagan una a una para ver qué hacía cada cual.</p>
 <h2 id="en-el-codigo">En el código</h2>
@@ -90,7 +91,7 @@
     <span class="cod-k">return</span> pesos @ V, pesos</code></pre>
 <p>El diccionario blando se ve en un ejemplo. Las claves son animal (10), comida (20) y lugar (30). Al consultar «animal» devuelve 10. Al consultar «mitad comida, mitad lugar» devuelve 25.</p>
 <p>Después el programa entrena un modelo para la tarea de los pares:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Modelo</th>

@@ -1,0 +1,51 @@
+# Cuatro en raya
+
+Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.
+
+## Pruébalo
+
+<!-- laboratorio: raya -->
+**Laboratorio.** [Juega contra la red y mira lo que piensa](https://xfloki.github.io/ia-desde-dentro/proyectos/cuatro-en-raya.html#laboratorio)
+<!-- /laboratorio -->
+
+```bash
+python proyectos/cuatro-en-raya/jugar.py                     # en la terminal
+python proyectos/cuatro-en-raya/jugar.py --torneo            # la pone a prueba contra otros programas
+python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero
+```
+
+`entrenar.py` sustituye los pesos que vienen con el proyecto. Si quieres conservarlos, copia antes `pesos.npz`.
+
+## Cómo funciona
+
+Es la receta de [AlphaZero](https://arxiv.org/abs/1712.01815), el programa que aprendió ajedrez y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.
+
+**La intuición** es una red de 107.000 parámetros. Ve el tablero y contesta dos cosas: qué columnas le gustan y quién cree que va ganando. Antes de pensar, mira con los mismos filtros cada una de las 69 líneas de cuatro que caben en el tablero. Es la idea de la convolución, adaptada a lo que importa aquí.
+
+**La búsqueda** comprueba esa intuición. Imagina jugadas, respuestas y respuestas a las respuestas, y dedica más tiempo a lo que promete. Cada simulación elige la jugada con mejor
+
+$$\text{media} + c \cdot \text{intuición} \cdot \frac{\sqrt{N}}{1 + n}$$
+
+La media es cómo ha ido hasta ahora por ese camino, $N$ las visitas a la posición, $n$ las visitas a esa jugada y $c$ cuánto se explora. Lo poco visitado recibe un empujón, y ese empujón se apaga al visitarlo.
+
+El aprendizaje es un círculo ([`entrenar.py`](entrenar.py)):
+
+1. Juega cientos de partidas contra sí misma, usando la búsqueda en cada jugada.
+2. Entrena la red para que su intuición se parezca a lo que decidió la búsqueda, y su pronóstico, a quién ganó al final.
+3. Con mejor intuición, la búsqueda llega más lejos. Vuelta al paso 1.
+
+Nadie le dice que el centro es bueno o que hay que tapar tres en raya. Lo único que recibe es el resultado de cada partida ([módulo 19](../../modulos/19-refuerzo/README.md)).
+
+## Dónde falla
+
+**Sin buscar, se despista.** Elige «Nada: solo intuición» y prepárale una amenaza doble. La red ve patrones, no calcula.
+
+**No es perfecta.** El cuatro en raya está resuelto desde 1988: quien empieza gana si no falla nunca. Esta red falla, y un programa que calcule hasta el final le gana.
+
+**Solo sabe esto.** Cambia el tablero a 8×8 y no sirve de nada: hay que entrenarla otra vez.
+
+## Para seguir
+
+- Entrena con `--simulaciones 16` y con `256` durante el mismo tiempo. ¿Es mejor jugar más partidas o pensarlas más?
+- Quita el espejo de `estudiar`. ¿Cuánto tarda de más en aprender?
+- Cambia las reglas en `juego.py`: por ejemplo, que pierda quien haga cuatro. El resto del código no se toca.

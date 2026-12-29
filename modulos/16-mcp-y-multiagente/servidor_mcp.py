@@ -50,6 +50,9 @@ def atender(metodo: str, params: dict) -> dict:
 
 
 def main():
+    # El protocolo pide UTF-8. En Windows, Python usaría la codificación del sistema.
+    sys.stdin.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     for linea in sys.stdin:  # un mensaje JSON-RPC por línea
         peticion = json.loads(linea)
         if "id" not in peticion:

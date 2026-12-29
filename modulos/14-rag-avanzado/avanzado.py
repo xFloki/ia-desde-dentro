@@ -9,7 +9,13 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "modulos" / "13-rag"))
-from rag import Precalculados, Recuperador, cargar_documentos, cargar_preguntas, trocear  # noqa: E402
+from rag import (  # noqa: E402
+    Precalculados,
+    Recuperador,
+    cargar_documentos,
+    cargar_preguntas,
+    trocear,
+)
 
 
 # --- 1. un trozo suelto pierde el hilo ----------------------------------------------
@@ -24,7 +30,7 @@ def acierto(trozos, preguntas, emb, con_titulo: bool, k=1) -> float:
 
 
 # --- 2. diversidad: no gastar el prompt en repetir lo mismo ---------------------------
-def mmr(relevancia: np.ndarray, V: np.ndarray, k: int, equilibrio=0.7) -> list[int]:
+def mmr(relevancia: np.ndarray, V: np.ndarray, k: int, equilibrio=0.9) -> list[int]:
     """Maximal Marginal Relevance: relevante para la pregunta, distinto de lo ya elegido."""
     elegidos = [int(relevancia.argmax())]
     while len(elegidos) < k:
@@ -94,7 +100,7 @@ def main():
     centrados = copias - V.mean(0)
     centrados /= np.linalg.norm(centrados, axis=1, keepdims=True)
     for nombre, ids in (("por relevancia", np.argsort(-rel, kind="stable")[:3]),
-                        ("con MMR", mmr(rel, centrados, 3, 0.9))):
+                        ("con MMR", mmr(rel, centrados, 3))):
         print(f"   {nombre}:")
         for i in ids:
             print(f"      {textos[i][:90]}")

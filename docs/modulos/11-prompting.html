@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -45,12 +46,12 @@
 </ol>
 <p>Lo estable va primero y lo que cambia al final. Es más claro y además más barato, porque muchos proveedores cobran menos por un principio repetido (lo verás en <a href="../modulos/21-inferencia.html">Inferencia</a>).</p>
 <h3 id="validar-y-reintentar">Validar y reintentar</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/11-validar-y-reintentar-claro.svg" alt="La plantilla con los datos va al LLM. Un validador comprueba la respuesta con un esquema. Si es válida, sale el JSON; si no, el mensaje de error vuelve al LLM; tras varios intentos se usa un plan B." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../diagramas/11-validar-y-reintentar-oscuro.svg" alt="La plantilla con los datos va al LLM. Un validador comprueba la respuesta con un esquema. Si es válida, sale el JSON; si no, el mensaje de error vuelve al LLM; tras varios intentos se usa un plan B." width="640" height="346" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Validar y reintentar"><img class="solo-claro" src="../diagramas/11-validar-y-reintentar-claro.svg" alt="La plantilla con los datos va al LLM. Un validador comprueba la respuesta con un esquema. Si es válida, sale el JSON; si no, el mensaje de error vuelve al LLM; tras varios intentos se usa un plan B." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../diagramas/11-validar-y-reintentar-oscuro.svg" alt="La plantilla con los datos va al LLM. Un validador comprueba la respuesta con un esquema. Si es válida, sale el JSON; si no, el mensaje de error vuelve al LLM; tras varios intentos se usa un plan B." width="640" height="346" loading="lazy"></div></figure>
 <p>El modelo propone y el código decide. Si la respuesta no cumple el esquema, se le devuelve el error concreto. «El sentimiento debe ser positivo, neutro o negativo» se corrige a la primera. «Está mal» no.</p>
 <h3 id="decodificacion-restringida">Decodificación restringida</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/11-decodificacion-restringida-claro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../diagramas/11-decodificacion-restringida-oscuro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Decodificación restringida"><img class="solo-claro" src="../diagramas/11-decodificacion-restringida-claro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../diagramas/11-decodificacion-restringida-oscuro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"></div></figure>
 <p>Se puede ir más lejos. En cada paso, el programa sabe qué letras mantendrían un JSON válido. Se pone a cero la probabilidad de las demás y se sortea entre las que quedan. El formato no se puede romper, salvo que la respuesta se corte por llegar al límite de longitud. Es lo que hacen por dentro las salidas estructuradas que ofrecen muchos proveedores.</p>
-<ia-animacion nombre="salida-estructurada" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/salida-estructurada.gif" alt="Antes de cada elección del modelo, un esquema tacha las fichas que romperían el formato. El modelo elige entre las que quedan y el JSON se completa ficha a ficha."></noscript>
+<ia-animacion nombre="salida-estructurada" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/salida-estructurada.gif" alt="Antes de cada elección del modelo, un esquema tacha los tokens que romperían el formato. El modelo elige entre los que quedan y el JSON se completa token a token."></noscript>
 <h3 id="laboratorio">Laboratorio</h3>
 <p>Obliga al GPT del Quijote a elegir entre tus opciones.</p>
 <figure class="lamina" data-lab="restringida"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -70,7 +71,7 @@ intento 2: {"producto": "auriculares", "sentimiento": "negativo", "puntuacion": 
     mascara[vocab.a_id[c]] = <span class="cod-n">0</span>
 escrito += vocab.letras[int(np.argmax(logits + mascara))]</code></pre>
 <p>Aplicada al GPT del Quijote, eligiendo entre tres palabras:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Comienzo</th>

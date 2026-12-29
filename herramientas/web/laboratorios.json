@@ -74,5 +74,13 @@
   "audio": [
     "Ver un sonido",
     "Escucha una melodía, o tu voz, y mira de qué frecuencias está hecha."
+  ],
+  "letra": [
+    "Lee tu letra",
+    "Dibuja una cifra con el dedo y mira cómo la reconoce una red."
+  ],
+  "raya": [
+    "Cuatro en raya",
+    "Juega contra una red que aprendió sola y mira lo que piensa."
   ]
 }

@@ -38,7 +38,7 @@ Aquí se hacen contando, que es la versión más transparente:
 
 $$\text{PPMI}(a, b) = \max\left(0,\; \log \frac{P(a, b)}{P(a)\,P(b)}\right)$$
 
-3. **SVD.** La tabla tiene 1.500 columnas. La descomposición en valores singulares la resume en 60 y conserva las direcciones que más explican.
+3. **SVD.** La tabla tiene 1.500 columnas. La descomposición en valores singulares la resume en 60: busca las direcciones en las que más se diferencian las palabras y tira el resto, como quien fotografía un objeto desde el ángulo en que mejor se reconoce.
 
 Aquí $P(a,b)$ es la frecuencia con la que las dos palabras van juntas, y $P(a)$ y $P(b)$ la de cada una por su lado.
 

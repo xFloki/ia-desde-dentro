@@ -663,5 +663,28 @@
   "termino": "MinHash",
   "definicion": "Resumen corto de un documento que permite estimar cuánto se parece a otro sin compararlos enteros.",
   "modulo": "26-preentrenamiento-y-escala"
+ },
+ {
+  "termino": "Entropía",
+  "definicion": "Cuánta duda hay en un reparto de probabilidad, en bits. Es 0 si una opción se lleva todo y 1 si hay dos igual de probables.",
+  "modulo": "08-generacion",
+  "ingles": "entropy"
+ },
+ {
+  "termino": "Entropía cruzada",
+  "definicion": "La pérdida habitual al clasificar: menos el logaritmo de la probabilidad que el modelo daba a la respuesta correcta.",
+  "modulo": "02-redes-neuronales",
+  "ingles": "cross-entropy"
+ },
+ {
+  "termino": "Adam",
+  "definicion": "Un optimizador que da a cada peso inercia y un paso a su medida, según los gradientes que suele recibir.",
+  "modulo": "02-redes-neuronales"
+ },
+ {
+  "termino": "SVD",
+  "definicion": "Descomposición en valores singulares. Resume una tabla enorme quedándose con las pocas direcciones que más explican.",
+  "modulo": "05-embeddings",
+  "ingles": "singular value decomposition"
  }
 ]

@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -33,8 +34,8 @@
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Un tokenizador aprende con el Quijote. ¿Cuál de estas dos frases le cuesta más tokens? «El caballero llegó a la venta» o «The knight arrived at the inn»</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Más o menos lo mismo, porque miden casi igual</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>La inglesa, por mucho</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>La española, porque tiene tildes</span></label></div><div class="respuesta"><p>Son 7 tokens frente a 19. El tokenizador ahorra en lo que ha visto mucho. Los modelos comerciales se entrenan sobre todo con texto en inglés, así que a nosotros suele tocarnos la parte cara.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p>El método más usado se llama <strong>BPE</strong> (<em>byte pair encoding</em>) y se cuenta en una frase: busca la pareja de trozos vecinos más frecuente, conviértela en un trozo nuevo y repite.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/04-fusiones-bpe-claro.svg" alt="Ejemplo con el texto casa cama capa. Primero se une c con a, que aparece tres veces, y sale ca. Después se une a con el espacio, que aparece dos veces. El vocabulario crece con cada fusión." width="640" height="376" loading="lazy"><img class="solo-oscuro" src="../diagramas/04-fusiones-bpe-oscuro.svg" alt="Ejemplo con el texto casa cama capa. Primero se une c con a, que aparece tres veces, y sale ca. Después se une a con el espacio, que aparece dos veces. El vocabulario crece con cada fusión." width="640" height="376" loading="lazy"></div></figure>
-<ia-animacion nombre="tokenizacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/tokenizacion.gif" alt="Seis palabras separadas en letras. En cada vuelta se unen las dos fichas vecinas que más se repiten, y con las reglas aprendidas se parte una palabra nueva."></noscript>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/04-fusiones-bpe-claro.svg" alt="Ejemplo con el texto casa cama capa. Primero se une c con a, que aparece tres veces, y sale ca. Después se une a con el espacio, que aparece dos veces. El vocabulario crece con cada fusión." width="640" height="376" loading="lazy"><img class="solo-oscuro" src="../diagramas/04-fusiones-bpe-oscuro.svg" alt="Ejemplo con el texto casa cama capa. Primero se une c con a, que aparece tres veces, y sale ca. Después se une a con el espacio, que aparece dos veces. El vocabulario crece con cada fusión." width="640" height="376" loading="lazy"></div></figure>
+<ia-animacion nombre="tokenizacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/tokenizacion.gif" alt="Seis palabras separadas en letras. En cada vuelta se unen los dos tokens vecinos que más se repiten, y con las reglas aprendidas se parte una palabra nueva."></noscript>
 <ol>
 <li>Se empieza con los 256 bytes como vocabulario.</li>
 <li>Se cuentan todas las parejas de trozos vecinos en el corpus.</li>
@@ -56,7 +57,7 @@
         <span class="cod-k">break</span>
     ids = fusionar(ids, par, self.fusiones[par])</code></pre>
 <p>Con más fusiones, menos tokens para el mismo texto:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Fusiones</th>
@@ -93,7 +94,7 @@
 </tbody>
 </table></div>
 <p>Las primeras fusiones que aprende son <code>d</code> con espacio delante, <code>ue</code>, <code>e</code> con espacio delante… y pronto aparece <code>que</code>. Con el tokenizador de 800 fusiones, estas frases cuestan:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Texto</th>

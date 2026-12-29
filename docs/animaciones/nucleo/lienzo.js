@@ -39,8 +39,10 @@ export class Lienzo {
     this.c.setTransform(this.escala, 0, 0, this.escala, 0, 0);
     this.c.globalAlpha = 1;
     this.c.clearRect(0, 0, this.W, this.H);
-    this.zonas = []; this.textos = [];
+    this.zonas = []; this.textos = []; this.fondo = 0;
   }
+  /** Anota hasta dónde llega lo visible, para recortar el alto en pantallas estrechas. */
+  llega(y, o) { if ((o.alfa ?? 1) > 0.05 && y > this.fondo) this.fondo = y; }
   color(k) { return this.colores[k] ?? k; }
   /** Zona del lienzo que, al pulsarla, da un valor a un control. */
   zona(x, y, w, h, id, valor) { this.zonas.push({ x, y, w, h, id, valor }); }
@@ -55,10 +57,10 @@ export class Lienzo {
     if (o.color) { c.strokeStyle = this.color(o.color); c.stroke(); }
     c.setLineDash([]); c.globalAlpha = 1;
   }
-  caja(x, y, w, h, o = {}) { if (w <= 0 || h <= 0 || o.alfa <= 0) return; this.c.beginPath(); this.c.roundRect(x, y, w, h, Math.min(o.radio ?? 6, w / 2, h / 2)); this.trazo(o); }
-  circulo(x, y, r, o = {}) { if (r <= 0 || o.alfa <= 0) return; this.c.beginPath(); this.c.arc(x, y, r, 0, 7); this.trazo(o); }
+  caja(x, y, w, h, o = {}) { if (w <= 0 || h <= 0 || o.alfa <= 0) return; this.llega(y + h, o); this.c.beginPath(); this.c.roundRect(x, y, w, h, Math.min(o.radio ?? 6, w / 2, h / 2)); this.trazo(o); }
+  circulo(x, y, r, o = {}) { if (r <= 0 || o.alfa <= 0) return; this.llega(y + r, o); this.c.beginPath(); this.c.arc(x, y, r, 0, 7); this.trazo(o); }
   linea(x1, y1, x2, y2, o = {}) { this.camino([[x1, y1], [x2, y2]], { color: 'linea', ...o }); }
-  camino(ps, o = {}) { if (ps.length < 2 || o.alfa <= 0) return; this.c.beginPath(); ps.forEach(([x, y], i) => (i ? this.c.lineTo(x, y) : this.c.moveTo(x, y))); if (o.cerrar) this.c.closePath(); this.trazo(o); }
+  camino(ps, o = {}) { if (ps.length < 2 || o.alfa <= 0) return; for (const p of ps) this.llega(p[1], o); this.c.beginPath(); ps.forEach(([x, y], i) => (i ? this.c.lineTo(x, y) : this.c.moveTo(x, y))); if (o.cerrar) this.c.closePath(); this.trazo(o); }
   /** Flecha que crece de 0 a 1 según o.p. */
   flecha(x1, y1, x2, y2, o = {}) {
     const p = o.p ?? 1, x = mezcla(x1, x2, p), y = mezcla(y1, y2, p), L = Math.hypot(x - x1, y - y1);
@@ -72,6 +74,7 @@ export class Lienzo {
     if (o.alfa <= 0) return;
     const c = this.c, p = o.p ?? 1;
     if (p <= 0) return;
+    this.llega(Math.max(y1, y2), o);
     const B = (t, a, b, d, e) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * d + t ** 3 * e;
     const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, pt = (t) => (o.vertical ? [B(t, x1, x1, x2, x2), B(t, y1, my, my, y2)] : [B(t, x1, mx, mx, x2), B(t, y1, y1, y2, y2)]);
     c.beginPath(); c.moveTo(x1, y1);
@@ -91,6 +94,7 @@ export class Lienzo {
     c.fillText(s, x, y + 1);
     c.globalAlpha = 1;
     const w = c.measureText(s).width, x0 = o.alin === 'center' ? x - w / 2 : o.alin === 'right' ? x - w : x;
+    if (!o.girado) this.llega(y + (o.tam ?? 14) / 2, o);
     if (!o.girado) this.textos.push({ s, x: x0, y: y - (o.tam ?? 14) / 2, w, h: o.tam ?? 14, alfa: o.alfa ?? 1 });
   }
   /** Texto repartido en líneas; devuelve cuántas ocupa. */

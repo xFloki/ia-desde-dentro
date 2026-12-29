@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clasificador de mensajes | ia desde dentro</title>
+<meta name="description" content="Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda.">
+<meta property="og:title" content="Clasificador de mensajes | ia desde dentro"><meta property="og:description" content="Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Clasificador de mensajes</h1>
+<p class="pregunta">Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<pre class="terminal" tabindex="0"><code>python proyectos/clasificador-de-mensajes/clasificar.py                           # mide todo
+python proyectos/clasificador-de-mensajes/clasificar.py "no me llega el paquete"  # clasifica uno
+python proyectos/clasificador-de-mensajes/clasificar.py --datos mis_datos.csv     # con los tuyos</code></pre>
+<p>Tu archivo CSV necesita dos columnas, <code>texto</code> y <code>etiqueta</code>. Sirve para correos, reseñas, incidencias o apuntes.</p>
+<pre tabindex="0"><code>reparto         59%  ██████████████████
+pagos           12%  ████
+aplicación      10%  ███
+
+Decisión: reparto</code></pre>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p>Cada mensaje se convierte en una lista de rasgos: sus palabras, sus parejas de palabras y sus trozos de tres a cinco letras. Los trozos hacen que «devolver» y «devolución» tengan algo en común. Cada rasgo pesa más cuanto más raro es (TF-IDF), y una regresión logística aprende cuánto empuja hacia cada etiqueta. El gradiente cabe en dos líneas:</p>
+<pre tabindex="0"><code>error = softmax(X @ self.W + self.b) - Y
+self.W -= self.ritmo * (X.T @ error / len(X) + self.freno * self.W)</code></pre>
+<p>Todo es una suma, así que la explicación es exacta: se puede decir qué rasgos han decidido y cuánto. En una red profunda eso no sale gratis (<a href="../modulos/24-interpretabilidad.html">módulo 24</a>).</p>
+<h2 id="que-tal-lo-hace">Qué tal lo hace</h2>
+<p>Cada mensaje lo clasifica un modelo que no lo ha visto. Al azar se acertaría el 20 %:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Qué tal lo hace"><table>
+<thead>
+<tr>
+<th scope="col">Entrada</th>
+<th class="num" scope="col">Acierto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo palabras</td>
+<td class="num">45 %</td>
+</tr>
+<tr>
+<td>Palabras y trozos de letras</td>
+<td class="num">61 %</td>
+</tr>
+<tr>
+<td>Vectores de un modelo ya entrenado (E5)</td>
+<td class="num">79 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>El clasificador es el mismo en las tres filas y cambia lo que recibe. Con 180 mensajes no da tiempo a aprender que «cobrar» y «cargo» van juntos. E5 ya lo traía sabido de leer millones de textos (<a href="../modulos/05-embeddings.html">módulo 5</a>). Cuando tengas pocos ejemplos, empieza por ahí.</p>
+<p>Tampoco hace falta contestar siempre. Si por debajo de cierta confianza lo mira una persona:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Qué tal lo hace"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Confianza mínima</th>
+<th class="num" scope="col">Contesta solo</th>
+<th class="num" scope="col">Acierta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">0 %</td>
+<td class="num">100 %</td>
+<td class="num">58 %</td>
+</tr>
+<tr>
+<td class="num">40 %</td>
+<td class="num">60 %</td>
+<td class="num">73 %</td>
+</tr>
+<tr>
+<td class="num">60 %</td>
+<td class="num">19 %</td>
+<td class="num">94 %</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Lee palabras, no intenciones.</strong> «Han retenido 100 euros en mi cuenta» lo manda a <em>cuenta</em>, cuando es un problema de pagos.</p>
+<p><strong>Los mensajes son inventados.</strong> Los escribió un modelo de lenguaje para este curso, y son más limpios y variados que los reales. Los tuyos darán otra cifra, seguramente mejor, porque la gente repite mucho las mismas frases.</p>
+<p><strong>Siempre elige una de las cinco.</strong> Un mensaje sobre otra cosa también recibe etiqueta. La confianza mínima ayuda, pero no lo resuelve.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li>Etiqueta 200 mensajes tuyos y mira la sección 2 del informe: dice si merece la pena etiquetar más.</li>
+<li>Prueba a clasificar con un modelo de lenguaje y sin ejemplos (<a href="../modulos/11-prompting.html">módulo 11</a>). Compara acierto, precio y tiempo.</li>
+<li>Revisa los errores más seguros. A veces quien se equivocó fue quien puso la etiqueta.</li>
+</ul>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/clasificador-de-mensajes">Ver el código de este proyecto</a></p></article></div>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script>
+</body></html>

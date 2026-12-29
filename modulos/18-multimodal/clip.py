@@ -110,6 +110,13 @@ def main():
     s = (modelo.imagen(x).datos @ modelo.frase(["triángulo amarillo"]).datos.T)[:, 0]
     print("   las 5 primeras:", [" ".join(reales[i][::-1]) for i in np.argsort(-s)[:5]])
 
+    print("\n¿Y si se entrena otra vez con otra semilla? Combinaciones no vistas:")
+    notas = []
+    for semilla in range(6):
+        rng = np.random.default_rng(semilla)
+        notas.append(acierto(entrenar(rng)[0], RETENIDAS, rng))
+    print("  ", "  ".join(f"{n:.0%}" for n in notas), f"  media {np.mean(notas):.0%}")
+
 
 if __name__ == "__main__":
     main()

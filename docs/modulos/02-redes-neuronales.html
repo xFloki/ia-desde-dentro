@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -32,7 +33,7 @@
 <p>Una neurona hace muy poco: multiplica cada entrada por un peso, suma, y pasa el resultado por una función curva. Lo interesante es apilarlas. La primera capa dibuja bordes rectos, la segunda los combina en curvas y la siguiente combina curvas.</p>
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Apilas diez capas pero quitas la función curva que hay entre ellas. ¿Qué consigues?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Una red más profunda, algo menos precisa</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Lo mismo que con una sola capa</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Una red que no se puede entrenar</span></label></div><div class="respuesta"><p>Multiplicar por una matriz y luego por otra equivale a multiplicar por una sola. Sin la función curva (la activación), diez capas valen por una y vuelves a tener una recta.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/02-perceptron-multicapa-claro.svg" alt="Red con dos entradas, dos capas ocultas de cuatro neuronas y una salida. Cada neurona se conecta con todas las de la capa siguiente. El número de neuronas es solo un ejemplo." width="640" height="390" loading="lazy"><img class="solo-oscuro" src="../diagramas/02-perceptron-multicapa-oscuro.svg" alt="Red con dos entradas, dos capas ocultas de cuatro neuronas y una salida. Cada neurona se conecta con todas las de la capa siguiente. El número de neuronas es solo un ejemplo." width="640" height="390" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/02-perceptron-multicapa-claro.svg" alt="Red con dos entradas, dos capas ocultas de cuatro neuronas y una salida. Cada neurona se conecta con todas las de la capa siguiente. El número de neuronas es solo un ejemplo." width="640" height="390" loading="lazy"><img class="solo-oscuro" src="../diagramas/02-perceptron-multicapa-oscuro.svg" alt="Red con dos entradas, dos capas ocultas de cuatro neuronas y una salida. Cada neurona se conecta con todas las de la capa siguiente. El número de neuronas es solo un ejemplo." width="640" height="390" loading="lazy"></div></figure>
 <p>Cada capa calcula</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mspace width="0.167em" /><mi>W</mi><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
 <p>donde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> es lo que entra, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> la matriz de pesos, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> el sesgo y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> la <strong>activación</strong>, por ejemplo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>tanh</mi></mrow></math> o ReLU, que deja pasar lo positivo y anula lo negativo.</p>
@@ -40,12 +41,15 @@
 <p>La red se equivoca y hay miles de pesos. ¿Cuánta culpa tiene cada uno? La <strong>retropropagación</strong> lo calcula con una sola pasada hacia atrás. Si la pérdida depende de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> depende de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math>, las derivadas se multiplican:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><mi>w</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><mi>s</mi></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>s</mi></mrow><mrow><mo>&#x02202;</mo><mi>w</mi></mrow></mfrac></mrow></math></div>
 <p>Con números se ve mejor. Cada nodo solo necesita saber dos cosas: qué gradiente le llega y cómo depende su salida de sus entradas.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/02-retropropagacion-claro.svg" alt="Grafo de cálculo con w=0,5, x=2 y b=1. Hacia delante: el producto da 1, la suma 2 y la pérdida (s−5)² da 9. Hacia atrás: el gradiente de s es −6, el de b −6, el de w −12 y el de x −3." width="640" height="392" loading="lazy"><img class="solo-oscuro" src="../diagramas/02-retropropagacion-oscuro.svg" alt="Grafo de cálculo con w=0,5, x=2 y b=1. Hacia delante: el producto da 1, la suma 2 y la pérdida (s−5)² da 9. Hacia atrás: el gradiente de s es −6, el de b −6, el de w −12 y el de x −3." width="640" height="392" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Repartir la culpa"><img class="solo-claro" src="../diagramas/02-retropropagacion-claro.svg" alt="Grafo de cálculo con w=0,5, x=2 y b=1. Hacia delante: el producto da 1, la suma 2 y la pérdida (s−5)² da 9. Hacia atrás: el gradiente de s es −6, el de b −6, el de w −12 y el de x −3." width="640" height="392" loading="lazy"><img class="solo-oscuro" src="../diagramas/02-retropropagacion-oscuro.svg" alt="Grafo de cálculo con w=0,5, x=2 y b=1. Hacia delante: el producto da 1, la suma 2 y la pérdida (s−5)² da 9. Hacia atrás: el gradiente de s es −6, el de b −6, el de w −12 y el de x −3." width="640" height="392" loading="lazy"></div></figure>
 <ia-animacion nombre="retropropagacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/retropropagacion.gif" alt="Una red de cinco neuronas calcula su salida hacia delante, el error vuelve hacia atrás repartiéndose por las conexiones y los pesos se corrigen."></noscript>
 <p>La gracia es el precio. Calcular el gradiente de <strong>todos</strong> los pesos cuesta más o menos lo mismo que un par de pasadas hacia delante, haya mil o mil millones.</p>
 <h3 id="laboratorio">Laboratorio</h3>
 <p>Entrena una red y mira cómo dobla el plano.</p>
 <figure class="lamina" data-lab="red"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h3 id="medir-el-error-y-dar-el-paso">Medir el error y dar el paso</h3>
+<p>Para clasificar, la pérdida habitual es la <strong>entropía cruzada</strong>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>log</mi><mi>p</mi></mrow></math>, donde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> es la probabilidad que el modelo daba a la respuesta correcta. Si le daba un 90 %, la pérdida es 0,1. Si le daba un 1 %, es 4,6. Estar muy seguro y equivocarse sale caro.</p>
+<p>Con el gradiente en la mano falta decidir cuánto se mueve cada peso. El descenso puro usa el mismo paso para todos. <strong>Adam</strong> lleva dos cuentas por cada peso: la media de sus últimos gradientes, que da inercia, y la media de sus cuadrados, que dice cómo de grandes suelen ser. Divide la primera entre la raíz de la segunda, y así un peso con gradientes diminutos avanza a un ritmo parecido al de los demás. Son diez líneas en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/minia/capas.py"><code>capas.py</code></a>, y es lo que usan casi todos los módulos.</p>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/02-redes-neuronales/red.py</code></pre>
 <p>Todo el repositorio se entrena con un motor propio, <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/minia/tensor.py"><code>minia/tensor.py</code></a>, de unas 200 líneas. Es una versión pequeña de lo que hacen PyTorch o JAX: cada operación recuerda de dónde viene y cómo repartir el gradiente hacia atrás. Así es la multiplicación:</p>
@@ -59,7 +63,7 @@
     <span class="cod-k">return</span> self._nuevo(self.datos * otro.datos, (self, otro), repartir)</code></pre>
 <p>El método <code>backward()</code> ordena las operaciones de la última a la primera y llama a <code>repartir</code> en cada una.</p>
 <p>¿Cómo saber que el motor no miente? Se mueve cada número un poquito, se mira cuánto cambia la pérdida y se compara con el gradiente calculado. La diferencia máxima es 0,0009, lo esperable con números de 32 bits. Si alguna vez escribes una operación nueva, haz esta comprobación antes que nada.</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Modelo</th>
@@ -90,12 +94,12 @@
 <details><summary>Pista</summary><p>La derivada del seno es el coseno. Copia la estructura de <code>exp</code> o de <code>tanh</code>.</p></details>
 </li>
 <li>
-<p>¿Cuál es la red más pequeña que separa las espirales? Prueba una capa de 8, 16 y 64 neuronas, y dos capas de 8.</p>
+<p>¿Cuál es la red más pequeña que separa las espirales? Prueba una capa de 2, 3, 4 y 8 neuronas, y dos capas de 3.</p>
 <details><summary>Pista</summary><p>Cuenta parámetros con <code>n_parametros()</code>. Compara redes de tamaño parecido y distinta profundidad, y repite con varias semillas antes de sacar conclusiones.</p></details>
 </li>
 <li>
 <p>Cambia Adam por descenso de gradiente puro. ¿Cuántos pasos más necesitas?</p>
-<details><summary>Pista</summary><p>Basta con <code>p.datos -= lr * p.grad</code> para cada parámetro, y después poner <code>p.grad = None</code>. Tendrás que volver a buscar la tasa de aprendizaje.</p></details>
+<details><summary>Pista</summary><p>Para quitarlo basta con <code>p.datos -= lr * p.grad</code> para cada parámetro, y después poner <code>p.grad = None</code>. Tendrás que volver a buscar la tasa de aprendizaje.</p></details>
 </li>
 </ol>
 <h2 id="para-saber-mas">Para saber más</h2>

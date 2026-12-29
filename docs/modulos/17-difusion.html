@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -32,7 +33,7 @@
 <p>Lo contrario parece imposible, pero dar <strong>un solo</strong> paso atrás no lo es: con la foto apenas sucia, una red puede adivinar qué ruido sobra. Si aprende a hacerlo para cualquier nivel de suciedad, puedes darle nieve pura, pedirle que limpie un poco, y otro poco, y otro. Al final aparece una imagen que nunca existió.</p>
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. ¿Qué predice la red en cada paso?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>La imagen final</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>El ruido que hay que quitar</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Si la imagen es real o falsa</span></label></div><div class="respuesta"><p>En la versión clásica predice el ruido añadido. Decidir si algo es real o falso es lo que hace una GAN, la técnica que dominaba antes.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/17-difusion-claro.svg" alt="Cuatro paneles de puntos: una espiral nítida que se va cubriendo de ruido hasta ser una nube sin forma. Hacia la derecha se añade ruido; hacia la izquierda el modelo lo quita paso a paso para crear datos nuevos." width="640" height="332" loading="lazy"><img class="solo-oscuro" src="../diagramas/17-difusion-oscuro.svg" alt="Cuatro paneles de puntos: una espiral nítida que se va cubriendo de ruido hasta ser una nube sin forma. Hacia la derecha se añade ruido; hacia la izquierda el modelo lo quita paso a paso para crear datos nuevos." width="640" height="332" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/17-difusion-claro.svg" alt="Cuatro paneles de puntos: una espiral nítida que se va cubriendo de ruido hasta ser una nube sin forma. Hacia la derecha se añade ruido; hacia la izquierda el modelo lo quita paso a paso para crear datos nuevos." width="640" height="332" loading="lazy"><img class="solo-oscuro" src="../diagramas/17-difusion-oscuro.svg" alt="Cuatro paneles de puntos: una espiral nítida que se va cubriendo de ruido hasta ser una nube sin forma. Hacia la derecha se añade ruido; hacia la izquierda el modelo lo quita paso a paso para crear datos nuevos." width="640" height="332" loading="lazy"></div></figure>
 <p><strong>Ensuciar</strong> se hace de golpe para cualquier paso <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mover><mi>&#x003B1;</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>t</mi></msub></mrow></msqrt><mspace width="0.278em" /><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msqrt><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mover><mi>&#x003B1;</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>t</mi></msub></mrow></msqrt><mspace width="0.278em" /><mi>&#x003B5;</mi></mrow></math></div>
 <p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> es el dato limpio, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math> ruido al azar y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>&#x003B1;</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>t</mi></msub></mrow></math> dice cuánta señal queda: casi 1 al principio, casi 0 al final.</p>
@@ -44,7 +45,7 @@
 <p>Saca formas del ruido.</p>
 <figure class="lamina" data-lab="difusion"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="flow-matching-el-camino-recto">Flow matching: el camino recto</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/17-flow-matching-claro.svg" alt="A la izquierda, puntos de ruido; a la derecha, puntos de datos en un círculo. Cada pareja se une con una recta y el modelo aprende la velocidad en cada punto del camino. Para generar se sigue esa velocidad en unos pocos pasos." width="640" height="336" loading="lazy"><img class="solo-oscuro" src="../diagramas/17-flow-matching-oscuro.svg" alt="A la izquierda, puntos de ruido; a la derecha, puntos de datos en un círculo. Cada pareja se une con una recta y el modelo aprende la velocidad en cada punto del camino. Para generar se sigue esa velocidad en unos pocos pasos." width="640" height="336" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Flow matching: el camino recto"><img class="solo-claro" src="../diagramas/17-flow-matching-claro.svg" alt="A la izquierda, puntos de ruido; a la derecha, puntos de datos en un círculo. Cada pareja se une con una recta y el modelo aprende la velocidad en cada punto del camino. Para generar se sigue esa velocidad en unos pocos pasos." width="640" height="336" loading="lazy"><img class="solo-oscuro" src="../diagramas/17-flow-matching-oscuro.svg" alt="A la izquierda, puntos de ruido; a la derecha, puntos de datos en un círculo. Cada pareja se une con una recta y el modelo aprende la velocidad en cada punto del camino. Para generar se sigue esa velocidad en unos pocos pasos." width="640" height="336" loading="lazy"></div></figure>
 <p>Muchos modelos recientes usan una versión más directa. Se une cada punto de ruido con un dato mediante una recta, y la red aprende la <strong>velocidad</strong> en cada punto del camino:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>&#x003B5;</mi><mo>&#x0002B;</mo><mi>t</mi><mspace width="0.167em" /><msub><mi>x</mi><mn>0</mn></msub><mspace width="2em" /><mtext>objetivo</mtext><mo>&#x0003D;</mo><msub><mi>x</mi><mn>0</mn></msub><mo>&#x02212;</mo><mi>&#x003B5;</mi></mrow></math></div>
 <p>Generar es dejarse llevar por la corriente. Como los caminos son bastante rectos, suelen hacer falta menos pasos. No son rectas perfectas: donde se cruzan muchas parejas, la red aprende la velocidad media y el camino se curva.</p>
@@ -54,16 +55,16 @@
 <p>El número <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi></mrow></math> es la <strong>guía</strong>. Es el ajuste que en muchos generadores se llama <em>CFG</em>.</p>
 <h3 id="antes-y-alrededor">Antes, y alrededor</h3>
 <p>Dos familias anteriores siguen vivas. Un <strong>VAE</strong> comprime la imagen en un código del que se puede sortear. Hoy muchos generadores de imágenes trabajan dentro de un código así, que es mucho más pequeño que los píxeles: se llama difusión latente.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/17-vae-claro.svg" alt="La imagen pasa por el codificador, que da una media y una desviación. Se sortea un código z con ruido, y el decodificador reconstruye. La pérdida suma el error de reconstrucción y la divergencia KL." width="640" height="318" loading="lazy"><img class="solo-oscuro" src="../diagramas/17-vae-oscuro.svg" alt="La imagen pasa por el codificador, que da una media y una desviación. Se sortea un código z con ruido, y el decodificador reconstruye. La pérdida suma el error de reconstrucción y la divergencia KL." width="640" height="318" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Antes, y alrededor"><img class="solo-claro" src="../diagramas/17-vae-claro.svg" alt="La imagen pasa por el codificador, que da una media y una desviación. Se sortea un código z con ruido, y el decodificador reconstruye. La pérdida suma el error de reconstrucción y la divergencia KL." width="640" height="318" loading="lazy"><img class="solo-oscuro" src="../diagramas/17-vae-oscuro.svg" alt="La imagen pasa por el codificador, que da una media y una desviación. Se sortea un código z con ruido, y el decodificador reconstruye. La pérdida suma el error de reconstrucción y la divergencia KL." width="640" height="318" loading="lazy"></div></figure>
 <p>Una <strong>GAN</strong> enfrenta a un falsificador y a un detective. Es rapidísima al generar, y difícil de entrenar.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/17-gan-claro.svg" alt="El generador convierte ruido en muestras falsas. El discriminador recibe muestras reales y falsas y decide cuál es cuál. Su señal corrige a los dos: al discriminador para acertar y al generador para engañarlo." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../diagramas/17-gan-oscuro.svg" alt="El generador convierte ruido en muestras falsas. El discriminador recibe muestras reales y falsas y decide cuál es cuál. Su señal corrige a los dos: al discriminador para acertar y al generador para engañarlo." width="640" height="346" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Antes, y alrededor"><img class="solo-claro" src="../diagramas/17-gan-claro.svg" alt="El generador convierte ruido en muestras falsas. El discriminador recibe muestras reales y falsas y decide cuál es cuál. Su señal corrige a los dos: al discriminador para acertar y al generador para engañarlo." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../diagramas/17-gan-oscuro.svg" alt="El generador convierte ruido en muestras falsas. El discriminador recibe muestras reales y falsas y decide cuál es cuál. Su señal corrige a los dos: al discriminador para acertar y al generador para engañarlo." width="640" height="346" loading="lazy"></div></figure>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/17-difusion/difusion.py
 python modulos/17-difusion/flujo.py</code></pre>
 <p>En vez de imágenes se generan puntos en el plano con forma de dos medias lunas. Las cuentas son las mismas y se ve todo. El entrenamiento de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/17-difusion/difusion.py"><code>difusion.py</code></a> es una línea:</p>
 <pre tabindex="0"><code>perdida = ((red(con_tiempo(ensuciar(x0, t, ruido), t)) - ruido) ** <span class="cod-n">2</span>).mean()</code></pre>
 <p>La calidad se mide con la distancia de cada punto generado al dato real más próximo. Cuanto menor, mejor, aunque no lo dice todo: un modelo que repitiera siempre el mismo punto real sacaría un cero.</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Puntos</th>
@@ -86,7 +87,7 @@ python modulos/17-difusion/flujo.py</code></pre>
 </tbody>
 </table></div>
 <p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/17-difusion/flujo.py"><code>flujo.py</code></a> mide cuántos pasos hacen falta con flow matching:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Pasos</th>
@@ -109,7 +110,7 @@ python modulos/17-difusion/flujo.py</code></pre>
 </tbody>
 </table></div>
 <p>A partir de 16 casi no se gana nada. Y esto hace la guía cuando se pide «el lado derecho»:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Guía</th>
@@ -146,7 +147,7 @@ python modulos/17-difusion/flujo.py</code></pre>
 <ol>
 <li>
 <p>En <code>generar</code> de <code>difusion.py</code>, no repongas el ruido (<code>if t &gt; 0</code>). ¿Qué les pasa a las muestras?</p>
-<details><summary>Pista</summary><p>Mira la variedad además de la distancia. Los puntos se concentran en el centro de las lunas: parecen buenos y son menos fieles al conjunto.</p></details>
+<details><summary>Pista</summary><p>Los puntos se encogen hacia el centro y acaban en una mancha entre las dos lunas: la distancia sube de 0,059 a 0,292. Cada paso va hacia la media de lo que podría ser, y sin ruido nada los devuelve a un sitio concreto.</p></details>
 </li>
 <li>
 <p>Cambia las lunas por otra forma, por ejemplo un anillo o tu inicial.</p>
@@ -154,7 +155,7 @@ python modulos/17-difusion/flujo.py</code></pre>
 </li>
 <li>
 <p>Prueba guías de 5 y de 10 en <code>flujo.py</code>. ¿Siguen cayendo los puntos sobre la forma?</p>
-<details><summary>Pista</summary><p>La guía empuja más allá de lo aprendido. Compara la distancia al dato con todos los puntos y solo con los del lado pedido.</p></details>
+<details><summary>Pista</summary><p>Sí, y hasta más cerca: la distancia baja de 0,039 a 0,012. Pero mira la variedad, que cae de 0,58 a 0,27. Los puntos se amontonan en lo más típico. Con imágenes pasa igual: con mucha guía salen fieles a la petición y muy parecidas entre sí.</p></details>
 </li>
 </ol>
 <h2 id="para-saber-mas">Para saber más</h2>

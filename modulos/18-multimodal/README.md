@@ -19,7 +19,7 @@ Pero si una red convierte imágenes en vectores, otra convierte frases en vector
 
 <details><summary>Respuesta</summary>
 
-**B.** Acierta el 45 % de las combinaciones que no vio, frente al 99 % de las que sí. Reconoce por separado el color (96 %) y la forma (97 %), y aun así le cuesta juntarlos en algo nuevo.
+**B.** Con las combinaciones que sí vio acierta el 99 %. Con las nuevas depende de la suerte: al entrenarlo seis veces, cambiando solo el azar inicial, acierta entre el 45 % y el 95 %. Reconoce bien por separado el color y la forma, y aun así no siempre los junta en algo nuevo.
 
 </details>
 <!-- /pregunta -->
@@ -85,8 +85,11 @@ Con dibujos de 10×10 píxeles, eligiendo entre 16 descripciones (al azar, un 6 
 |---|---|
 | Combinaciones vistas al entrenar | 99 % |
 | Combinaciones nuevas | 45 % |
+| Combinaciones nuevas, media de seis entrenamientos | 70 % (entre 45 % y 95 %) |
 | Solo el color | 96 % |
 | Solo la forma | 97 % |
+
+La segunda fila sola habría engañado: es el peor de los seis entrenamientos. Cuando un resultado cambia tanto con la semilla, una cifra suelta no dice nada.
 
 [`parches.py`](parches.py) construye un modelo mínimo que responde preguntas sobre imágenes y enseña el recorrido:
 

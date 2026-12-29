@@ -14,12 +14,14 @@ function fft(re, im) {
   for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
   for (let m = 2; m <= n; m *= 2) for (let k = 0; k < m / 2; k++) { const a = -6.283185307 * k / m, c = Math.cos(a), s = Math.sin(a); for (let i = k; i < n; i += m) { const j = i + m / 2, x = re[j] * c - im[j] * s, y = re[j] * s + im[j] * c; re[j] = re[i] - x; im[j] = im[i] - y; re[i] += x; im[i] += y; } }
 }
+// Las dos notas distan 26 Hz: para verlas hay que acercarse.
+const eje = () => cual.valor === "juntas" ? [300, 600] : [0, 2000];
 const V = lienzo(L.vista, { proporcion: .52, etiqueta: "Espectrograma: el tiempo en horizontal, la frecuencia en vertical y la intensidad en color" }, (g, W, H, T) => {
-  const alto = H * .2, y0 = alto + 12, h = H - y0 - 26, x0 = 58, w = W - x0;
+  const alto = H * .2, y0 = alto + 12, h = H - y0 - 26, x0 = 68, w = W - x0;
   g.strokeStyle = T.d1; g.lineWidth = 1; g.beginPath(); for (let x = 0; x < w; x++) { let a = 0, b = 0; for (let i = Math.floor(x / w * onda.length); i < (x + 1) / w * onda.length; i += 3) { a = Math.min(a, onda[i]); b = Math.max(b, onda[i]); } g.moveTo(x0 + x, alto / 2 - b * alto / 2); g.lineTo(x0 + x, alto / 2 - a * alto / 2 + .5); } g.stroke();
-  const tonos = Array.from({ length: 33 }, (_, i) => mezclar(T.fondo, T.d2, i / 32)), px = 3;
-  for (let x = 0; x < w; x += px) { const c = S.cols[Math.min(S.cols.length - 1, Math.floor(x / w * S.cols.length))]; for (let y = 0; y < h; y += px) { const k = Math.min(S.bins - 1, Math.floor((1 - y / h) * S.bins)); g.fillStyle = tonos[Math.round(32 * limitar(1 + Math.log10(c[k] / S.max + 1e-9) / 2.6, 0, 1))]; g.fillRect(x0 + x, y0 + y, px + .5, px + .5); } }
-  g.fillStyle = T.suave; g.font = "500 13px 'Spline Sans Mono', monospace"; g.textAlign = "right"; for (const f of [0, 500, 1000, 1500, 2000]) g.fillText(f + " Hz", x0 - 6, limitar(y0 + (1 - f / 2000) * h + 4, y0 + 10, H - 24));
+  const tonos = Array.from({ length: 33 }, (_, i) => mezclar(T.fondo, T.d2, i / 32)), px = 2, [f0, f1] = eje(), franja = f => f * S.n / FS;
+  for (let x = 0; x < w; x += px) { const c = S.cols[Math.min(S.cols.length - 1, Math.floor(x / w * S.cols.length))]; for (let y = 0; y < h; y += px) { const hz = v => f0 + (1 - v / h) * (f1 - f0), a = Math.round(franja(hz(y + px))), b = Math.max(a, Math.ceil(franja(hz(y))) - 1); let m = 0; for (let k = a; k <= b; k++) m = Math.max(m, c[k] ?? 0); g.fillStyle = tonos[Math.round(32 * limitar(1 + Math.log10(m / S.max + 1e-9) / 2.6, 0, 1))]; g.fillRect(x0 + x, y0 + y, px + .5, px + .5); } }
+  g.fillStyle = T.suave; g.font = "500 13px 'Spline Sans Mono', monospace"; g.textAlign = "right"; for (let i = 0; i <= 4; i++) { const f = f0 + (f1 - f0) * i / 4; g.fillText(f + " Hz", x0 - 6, limitar(y0 + (1 - i / 4) * h + 4, y0 + 10, H - 24)); }
   g.textAlign = "left"; g.fillText("0 s", x0, H - 6); g.textAlign = "right"; g.fillText(num(onda.length / FS, 1) + " s", W, H - 6);
 });
 const cual = lista("Sonido", Object.entries(SONIDOS).map(([k, v]) => [k, v[0]]), cargar);
@@ -29,7 +31,7 @@ function calcular() {
   const n = +ventana.valor, bins = Math.round(2000 / FS * n), cols = [], salto = Math.max(64, n >> 3); let max = 0;
   const hann = Float64Array.from({ length: n }, (_, i) => .5 - .5 * Math.cos(6.2832 * i / n));
   for (let s = -n / 2; s < onda.length - n / 2; s += salto) { const re = Float64Array.from(hann, (w, i) => w * (onda[s + i] ?? 0)), im = new Float64Array(n); fft(re, im); const c = new Float32Array(bins); for (let k = 0; k < bins; k++) { c[k] = re[k] ** 2 + im[k] ** 2; if (c[k] > max) max = c[k]; } cols.push(c); }
-  S = { cols, bins, max: max || 1 };
+  S = { cols, n, max: max || 1 };
   const hz = FS / n, frase = { melodia: "Cada nota deja varias rayas: la de abajo es su tono y las demás son sus armónicos.", juntas: hz < 13 ? "Ahora sí se separan las dos notas, a 440 y 466 Hz." : "Las dos notas, a 440 y 466 Hz, salen pegadas: con este trozo no se distinguen.", silbido: "La raya sube con el tono.", golpes: n > 2000 ? "Los golpes duran 12 ms y aquí salen corridos: ya no se sabe cuándo fue cada uno." : "Un golpe seco tiene de todas las frecuencias a la vez: por eso es una raya vertical.", voz: "Las rayas paralelas son las vocales. Las manchas sin forma, consonantes como la s." }[cual.valor];
   L.leer(`Con trozos de ${num(n / FS * 1000, 0)} ms se distinguen tonos separados por unos ${num(2 * hz, 0)} Hz. ${frase}`); V.pintar();
 }

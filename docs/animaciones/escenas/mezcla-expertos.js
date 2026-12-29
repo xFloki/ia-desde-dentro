@@ -7,25 +7,25 @@ const PUNTOS = [[2.2, 1.5, -0.5, 0.1], [2.6, 0.4, 0.2, -0.3], [-0.6, 0.6, 2.7, 1
 export default {
   titulo: 'Mezcla de expertos',
   entradilla: 'Cómo un modelo puede ser enorme y usar solo una parte en cada palabra.',
-  descripcion: 'Cinco fichas llegan a un repartidor que puntúa cuatro redes expertas. Cada ficha se envía solo a las mejores y sus respuestas se combinan.',
-  controles: [{ id: 'k', etiqueta: 'Expertos por ficha', tipo: 'opciones', valor: '2', opciones: [['1', '1'], ['2', '2']] }],
+  descripcion: 'Cinco tokens llegan a un repartidor que puntúa cuatro redes expertas. Cada token se envía solo a los mejores y sus respuestas se combinan.',
+  controles: [{ id: 'k', etiqueta: 'Expertos por token', tipo: 'opciones', valor: '2', opciones: [['1', '1'], ['2', '2']] }],
   preparar({ k }) {
     const p = PUNTOS.map((z) => softmax(z)), elige = p.map((q) => q.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).slice(0, +k).map((x) => x[1]));
     const peso = p.map((q, i) => { const s = elige[i].reduce((t, e) => t + q[e], 0); return q.map((x, e) => (elige[i].includes(e) ? x / s : 0)); });
     return { k: +k, p, elige, peso, carga: [...Array(NE)].map((_, e) => elige.filter((x) => x.includes(e)).length) };
   },
   pasos: (v, d) => [
-    { titulo: 'La red neuronal se divide en expertos', dur: 2, texto: 'En un transformer normal, todas las fichas pasan por la misma red. Aquí hay cuatro redes en su lugar. Un modelo real puede tener decenas o cientos en cada capa.' },
-    { titulo: 'Un repartidor puntúa', dur: 2.6, texto: `Una capa muy pequeña mira cada ficha y reparte una probabilidad entre los expertos. Para «gato», el favorito es el 1 con un ${num(100 * d.p[1][0], 0)} %.` },
-    { titulo: `Cada ficha va a ${d.k === 1 ? 'un experto' : 'dos expertos'}`, dur: 3, texto: `Solo se activan los mejor puntuados y el resto ni se calcula. Con ${d.k} de 4, cada ficha usa el ${25 * d.k} % de los pesos de los expertos.` },
-    { titulo: 'Se combinan las respuestas', dur: 2.6, texto: d.k === 1 ? 'Con un solo experto por ficha, su respuesta pasa tal cual.' : `Cada respuesta cuenta según su probabilidad, reajustada para que sumen el 100 %. «gato» mezcla un ${num(100 * d.peso[1][0], 0)} % del experto 1 y un ${num(100 * d.peso[1][1], 0)} % del 2.` },
-    { titulo: 'El reto es repartir bien', dur: 2.2, texto: `Aquí los expertos reciben ${d.carga.join(', ')} fichas. Si todas fueran al mismo, los demás no aprenderían, así que al entrenar se corrige el reparto. En la práctica los expertos rara vez tienen un tema tan claro como en este ejemplo.` },
+    { titulo: 'La red neuronal se divide en expertos', dur: 2, texto: 'En un transformer normal, todos los tokens pasan por la misma red. Aquí hay cuatro redes en su lugar. Un modelo real puede tener decenas o cientos en cada capa.' },
+    { titulo: 'Un repartidor puntúa', dur: 2.6, texto: `Una capa muy pequeña mira cada token y reparte una probabilidad entre los expertos. Para «gato», el favorito es el 1 con un ${num(100 * d.p[1][0], 0)} %.` },
+    { titulo: `Cada token va a ${d.k === 1 ? 'un experto' : 'dos expertos'}`, dur: 3, texto: `Solo se activan los mejor puntuados y el resto ni se calcula. Con ${d.k} de 4, cada token usa el ${25 * d.k} % de los pesos de los expertos.` },
+    { titulo: 'Se combinan las respuestas', dur: 2.6, texto: d.k === 1 ? 'Con un solo experto por token, su respuesta pasa tal cual.' : `Cada respuesta cuenta según su probabilidad, reajustada para que sumen el 100 %. «gato» mezcla un ${num(100 * d.peso[1][0], 0)} % del experto 1 y un ${num(100 * d.peso[1][1], 0)} % del 2.` },
+    { titulo: 'El reto es repartir bien', dur: 2.2, texto: `Aquí los expertos reciben ${d.carga.join(', ')} tokens. Si todos fueran al mismo, los demás no aprenderían, así que al entrenar se corrige el reparto. En la práctica los expertos rara vez tienen un tema tan claro como en este ejemplo.` },
   ],
   alto: (W) => (W < 560 ? 420 : 390),
   dibujar(g, { W, H, f, d }) {
     const est = W < 560, yf = (i) => 48 + i * 62, xF = 4, wF = est ? 58 : 80, xE = W * (est ? 0.6 : 0.52), wE = est ? 60 : 110, ye = (e) => 40 + e * 78, hE = 50, xS = W - (est ? 34 : 50);
     const p1 = f(1), p2 = f(2), p3 = tramo(f(3), 0, 0.7), p4 = tramo(f(4), 0, 0.5);
-    g.texto('Fichas', xF, 14, { tam: 13, color: 'suave' }); g.texto('Expertos', xE + wE / 2, 14, { tam: 13, color: 'suave', alin: 'center' });
+    g.texto('Tokens', xF, 14, { tam: 13, color: 'suave' }); g.texto('Expertos', xE + wE / 2, 14, { tam: 13, color: 'suave', alin: 'center' });
     if (p3 > 0) g.texto('Mezcla', xS + 14, 14, { tam: 13, color: 'suave', alin: 'center', alfa: p3 });
     FICHAS.forEach((_, i) => {
       for (let e = 0; e < NE; e++) {
@@ -51,6 +51,6 @@ export default {
       if (p3 > 0) { let ac = 0; d.elige[i].forEach((e) => { const h = 32 * d.peso[i][e]; g.caja(xS, yf(i) - 16 + ac, 28, h - 1.5, { relleno: 'd5', alfaRelleno: 0.3 + 0.7 * d.peso[i][e], radio: 3, alfa: p3 }); ac += h; }); }
     });
     const act = (100 * d.k) / NE;
-    g.texto(`Pesos de expertos en uso por ficha: ${act} %`, 4, H - 20, { peso: 600, tam: est ? 13 : 15, alfa: tramo(p2, 0.5, 1) });
+    g.texto(`Pesos de expertos en uso por token: ${act} %`, 4, H - 20, { peso: 600, tam: est ? 13 : 15, alfa: tramo(p2, 0.5, 1) });
   },
 };

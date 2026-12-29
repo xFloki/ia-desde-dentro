@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -30,9 +31,9 @@
 <h2 id="la-idea">La idea</h2>
 <p>Trabajas en Ínsula Barataria, una empresa de reparto inventada, y preguntas: «¿la empresa me paga la factura de la luz?». Un modelo de lenguaje no puede saberlo. Si contesta, se lo inventa.</p>
 <p>La respuesta está en el manual de teletrabajo: 45 euros al mes para electricidad e internet. Basta con encontrar ese párrafo, ponérselo delante y pedirle que responda solo con él y que cite de dónde lo saca. Eso es <strong>RAG</strong>, generación aumentada con recuperación. Un examen con el libro abierto, en el que el programa abre el libro por la página buena.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. La pregunta habla de «la factura de la luz» y el documento de «electricidad». ¿Qué buscador lo encuentra?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El de palabras exactas</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>El de embeddings</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Ninguno de los dos</span></label></div><div class="respuesta"><p>No comparten la palabra clave, pero sí el significado. El caso contrario también existe: con un código como «B-204», el buscador de palabras acierta y el de embeddings duda.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. La pregunta habla de «la factura de la luz» y el documento de «electricidad». ¿Qué buscador lo encuentra?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El de palabras exactas</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>El de embeddings</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Ninguno de los dos</span></label></div><div class="respuesta"><p>No comparten la palabra clave, pero sí el significado. El caso contrario también existe: con códigos y referencias, el buscador de palabras no falla, mientras que para el de embeddings «E-417» y «E-471» son casi lo mismo (se parecen un 0,94 sobre 1).</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/13-rag-claro.svg" alt="Preparación: los documentos se trocean, se convierten en vectores y se guardan en un índice. Consulta: la pregunta se busca en el índice, los mejores trozos se añaden al prompt y el LLM responde citando las fuentes." width="640" height="520" loading="lazy"><img class="solo-oscuro" src="../diagramas/13-rag-oscuro.svg" alt="Preparación: los documentos se trocean, se convierten en vectores y se guardan en un índice. Consulta: la pregunta se busca en el índice, los mejores trozos se añaden al prompt y el LLM responde citando las fuentes." width="640" height="520" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/13-rag-claro.svg" alt="Preparación: los documentos se trocean, se convierten en vectores y se guardan en un índice. Consulta: la pregunta se busca en el índice, los mejores trozos se añaden al prompt y el LLM responde citando las fuentes." width="640" height="520" loading="lazy"><img class="solo-oscuro" src="../diagramas/13-rag-oscuro.svg" alt="Preparación: los documentos se trocean, se convierten en vectores y se guardan en un índice. Consulta: la pregunta se busca en el índice, los mejores trozos se añaden al prompt y el LLM responde citando las fuentes." width="640" height="520" loading="lazy"></div></figure>
 <ia-animacion nombre="rag" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/rag.gif" alt="Unos documentos se trocean y se convierten en vectores. La pregunta se compara con cada trozo, los más parecidos se copian en el prompt y el modelo responde citándolos."></noscript>
 <p><strong>1. Trocear.</strong> Los documentos se parten en trozos. Es la decisión que más se subestima: demasiado pequeños pierden el contexto, demasiado grandes mezclan temas y llenan el prompt de paja.</p>
 <p><strong>2. Buscar.</strong> Hay dos familias:</p>
@@ -43,7 +44,7 @@
 <p><strong>3. Fusionar.</strong> Para usar las dos hay que mezclar listas cuyas notas no son comparables. <strong>RRF</strong> ignora las notas y mira solo el puesto:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>RRF</mtext><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>l</mi></mrow></munder><mfrac><mrow><mn>1</mn></mrow><mrow><mi>k</mi><mo>&#x0002B;</mo><msub><mtext>puesto</mtext><mi>l</mi></msub><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math></div>
 <p>La suma recorre las listas <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>l</mi></mrow></math>, y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> (normalmente 60) evita que el primer puesto lo decida todo.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/13-fusion-rrf-claro.svg" alt="BM25 ordena A, B, C, D y la búsqueda vectorial C, A, E, B. Cada documento suma uno entre sesenta más su puesto en cada lista. El orden final es A, C, B, E, D." width="640" height="396" loading="lazy"><img class="solo-oscuro" src="../diagramas/13-fusion-rrf-oscuro.svg" alt="BM25 ordena A, B, C, D y la búsqueda vectorial C, A, E, B. Cada documento suma uno entre sesenta más su puesto en cada lista. El orden final es A, C, B, E, D." width="640" height="396" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/13-fusion-rrf-claro.svg" alt="BM25 ordena A, B, C, D y la búsqueda vectorial C, A, E, B. Cada documento suma uno entre sesenta más su puesto en cada lista. El orden final es A, C, B, E, D." width="640" height="396" loading="lazy"><img class="solo-oscuro" src="../diagramas/13-fusion-rrf-oscuro.svg" alt="BM25 ordena A, B, C, D y la búsqueda vectorial C, A, E, B. Cada documento suma uno entre sesenta más su puesto en cada lista. El orden final es A, C, B, E, D." width="640" height="396" loading="lazy"></div></figure>
 <p><strong>4. Responder con citas.</strong> Los mejores trozos van al prompt con tres instrucciones: usa solo esto, cita cada afirmación y, si no está, dilo.</p>
 <h3 id="laboratorio">Laboratorio</h3>
 <p>Pregunta a los documentos de Ínsula Barataria.</p>
@@ -51,13 +52,14 @@
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/13-rag/rag.py
 python modulos/13-rag/rag.py --claude "¿La empresa me paga la factura de la luz?"</code></pre>
+<p>Sin argumentos mide el buscador y enseña el prompt que recibiría el modelo. Con una pregunta y sin <code>--claude</code>, contesta copiando el mejor fragmento.</p>
 <p>La fusión, el paso que parece más misterioso, es esto (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/13-rag/rag.py"><code>rag.py</code></a>):</p>
 <pre tabindex="0"><code><span class="cod-k">for</span> p <span class="cod-k">in</span> puntuaciones:
     orden = np.argsort(-p, kind="stable")
     orden = orden[p[orden] &gt; <span class="cod-n">0</span>]
     total[orden] += <span class="cod-n">1</span> / (k + np.arange(<span class="cod-n">1</span>, len(orden) + <span class="cod-n">1</span>))</code></pre>
 <p>La búsqueda se evalúa con 14 preguntas de respuesta conocida. <em>Acierto en 1</em> dice cuántas veces el primer resultado contenía el dato, y <em>acierto en 3</em>, si estaba entre los tres primeros:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Troceado</th>
@@ -135,7 +137,7 @@ python modulos/13-rag/rag.py --claude "¿La empresa me paga la factura de la luz
 </li>
 <li>
 <p>Escribe cinco preguntas cuya respuesta no esté en los documentos. ¿Qué nota saca el primer resultado? ¿Podrías poner un umbral?</p>
-<details><summary>Pista</summary><p>Las notas de E5 se mueven en una franja estrecha, y un umbral fijo es frágil. Compara la nota del primero con la del segundo.</p></details>
+<details><summary>Pista</summary><p>Usa <code>modo="lexico"</code>, porque una pregunta nueva no tiene vector guardado (para eso está <code>calcular_embeddings.py</code>). La nota de BM25 no tiene escala fija: «¿Cuál es el límite de hotel en Tokio?» saca un 6,3 y no tiene respuesta, y «¿Cuántos días de vacaciones tengo?» saca un 4,0 y sí la tiene. El proyecto <a href="../proyectos/chat-con-documentos.html">Chat con tus documentos</a> mide justo esto.</p></details>
 </li>
 <li>
 <p>Cambia el modelo extractivo simulado por uno real y mide cuántas de las 14 respuestas contienen el dato correcto.</p>

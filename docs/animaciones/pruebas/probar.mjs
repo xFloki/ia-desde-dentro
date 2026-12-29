@@ -30,6 +30,7 @@ const probar = async (W, tema, nombre) => {
         if (/NaN|undefined/.test(a.texto.textContent + a.titulo.textContent + t.map((x) => x.s).join())) mal.add(`valor roto en ${en}`);
         // Solo en reposo se exige que nada se pise.
         if (T % 1 || !T) continue;
+        if (a.altos) for (const x of t) if (x.y + x.h > a.altos[a.paso] + 1) mal.add(`tapado por el marco «${x.s}» en ${en}`);
         for (const x of t) if (x.x < -1 || x.x + x.w > a.g.W + 1 || x.y < -1 || x.y + x.h > a.g.H + 1) mal.add(`cortado «${x.s}» en ${en}`);
         for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) {
           const p = t[i], q = t[j], dx = Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x), dy = Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y);

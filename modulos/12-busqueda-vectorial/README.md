@@ -19,7 +19,7 @@ Piensa en cómo buscas una calle en una ciudad que no conoces. No recorres todas
 
 <details><summary>Respuesta</summary>
 
-**C.** Con un grafo HNSW bastan 157 para acertar el 98 %, y 219 para acertarlos todos en esta prueba. Y la ventaja crece con el tamaño: con el doble de vectores hacen falta muy pocas comparaciones más.
+**C.** Con un grafo HNSW bastan 157 para acertar el 98 %, y 219 para acertarlos todos en esta prueba. Y la ventaja crece con el tamaño: con el doble de vectores, la búsqueda exacta cuesta el doble, y al grafo le bastan 236 comparaciones para seguir en el 98 %.
 
 </details>
 <!-- /pregunta -->

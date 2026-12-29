@@ -57,7 +57,7 @@ function empezar(previos = 150) {
 }
 function pintar() {
   const acierto = datos.filter(([x, y, c]) => (red.pasar([x, y]) > .5) === !!c).length / datos.length, n = red.c.reduce((a, c) => a + c.W.length + c.b.length, 0);
-  L.leer(`Tras ${plural(red.t, "paso", "pasos")} acierta el ${pct(acierto)} de los puntos (pérdida ${num(perdida, 3)}). La red tiene ${plural(n, "parámetro", "parámetros")}. ${acierto === 1 ? "Los separa todos." : acierto < .75 ? "No le da para más: prueba con más neuronas o más pasos." : "Va por buen camino."}`);
+  L.leer(`Tras ${plural(red.t, "paso", "pasos")} acierta el ${pct(acierto)} de los puntos (pérdida ${num(perdida, 3)}). La red tiene ${plural(n, "parámetro", "parámetros")}. ${acierto === 1 ? "Los separa todos." : red.t < 100 ? "Acaba de empezar: pulsa Entrenar." : acierto < .75 ? capas.valor ? "Le cuesta: déjala entrenar más o dale más neuronas." : "Sin capas ocultas solo puede trazar una recta. Añade una." : "Va por buen camino."}`);
   V.pintar();
 }
 const entrenar = boton("Entrenar", () => {}, true);

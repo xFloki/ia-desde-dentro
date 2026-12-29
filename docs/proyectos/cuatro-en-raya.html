@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuatro en raya | ia desde dentro</title>
+<meta name="description" content="Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.">
+<meta property="og:title" content="Cuatro en raya | ia desde dentro"><meta property="og:description" content="Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Cuatro en raya</h1>
+<p class="pregunta">Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Juega contra la red y mira lo que piensa.</p>
+<figure class="lamina" data-lab="raya"><p>Este laboratorio necesita JavaScript.</p></figure>
+<pre class="terminal" tabindex="0"><code>python proyectos/cuatro-en-raya/jugar.py                     # en la terminal
+python proyectos/cuatro-en-raya/jugar.py --torneo            # la pone a prueba contra otros programas
+python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero</code></pre>
+<p><code>entrenar.py</code> sustituye los pesos que vienen con el proyecto. Si quieres conservarlos, copia antes <code>pesos.npz</code>.</p>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p>Es la receta de <a href="https://arxiv.org/abs/1712.01815">AlphaZero</a>, el programa que aprendió ajedrez y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.</p>
+<p><strong>La intuición</strong> es una red de 107.000 parámetros. Ve el tablero y contesta dos cosas: qué columnas le gustan y quién cree que va ganando. Antes de pensar, mira con los mismos filtros cada una de las 69 líneas de cuatro que caben en el tablero. Es la idea de la convolución, adaptada a lo que importa aquí.</p>
+<p><strong>La búsqueda</strong> comprueba esa intuición. Imagina jugadas, respuestas y respuestas a las respuestas, y dedica más tiempo a lo que promete. Cada simulación elige la jugada con mejor</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>media</mtext><mo>&#x0002B;</mo><mi>c</mi><mo>&#x000B7;</mo><mtext>intuición</mtext><mo>&#x000B7;</mo><mfrac><mrow><msqrt><mrow><mi>N</mi></mrow></msqrt></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi></mrow></mfrac></mrow></math></div>
+<p>La media es cómo ha ido hasta ahora por ese camino, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> las visitas a la posición, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> las visitas a esa jugada y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> cuánto se explora. Lo poco visitado recibe un empujón, y ese empujón se apaga al visitarlo.</p>
+<p>El aprendizaje es un círculo (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/cuatro-en-raya/entrenar.py"><code>entrenar.py</code></a>):</p>
+<ol>
+<li>Juega cientos de partidas contra sí misma, usando la búsqueda en cada jugada.</li>
+<li>Entrena la red para que su intuición se parezca a lo que decidió la búsqueda, y su pronóstico, a quién ganó al final.</li>
+<li>Con mejor intuición, la búsqueda llega más lejos. Vuelta al paso 1.</li>
+</ol>
+<p>Nadie le dice que el centro es bueno o que hay que tapar tres en raya. Lo único que recibe es el resultado de cada partida (<a href="../modulos/19-refuerzo.html">módulo 19</a>).</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Sin buscar, se despista.</strong> Elige «Nada: solo intuición» y prepárale una amenaza doble. La red ve patrones, no calcula.</p>
+<p><strong>No es perfecta.</strong> El cuatro en raya está resuelto desde 1988: quien empieza gana si no falla nunca. Esta red falla, y un programa que calcule hasta el final le gana.</p>
+<p><strong>Solo sabe esto.</strong> Cambia el tablero a 8×8 y no sirve de nada: hay que entrenarla otra vez.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li>Entrena con <code>--simulaciones 16</code> y con <code>256</code> durante el mismo tiempo. ¿Es mejor jugar más partidas o pensarlas más?</li>
+<li>Quita el espejo de <code>estudiar</code>. ¿Cuánto tarda de más en aprender?</li>
+<li>Cambia las reglas en <code>juego.py</code>: por ejemplo, que pierda quien haga cuatro. El resto del código no se toca.</li>
+</ul>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/cuatro-en-raya">Ver el código de este proyecto</a></p></article></div>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/raya.js"></script>
+</body></html>

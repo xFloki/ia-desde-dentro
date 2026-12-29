@@ -145,7 +145,7 @@ Para imágenes de verdad, la biblioteca habitual es `diffusers`, de Hugging Face
 
    <details><summary>Pista</summary>
 
-   Mira la variedad además de la distancia. Los puntos se concentran en el centro de las lunas: parecen buenos y son menos fieles al conjunto.
+   Los puntos se encogen hacia el centro y acaban en una mancha entre las dos lunas: la distancia sube de 0,059 a 0,292. Cada paso va hacia la media de lo que podría ser, y sin ruido nada los devuelve a un sitio concreto.
 
    </details>
 
@@ -161,7 +161,7 @@ Para imágenes de verdad, la biblioteca habitual es `diffusers`, de Hugging Face
 
    <details><summary>Pista</summary>
 
-   La guía empuja más allá de lo aprendido. Compara la distancia al dato con todos los puntos y solo con los del lado pedido.
+   Sí, y hasta más cerca: la distancia baja de 0,039 a 0,012. Pero mira la variedad, que cae de 0,58 a 0,27. Los puntos se amontonan en lo más típico. Con imágenes pasa igual: con mucha guía salen fieles a la petición y muy parecidas entre sí.
 
    </details>
 

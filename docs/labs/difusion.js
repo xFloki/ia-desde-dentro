@@ -35,7 +35,7 @@ function dar() {
 function pintar() {
   const lejos = x.reduce((a, p) => a + Math.min(...datos.map(q => Math.hypot(p[0] - q[0], p[1] - q[1]))), 0) / N;
   L.leer(!dados ? "Todo es ruido: ningún punto sabe todavía dónde va a acabar." : dados < pasos.valor ? `Paso ${dados} de ${pasos.valor}. Nivel de ruido ${num(sigma)}. Distancia media a la forma: ${num(lejos)}.`
-    : `Terminado en ${pasos.valor === 1 ? "un paso" : `${pasos.valor} pasos`}. Distancia media a la forma: ${num(lejos, 3)}. ${lejos > .1 ? "Con tan pocos pasos, cada punto salta hacia la media de todo y no llega a decidirse." : "Aquí el limpiador es perfecto, así que cada punto acaba sobre un dato. Una red de verdad se equivoca un poco, y por eso puede crear cosas nuevas."}`);
+    : `Terminado en ${pasos.valor === 1 ? "un paso" : `${pasos.valor} pasos`}. Distancia media a la forma: ${num(lejos, 3)}. ${pasos.valor === 1 ? "De un salto, todos van a parar cerca de la media y forman una mancha. La distancia puede engañar: en el centro casi siempre hay algún dato." : lejos > .02 ? "Con tan pocos pasos, muchos puntos se quedan a medio camino." : "Aquí el limpiador es perfecto, así que cada punto acaba sobre un dato. Una red de verdad se equivoca un poco, y por eso puede crear cosas nuevas."}`);
   V.pintar();
 }
 L.vista.append(leyenda([[2, "Puntos que se limpian"], [3, "Camino de doce de ellos"], [1, "Datos"]]));

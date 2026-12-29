@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Motor didáctico de IA desde Dentro: autograd, capas y utilidades en NumPy"
 requires-python = ">=3.10"
 license = "MIT"
-dependencies = ["numpy>=1.26"]
+dependencies = ["numpy>=2.0"]
 
 [project.optional-dependencies]
 llm = ["anthropic>=1.0"]

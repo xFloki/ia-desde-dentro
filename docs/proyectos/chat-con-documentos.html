@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat con tus documentos | ia desde dentro</title>
+<meta name="description" content="Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa.">
+<meta property="og:title" content="Chat con tus documentos | ia desde dentro"><meta property="og:description" content="Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Chat con tus documentos</h1>
+<p class="pregunta">Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<pre class="terminal" tabindex="0"><code>python proyectos/chat-con-documentos/chat.py                       # con los documentos de ejemplo
+python proyectos/chat-con-documentos/chat.py mi_carpeta --claude   # con los tuyos y un modelo de verdad
+python proyectos/chat-con-documentos/chat.py --examen              # mide cuánto acierta</code></pre>
+<p>Lee archivos <code>.md</code>, <code>.txt</code> y <code>.html</code>, también los de las subcarpetas. Para un PDF, pásalo antes a texto, por ejemplo con <code>pdftotext</code>.</p>
+<pre tabindex="0"><code>&gt; ¿Qué hago con el error E-417?
+
+El error E-417 significa que un pedido no tiene coordenadas válidas. Se resuelve corrigiendo la dirección en el panel y pulsando «Reasignar». [1]
+   ✓ clavileno.md:5  «El error E-417 significa que un pedido no tiene coordenadas válidas. Se resuelve…»</code></pre>
+<blockquote>
+<p>Con <code>--claude</code>, los fragmentos encontrados se envían al servicio de Anthropic. No lo uses con documentos que no puedan salir de tu equipo. Para eso están los <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/README.md#con-un-modelo-de-verdad">modelos locales</a>.</p>
+</blockquote>
+<h2 id="como-funciona">Cómo funciona</h2>
+<ol>
+<li><strong>Trocear.</strong> Un trozo por párrafo, con el camino de títulos que lleva hasta él y su número de línea.</li>
+<li><strong>Completar la pregunta.</strong> «¿Y en Londres?» no se puede buscar. Antes se junta con lo anterior.</li>
+<li><strong>Buscar</strong> con BM25, el del <a href="../modulos/13-rag.html">módulo 13</a>.</li>
+<li><strong>Responder con citas.</strong> El modelo tiene que copiar la frase en la que se apoya.</li>
+<li><strong>Comprobar.</strong> El programa busca cada cita, letra por letra, en el fragmento citado. Si no está, se lo dice al modelo y le da otra oportunidad. Si sigue mal, lo ves marcado con ✗.</li>
+</ol>
+<p>El paso 5 es el que marca la diferencia. No garantiza que la respuesta sea buena, pero una cita inventada no pasa:</p>
+<pre tabindex="0"><code><span class="cod-k">elif</span> <span class="cod-k">not</span> _plano(frase) <span class="cod-k">or</span> _plano(frase) <span class="cod-k">not</span> <span class="cod-k">in</span> _plano(encontrados[n - <span class="cod-n">1</span>].texto):
+    problemas.append(f"la cita {n} no aparece tal cual en su fragmento: {frase}")</code></pre>
+<h2 id="que-tal-lo-hace">Qué tal lo hace</h2>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/chat-con-documentos/examen.json"><code>examen.json</code></a> trae 26 preguntas, y ocho no tienen respuesta en los documentos. Sin <code>--claude</code> no hay modelo: el programa copia las dos frases que más palabras comparten con la pregunta. Para saber cuándo callarse mira qué parte de la pregunta aparece en el fragmento, y calla si no llega a un límite:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Qué tal lo hace"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Límite</th>
+<th class="num" scope="col">Responde bien (de 18)</th>
+<th class="num" scope="col">Reconoce que no está (de 8)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">0</td>
+<td class="num">13</td>
+<td class="num">2</td>
+</tr>
+<tr>
+<td class="num">0,3</td>
+<td class="num">13</td>
+<td class="num">3</td>
+</tr>
+<tr>
+<td class="num">0,5</td>
+<td class="num">10</td>
+<td class="num">5</td>
+</tr>
+<tr>
+<td class="num">0,6</td>
+<td class="num">7</td>
+<td class="num">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>No hay un límite bueno. Si lo subes para que no invente, calla cosas que sabe. A «¿cuál es el límite de hotel en Tokio?» contesta con el de Londres, porque comparten casi todas las palabras. Notar que Tokio no es Londres exige entender, y para eso hace falta un modelo de lenguaje.</p>
+<p>Con un modelo real no hay cifras aquí, porque dependen de cuál uses. Pasa el examen con <code>--examen --claude</code>: son 26 llamadas o alguna más.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Lo que no se encuentra no se responde.</strong> El buscador es de palabras y trae el fragmento bueno en 16 de 18. Pierde las que dicen lo mismo de otra forma. Los embeddings lo mejorarían, a cambio de descargar un modelo.</p>
+<p><strong>Una cita verdadera puede no venir a cuento.</strong> Se comprueba que la frase existe, no que responda.</p>
+<p><strong>Los documentos pueden traer órdenes.</strong> Se le avisa al modelo de que son datos, y se impide que un texto cierre la etiqueta que lo encierra. Aun así, no le des herramientas peligrosas (<a href="../modulos/22-seguridad.html">módulo 22</a>).</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li>Escribe tu propio examen antes de tocar nada. El <a href="../guias/proyecto-final.html">proyecto final</a> explica cómo.</li>
+<li>Añade embeddings con <code>calcular_embeddings.py</code> y fusiónalos con BM25. ¿Suben los 16?</li>
+<li>Guarda las preguntas sin respuesta: es la lista de lo que falta por documentar.</li>
+</ul>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/chat-con-documentos">Ver el código de este proyecto</a></p></article></div>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script>
+</body></html>

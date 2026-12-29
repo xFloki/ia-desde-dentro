@@ -100,7 +100,7 @@ Tras 600 intentos sale del laberinto en 13 pasos. Con el pasillo de los dos prem
 
 La línea base se prueba con cuatro opciones que dan entre 9 y 10 puntos. La mejor es la tercera:
 
-| | Probabilidad que acaba dando a cada opción |
+| Método | Probabilidad que acaba dando a cada opción |
 |---|---|
 | Sin línea base | 0,20 · 0,25 · 0,30 · 0,25 |
 | Con línea base | 0,00 · 0,05 · **0,90** · 0,05 |
@@ -128,11 +128,11 @@ Para proyectos reales, Gymnasium aporta los entornos, Stable-Baselines3 los algo
 
 ## Ejercicios
 
-1. Haz que cada paso cueste 0,1 en vez de 0,01. ¿Cambia el camino? ¿Y si cuesta 0?
+1. Haz que cada paso cueste 0,1 en vez de 0,01. Prueba después con 0,5. ¿Cambia el camino? ¿Y si cuesta 0?
 
    <details><summary>Pista</summary>
 
-   Con el coste a cero, el descuento sigue empujando a llegar pronto. Con un coste muy alto, puede salirle a cuenta tirarse a la trampa.
+   Con el coste a cero, el descuento sigue empujando a llegar pronto. Con 0,1 y con 0,3 el camino no cambia. Con 0,5 le sale a cuenta tirarse a la trampa y acabar cuanto antes.
 
    </details>
 

@@ -38,6 +38,7 @@ def con_tiempo(x, t):
 def entrenar(rng, pasos=3000, avisar=0):
     red = MLP([10, 96, 96, 2], rng, "relu")
     opt = Adam(red.parametros(), lr=2e-3)
+    recientes = []
     for paso in range(1, pasos + 1):
         opt.lr = 2e-3 * (1 - 0.9 * paso / pasos)
         x0 = lunas(256, rng)
@@ -47,8 +48,10 @@ def entrenar(rng, pasos=3000, avisar=0):
         perdida = ((red(con_tiempo(ensuciar(x0, t, ruido), t)) - ruido) ** 2).mean()
         perdida.backward()
         opt.paso()
+        recientes.append(float(perdida.datos))
         if avisar and paso % avisar == 0:
-            print(f"   paso {paso}  error al predecir el ruido {float(perdida.datos):.3f}")
+            # Cada lote mezcla niveles de ruido fáciles y difíciles: uno suelto no dice nada.
+            print(f"   paso {paso}  error al predecir el ruido {np.mean(recientes[-500:]):.3f}")
     return red
 
 

@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -30,17 +31,17 @@
 <h2 id="la-idea">La idea</h2>
 <p>Tienes un millón de párrafos convertidos en vectores y una pregunta. La forma segura de encontrar los diez más parecidos es compararla con el millón. Funciona, y para unos miles es lo mejor que puedes hacer. Con cien millones y mil preguntas por segundo, no.</p>
 <p>Piensa en cómo buscas una calle en una ciudad que no conoces. No recorres todas: vas al barrio y miras allí. A cambio aceptas un riesgo pequeño, que la calle esté justo al otro lado de la linde.</p>
-<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Hay 6.000 vectores. ¿Cuántas comparaciones hacen falta para encontrar casi siempre los diez más cercanos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Unas 3.000, la mitad</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Unas 1.000</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Unas 200</span></label></div><div class="respuesta"><p>Con un grafo HNSW bastan 157 para acertar el 98 %, y 219 para acertarlos todos en esta prueba. Y la ventaja crece con el tamaño: con el doble de vectores hacen falta muy pocas comparaciones más.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Hay 6.000 vectores. ¿Cuántas comparaciones hacen falta para encontrar casi siempre los diez más cercanos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Unas 3.000, la mitad</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Unas 1.000</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Unas 200</span></label></div><div class="respuesta"><p>Con un grafo HNSW bastan 157 para acertar el 98 %, y 219 para acertarlos todos en esta prueba. Y la ventaja crece con el tamaño: con el doble de vectores, la búsqueda exacta cuesta el doble, y al grafo le bastan 236 comparaciones para seguir en el 98 %.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p>La búsqueda pasa a ser <strong>aproximada</strong>. Su calidad se mide con el <strong>recall</strong>: de los diez vecinos verdaderos, cuántos ha encontrado.</p>
 <h3 id="ivf-mirar-solo-en-los-barrios-cercanos">IVF: mirar solo en los barrios cercanos</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/12-ivf-claro.svg" alt="Seis grupos de puntos, cada uno con su centroide. La consulta compara primero con los centroides y busca solo en las dos celdas más cercanas; las otras cuatro no se miran." width="640" height="386" loading="lazy"><img class="solo-oscuro" src="../diagramas/12-ivf-oscuro.svg" alt="Seis grupos de puntos, cada uno con su centroide. La consulta compara primero con los centroides y busca solo en las dos celdas más cercanas; las otras cuatro no se miran." width="640" height="386" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: IVF: mirar solo en los barrios cercanos"><img class="solo-claro" src="../diagramas/12-ivf-claro.svg" alt="Seis grupos de puntos, cada uno con su centroide. La consulta compara primero con los centroides y busca solo en las dos celdas más cercanas; las otras cuatro no se miran." width="640" height="386" loading="lazy"><img class="solo-oscuro" src="../diagramas/12-ivf-oscuro.svg" alt="Seis grupos de puntos, cada uno con su centroide. La consulta compara primero con los centroides y busca solo en las dos celdas más cercanas; las otras cuatro no se miran." width="640" height="386" loading="lazy"></div></figure>
 <p>Se agrupan los vectores en celdas con k-medias. Al buscar se compara la pregunta con los centros, se eligen las celdas más próximas y solo se mira dentro. El número de celdas que se visitan, las <strong>sondas</strong>, regula el equilibrio entre rapidez y acierto.</p>
 <h3 id="laboratorio">Laboratorio</h3>
 <p>Busca en unas celdas y no en todas.</p>
 <figure class="lamina" data-lab="vectores"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="hnsw-autopistas-y-calles">HNSW: autopistas y calles</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/12-hnsw-claro.svg" alt="Tres capas de un grafo. La búsqueda entra por la capa superior, que tiene pocos nodos, avanza hacia el más cercano a la consulta, baja de capa y repite hasta encontrar el vecino en la capa cero, que tiene todos." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/12-hnsw-oscuro.svg" alt="Tres capas de un grafo. La búsqueda entra por la capa superior, que tiene pocos nodos, avanza hacia el más cercano a la consulta, baja de capa y repite hasta encontrar el vecino en la capa cero, que tiene todos." width="640" height="440" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: HNSW: autopistas y calles"><img class="solo-claro" src="../diagramas/12-hnsw-claro.svg" alt="Tres capas de un grafo. La búsqueda entra por la capa superior, que tiene pocos nodos, avanza hacia el más cercano a la consulta, baja de capa y repite hasta encontrar el vecino en la capa cero, que tiene todos." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/12-hnsw-oscuro.svg" alt="Tres capas de un grafo. La búsqueda entra por la capa superior, que tiene pocos nodos, avanza hacia el más cercano a la consulta, baja de capa y repite hasta encontrar el vecino en la capa cero, que tiene todos." width="640" height="440" loading="lazy"></div></figure>
 <p>Cada vector es un nodo unido a sus vecinos. Se entra por una capa superior con pocos nodos y saltos largos, se avanza siempre hacia el más parecido y se va bajando de capa hasta la inferior, que los tiene todos. El ajuste <code>ef</code> dice cuántos candidatos se mantienen vivos en la búsqueda.</p>
 <ia-animacion nombre="hnsw" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/hnsw.gif" alt="Noventa puntos en tres niveles. La búsqueda entra por el nivel con pocos puntos, salta hacia la consulta, baja de nivel y termina junto al punto más cercano."></noscript>
 <h3 id="ocupar-menos">Ocupar menos</h3>
@@ -57,7 +58,7 @@ ids = np.concatenate([self.listas[c] <span class="cod-k">for</span> c <span clas
 mejores = ids[np.argsort(-(self.X[ids] @ q))[:k]]
 <span class="cod-k">return</span> mejores, len(ids) + len(self.C)</code></pre>
 <p>6.000 vectores de 48 dimensiones, buscando los diez más cercanos:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Índice</th>
@@ -93,7 +94,7 @@ mejores = ids[np.argsort(-(self.X[ids] @ q))[:k]]
 </tr>
 </tbody>
 </table></div>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th scope="col">Compresión</th>

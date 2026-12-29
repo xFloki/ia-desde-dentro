@@ -53,7 +53,7 @@ Al generar se guardan las claves y los valores de todo lo leído. La **atención
 La red densa de cada bloque se sustituye por varias, y un **enrutador** decide cuáles trabajan con cada token. El modelo sabe más sin calcular más. A cambio hay que tener todos los expertos en memoria y vigilar que el enrutador no se los mande todos al mismo.
 
 <!-- animacion: mezcla-expertos -->
-<img alt="Cinco fichas llegan a un repartidor que puntúa cuatro redes expertas. Cada ficha se envía solo a las mejores y sus respuestas se combinan." src="../../docs/animaciones/gif/mezcla-expertos.gif" width="640">
+<img alt="Cinco tokens llegan a un repartidor que puntúa cuatro redes expertas. Cada token se envía solo a las mejores y sus respuestas se combinan." src="../../docs/animaciones/gif/mezcla-expertos.gif" width="640">
 
 [Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/10-arquitecturas-modernas.html#animacion)
 <!-- /animacion -->

@@ -13,6 +13,7 @@
 <header class="barra"><div class="ancho">
   <a href="../index.html" class="marca">ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
   <a href="../glosario.html">Glosario</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -32,24 +33,24 @@
 <p>Lo segundo es aprender. Hacen falta tres piezas: un <strong>modelo</strong> con números ajustables, una <strong>pérdida</strong> que mida cuánto falla y una forma de <strong>corregir</strong> los números para que falle menos. Con esas tres piezas se entrena la recta de este módulo y también un modelo de lenguaje con miles de millones de parámetros.</p>
 <fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Un modelo acierta casi perfecto en los datos con los que aprendió. ¿Qué sabes de él?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Que ha entendido el problema</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Que recuerda esos datos, y poco más</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Que está listo para usarse</span></label></div><div class="respuesta"><p>Memorizar también da un error casi nulo. Para saber si ha aprendido hay que probarlo con datos que no ha visto. Más abajo hay un modelo con un error de 0,003 en lo que vio y de nueve millones en lo que no.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/01-bucle-de-aprendizaje-claro.svg" alt="Los datos entran en el modelo, que predice. La pérdida compara la predicción con el valor real, el gradiente indica cómo corregir y la actualización cambia los pesos del modelo. El ciclo se repite." width="640" height="344" loading="lazy"><img class="solo-oscuro" src="../diagramas/01-bucle-de-aprendizaje-oscuro.svg" alt="Los datos entran en el modelo, que predice. La pérdida compara la predicción con el valor real, el gradiente indica cómo corregir y la actualización cambia los pesos del modelo. El ciclo se repite." width="640" height="344" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/01-bucle-de-aprendizaje-claro.svg" alt="Los datos entran en el modelo, que predice. La pérdida compara la predicción con el valor real, el gradiente indica cómo corregir y la actualización cambia los pesos del modelo. El ciclo se repite." width="640" height="344" loading="lazy"><img class="solo-oscuro" src="../diagramas/01-bucle-de-aprendizaje-oscuro.svg" alt="Los datos entran en el modelo, que predice. La pérdida compara la predicción con el valor real, el gradiente indica cómo corregir y la actualización cambia los pesos del modelo. El ciclo se repite." width="640" height="344" loading="lazy"></div></figure>
 <p>El modelo es una recta: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mi>w</mi><mspace width="0.167em" /><mi>x</mi><mo>&#x0002B;</mo><mi>b</mi></mrow></math>. Los números que se ajustan son <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math> (la pendiente) y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> (la altura). La pérdida es la media de los errores al cuadrado:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><mi>w</mi><mspace width="0.167em" /><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mi>b</mi><mo>&#x02212;</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math></div>
 <p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> es el número de ejemplos, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow></math> los metros de cada piso e <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></math> su precio real. Elevar al cuadrado evita que un error de más compense a uno de menos, y castiga mucho los fallos grandes.</p>
 <p>El <strong>gradiente</strong> dice hacia dónde crece la pérdida si mueves cada número. Para bajar, se camina en sentido contrario:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo>&#x02190;</mo><mi>w</mi><mo>&#x02212;</mo><mi>&#x003B7;</mi><mspace width="0.167em" /><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><mi>w</mi></mrow></mfrac><mspace width="2em" /><mi>b</mi><mo>&#x02190;</mo><mi>b</mi><mo>&#x02212;</mo><mi>&#x003B7;</mi><mspace width="0.167em" /><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><mi>b</mi></mrow></mfrac></mrow></math></div>
-<p>La letra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> es la <strong>tasa de aprendizaje</strong>, el tamaño del paso. Es el ajuste que más estropea entrenamientos: demasiado pequeña y no llegas, demasiado grande y cada paso te deja más lejos que el anterior.</p>
+<p>La letra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> es la <strong>tasa de aprendizaje</strong>, el tamaño del paso. Es el ajuste que más estropea entrenamientos: demasiado pequeña y no llegas, demasiado grande y cada paso te deja más lejos que el anterior. Un truco para no atascarse en los baches es la <strong>inercia</strong>: conservar parte del movimiento del paso anterior, como una bola que rueda.</p>
 <ia-animacion nombre="descenso-gradiente" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/descenso-gradiente.gif" alt="Una bola baja por la curva del error dando pasos proporcionales a la pendiente, y al lado se dibuja el error de cada paso."></noscript>
 <h3 id="laboratorio">Laboratorio</h3>
 <p>Baja la montaña eligiendo la tasa de aprendizaje.</p>
 <figure class="lamina" data-lab="gradiente"><p>Este laboratorio necesita JavaScript.</p></figure>
 <h3 id="que-acierte-con-lo-nuevo">Que acierte con lo nuevo</h3>
 <p>El objetivo nunca es acertar en los datos de entrenamiento. Es <strong>generalizar</strong>. Un modelo demasiado simple no capta el patrón (subajuste) y uno demasiado flexible aprende también el ruido (sobreajuste).</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/01-sobreajuste-claro.svg" alt="Curvas esquemáticas de error según la complejidad del modelo. El error de entrenamiento baja siempre; el de validación baja y luego vuelve a subir. El punto más bajo de validación es el mejor equilibrio." width="640" height="372" loading="lazy"><img class="solo-oscuro" src="../diagramas/01-sobreajuste-oscuro.svg" alt="Curvas esquemáticas de error según la complejidad del modelo. El error de entrenamiento baja siempre; el de validación baja y luego vuelve a subir. El punto más bajo de validación es el mejor equilibrio." width="640" height="372" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Que acierte con lo nuevo"><img class="solo-claro" src="../diagramas/01-sobreajuste-claro.svg" alt="Curvas esquemáticas de error según la complejidad del modelo. El error de entrenamiento baja siempre; el de validación baja y luego vuelve a subir. El punto más bajo de validación es el mejor equilibrio." width="640" height="372" loading="lazy"><img class="solo-oscuro" src="../diagramas/01-sobreajuste-oscuro.svg" alt="Curvas esquemáticas de error según la complejidad del modelo. El error de entrenamiento baja siempre; el de validación baja y luego vuelve a subir. El punto más bajo de validación es el mejor equilibrio." width="640" height="372" loading="lazy"></div></figure>
 <p>Por eso se apartan datos que el modelo no ve. Con los de <strong>validación</strong> se eligen los ajustes. Los de <strong>prueba</strong> se miran una vez, al final: si los usas para decidir, dejan de ser una prueba.</p>
 <h3 id="no-todo-es-descenso-de-gradiente">No todo es descenso de gradiente</h3>
 <p>Para datos en tabla, como los de una hoja de cálculo, lo primero que conviene probar es el <strong>boosting</strong>: muchos árboles de decisión pequeños, en fila, donde cada uno aprende el error que dejaron los anteriores.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/01-boosting-claro.svg" alt="Para predecir el valor 10, el primer árbol aporta 7 y faltan 3; el segundo aporta 2 y falta 1; el tercero aporta 0,7 y falta 0,3. La predicción es la suma: 9,7." width="640" height="322" loading="lazy"><img class="solo-oscuro" src="../diagramas/01-boosting-oscuro.svg" alt="Para predecir el valor 10, el primer árbol aporta 7 y faltan 3; el segundo aporta 2 y falta 1; el tercero aporta 0,7 y falta 0,3. La predicción es la suma: 9,7." width="640" height="322" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: No todo es descenso de gradiente"><img class="solo-claro" src="../diagramas/01-boosting-claro.svg" alt="Para predecir el valor 10, el primer árbol aporta 7 y faltan 3; el segundo aporta 2 y falta 1; el tercero aporta 0,7 y falta 0,3. La predicción es la suma: 9,7." width="640" height="322" loading="lazy"><img class="solo-oscuro" src="../diagramas/01-boosting-oscuro.svg" alt="Para predecir el valor 10, el primer árbol aporta 7 y faltan 3; el segundo aporta 2 y falta 1; el tercero aporta 0,7 y falta 0,3. La predicción es la suma: 9,7." width="640" height="322" loading="lazy"></div></figure>
 <p>Y cuando no hay respuestas correctas que enseñar, el aprendizaje <strong>sin supervisión</strong> busca estructura: k-medias agrupa lo parecido y PCA encuentra las pocas direcciones en las que los datos varían de verdad.</p>
 <h2 id="en-el-codigo">En el código</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/01-aprender-de-datos/regresion.py
@@ -60,7 +61,7 @@ python modulos/01-aprender-de-datos/clasico.py</code></pre>
     dw, db = gradiente(w, b, x, y)
     w, b = w - lr * dw, b - lr * db</code></pre>
 <p>Los datos se fabricaron con la regla 40 + 3·m² más ruido. El programa no la conoce y encuentra 46,9 + 2,92·m². Este es el error después de 200 pasos, según la tasa de aprendizaje:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Tasa</th>
@@ -87,7 +88,7 @@ python modulos/01-aprender-de-datos/clasico.py</code></pre>
 </tbody>
 </table></div>
 <p>El sobreajuste se ve al ajustar polinomios a 15 puntos. El de grado 12 clava los datos y es inútil fuera de ellos:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Grado</th>
@@ -119,7 +120,7 @@ python modulos/01-aprender-de-datos/clasico.py</code></pre>
 </tbody>
 </table></div>
 <p>En <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/01-aprender-de-datos/clasico.py"><code>clasico.py</code></a> se predicen alquileres. El mejor error posible es de unos 48 €, porque ese es el ruido que llevan los datos. La red neuronal no gana, y además se estropea cuando se añaden columnas que no significan nada:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
 <thead>
 <tr>
 <th class="num" scope="col">Columnas inútiles</th>

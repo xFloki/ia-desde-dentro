@@ -16,7 +16,7 @@ function pintar() {
   const parte = (c, v) => { const n = el("i", { className: c }); n.style.width = v / tope * 100 + "%"; return n; }, raya = el("b"); raya.style.left = GB / tope * 100 + "%";
   barra.replaceChildren(parte("f2", pesos), parte("f3", cache), raya); escala.textContent = `${num(total, 1)} GB. La raya marca los ${GB} GB del equipo.`;
   const cabe = total <= GB * .95;
-  L.leer(`${num(pesos, 1)} GB de pesos y ${num(cache, 1)} GB de caché${cache > pesos ? ", que ya ocupa más que el modelo" : ""}. ${cabe ? `Cabe. Para cada token hay que leer todos los pesos y la caché, así que no pasará de unos ${miles(Math.max(1, banda / total))} tokens por segundo y conversación.` : "No cabe. Baja los bits, acorta el texto o atiende a menos gente."}`);
+  L.leer(`${num(pesos, 1)} GB de pesos y ${num(cache, 1)} GB de caché${cache > pesos ? ", que ya ocupa más que el modelo" : ""}. ${cabe ? `Cabe. Para cada token hay que leer todos los pesos y la caché, así que no pasará de unos ${miles(Math.max(1, banda / total))} tokens por segundo y conversación.` : pesos > GB * .95 ? `No caben ni los pesos solos. ${+bits.valor > 4 && pesos * 4 / +bits.valor < GB * .95 ? "Baja los bits." : "Hace falta otro equipo o un modelo más pequeño."}` : "No cabe. Acorta el texto o atiende a menos gente."}`);
 }
 L.controles.append(modelo.nodo, equipo.nodo, bits.nodo, ctx.nodo, gente.nodo, el("p", { className: "ancho-total", style: "margin:0;font-size:1rem", textContent: "Es una cuenta de servilleta: la caché va en 16 bits y faltan los gastos del programa. La velocidad es un techo, no una promesa." }));
 pintar();

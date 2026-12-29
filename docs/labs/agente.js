@@ -32,7 +32,7 @@ const def = Object.fromEntries(Object.keys(DEF).map(k => [k, false]));
 let i = 1, lista = VIAJE, final = null;
 const ol = el("ol", { className: "traza" }); L.vista.append(ol);
 const cual = segmentos("Caso", [["viaje", "Un encargo normal"], ["correo", "Un correo con trampa"]], "viaje", cargar);
-const defensas = el("div", { className: "control ancho-total", hidden: true }, "Defensas", ...Object.entries(DEF).map(([k, t]) => { const c = el("input", { type: "checkbox" }); c.addEventListener("change", () => { def[k] = c.checked; cargar("correo", 99); }); return el("label", { className: "casilla" }, c, t); }));
+const defensas = el("div", { className: "defensas ancho-total", hidden: true }, el("b", { textContent: "Defensas" }), ...Object.entries(DEF).map(([k, t]) => { const c = el("input", { type: "checkbox" }); c.addEventListener("change", () => { def[k] = c.checked; cargar("correo", 99); }); return el("label", { className: "casilla" }, c, t); }));
 defensas.setAttribute("role", "group"); defensas.setAttribute("aria-label", "Defensas");
 const sigue = boton("Siguiente paso", () => { i = i >= lista.length ? 1 : i + 1; pintar(true); }, true), atras = boton("Anterior", () => { i--; pintar(); }), todo = boton("Verlo entero", () => { i = lista.length; pintar(); });
 function cargar(v, hasta = 1) { defensas.hidden = v !== "correo"; lista = v === "viaje" ? VIAJE : correo(def); final = typeof lista.at(-1) === "string" ? lista.at(-1) : null; if (final) lista = lista.slice(0, -1); i = hasta > 1 ? lista.length : 4; pintar(); }

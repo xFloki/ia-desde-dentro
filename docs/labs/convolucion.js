@@ -1,5 +1,5 @@
 // Un filtro de 3×3 que recorre un dibujo de 16×16.
-import { lamina, lista, segmentos, boton, fila, lienzo, mezclar, el, num } from "./base.js";
+import { lamina, lista, segmentos, boton, fila, lienzo, mezclar, el, num, plural } from "./base.js";
 const N = 16;
 const DIBUJOS = {
   casa: (x, y) => (y >= 8 && y <= 13 && x >= 4 && x <= 11 && !(x >= 7 && x <= 8 && y >= 10)) || (y >= 3 && y < 8 && Math.abs(x - 7.5) <= y - 2.5),
@@ -54,7 +54,7 @@ function cargar() { imagen = Array.from({ length: N * N }, (_, i) => +DIBUJOS[cu
 function pintar() {
   const [x, y] = sel, v = conv(x, y), max = K.reduce((a, k) => a + Math.max(k, 0), 0);
   const nueve = K.filter((_, i) => en(x + i % 3 - 1, y + Math.floor(i / 3) - 1)).map(k => num(k, k % 1 ? 2 : 0).replace("-", "−"));
-  L.leer(`Este filtro ${FILTROS[filtro.valor][2]}. En la ventana señalada hay ${nueve.length} casillas pintadas${nueve.length ? `, y sus pesos suman ${nueve.join(" + ").replaceAll("+ −", "− ")} = ${num(v, v % 1 ? 2 : 0).replace("-", "−")}` : ", así que la suma es 0"}. ${v > 0 && v >= max * .99 ? "Es lo máximo que puede dar." : ""}`);
+  L.leer(`Este filtro ${FILTROS[filtro.valor][2]}. En la ventana señalada hay ${plural(nueve.length, "casilla pintada", "casillas pintadas")}${nueve.length === 1 ? `, con peso ${nueve[0]}` : nueve.length ? `, y sus pesos suman ${nueve.join(" + ").replaceAll("+ −", "− ")} = ${num(v, v % 1 ? 2 : 0).replace("-", "−")}` : ", así que la suma es 0"}. ${v > 0 && v >= max * .99 ? "Es lo máximo que puede dar." : ""}`);
   VA.pintar(); VB.pintar();
 }
 L.controles.append(fila(filtro.nodo), cual.nodo, el("div", { className: "control" }, "Pesos del filtro", rejilla), fila(boton("Borrar el dibujo", () => { cual.valor = "vacio"; cargar(); })));
