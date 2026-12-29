@@ -1,0 +1,46 @@
+{
+ "12/vecinos": {
+  "titulo": "Encuentra los más cercanos",
+  "pista": "<code>X @ q</code> calcula todos los parecidos de golpe. <code>np.argsort</code> ordena de menor a mayor, así que cámbiales el signo.",
+  "inicial": "import numpy as np\n\ndef buscar(X, q, k):\n    ...\n\nX = np.array([[1.0, 0.0], [0.0, 1.0], [0.8, 0.6], [-1.0, 0.0]])\nprint(buscar(X, np.array([1.0, 0.0]), 2))",
+  "solucion": "import numpy as np\n\ndef buscar(X, q, k):\n    return np.argsort(-(X @ q))[:k]\n\nX = np.array([[1.0, 0.0], [0.0, 1.0], [0.8, 0.6], [-1.0, 0.0]])\nprint(buscar(X, np.array([1.0, 0.0]), 2))",
+  "pruebas": [
+   [
+    "El primero es el más parecido",
+    "X = np.array([[1., 0.], [0., 1.], [.8, .6], [-1., 0.]]); igual(list(buscar(X, np.array([1., 0.]), 2)), [0, 2])"
+   ],
+   [
+    "El opuesto queda el último",
+    "X = np.array([[1., 0.], [0., 1.], [.8, .6], [-1., 0.]]); igual(list(buscar(X, np.array([1., 0.]), 4)), [0, 2, 1, 3])"
+   ],
+   [
+    "Devuelve k resultados",
+    "igual(len(buscar(np.eye(6), np.ones(6), 3)), 3)"
+   ]
+  ]
+ },
+ "12/recall": {
+  "titulo": "Cuánto se pierde un índice",
+  "pista": "<code>set(a) &amp; set(b)</code> da los que están en los dos. El orden no importa.",
+  "inicial": "import numpy as np\n\ndef recall(encontrados, reales):\n    ...\n\nprint(recall([[1, 2, 3], [4, 5, 6]], [[3, 2, 1], [4, 5, 9]]))",
+  "solucion": "import numpy as np\n\ndef recall(encontrados, reales):\n    partes = [len(set(e) & set(r)) / len(r) for e, r in zip(encontrados, reales)]\n    return np.mean(partes)\n\nprint(recall([[1, 2, 3], [4, 5, 6]], [[3, 2, 1], [4, 5, 9]]))",
+  "pruebas": [
+   [
+    "Encontrarlos todos en otro orden da 1",
+    "igual(recall([[1, 2, 3]], [[3, 1, 2]]), 1)"
+   ],
+   [
+    "No encontrar ninguno da 0",
+    "igual(recall([[1, 2]], [[8, 9]]), 0)"
+   ],
+   [
+    "Es la media de las consultas",
+    "igual(recall([[1, 2], [3, 4]], [[1, 2], [3, 9]]), .75)"
+   ],
+   [
+    "Divide entre los que había que encontrar",
+    "igual(recall([[1]], [[1, 2, 3, 4]]), .25)"
+   ]
+  ]
+ }
+}

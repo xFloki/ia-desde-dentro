@@ -1,0 +1,46 @@
+{
+ "20/metricas": {
+  "titulo": "Precisión y cobertura",
+  "pista": "Cuenta los aciertos: <code>sum(r and d for r, d in zip(real, dicho))</code>. La precisión divide entre los marcados y la cobertura entre los reales.",
+  "inicial": "def metricas(real, dicho):\n    ...\n\nreal = [True, True, True, True, False, False]\ndicho = [True, False, False, False, False, False]\nprint(metricas(real, dicho))",
+  "solucion": "def metricas(real, dicho):\n    aciertos = sum(r and d for r, d in zip(real, dicho))\n    precision = aciertos / sum(dicho) if sum(dicho) else 0\n    cobertura = aciertos / sum(real) if sum(real) else 0\n    return precision, cobertura\n\nreal = [True, True, True, True, False, False]\ndicho = [True, False, False, False, False, False]\nprint(metricas(real, dicho))",
+  "pruebas": [
+   [
+    "Marcar uno solo y acertar: precisión perfecta y cobertura pobre",
+    "igual(metricas([True] * 4 + [False] * 2, [True] + [False] * 5), (1, .25))"
+   ],
+   [
+    "Marcarlo todo: cobertura perfecta y peor precisión",
+    "igual(metricas([True, False, False, False], [True] * 4), (.25, 1))"
+   ],
+   [
+    "Si no marca nada, no divide entre cero",
+    "igual(metricas([True, False], [False, False]), (0, 0))"
+   ],
+   [
+    "Si no había spam, tampoco",
+    "igual(metricas([False, False], [True, False]), (0, 0))"
+   ]
+  ]
+ },
+ "20/intervalo": {
+  "titulo": "¿Es mejor, o es suerte?",
+  "pista": "<code>rng.choice(notas, len(notas))</code> hace un sorteo con reposición. <code>np.percentile(medias, [2.5, 97.5])</code> da los dos extremos.",
+  "inicial": "import numpy as np\n\ndef intervalo(notas, rng, veces=2000):\n    ...\n\nrng = np.random.default_rng(0)\nfor n in (50, 5000):\n    notas = np.arange(n) % 5 != 0  # acierta 4 de cada 5\n    print(n, intervalo(notas, rng))",
+  "solucion": "import numpy as np\n\ndef intervalo(notas, rng, veces=2000):\n    medias = [rng.choice(notas, len(notas)).mean() for _ in range(veces)]\n    return np.percentile(medias, [2.5, 97.5])\n\nrng = np.random.default_rng(0)\nfor n in (50, 5000):\n    notas = np.arange(n) % 5 != 0  # acierta 4 de cada 5\n    print(n, intervalo(notas, rng))",
+  "pruebas": [
+   [
+    "Con 50 preguntas, el 80 % va más o menos del 68 al 90 %",
+    "a, b = intervalo(np.arange(50) % 5 != 0, np.random.default_rng(1)); assert .64 <= a <= .72 and .87 <= b <= .93"
+   ],
+   [
+    "Con más preguntas se estrecha",
+    "r = np.random.default_rng(1); a, b = intervalo(np.arange(2000) % 5 != 0, r, 500); assert .02 < b - a < .05"
+   ],
+   [
+    "Si acierta todo, no hay duda",
+    "igual(np.array(intervalo(np.ones(30), np.random.default_rng(0), 100)), np.array([1., 1.]))"
+   ]
+  ]
+ }
+}

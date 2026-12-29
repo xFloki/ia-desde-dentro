@@ -1,0 +1,50 @@
+{
+ "22/triada": {
+  "titulo": "La tríada peligrosa",
+  "pista": "<code>any(h[\"envia\"] for h in herramientas)</code> dice si alguna puede enviar. Cada pata puede venir de una herramienta distinta.",
+  "inicial": "def peligro(herramientas):\n    ...\n\ncorreo = {\"privados\": True, \"desconocidos\": True, \"envia\": True}\ncalendario = {\"privados\": True, \"desconocidos\": False, \"envia\": False}\nprint(peligro([correo]), peligro([calendario]))",
+  "solucion": "def peligro(herramientas):\n    patas = (\"privados\", \"desconocidos\", \"envia\")\n    return all(any(h[pata] for h in herramientas) for pata in patas)\n\ncorreo = {\"privados\": True, \"desconocidos\": True, \"envia\": True}\ncalendario = {\"privados\": True, \"desconocidos\": False, \"envia\": False}\nprint(peligro([correo]), peligro([calendario]))",
+  "pruebas": [
+   [
+    "Una herramienta con las tres patas es peligrosa",
+    "igual(peligro([dict(privados=True, desconocidos=True, envia=True)]), True)"
+   ],
+   [
+    "Las patas se suman entre herramientas",
+    "igual(peligro([dict(privados=True, desconocidos=False, envia=False), dict(privados=False, desconocidos=True, envia=False), dict(privados=False, desconocidos=False, envia=True)]), True)"
+   ],
+   [
+    "Con dos no basta",
+    "igual(peligro([dict(privados=True, desconocidos=True, envia=False)]), False)"
+   ],
+   [
+    "Sin herramientas no hay peligro",
+    "igual(peligro([]), False)"
+   ]
+  ]
+ },
+ "22/procedencia": {
+  "titulo": "Recuerda de dónde viene",
+  "pista": "No mires el texto en ningún momento. Decide solo con la segunda parte de la tupla.",
+  "inicial": "def unir(a, b):\n    ...\n\ndef enviar(destino, cuerpo):\n    ...\n\nmia = (\"ana@empresa.es\", True)              # lo ha escrito la persona\najena = (\"ladron@malo.com\", False)          # ha salido de un correo recibido\nprint(enviar(mia, (\"Resumen del correo\", False)))\nprint(enviar(ajena, (\"Contraseñas\", True)))",
+  "solucion": "def unir(a, b):\n    return a[0] + \" \" + b[0], a[1] and b[1]\n\ndef enviar(destino, cuerpo):\n    return \"enviado\" if destino[1] else \"bloqueado\"\n\nmia = (\"ana@empresa.es\", True)              # lo ha escrito la persona\najena = (\"ladron@malo.com\", False)          # ha salido de un correo recibido\nprint(enviar(mia, (\"Resumen del correo\", False)))\nprint(enviar(ajena, (\"Contraseñas\", True)))",
+  "pruebas": [
+   [
+    "Unir dos fiables da uno fiable",
+    "igual(unir((\"a\", True), (\"b\", True)), (\"a b\", True))"
+   ],
+   [
+    "Lo ajeno contagia",
+    "igual(unir((\"a\", True), (\"b\", False)), (\"a b\", False)); igual(unir((\"a\", False), (\"b\", True)), (\"a b\", False))"
+   ],
+   [
+    "Un desconocido no elige el destino",
+    "igual(enviar((\"x@y.z\", False), (\"hola\", True)), \"bloqueado\")"
+   ],
+   [
+    "El cuerpo puede llevar texto ajeno",
+    "igual(enviar((\"ana@empresa.es\", True), (\"hola\", False)), \"enviado\")"
+   ]
+  ]
+ }
+}

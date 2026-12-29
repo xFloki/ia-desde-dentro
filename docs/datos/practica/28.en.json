@@ -1,0 +1,46 @@
+{
+ "28/factores": {
+  "titulo": "Adivina la nota",
+  "pista": "Usa los valores viejos en las cuatro cuentas: si guardas ya la <code>p</code> nueva, la <code>q</code> sale mal. Devolverlo todo en una sola línea lo evita.",
+  "inicial": "import numpy as np\n\ndef paso(nota, media, bu, bi, p, q, lr=0.1):\n    ...\n    return bu, bi, p, q\n\nbu, bi, p, q = 0.0, 0.0, np.array([0.1, 0.2]), np.array([0.3, 0.1])\nfor _ in range(30):\n    bu, bi, p, q = paso(5, 3, bu, bi, p, q)\nprint(\"nota prevista:\", 3 + bu + bi + p @ q)",
+  "solucion": "import numpy as np\n\ndef paso(nota, media, bu, bi, p, q, lr=0.1):\n    fallo = nota - (media + bu + bi + p @ q)\n    return bu + lr * fallo, bi + lr * fallo, p + lr * fallo * q, q + lr * fallo * p\n\nbu, bi, p, q = 0.0, 0.0, np.array([0.1, 0.2]), np.array([0.3, 0.1])\nfor _ in range(30):\n    bu, bi, p, q = paso(5, 3, bu, bi, p, q)\nprint(\"nota prevista:\", 3 + bu + bi + p @ q)",
+  "pruebas": [
+   [
+    "Si acierta, no cambia nada",
+    "bu, bi, p, q = paso(4, 3, .5, .5, np.zeros(2), np.zeros(2)); igual((bu, bi), (.5, .5)); igual(p, np.zeros(2))"
+   ],
+   [
+    "Las manías suben con el fallo",
+    "igual(paso(5, 3, 0., 0., np.zeros(2), np.zeros(2))[:2], (.2, .2))"
+   ],
+   [
+    "Usa los valores viejos para p y para q",
+    "bu, bi, p, q = paso(5, 3, 0., 0., np.array([1.]), np.array([1.])); igual((p[0], q[0]), (1.1, 1.1)); p, q = paso(3, 0, 0., 0., np.array([1.]), np.array([2.]), 1.)[2:]; igual((p[0], q[0]), (3., 3.))"
+   ],
+   [
+    "Tras 60 pasos acierta la nota",
+    "e = (0., 0., np.array([.1, .2]), np.array([.3, .1])); [e := paso(5, 3, *e) for _ in range(60)]; igual(3 + e[0] + e[1] + e[2] @ e[3], 5, 1e-3)"
+   ]
+  ]
+ },
+ "28/variada": {
+  "titulo": "Una lista con variedad",
+  "pista": "Recorre los títulos ordenados por nota y lleva la cuenta de cuántas has puesto de cada género.",
+  "inicial": "def lista(notas, genero, k=3, por_genero=1):\n    ...\n\nnotas = {\"Alien\": 9.5, \"Aliens\": 9.3, \"Predator\": 9.0, \"Amelie\": 8.1, \"Up\": 7.9}\ngenero = {\"Alien\": \"terror\", \"Aliens\": \"terror\", \"Predator\": \"terror\", \"Amelie\": \"romance\", \"Up\": \"animación\"}\nprint(lista(notas, genero))",
+  "solucion": "def lista(notas, genero, k=3, por_genero=1):\n    elegidas, cuantas = [], {}\n    for titulo in sorted(notas, key=notas.get, reverse=True):\n        g = genero[titulo]\n        if len(elegidas) < k and cuantas.get(g, 0) < por_genero:\n            elegidas.append(titulo)\n            cuantas[g] = cuantas.get(g, 0) + 1\n    return elegidas\n\nnotas = {\"Alien\": 9.5, \"Aliens\": 9.3, \"Predator\": 9.0, \"Amelie\": 8.1, \"Up\": 7.9}\ngenero = {\"Alien\": \"terror\", \"Aliens\": \"terror\", \"Predator\": \"terror\", \"Amelie\": \"romance\", \"Up\": \"animación\"}\nprint(lista(notas, genero))",
+  "pruebas": [
+   [
+    "Una por género",
+    "igual(lista({\"a\": 9, \"b\": 8, \"c\": 7}, {\"a\": \"x\", \"b\": \"x\", \"c\": \"y\"}, 2, 1), [\"a\", \"c\"])"
+   ],
+   [
+    "Con dos por género entran dos",
+    "igual(lista({\"a\": 9, \"b\": 8, \"c\": 7}, {\"a\": \"x\", \"b\": \"x\", \"c\": \"y\"}, 2, 2), [\"a\", \"b\"])"
+   ],
+   [
+    "No pasa de k",
+    "igual(lista({\"a\": 1, \"b\": 2, \"c\": 3}, {\"a\": \"x\", \"b\": \"y\", \"c\": \"z\"}, 2, 1), [\"c\", \"b\"])"
+   ]
+  ]
+ }
+}

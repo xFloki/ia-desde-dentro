@@ -1,0 +1,46 @@
+{
+ "24/apagar": {
+  "titulo": "¿Qué pieza importa?",
+  "pista": "Mide primero con todas. Luego, para cada pieza, mide con <code>[p for p in piezas if p != pieza]</code> y resta.",
+  "inicial": "def importancia(medir, piezas):\n    ...\n\n# Una red de mentira: la cabeza 2 hace casi todo el trabajo.\naporta = {\"cabeza 1\": 0.05, \"cabeza 2\": 0.60, \"cabeza 3\": 0.0}\n\ndef medir(encendidas):\n    return 0.3 + sum(aporta[p] for p in encendidas)\n\nprint(importancia(medir, list(aporta)))",
+  "solucion": "def importancia(medir, piezas):\n    entera = medir(piezas)\n    return {pieza: entera - medir([p for p in piezas if p != pieza]) for pieza in piezas}\n\n# Una red de mentira: la cabeza 2 hace casi todo el trabajo.\naporta = {\"cabeza 1\": 0.05, \"cabeza 2\": 0.60, \"cabeza 3\": 0.0}\n\ndef medir(encendidas):\n    return 0.3 + sum(aporta[p] for p in encendidas)\n\nprint(importancia(medir, list(aporta)))",
+  "pruebas": [
+   [
+    "Mide cuánto baja al apagar cada una",
+    "igual(importancia(lambda e: .1 + .5 * (\"a\" in e) + .2 * (\"b\" in e), [\"a\", \"b\"]), {\"a\": .5, \"b\": .2})"
+   ],
+   [
+    "Apaga de una en una",
+    "v = []; importancia(lambda e: v.append(len(e)) or 0, [\"a\", \"b\", \"c\"]); igual(sorted(v), [2, 2, 2, 3])"
+   ],
+   [
+    "Si dos hacen lo mismo, ninguna parece importante",
+    "igual(importancia(lambda e: .9 if e else .1, [\"a\", \"b\"]), {\"a\": 0., \"b\": 0.})"
+   ]
+  ]
+ },
+ "24/induccion": {
+  "titulo": "Copia lo que ya has visto",
+  "pista": "La letra actual es <code>texto[-1]</code>. <code>texto[:-1].rfind(letra)</code> busca su última aparición sin contar la actual, y devuelve −1 si no hay ninguna.",
+  "inicial": "def inducir(texto):\n    ...\n\nprint(inducir(\"El gato come. El ga\"))",
+  "solucion": "def inducir(texto):\n    antes = texto[:-1].rfind(texto[-1])\n    return None if antes < 0 else texto[antes + 1]\n\nprint(inducir(\"El gato come. El ga\"))",
+  "pruebas": [
+   [
+    "Copia lo que vino después",
+    "igual(inducir(\"abcab\"), \"c\")"
+   ],
+   [
+    "Usa la aparición más reciente",
+    "igual(inducir(\"axayaza\"), \"z\")"
+   ],
+   [
+    "Si no la ha visto, no inventa",
+    "igual(inducir(\"abc\"), None)"
+   ],
+   [
+    "Dos iguales seguidas",
+    "igual(inducir(\"bb\"), \"b\")"
+   ]
+  ]
+ }
+}

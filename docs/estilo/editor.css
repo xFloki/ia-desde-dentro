@@ -1,0 +1,38 @@
+/* Editor de Python de los ejercicios. Requiere tokens.css y componentes.css */
+.cuerpo>.editor{max-width:none}
+.editor{position:relative;background:var(--panel);border-radius:var(--radio);padding:clamp(1rem,2.6vw,1.6rem);margin:1.4rem 0 3rem}
+.editor-hecho{display:block;width:fit-content;margin:0 0 .8rem;padding:.2rem .6rem;border-radius:3px;font:600 1rem/1.3 var(--fuente-titulo);background:var(--marcador);color:var(--marcador-tinta)}
+.editor-hecho[hidden]{display:none}
+.editor-caja{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--fondo);border:2px solid var(--linea-fuerte);border-radius:var(--radio);font:400 1rem/1.6 var(--fuente-codigo);overflow:hidden}
+.editor-caja:focus-within{border-color:var(--acento);outline:1px solid var(--acento)}
+.editor-numeros{display:flex;flex-direction:column;padding:.8rem .55rem .8rem .7rem;min-width:2.6rem;text-align:right;color:var(--tinta-suave);border-right:1px solid var(--linea);user-select:none}
+.editor-numeros .mal{background:var(--mal);color:var(--fondo);margin:0 -.55rem 0 -.7rem;padding:0 .55rem 0 .7rem}
+/* La hoja es lo único que se desplaza de lado. El texto en color le da la medida y el textarea la ocupa entera */
+.editor-hoja{display:grid;overflow-x:auto;min-width:0}
+.editor-hoja>*{grid-area:1/1;margin:0;padding:.8rem 1rem .8rem .8rem;border:0;border-radius:0;font:inherit;letter-spacing:0;tab-size:4;white-space:pre;overflow:visible}
+.editor-color{background:none;pointer-events:none;min-width:max-content}
+.editor-texto{display:block;width:100%;height:100%;min-width:100%;resize:none;overflow:hidden;background:none;color:transparent;caret-color:var(--tinta);outline:0}
+.editor-texto::selection{background:var(--marcador);color:var(--marcador-tinta)}
+.editor-botones{margin-top:1rem}
+.editor .boton[hidden]{display:none}
+.editor-estado{margin:1rem 0 0;max-width:36em}
+.editor-estado:empty{display:none}
+.editor-estado.bien{font-weight:600;color:var(--bien)}
+.editor-estado.mal>span,.editor-estado.mal:not(:has(span)){color:var(--mal)}
+.editor .editor-estado code,.editor-detalle code{background:none;padding:0;color:var(--tinta-suave);overflow-wrap:anywhere}
+.editor-pruebas{list-style:none;margin:1rem 0 0;padding:0;max-width:44em}
+.editor-pruebas li{position:relative;padding-left:1.7rem}
+.editor-pruebas li::before{position:absolute;left:0;font:700 1.1rem/1.62 var(--fuente-titulo)}
+.editor-pruebas .bien::before{content:"✓";color:var(--bien)}
+.editor-pruebas .mal::before{content:"✗";color:var(--mal)}
+.editor-detalle{font-size:1.05rem;margin:.3rem 0 .8rem}
+.editor-detalle dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem 1rem;margin:.3rem 0 0}
+.editor-detalle dt{font:500 1rem/1.6 var(--fuente-titulo);color:var(--tinta-suave)}
+.editor-detalle dd{margin:0;font:400 .92rem/1.6 var(--fuente-codigo);white-space:pre-wrap;overflow-wrap:anywhere}
+.editor-salida{margin:1rem 0 0;max-height:22rem;overflow:auto}
+.editor-ayudas{margin-top:1.4rem}
+.editor-ayudas:empty{display:none}
+.editor-ayuda{margin-top:1rem;max-width:40em}
+.editor-ayuda pre{background:var(--fondo);margin:0}
+.editor-ayuda p{margin:0}
+@media (max-width:40rem){.editor{margin-inline:-1.25rem;border-radius:0}.editor-numeros{min-width:0;padding-inline:.5rem .35rem}.editor-numeros .mal{margin:0 -.35rem 0 -.5rem;padding:0 .35rem 0 .5rem}}

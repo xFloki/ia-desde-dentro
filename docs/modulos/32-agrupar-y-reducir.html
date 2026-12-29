@@ -6,7 +6,7 @@
 <meta name="description" content="¿Qué se puede aprender de unos datos si nadie ha dicho qué significan? Se pueden buscar grupos, resumir muchos números en unos pocos y señalar lo que no encaja.">
 <meta property="og:title" content="Agrupar y reducir | ia desde dentro"><meta property="og:description" content="¿Qué se puede aprender de unos datos si nadie ha dicho qué significan? Se pueden buscar grupos, resumir muchos números en unos pocos y señalar lo que no encaja.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/32-agrupar-y-reducir.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/32-agrupar-y-reducir.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/32-agrupar-y-reducir.html">
 </head>
 <body data-base="../" data-modulo="32-agrupar-y-reducir">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 32 de 33</p><h1>Agrupar y reducir</h1>
 <p class="pregunta">¿Qué se puede aprender de unos datos si nadie ha dicho qué significan? Se pueden buscar grupos, resumir muchos números en unos pocos y señalar lo que no encaja.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="63" cy="62" r="4" class="f1"/><circle cx="48" cy="59" r="4" class="f1"/><circle cx="58" cy="45" r="4" class="f1"/><circle cx="90" cy="50" r="4" class="f1"/><circle cx="61" cy="56" r="4" class="f1"/><circle cx="79" cy="48" r="4" class="f1"/><circle cx="71" cy="37" r="4" class="f1"/><circle cx="56" cy="43" r="4" class="f1"/><circle cx="42" cy="31" r="4" class="f1"/><circle cx="38" cy="45" r="4" class="f1"/><circle cx="59" cy="44" r="4" class="f1"/><circle cx="63" cy="33" r="4" class="f1"/><path d="M53,48 H71 M62,39 V57" class="lt"/><circle cx="167" cy="43" r="4" class="f3"/><circle cx="179" cy="31" r="4" class="f3"/><circle cx="162" cy="18" r="4" class="f3"/><circle cx="160" cy="16" r="4" class="f3"/><circle cx="147" cy="52" r="4" class="f3"/><circle cx="135" cy="49" r="4" class="f3"/><circle cx="173" cy="37" r="4" class="f3"/><circle cx="175" cy="46" r="4" class="f3"/><circle cx="184" cy="37" r="4" class="f3"/><circle cx="159" cy="33" r="4" class="f3"/><circle cx="153" cy="40" r="4" class="f3"/><circle cx="156" cy="52" r="4" class="f3"/><path d="M159,40 H177 M168,31 V49" class="lt"/><circle cx="98" cy="92" r="4" class="f4"/><circle cx="112" cy="81" r="4" class="f4"/><circle cx="155" cy="78" r="4" class="f4"/><circle cx="122" cy="98" r="4" class="f4"/><circle cx="151" cy="82" r="4" class="f4"/><circle cx="142" cy="96" r="4" class="f4"/><circle cx="124" cy="97" r="4" class="f4"/><circle cx="136" cy="91" r="4" class="f4"/><circle cx="125" cy="108" r="4" class="f4"/><circle cx="154" cy="78" r="4" class="f4"/><circle cx="149" cy="114" r="4" class="f4"/><circle cx="119" cy="107" r="4" class="f4"/><path d="M117,104 H135 M126,95 V113" class="lt"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Te dan 180 mensajes de clientes y nadie los ha clasificado. ¿Hay temas? Si cada mensaje es un punto en el espacio, como en el <a href="../modulos/05-embeddings.html">módulo 5</a>, los que hablan de lo mismo deberían caer cerca. Buscar grupos es buscar montones.</p>
@@ -105,6 +105,29 @@
 <p>En el mapa parecen mucho más reales, y no hay nada. Es cosa de las dos dimensiones: puntos al azar creados directamente en un plano dan 0,33. Agrupa en el espacio original y usa el mapa solo para enseñarlo.</p>
 <p><strong>Busca bolas.</strong> k-medias parte el espacio con líneas rectas. Con dos lunas entrelazadas acierta el 80 %, y un método por densidad, <strong>DBSCAN</strong>, el 100 %. Pero DBSCAN pide un radio, y no perdona: con la mitad ve 10 grupos, y con más del doble, uno solo.</p>
 <p><strong>Los grupos no traen nombre.</strong> Alguien tiene que leer unos cuantos de cada uno y decidir si sirven. Hoy se le pide un primer nombre a un modelo de lenguaje, y se revisa.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="agrupa-sin-etiquetas">Agrupa sin etiquetas</h3>
+<p>k-medias repite dos pasos: cada punto se va con el centro más cercano, y cada centro se mueve a la media de sus puntos. Escribe <code>vuelta(X, centros)</code>, que hace los dos pasos una vez y devuelve el grupo de cada punto y los centros nuevos. Si un centro se queda sin puntos, no se mueve.</p>
+<div class="editor" data-practica="32/k-medias"><pre><code>import numpy as np
+
+def vuelta(X, centros):
+    nuevos = centros.copy()
+    ...
+
+X = np.array([[0.0, 0.0], [0.0, 2.0], [10.0, 0.0], [10.0, 2.0]])
+print(vuelta(X, np.array([[1.0, 1.0], [8.0, 1.0]])))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="aplasta-sin-perder-mucho">Aplasta sin perder mucho</h3>
+<p>PCA encuentra la dirección en la que los datos más se estiran y tira las demás. Escribe <code>aplastar(X, k)</code>: resta la media de cada columna, calcula las direcciones con la SVD y devuelve los datos proyectados sobre las <code>k</code> primeras y qué parte de la variación conservan, entre 0 y 1.</p>
+<div class="editor" data-practica="32/pca"><pre><code>import numpy as np
+
+def aplastar(X, k):
+    ...
+
+rng = np.random.default_rng(0)
+t = rng.normal(size=200)
+X = np.stack([t, 2 * t, -t], axis=1) + rng.normal(scale=0.1, size=(200, 3))
+print("conserva:", (aplastar(X, 1) or (None, None))[1])</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -135,5 +158,5 @@
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/grupos.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/grupos.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

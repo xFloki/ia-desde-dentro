@@ -1,0 +1,50 @@
+{
+ "06/softmax": {
+  "titulo": "De notas a porcentajes",
+  "pista": "Resta el máximo antes de la exponencial: el resultado es el mismo y nada se desborda. Con <code>axis=-1, keepdims=True</code> funciona con vectores y con matrices.",
+  "inicial": "import numpy as np\n\ndef softmax(z):\n    ...\n\nprint(softmax(np.array([1.0, 2.0, 3.0])))\nprint(softmax(np.array([1000.0, 1001.0])))",
+  "solucion": "import numpy as np\n\ndef softmax(z):\n    e = np.exp(z - z.max(axis=-1, keepdims=True))\n    return e / e.sum(axis=-1, keepdims=True)\n\nprint(softmax(np.array([1.0, 2.0, 3.0])))\nprint(softmax(np.array([1000.0, 1001.0])))",
+  "pruebas": [
+   [
+    "Notas iguales dan probabilidades iguales",
+    "igual(softmax(np.zeros(4)), np.full(4, .25))"
+   ],
+   [
+    "Un punto más multiplica la probabilidad por e",
+    "p = softmax(np.array([1., 2.])); igual(p[1] / p[0], np.e)"
+   ],
+   [
+    "Aguanta notas de 1.000",
+    "igual(softmax(np.array([1000., 1000.])), np.array([.5, .5]))"
+   ],
+   [
+    "En una matriz, cada fila suma 1",
+    "igual(softmax(np.array([[1., 5., 2.], [0., 0., 9.]])).sum(axis=-1), np.ones(2))"
+   ]
+  ]
+ },
+ "06/atencion": {
+  "titulo": "La atención, en cuatro líneas",
+  "pista": "<code>np.triu(np.ones((n, n)), 1)</code> marca con unos las casillas por encima de la diagonal, que son el futuro. Pon ahí un número muy negativo, como <code>-1e9</code>, antes de la softmax.",
+  "inicial": "import numpy as np\n\ndef softmax(z):\n    e = np.exp(z - z.max(axis=-1, keepdims=True))\n    return e / e.sum(axis=-1, keepdims=True)\n\ndef atencion(Q, K, V, causal=False):\n    ...\n\nX = np.eye(3) * 4\nprint(atencion(X, X, np.array([[10.0], [20.0], [30.0]])))",
+  "solucion": "import numpy as np\n\ndef softmax(z):\n    e = np.exp(z - z.max(axis=-1, keepdims=True))\n    return e / e.sum(axis=-1, keepdims=True)\n\ndef atencion(Q, K, V, causal=False):\n    notas = Q @ K.T / np.sqrt(K.shape[-1])\n    if causal:\n        futuro = np.triu(np.ones(notas.shape), 1) == 1\n        notas = np.where(futuro, -1e9, notas)\n    return softmax(notas) @ V\n\nX = np.eye(3) * 4\nprint(atencion(X, X, np.array([[10.0], [20.0], [30.0]])))",
+  "pruebas": [
+   [
+    "Si todo se parece igual, sale la media de los valores",
+    "igual(atencion(np.zeros((1, 2)), np.ones((2, 2)), np.array([[2.], [4.]])), np.array([[3.]]))"
+   ],
+   [
+    "Divide entre la raíz de d",
+    "q = np.array([[1., 0., 0., 0.]]); k = np.array([[2., 0., 0., 0.], [0., 0., 0., 0.]]); igual(atencion(q, k, np.array([[1.], [0.]])), np.array([[np.e / (1 + np.e)]]))"
+   ],
+   [
+    "Con la máscara, la primera palabra solo se ve a sí misma",
+    "X = np.ones((3, 2)); igual(atencion(X, X, np.array([[1.], [2.], [3.]]), causal=True), np.array([[1.], [1.5], [2.]]))"
+   ],
+   [
+    "Sin la máscara, ve todas",
+    "X = np.ones((3, 2)); igual(atencion(X, X, np.array([[1.], [2.], [3.]])), np.array([[2.], [2.], [2.]]))"
+   ]
+  ]
+ }
+}

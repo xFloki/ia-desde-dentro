@@ -1,0 +1,46 @@
+{
+ "32/k-medias": {
+  "titulo": "Agrupa sin etiquetas",
+  "pista": "<code>X[:, None] - centros</code> da la diferencia de cada punto con cada centro. Eleva al cuadrado, suma en el último eje y usa <code>argmin(axis=1)</code>.",
+  "inicial": "import numpy as np\n\ndef vuelta(X, centros):\n    nuevos = centros.copy()\n    ...\n\nX = np.array([[0.0, 0.0], [0.0, 2.0], [10.0, 0.0], [10.0, 2.0]])\nprint(vuelta(X, np.array([[1.0, 1.0], [8.0, 1.0]])))",
+  "solucion": "import numpy as np\n\ndef vuelta(X, centros):\n    nuevos = centros.copy()\n    distancias = ((X[:, None] - centros) ** 2).sum(axis=-1)\n    grupo = distancias.argmin(axis=1)\n    for k in range(len(centros)):\n        if np.any(grupo == k):\n            nuevos[k] = X[grupo == k].mean(axis=0)\n    return grupo, nuevos\n\nX = np.array([[0.0, 0.0], [0.0, 2.0], [10.0, 0.0], [10.0, 2.0]])\nprint(vuelta(X, np.array([[1.0, 1.0], [8.0, 1.0]])))",
+  "pruebas": [
+   [
+    "Cada punto va con su centro más cercano",
+    "igual(np.asarray(vuelta(np.array([[0., 0.], [9., 9.], [1., 0.]]), np.array([[0., 0.], [10., 10.]]))[0]), np.array([0, 1, 0]))"
+   ],
+   [
+    "Los centros se mueven a la media",
+    "igual(vuelta(np.array([[0., 0.], [0., 2.], [10., 0.], [10., 2.]]), np.array([[1., 1.], [8., 1.]]))[1], np.array([[0., 1.], [10., 1.]]))"
+   ],
+   [
+    "Un centro sin puntos no se mueve",
+    "igual(vuelta(np.array([[0., 0.], [1., 0.]]), np.array([[0., 0.], [99., 99.]]))[1][1], np.array([99., 99.]))"
+   ]
+  ]
+ },
+ "32/pca": {
+  "titulo": "Aplasta sin perder mucho",
+  "pista": "Con <code>U, S, Vt = np.linalg.svd(centrados, full_matrices=False)</code>, las direcciones son las filas de <code>Vt</code> y lo que varía cada una es <code>S ** 2</code>.",
+  "inicial": "import numpy as np\n\ndef aplastar(X, k):\n    ...\n\nrng = np.random.default_rng(0)\nt = rng.normal(size=200)\nX = np.stack([t, 2 * t, -t], axis=1) + rng.normal(scale=0.1, size=(200, 3))\nprint(\"conserva:\", (aplastar(X, 1) or (None, None))[1])",
+  "solucion": "import numpy as np\n\ndef aplastar(X, k):\n    centrados = X - X.mean(axis=0)\n    U, S, Vt = np.linalg.svd(centrados, full_matrices=False)\n    return centrados @ Vt[:k].T, (S[:k] ** 2).sum() / (S ** 2).sum()\n\nrng = np.random.default_rng(0)\nt = rng.normal(size=200)\nX = np.stack([t, 2 * t, -t], axis=1) + rng.normal(scale=0.1, size=(200, 3))\nprint(\"conserva:\", (aplastar(X, 1) or (None, None))[1])",
+  "pruebas": [
+   [
+    "Devuelve k columnas",
+    "igual(np.shape(aplastar(np.random.default_rng(0).normal(size=(20, 5)), 2)[0]), (20, 2))"
+   ],
+   [
+    "Si los datos están en una línea, con una dirección basta",
+    "t = np.arange(10.); igual(aplastar(np.stack([t, 3 * t + 5], 1), 1)[1], 1)"
+   ],
+   [
+    "Con todas las direcciones no se pierde nada",
+    "igual(aplastar(np.random.default_rng(0).normal(size=(20, 3)), 3)[1], 1)"
+   ],
+   [
+    "Resta la media antes de empezar",
+    "Z = aplastar(np.random.default_rng(0).normal(size=(50, 3)) + 100, 2)[0]; igual(Z.mean(axis=0), np.zeros(2))"
+   ]
+  ]
+ }
+}

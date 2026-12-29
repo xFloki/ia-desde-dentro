@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo se convierte el significado en coordenadas? Mirando con quién se junta cada palabra. Si dos palabras aparecen en frases parecidas, acaban en sitios cercanos.">
 <meta property="og:title" content="Embeddings | ia desde dentro"><meta property="og:description" content="¿Cómo se convierte el significado en coordenadas? Mirando con quién se junta cada palabra. Si dos palabras aparecen en frases parecidas, acaban en sitios cercanos.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/05-embeddings.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/05-embeddings.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/05-embeddings.html">
 </head>
 <body data-base="../" data-modulo="05-embeddings">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 5 de 33</p><h1>Embeddings</h1>
 <p class="pregunta">¿Cómo se convierte el significado en coordenadas? Mirando con quién se junta cada palabra. Si dos palabras aparecen en frases parecidas, acaban en sitios cercanos.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/04-tokenizacion.html">Tokenización</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M66,50 L172,38" class="lh"/><circle cx="60" cy="40" r="6" class="f1"/><circle cx="72" cy="52" r="6" class="f1"/><circle cx="52" cy="58" r="6" class="f1"/><circle cx="165" cy="35" r="6" class="f3"/><circle cx="180" cy="48" r="6" class="f3"/><circle cx="192" cy="30" r="6" class="f3"/><circle cx="150" cy="100" r="6" class="f2"/><circle cx="168" cy="108" r="6" class="f2"/><circle cx="80" cy="108" r="6" class="f2"/><circle cx="62" cy="50" r="27" class="lm"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Lee esta frase: «subió sobre su ___ y salió al camino». No sabes qué palabra falta, pero sabes de qué tipo es: caballo, mula, asno, Rocinante. Todas encajan en el mismo hueco, así que algo tienen en común.</p>
@@ -94,6 +94,35 @@
 <p><strong>Hereda los prejuicios del texto.</strong> Las vecinas de «padre» son «esposa», «amo» y «criado». Es lo que cuenta un libro de 1605. Un corpus de internet trae los suyos.</p>
 <p><strong>Las negaciones se pierden.</strong> «El hotel tiene piscina» y «el hotel no tiene piscina» suelen quedar muy cerca, y para un buscador es un problema serio.</p>
 <p><strong>No se pueden mezclar modelos.</strong> Los vectores de dos modelos distintos viven en espacios distintos. Si cambias de modelo, hay que recalcularlo todo.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="mide-el-parecido">Mide el parecido</h3>
+<p>Dos vectores se parecen si apuntan hacia el mismo sitio, midan lo que midan. Eso es la similitud coseno: el producto escalar dividido entre las dos longitudes. Escribe <code>coseno(a, b)</code>.</p>
+<div class="editor" data-practica="05/coseno"><pre><code>import numpy as np
+
+def coseno(a, b):
+    ...
+
+print(coseno(np.array([1.0, 2.0]), np.array([10.0, 20.0])))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="busca-las-palabras-vecinas">Busca las palabras vecinas</h3>
+<p>Con el parecido ya puedes buscar. Escribe <code>vecinos(palabra, vectores, k)</code>, que devuelve las <code>k</code> palabras más parecidas, de más a menos, sin contar la propia palabra. <code>vectores</code> es un diccionario: a cada palabra le toca su vector.</p>
+<div class="editor" data-practica="05/vecinos"><pre><code>import numpy as np
+
+def coseno(a, b):
+    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))
+
+def vecinos(palabra, vectores, k=2):
+    ...
+
+# Tres números por palabra: cuánto tiene de animal, de casa y de comida.
+vectores = {
+    "gato": np.array([0.9, 0.4, 0.0]),
+    "perro": np.array([0.9, 0.5, 0.1]),
+    "lobo": np.array([1.0, 0.0, 0.1]),
+    "mesa": np.array([0.0, 0.9, 0.3]),
+    "pan": np.array([0.1, 0.2, 0.9]),
+}
+print(vecinos("gato", vectores))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -123,5 +152,5 @@
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/embeddings.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/embeddings.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

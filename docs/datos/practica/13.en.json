@@ -1,0 +1,50 @@
+{
+ "13/trocear": {
+  "titulo": "Parte el documento en trozos",
+  "pista": "Entre el principio de un trozo y el del siguiente hay <code>tamano - solape</code> palabras. <code>\" \".join(lista)</code> vuelve a juntar las palabras.",
+  "inicial": "def trocear(texto, tamano=5, solape=2):\n    palabras = texto.split()\n    ...\n\ntexto = \"el plazo para devolver un pedido es de treinta días desde la entrega\"\nfor trozo in trocear(texto) or []:\n    print(\"-\", trozo)",
+  "solucion": "def trocear(texto, tamano=5, solape=2):\n    palabras = texto.split()\n    trozos, inicio = [], 0\n    while True:\n        trozos.append(\" \".join(palabras[inicio:inicio + tamano]))\n        if inicio + tamano >= len(palabras):\n            return trozos\n        inicio += tamano - solape\n\ntexto = \"el plazo para devolver un pedido es de treinta días desde la entrega\"\nfor trozo in trocear(texto) or []:\n    print(\"-\", trozo)",
+  "pruebas": [
+   [
+    "Sin solape, parte y ya está",
+    "igual(trocear(\"a b c d\", 2, 0), [\"a b\", \"c d\"])"
+   ],
+   [
+    "Con solape, repite el final del anterior",
+    "igual(trocear(\"a b c d e\", 3, 1), [\"a b c\", \"c d e\"])"
+   ],
+   [
+    "El último trozo puede ser más corto",
+    "igual(trocear(\"a b c d e\", 2, 0), [\"a b\", \"c d\", \"e\"])"
+   ],
+   [
+    "Un texto corto es un solo trozo",
+    "igual(trocear(\"a b\", 5, 2), [\"a b\"])"
+   ]
+  ]
+ },
+ "13/fusion": {
+  "titulo": "Une dos buscadores",
+  "pista": "<code>enumerate(lista, 1)</code> da los puestos empezando por 1. Acumula en un diccionario con <code>puntos.get(doc, 0)</code>.",
+  "inicial": "def fusion(listas, k=60):\n    ...\n\npor_palabras = [\"envíos\", \"devoluciones\", \"pagos\"]\npor_significado = [\"devoluciones\", \"garantía\", \"envíos\"]\nprint(fusion([por_palabras, por_significado]))",
+  "solucion": "def fusion(listas, k=60):\n    puntos = {}\n    for lista in listas:\n        for puesto, doc in enumerate(lista, 1):\n            puntos[doc] = puntos.get(doc, 0) + 1 / (k + puesto)\n    return sorted(puntos, key=puntos.get, reverse=True)\n\npor_palabras = [\"envíos\", \"devoluciones\", \"pagos\"]\npor_significado = [\"devoluciones\", \"garantía\", \"envíos\"]\nprint(fusion([por_palabras, por_significado]))",
+  "pruebas": [
+   [
+    "Salir en las dos listas gana a ser primero en una",
+    "igual(fusion([[\"a\", \"b\"], [\"c\", \"b\"]])[0], \"b\")"
+   ],
+   [
+    "Con una sola lista, el orden no cambia",
+    "igual(fusion([[\"x\", \"y\", \"z\"]]), [\"x\", \"y\", \"z\"])"
+   ],
+   [
+    "No repite documentos",
+    "igual(sorted(fusion([[\"a\", \"b\"], [\"b\", \"a\", \"c\"]])), [\"a\", \"b\", \"c\"])"
+   ],
+   [
+    "Con una k pequeña pesa más el primer puesto",
+    "igual(fusion([[\"a\", \"z\", \"y\", \"b\"], [\"c\", \"w\", \"v\", \"b\"]], k=0)[0] in (\"a\", \"c\"), True)"
+   ]
+  ]
+ }
+}

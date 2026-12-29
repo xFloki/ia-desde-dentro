@@ -6,7 +6,7 @@
 <meta name="description" content="¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.">
 <meta property="og:title" content="Modelos que razonan | ia desde dentro"><meta property="og:description" content="¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/23-razonamiento.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/23-razonamiento.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/23-razonamiento.html">
 </head>
 <body data-base="../" data-modulo="23-razonamiento">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 23 de 33</p><h1>Modelos que razonan</h1>
 <p class="pregunta">¿Por qué responde mejor un modelo si le dejas pensar? Porque cada palabra que escribe es cómputo, y las que ya ha escrito le sirven de papel.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/11-prompting.html">Prompting</a> y <a href="../modulos/19-refuerzo.html">Aprendizaje por refuerzo</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M34,96 C60,40 90,26 210,22" class="lt"/><path d="M34,96 C70,86 120,70 210,62" class="l4"/><path d="M30,116 H212" class="lh"/><circle cx="118" cy="29" r="7" class="f5"/><circle cx="118" cy="76" r="7" class="f2"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Suma de cabeza y de un tirón: 8, 6, 5, 2, 3, 0. Ahora hazlo en voz alta: «8, 14, 19, 21, 24, 24». La segunda forma no te exige ser más listo. Te deja apoyarte en el resultado anterior.</p>
@@ -139,6 +139,34 @@ python modulos/23-razonamiento/muchas_muestras.py</code></pre>
 <p><strong>Pensar cuesta.</strong> Más palabras son más tiempo y más dinero, y para preguntas fáciles suele aportar poco. Muchos modelos permiten regular el esfuerzo.</p>
 <p><strong>Un error temprano se arrastra.</strong> Si el segundo paso está mal, los veinte siguientes se construyen encima. Comprobar los pasos, y no solo el final, ayuda.</p>
 <p><strong>No inventa conocimiento.</strong> Pensar más saca partido a lo que el modelo sabe. Si no conoce un dato, razonará con mucha elegancia sobre uno inventado.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="sumar-de-golpe-o-paso-a-paso">Sumar de golpe o paso a paso</h3>
+<p>Sumar dos números largos de golpe es difícil; cifra a cifra, llevándote una, es siempre lo mismo. Escribe <code>suma(a, b)</code> para dos textos de la misma longitud. Devuelve el resultado como texto y la lista de pasos, de derecha a izquierda. Cada paso es una tupla: cifra de <code>a</code>, cifra de <code>b</code>, la que llevabas, cifra que escribes y la que te llevas.</p>
+<div class="editor" data-practica="23/pasos"><pre><code>def suma(a, b):
+    llevo, cifras, pasos = 0, "", []
+    ...
+    return cifras, pasos
+
+resultado, pasos = suma("478", "356")
+for x, y, antes, cifra, llevo in pasos:
+    print(f"{x} + {y} + {antes} → escribo {cifra}, me llevo {llevo}")
+print(resultado)</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="pregunta-varias-veces">Pregunta varias veces</h3>
+<p>Un modelo que acierta el 60 % de las veces mejora si le preguntas varias y te quedas con la respuesta más repetida. Escribe <code>votar(respuestas)</code>, la más repetida, y <code>acierto(p, n, rng, veces)</code>, que simula <code>veces</code> votaciones: en cada una hay <code>n</code> respuestas que son <code>"bien"</code> con probabilidad <code>p</code> y <code>"mal"</code> si no. Devuelve qué parte de las votaciones gana <code>"bien"</code>.</p>
+<div class="editor" data-practica="23/votar"><pre><code>from collections import Counter
+
+import numpy as np
+
+def votar(respuestas):
+    ...
+
+def acierto(p, n, rng, veces=2000):
+    ...
+
+rng = np.random.default_rng(0)
+for n in (1, 5, 25):
+    print(n, "respuestas:", acierto(0.6, n, rng))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -169,5 +197,5 @@ python modulos/23-razonamiento/muchas_muestras.py</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/muestras.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/muestras.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

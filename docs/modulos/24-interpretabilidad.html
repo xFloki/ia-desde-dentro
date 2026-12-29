@@ -6,7 +6,7 @@
 <meta name="description" content="¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.">
 <meta property="og:title" content="Interpretabilidad | ia desde dentro"><meta property="og:description" content="¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/24-interpretabilidad.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/24-interpretabilidad.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/24-interpretabilidad.html">
 </head>
 <body data-base="../" data-modulo="24-interpretabilidad">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 24 de 33</p><h1>Interpretabilidad</h1>
 <p class="pregunta">¿Qué está pasando ahí dentro? No hay que adivinarlo. Tenemos todos los números, y se puede abrir el modelo, apagar piezas y mirar qué se rompe.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="26" width="26" height="26" rx="4" class="f2"/><rect x="90" y="26" width="26" height="26" rx="4" class="f2"/><rect x="124" y="26" width="26" height="26" rx="4" class="g"/><rect x="158" y="26" width="26" height="26" rx="4" class="f2"/><rect x="56" y="60" width="26" height="26" rx="4" class="f2"/><rect x="90" y="60" width="26" height="26" rx="4" class="f2"/><rect x="124" y="60" width="26" height="26" rx="4" class="f2"/><rect x="158" y="60" width="26" height="26" rx="4" class="f2"/><rect x="56" y="94" width="26" height="26" rx="4" class="f2"/><rect x="90" y="94" width="26" height="26" rx="4" class="f2"/><rect x="124" y="94" width="26" height="26" rx="4" class="f2"/><rect x="158" y="94" width="26" height="26" rx="4" class="f2"/><path d="M120,22 l34,34 M154,22 l-34,34" class="l4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Un programa normal se entiende leyendo su código. En una red el código son miles de millones de números que nadie escribió. Pero tenemos una ventaja que no tiene quien estudia un cerebro: podemos leer cualquier parte en cualquier momento, cambiarla y repetir el experimento.</p>
@@ -132,6 +132,26 @@ tras el bloque 3  · _ c a b · l l e r o _ · e _ l a _ T r i s t e _ F i g u r
 <p><strong>La lente engaña en las primeras capas.</strong> Supone que el vector intermedio ya habla el idioma de la salida, y al principio no tiene por qué.</p>
 <p><strong>Apagar no es lo mismo que no haber estado.</strong> Las demás piezas esperaban a la que falta. Parte del daño es de la sorpresa, no de la función perdida.</p>
 <p><strong>Lo que se entiende es poco.</strong> En un modelo grande se han descrito circuitos concretos, no el conjunto. Y para dirigir su comportamiento, a veces un simple prompt gana a las técnicas internas.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="que-pieza-importa">¿Qué pieza importa?</h3>
+<p>Para saber qué hace una pieza de una red, apágala y mira cuánto empeora. Escribe <code>importancia(medir, piezas)</code>. <code>medir(encendidas)</code> recibe la lista de piezas encendidas y devuelve el acierto. Devuelve un diccionario con lo que baja el acierto al apagar cada una, dejando las demás como estaban.</p>
+<div class="editor" data-practica="24/apagar"><pre><code>def importancia(medir, piezas):
+    ...
+
+# Una red de mentira: la cabeza 2 hace casi todo el trabajo.
+aporta = {"cabeza 1": 0.05, "cabeza 2": 0.60, "cabeza 3": 0.0}
+
+def medir(encendidas):
+    return 0.3 + sum(aporta[p] for p in encendidas)
+
+print(importancia(medir, list(aporta)))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="copia-lo-que-ya-has-visto">Copia lo que ya has visto</h3>
+<p>Las cabezas de inducción hacen un truco sencillo: buscan la última vez que salió la letra actual y copian la que vino después. Escribe <code>inducir(texto)</code>, que predice así la letra siguiente. Si la última letra no había salido antes, devuelve <code>None</code>.</p>
+<div class="editor" data-practica="24/induccion"><pre><code>def inducir(texto):
+    ...
+
+print(inducir("El gato come. El ga"))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -162,5 +182,5 @@ tras el bloque 3  · _ c a b · l l e r o _ · e _ l a _ T r i s t e _ F i g u r
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/cabezas.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/cabezas.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula? Dejando que cada punto pregunte a sus vecinos.">
 <meta property="og:title" content="Redes de grafos | ia desde dentro"><meta property="og:description" content="¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula? Dejando que cada punto pregunte a sus vecinos.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/27-redes-de-grafos.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/27-redes-de-grafos.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/27-redes-de-grafos.html">
 </head>
 <body data-base="../" data-modulo="27-redes-de-grafos">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 27 de 33</p><h1>Redes de grafos</h1>
 <p class="pregunta">¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula? Dejando que cada punto pregunte a sus vecinos.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a> y <a href="../modulos/06-atencion.html">Atención</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M40,40 L78,84" class="lh"/><path d="M40,40 L98,34" class="lh"/><path d="M78,84 L36,108" class="lh"/><path d="M98,34 L128,72" class="lh"/><path d="M78,84 L128,72" class="lh"/><path d="M128,72 L164,36" class="lh"/><path d="M164,36 L204,58" class="lh"/><path d="M204,58 L170,104" class="lh"/><path d="M170,104 L210,112" class="lh"/><path d="M128,72 L170,104" class="lh"/><path d="M204,58 L210,112" class="lh"/><circle cx="40" cy="40" r="11" class="f1"/><circle cx="78" cy="84" r="11" class="f1"/><circle cx="36" cy="108" r="11" class="f1"/><circle cx="98" cy="34" r="11" class="f1"/><circle cx="128" cy="72" r="11" class="gg"/><circle cx="164" cy="36" r="11" class="f3"/><circle cx="204" cy="58" r="11" class="f3"/><circle cx="170" cy="104" r="11" class="f3"/><circle cx="210" cy="112" r="11" class="f3"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Tienes 300 artículos científicos y quieres saber de qué tema es cada uno. Solo 15 llevan la etiqueta puesta, y el texto da pistas muy flojas. Pero hay algo más: sabes quién cita a quién. Un artículo citado por cinco de biología probablemente sea de biología.</p>
@@ -127,6 +127,33 @@ h = capa(h)                    <span class="cod-c"># y sacar algo en claro</span
 <p><strong>Hay grafos que no distingue.</strong> Si los nodos empiezan todos iguales, un anillo de seis y dos anillos de tres le parecen idénticos: en los dos casos cada nodo ve dos vecinos iguales a él. El programa lo comprueba y salen los mismos números hasta el último decimal. En química eso importa, porque son moléculas distintas.</p>
 <p><strong>El examen se contamina con facilidad.</strong> Los nodos no son independientes. Si una cuenta del examen está unida a otra del entrenamiento, el modelo recibe una pista. Eso solo vale si al usarlo de verdad también tendrá esos enlaces.</p>
 <p><strong>No siempre hace falta el modelo de moda.</strong> Los transformers de grafos unen todos los nodos con todos y añaden pistas sobre la posición. Pero cuando a las redes clásicas de este módulo se les ajustan bien los detalles, igualan o ganan en <a href="https://arxiv.org/abs/2406.08993">17 de 18 conjuntos de nodos</a>.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="pregunta-a-los-vecinos">Pregunta a los vecinos</h3>
+<p>En una red de grafos, cada nodo mezcla sus datos con los de sus vecinos. Escribe <code>mezclar(A, X)</code>: el nuevo dato de cada nodo es la media del suyo y los de sus vecinos. <code>A[i, j]</code> vale 1 si <code>i</code> y <code>j</code> están unidos, y <code>X</code> tiene una fila por nodo.</p>
+<div class="editor" data-practica="27/mensajes"><pre><code>import numpy as np
+
+def mezclar(A, X):
+    ...
+
+# Tres nodos en fila: 0 — 1 — 2
+A = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])
+X = np.array([[9.0], [0.0], [0.0]])
+print(mezclar(A, X))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="etiquetas-que-se-contagian">Etiquetas que se contagian</h3>
+<p>Conoces el tema de unos pocos artículos y quieres adivinar el resto por sus citas. Escribe <code>contagiar(A, conocidas, temas, vueltas)</code>. <code>conocidas</code> va de nodo a tema. Empieza con una tabla de ceros, nodos × temas, con un 1 donde ya lo sabes. En cada vuelta, cada nodo se queda con la media de sus vecinos y después se vuelven a poner las conocidas. Devuelve el tema más votado de cada nodo.</p>
+<div class="editor" data-practica="27/contagio"><pre><code>import numpy as np
+
+def contagiar(A, conocidas, temas, vueltas=20):
+    F = np.zeros((len(A), temas))
+    ...
+    return F.argmax(axis=1)
+
+# Seis nodos en fila. Solo se sabe el tema de los dos extremos.
+A = np.zeros((6, 6))
+for i in range(5):
+    A[i, i + 1] = A[i + 1, i] = 1
+print(contagiar(A, {0: 0, 5: 1}, 2))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -158,5 +185,5 @@ h = capa(h)                    <span class="cod-c"># y sacar algo en claro</span
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/grafo.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/grafo.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

@@ -6,7 +6,7 @@
 <meta name="description" content="¿Se puede aprender a hacer algo casi sin practicarlo? Sí, si antes aprendes cómo responde el mundo y ensayas en la cabeza.">
 <meta property="og:title" content="Modelos del mundo | ia desde dentro"><meta property="og:description" content="¿Se puede aprender a hacer algo casi sin practicarlo? Sí, si antes aprendes cómo responde el mundo y ensayas en la cabeza.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/33-modelos-del-mundo.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/33-modelos-del-mundo.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/33-modelos-del-mundo.html">
 </head>
 <body data-base="../" data-modulo="33-modelos-del-mundo">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 33 de 33</p><h1>Modelos del mundo</h1>
 <p class="pregunta">¿Se puede aprender a hacer algo casi sin practicarlo? Sí, si antes aprendes cómo responde el mundo y ensayas en la cabeza.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/19-refuerzo.html">Aprendizaje por refuerzo</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,70 L84,112" class="lm"/><path d="M84,112 A55,55 0 0 1 66,58" class="lh"/><path d="M84,112 A55,55 0 0 1 92,22" class="lh"/><path d="M84,112 A55,55 0 0 1 120,15" class="l4"/><circle cx="120" cy="70" r="5" class="gg"/><circle cx="84" cy="112" r="11" class="f1"/><circle cx="120" cy="15" r="8" class="f4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Antes de adelantar a un camión no pruebas a ver qué pasa. Imaginas dónde estará cada coche dentro de cinco segundos y, si no te gusta el final, no sales. Llevas dentro un modelo de cómo se mueven las cosas.</p>
@@ -152,6 +152,28 @@
 <p><strong>El planificador busca los agujeros del modelo.</strong> Si en un rincón donde nunca ha estado el modelo cree, por error, que hay premio, irá allí. Es <a href="../modulos/19-refuerzo.html">optimizar la medida en vez del objetivo</a>, pero dentro de la propia cabeza. Se combate entrenando varios modelos y desconfiando de donde no se ponen de acuerdo.</p>
 <p><strong>Un mundo que se ve bien no es un mundo que se entiende.</strong> Un generador de vídeo puede dibujar un vaso que cae perfecto y olvidar que existe cuando sale de plano. En un <a href="https://arxiv.org/abs/2411.02385">experimento con bolas simuladas</a>, los generadores acertaban en casos parecidos a los vistos y fallaban fuera de ellos: copiaban el ejemplo más cercano. Que parezca real no demuestra que haya aprendido las leyes.</p>
 <p><strong>Un robot con un 95 % tampoco entiende la tarea.</strong> Al <a href="https://arxiv.org/abs/2510.03827">cambiar los objetos, las posiciones o la orden</a>, modelos que pasaban del 90 % en el examen bajan hasta el 0 %.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="prueba-antes-de-actuar">Prueba antes de actuar</h3>
+<p>Un modelo del mundo permite ensayar en la cabeza. Escribe <code>imaginar(modelo, premio, s, plan)</code>: parte del estado <code>s</code>, aplica las acciones del plan una a una con <code>modelo(s, a)</code>, que da el estado siguiente, y suma <code>premio(s)</code> de cada estado al que llega. Después, <code>mejor_plan(modelo, premio, s, planes)</code> devuelve el plan que más premio suma.</p>
+<div class="editor" data-practica="33/imaginar"><pre><code>def imaginar(modelo, premio, s, plan):
+    ...
+
+def mejor_plan(modelo, premio, s, planes):
+    ...
+
+# Un punto en una línea que quiere llegar al 3.
+modelo = lambda s, a: s + a
+premio = lambda s: -abs(s - 3)
+print(imaginar(modelo, premio, 0, [1, 1, 1]))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="los-errores-se-acumulan">Los errores se acumulan</h3>
+<p>El modelo se equivoca un poco en cada paso, y cada paso parte del error anterior. Escribe <code>deriva(real, modelo, s, acciones)</code>: avanza a la vez el mundo de verdad y el imaginado, cada uno desde su propio estado, y devuelve la lista de distancias entre los dos tras cada acción.</p>
+<div class="editor" data-practica="33/deriva"><pre><code>def deriva(real, modelo, s, acciones):
+    ...
+
+real = lambda s, a: 1.10 * s + a
+modelo = lambda s, a: 1.12 * s + a  # casi igual
+print(deriva(real, modelo, 1.0, [0.5] * 8))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -183,5 +205,5 @@
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/pendulo.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/pendulo.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

@@ -1,0 +1,42 @@
+{
+ "30/semana": {
+  "titulo": "Gana a lo más tonto",
+  "pista": "El día <code>i</code> del futuro repite <code>pasado[-7 + i % 7]</code>.",
+  "inicial": "import numpy as np\n\ndef como_la_semana_pasada(pasado, dias):\n    ...\n\ndef error(real, dicho):\n    ...\n\npasado = np.array([5, 5, 6, 6, 9, 20, 18, 5, 6, 6, 7, 9, 22, 19])\nprint(como_la_semana_pasada(pasado, 9))",
+  "solucion": "import numpy as np\n\ndef como_la_semana_pasada(pasado, dias):\n    return np.array([pasado[-7 + i % 7] for i in range(dias)])\n\ndef error(real, dicho):\n    return np.mean(np.abs(np.asarray(real) - np.asarray(dicho)))\n\npasado = np.array([5, 5, 6, 6, 9, 20, 18, 5, 6, 6, 7, 9, 22, 19])\nprint(como_la_semana_pasada(pasado, 9))",
+  "pruebas": [
+   [
+    "Repite la última semana",
+    "igual(np.asarray(como_la_semana_pasada(np.arange(14), 7)), np.arange(7, 14))"
+   ],
+   [
+    "Más allá de siete días, vuelve a empezar",
+    "igual(np.asarray(como_la_semana_pasada(np.arange(7), 9)), np.array([0, 1, 2, 3, 4, 5, 6, 0, 1]))"
+   ],
+   [
+    "Pasarse y quedarse corto cuentan igual",
+    "igual(error(np.array([10., 10.]), np.array([7., 13.])), 3)"
+   ]
+  ]
+ },
+ "30/cortes": {
+  "titulo": "Examina sin hacer trampa",
+  "pista": "El último examen acaba en <code>n</code>. El anterior, en <code>n - dias</code>. Recorre <code>range(cuantos, 0, -1)</code> para que salgan en orden.",
+  "inicial": "def cortes(n, cuantos=3, dias=7):\n    ...\n\nfor entreno, examen in cortes(100) or []:\n    print(f\"entrena con los días 0 a {entreno - 1} y examina con los días {entreno} a {examen - 1}\")",
+  "solucion": "def cortes(n, cuantos=3, dias=7):\n    return [(n - k * dias, n - (k - 1) * dias) for k in range(cuantos, 0, -1)]\n\nfor entreno, examen in cortes(100) or []:\n    print(f\"entrena con los días 0 a {entreno - 1} y examina con los días {entreno} a {examen - 1}\")",
+  "pruebas": [
+   [
+    "El último examen llega al final",
+    "igual(cortes(100, 1, 7), [(93, 100)])"
+   ],
+   [
+    "Van en orden y sin pisarse",
+    "igual(cortes(100, 3, 7), [(79, 86), (86, 93), (93, 100)])"
+   ],
+   [
+    "Respeta los días de cada examen",
+    "igual(cortes(50, 2, 10), [(30, 40), (40, 50)])"
+   ]
+  ]
+ }
+}

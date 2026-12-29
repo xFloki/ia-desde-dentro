@@ -6,7 +6,7 @@
 <meta name="description" content="¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo? Casi siempre, preguntas de sí o no. Muchas.">
 <meta property="og:title" content="Árboles y datos en tablas | ia desde dentro"><meta property="og:description" content="¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo? Casi siempre, preguntas de sí o no. Muchas.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/31-arboles-y-tablas.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/31-arboles-y-tablas.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/31-arboles-y-tablas.html">
 </head>
 <body data-base="../" data-modulo="31-arboles-y-tablas">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 31 de 33</p><h1>Árboles y datos en tablas</h1>
 <p class="pregunta">¿Qué se usa cuando los datos no son texto ni imágenes, sino una hoja de cálculo? Casi siempre, preguntas de sí o no. Muchas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,30 L70,72 M120,30 L170,72 M70,72 L42,112 M70,72 L98,112 M170,72 L142,112 M170,72 L198,112" class="lh"/><circle cx="120" cy="30" r="12" class="gg"/><circle cx="70" cy="72" r="11" class="g"/><circle cx="170" cy="72" r="11" class="g"/><circle cx="42" cy="112" r="11" class="f1"/><circle cx="98" cy="112" r="11" class="f3"/><circle cx="142" cy="112" r="11" class="f1"/><circle cx="198" cy="112" r="11" class="f3"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Un gimnasio quiere saber quién se va a dar de baja. Tiene una tabla: visitas al mes, meses de alta, edad, a qué distancia vive. Quien lleva años en recepción lo haría así: «¿viene más de una vez por semana? Entonces se queda. ¿No? Pues depende de si es nuevo o veterano».</p>
@@ -155,6 +155,33 @@ F += <span class="cod-n">4</span> * self.ritmo * a.predecir(X)</code></pre>
 <h3 id="siguen-ganando-los-arboles">¿Siguen ganando los árboles?</h3>
 <p>Hasta hace poco, en tablas ganaban casi siempre. Ya no es una regla. Los <strong>modelos fundacionales de tablas</strong>, como TabPFN o TabICL, son transformers entrenados con muchísimas tablas inventadas. Leen tus ejemplos y contestan sin ajustar un solo peso, como el <a href="../modulos/11-prompting.html">aprendizaje en contexto</a> de un modelo de lenguaje.</p>
 <p>En una <a href="https://arxiv.org/abs/2606.30410">comparación de 2026 con 142 conjuntos de datos</a> compiten muy bien hasta unas 100.000 filas, y por encima se quedan atrás. También pesan otras dos cosas: sin tarjeta gráfica son mucho más lentos, y algunos, como TabPFN-3, no se pueden usar en una empresa sin pagar licencia. Con pocos datos, merece la pena probar los dos.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="la-mejor-pregunta">La mejor pregunta</h3>
+<p>Un árbol busca la pregunta que mejor separa. Para una columna de números <code>x</code> y una respuesta <code>y</code> de ceros y unos, prueba a cortar por cada valor: <code>x &lt;= corte</code> a un lado y el resto al otro. La mezcla de un lado es <code>2 * p * (1 - p)</code>, con <code>p</code> la parte de unos. Escribe <code>mejor_corte(x, y)</code>, que devuelve el corte con menos mezcla media, contando cada lado según cuántos tiene.</p>
+<div class="editor" data-practica="31/corte"><pre><code>import numpy as np
+
+def mezcla(y):
+    p = np.mean(y)
+    return 2 * p * (1 - p)
+
+def mejor_corte(x, y):
+    ...
+
+visitas = np.array([1, 2, 3, 8, 9, 12])
+sigue = np.array([0, 0, 0, 1, 1, 1])
+print(mejor_corte(visitas, sigue))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="que-columna-importa">¿Qué columna importa?</h3>
+<p>Para saber si un modelo usa una columna, barájala: si el acierto baja, la usaba. Escribe <code>importancia(predecir, X, y, rng)</code>, que devuelve cuánto baja el acierto al barajar cada columna. <code>predecir(X)</code> da una respuesta por fila.</p>
+<div class="editor" data-practica="31/permutar"><pre><code>import numpy as np
+
+def importancia(predecir, X, y, rng):
+    ...
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(500, 3))
+y = X[:, 1] &gt; 0  # solo importa la columna del medio
+print(importancia(lambda X: X[:, 1] &gt; 0, X, y, rng))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -185,5 +212,5 @@ F += <span class="cod-n">4</span> * self.ritmo * a.predecir(X)</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/arbol.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/arbol.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

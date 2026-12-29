@@ -1,0 +1,50 @@
+{
+ "17/ensuciar": {
+  "titulo": "Ensucia una imagen",
+  "pista": "Para la vuelta, despeja <code>x0</code> de la fórmula: resta el ruido con su peso y divide entre la raíz de <code>limpio</code>.",
+  "inicial": "import numpy as np\n\ndef ensuciar(x0, limpio, ruido):\n    ...\n\ndef limpiar(xt, limpio, ruido):\n    ...\n\nx0 = np.array([1.0, -1.0, 0.5])\nruido = np.array([0.3, -1.2, 0.8])\nxt = ensuciar(x0, 0.5, ruido)\nprint(\"sucio: \", xt)\nprint(\"limpio:\", limpiar(xt, 0.5, ruido))",
+  "solucion": "import numpy as np\n\ndef ensuciar(x0, limpio, ruido):\n    return np.sqrt(limpio) * x0 + np.sqrt(1 - limpio) * ruido\n\ndef limpiar(xt, limpio, ruido):\n    return (xt - np.sqrt(1 - limpio) * ruido) / np.sqrt(limpio)\n\nx0 = np.array([1.0, -1.0, 0.5])\nruido = np.array([0.3, -1.2, 0.8])\nxt = ensuciar(x0, 0.5, ruido)\nprint(\"sucio: \", xt)\nprint(\"limpio:\", limpiar(xt, 0.5, ruido))",
+  "pruebas": [
+   [
+    "Con limpio = 1 no cambia nada",
+    "igual(ensuciar(np.array([1., 2.]), 1., np.array([9., 9.])), np.array([1., 2.]))"
+   ],
+   [
+    "Con limpio = 0 solo queda ruido",
+    "igual(ensuciar(np.array([1., 2.]), 0., np.array([9., 8.])), np.array([9., 8.]))"
+   ],
+   [
+    "Usa las raíces, no los valores",
+    "igual(ensuciar(np.array([1.]), .64, np.array([1.])), np.array([1.4]))"
+   ],
+   [
+    "Limpiar deshace lo que hace ensuciar",
+    "igual(limpiar(.6 * np.array([2., 3.]) + .8 * np.array([1., -1.]), .36, np.array([1., -1.])), np.array([2., 3.]))"
+   ]
+  ]
+ },
+ "17/guia": {
+  "titulo": "Haz caso a lo que te piden",
+  "pista": "El tamaño del paso es <code>1 / pasos</code> y en el paso <code>i</code> el tiempo es <code>i / pasos</code>.",
+  "inicial": "def generar(velocidad, x, guia=1.0, pasos=10):\n    ...\n    return x\n\n# Sin petición, los puntos van hacia la derecha a velocidad 1. Con ella, a velocidad 2.\ndef velocidad(x, t, clase):\n    return 1.0 if clase is None else 2.0\n\nfor guia in (0, 1, 3):\n    print(guia, generar(velocidad, 0.0, guia))",
+  "solucion": "def generar(velocidad, x, guia=1.0, pasos=10):\n    for i in range(pasos):\n        t = i / pasos\n        sin = velocidad(x, t, None)\n        con = velocidad(x, t, 1)\n        x = x + (sin + guia * (con - sin)) / pasos\n    return x\n\n# Sin petición, los puntos van hacia la derecha a velocidad 1. Con ella, a velocidad 2.\ndef velocidad(x, t, clase):\n    return 1.0 if clase is None else 2.0\n\nfor guia in (0, 1, 3):\n    print(guia, generar(velocidad, 0.0, guia))",
+  "pruebas": [
+   [
+    "Con guía 0 no hace caso a la petición",
+    "igual(generar(lambda x, t, c: 1. if c is None else 2., 0., 0), 1.)"
+   ],
+   [
+    "Con guía 3 exagera",
+    "igual(generar(lambda x, t, c: 1. if c is None else 2., 0., 3), 4.)"
+   ],
+   [
+    "Pasa el tiempo correcto en cada paso",
+    "v = []; generar(lambda x, t, c: v.append(t) or 0., 0., 1, 4); igual(sorted(set(v)), [0, .25, .5, .75])"
+   ],
+   [
+    "La velocidad depende de dónde va el punto",
+    "igual(generar(lambda x, t, c: x, 1., 1, 2), 2.25)"
+   ]
+  ]
+ }
+}

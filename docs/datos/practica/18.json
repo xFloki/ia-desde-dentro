@@ -1,0 +1,46 @@
+{
+ "18/zero-shot": {
+  "titulo": "Clasifica sin entrenar",
+  "pista": "Divide cada fila entre su longitud: <code>np.linalg.norm(textos, axis=1, keepdims=True)</code>. Después, <code>np.argmax</code>.",
+  "inicial": "import numpy as np\n\ndef clasificar(imagen, textos, nombres):\n    ...\n\nnombres = [\"un gato\", \"un coche\"]\ntextos = np.array([[0.9, 0.1], [2.0, 9.0]])\nprint(clasificar(np.array([1.0, 0.2]), textos, nombres))",
+  "solucion": "import numpy as np\n\ndef clasificar(imagen, textos, nombres):\n    unidad = textos / np.linalg.norm(textos, axis=1, keepdims=True)\n    return nombres[np.argmax(unidad @ imagen)]\n\nnombres = [\"un gato\", \"un coche\"]\ntextos = np.array([[0.9, 0.1], [2.0, 9.0]])\nprint(clasificar(np.array([1.0, 0.2]), textos, nombres))",
+  "pruebas": [
+   [
+    "Elige la frase que apunta igual",
+    "igual(clasificar(np.array([0., 1.]), np.eye(2), [\"a\", \"b\"]), \"b\")"
+   ],
+   [
+    "No se deja engañar por un vector largo",
+    "igual(clasificar(np.array([1., .2]), np.array([[.9, .1], [2., 9.]]), [\"gato\", \"coche\"]), \"gato\")"
+   ],
+   [
+    "Funciona con más clases",
+    "igual(clasificar(np.array([-1., 0.]), np.array([[1., 0.], [0., 1.], [-3., 1.]]), [\"a\", \"b\", \"c\"]), \"c\")"
+   ]
+  ]
+ },
+ "18/parches": {
+  "titulo": "De imagen a palabras",
+  "pista": "Con dos bucles que avancen de <code>p</code> en <code>p</code>, <code>imagen[i:i + p, j:j + p].ravel()</code> es un parche estirado.",
+  "inicial": "import numpy as np\n\ndef a_parches(imagen, p):\n    ...\n\nprint(a_parches(np.arange(16).reshape(4, 4), 2))",
+  "solucion": "import numpy as np\n\ndef a_parches(imagen, p):\n    alto, ancho = imagen.shape\n    return np.array([imagen[i:i + p, j:j + p].ravel()\n                     for i in range(0, alto, p) for j in range(0, ancho, p)])\n\nprint(a_parches(np.arange(16).reshape(4, 4), 2))",
+  "pruebas": [
+   [
+    "Una imagen de 4 × 4 da cuatro parches de 2 × 2",
+    "igual(np.shape(a_parches(np.zeros((4, 4)), 2)), (4, 4))"
+   ],
+   [
+    "El primero es la esquina de arriba a la izquierda",
+    "igual(a_parches(np.arange(16).reshape(4, 4), 2)[0], np.array([0, 1, 4, 5]))"
+   ],
+   [
+    "El segundo es el de su derecha",
+    "igual(a_parches(np.arange(16).reshape(4, 4), 2)[1], np.array([2, 3, 6, 7]))"
+   ],
+   [
+    "La imagen puede no ser cuadrada",
+    "igual(np.shape(a_parches(np.zeros((6, 9)), 3)), (6, 9))"
+   ]
+  ]
+ }
+}

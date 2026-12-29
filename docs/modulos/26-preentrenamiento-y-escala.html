@@ -6,7 +6,7 @@
 <meta name="description" content="¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.">
 <meta property="og:title" content="Preentrenamiento y escala | ia desde dentro"><meta property="og:description" content="¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/26-preentrenamiento-y-escala.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/26-preentrenamiento-y-escala.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/26-preentrenamiento-y-escala.html">
 </head>
 <body data-base="../" data-modulo="26-preentrenamiento-y-escala">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 26 de 33</p><h1>Preentrenamiento y escala</h1>
 <p class="pregunta">¿De dónde sale un modelo grande? De limpiar una cantidad enorme de texto, repartir bien un presupuesto y poner a trabajar juntas miles de máquinas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M26,14 V120 H222" fill="none" stroke-width="3" style="stroke:var(--linea-fuerte)"/><path d="M40,22 C58,78 86,100 122,100 C160,100 188,70 208,24" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"/><circle cx="184" cy="68" r="10" stroke-width="4" style="fill:var(--marcador);stroke:var(--tinta)"/><circle cx="122" cy="100" r="6" stroke-width="3" style="fill:var(--fondo);stroke:var(--tinta)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>El GPT de este curso aprendió con un libro, en un cuarto de hora y en un procesador corriente. Un modelo grande hace lo mismo con billones de palabras y miles de GPU durante semanas. El código que aprende es casi igual. Lo que cambia es que una decisión equivocada cuesta millones y no se puede repetir.</p>
@@ -162,6 +162,39 @@ python modulos/26-preentrenamiento-y-escala/limpiar_datos.py</code></pre>
 <p><strong>Extrapolar es apostar.</strong> Una recta ajustada con cinco puntos pequeños puede torcerse al multiplicar por mil. Mira la tabla de arriba.</p>
 <p><strong>Los datos se acaban, y son de alguien.</strong> El texto bueno es limitado, y entrenar con obras protegidas está en los tribunales de medio mundo. El texto generado por otros modelos ayuda si se filtra bien y empobrece si se usa a ciegas.</p>
 <p><strong>La energía.</strong> Entrenar consume mucho, y usar el modelo durante años puede consumir más. Los datos están en la guía de <a href="../guias/impacto-y-regulacion.html">impacto y regulación</a>.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="la-ley-de-escala">La ley de escala</h3>
+<p>Al crecer un modelo, su error baja siguiendo una potencia: <code>error = a * tamaño ** b</code>, con <code>b</code> negativo. Si tomas logaritmos, eso es una recta. Escribe <code>ajustar(tamanos, errores)</code>, que devuelve <code>a</code> y <code>b</code>.</p>
+<div class="editor" data-practica="26/potencia"><pre><code>import numpy as np
+
+def ajustar(tamanos, errores):
+    ...
+
+tamanos = np.array([1e6, 1e7, 1e8])
+errores = np.array([4.0, 3.2, 2.56])
+print(ajustar(tamanos, errores))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="quita-los-textos-repetidos">Quita los textos repetidos</h3>
+<p>Internet está lleno de copias con cambios pequeños. Para detectarlas, compara los fragmentos de <code>n</code> letras seguidas. Escribe:</p>
+<ul>
+<li><code>fragmentos(texto, n)</code>: el conjunto de todos sus trozos de <code>n</code> letras.</li>
+<li><code>parecido(a, b, n)</code>: cuántos fragmentos comparten, dividido entre cuántos hay distintos contando los dos textos.</li>
+<li><code>limpiar(textos, tope)</code>: la lista sin los que se parecen <code>tope</code> o más a uno ya guardado.</li>
+</ul>
+<div class="editor" data-practica="26/duplicados"><pre><code>def fragmentos(texto, n=5):
+    ...
+
+def parecido(a, b, n=5):
+    ...
+
+def limpiar(textos, tope=0.6):
+    ...
+
+print(limpiar([
+    "El gato duerme en el sofá toda la tarde",
+    "El gato duerme en el sofá toda la tarde.",
+    "Mañana lloverá en el norte",
+]))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -193,5 +226,5 @@ python modulos/26-preentrenamiento-y-escala/limpiar_datos.py</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/escala.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/escala.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

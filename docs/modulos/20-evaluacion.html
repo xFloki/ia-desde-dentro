@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.">
 <meta property="og:title" content="Evaluación | ia desde dentro"><meta property="og:description" content="¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/20-evaluacion.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/20-evaluacion.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/20-evaluacion.html">
 </head>
 <body data-base="../" data-modulo="20-evaluacion">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 20 de 33</p><h1>Evaluación</h1>
 <p class="pregunta">¿Cómo sabes si un cambio ha mejorado algo? Midiendo con casos fijos, calculando cuánto baila la medida y desconfiando de quien pone las notas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="108" width="15" height="8" class="f4"/><rect x="53" y="96" width="15" height="20" class="f4"/><rect x="72" y="74" width="15" height="42" class="f4"/><rect x="91" y="46" width="15" height="70" class="f5"/><rect x="110" y="28" width="15" height="88" class="f5"/><rect x="129" y="42" width="15" height="74" class="f5"/><rect x="148" y="70" width="15" height="46" class="f5"/><rect x="167" y="94" width="15" height="22" class="f5"/><rect x="186" y="107" width="15" height="9" class="f5"/><path d="M88,18 V118" class="lt"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Cambias el prompt de tu asistente, pruebas tres preguntas, salen mejor y lo publicas. Al día siguiente hay quejas: mejoró en esas tres y empeoró en otras cuarenta que no miraste.</p>
@@ -140,6 +140,27 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <p><strong>Lo que se mide se optimiza.</strong> Si premias respuestas cortas, serán cortas. Lleva siempre alguna medida que tire en sentido contrario.</p>
 <p><strong>La media esconde.</strong> Un 90 % global puede ser un 98 % en español y un 40 % en catalán. Separa los resultados por grupos.</p>
 <p><strong>En un agente, acertar una vez no basta.</strong> Si resuelve la tarea en tres de cada cuatro intentos, la probabilidad de que lo haga ocho veces seguidas es del 10 %.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="precision-y-cobertura">Precisión y cobertura</h3>
+<p>Un detector de spam puede fallar de dos maneras. La <strong>precisión</strong> dice cuántos de los que marcó eran spam. La <strong>cobertura</strong> (<em>recall</em>), cuántos de los que eran spam marcó. Escribe <code>metricas(real, dicho)</code>, dos listas de <code>True</code> y <code>False</code>, que devuelve las dos. Si no marcó ninguno, la precisión es 0; si no había ninguno, la cobertura es 0.</p>
+<div class="editor" data-practica="20/metricas"><pre><code>def metricas(real, dicho):
+    ...
+
+real = [True, True, True, True, False, False]
+dicho = [True, False, False, False, False, False]
+print(metricas(real, dicho))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="es-mejor-o-es-suerte">¿Es mejor, o es suerte?</h3>
+<p>Un 80 % en 50 preguntas no es lo mismo que en 5.000. Para saber cuánto bailaría la nota, repite el examen sin repetirlo: sortea tus propios resultados con reposición muchas veces y mira entre qué valores cae la media. Escribe <code>intervalo(notas, rng, veces)</code>, que devuelve los percentiles 2,5 y 97,5 de esas medias.</p>
+<div class="editor" data-practica="20/intervalo"><pre><code>import numpy as np
+
+def intervalo(notas, rng, veces=2000):
+    ...
+
+rng = np.random.default_rng(0)
+for n in (50, 5000):
+    notas = np.arange(n) % 5 != 0  # acierta 4 de cada 5
+    print(n, intervalo(notas, rng))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -170,5 +191,5 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/evaluacion.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/evaluacion.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

@@ -1,0 +1,46 @@
+{
+ "04/pares": {
+  "titulo": "El par más repetido",
+  "pista": "<code>zip(ids, ids[1:])</code> recorre todos los pares seguidos. <code>Counter(...).most_common(1)</code> da una lista con el más repetido y su cuenta.",
+  "inicial": "from collections import Counter\n\ndef par_mas_comun(ids):\n    ...\n\nprint(par_mas_comun(list(\"cascada\")))",
+  "solucion": "from collections import Counter\n\ndef par_mas_comun(ids):\n    pares = Counter(zip(ids, ids[1:]))\n    return pares.most_common(1)[0][0]\n\nprint(par_mas_comun(list(\"cascada\")))",
+  "pruebas": [
+   [
+    "En «cascada» gana «ca»",
+    "igual(par_mas_comun(list(\"cascada\")), (\"c\", \"a\"))"
+   ],
+   [
+    "También con números",
+    "igual(par_mas_comun([1, 2, 3, 2, 3, 2, 3]), (2, 3))"
+   ],
+   [
+    "Cuenta los pares del final",
+    "igual(par_mas_comun([5, 9, 1, 7, 9, 1]), (9, 1))"
+   ]
+  ]
+ },
+ "04/fusionar": {
+  "titulo": "Junta el par",
+  "pista": "Un <code>for</code> no sirve, porque a veces hay que avanzar dos posiciones. Usa <code>while i &lt; len(ids)</code> y suma 2 a <code>i</code> cuando encuentres el par.",
+  "inicial": "def fusionar(ids, par, nuevo):\n    salida = []\n    i = 0\n    ...\n    return salida\n\nprint(fusionar([1, 2, 3, 1, 2], (1, 2), 9))",
+  "solucion": "def fusionar(ids, par, nuevo):\n    salida = []\n    i = 0\n    while i < len(ids):\n        if i + 1 < len(ids) and (ids[i], ids[i + 1]) == par:\n            salida.append(nuevo)\n            i += 2\n        else:\n            salida.append(ids[i])\n            i += 1\n    return salida\n\nprint(fusionar([1, 2, 3, 1, 2], (1, 2), 9))",
+  "pruebas": [
+   [
+    "Cambia todas las apariciones",
+    "igual(fusionar([1, 2, 3, 1, 2], (1, 2), 9), [9, 3, 9])"
+   ],
+   [
+    "Si el par no está, no toca nada",
+    "igual(fusionar([1, 3, 2], (1, 2), 9), [1, 3, 2])"
+   ],
+   [
+    "Tres iguales seguidos son un par y uno suelto",
+    "igual(fusionar([7, 7, 7], (7, 7), 0), [0, 7])"
+   ],
+   [
+    "Una lista vacía sigue vacía",
+    "igual(fusionar([], (1, 2), 9), [])"
+   ]
+  ]
+ }
+}

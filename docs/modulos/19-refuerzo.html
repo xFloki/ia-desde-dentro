@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.">
 <meta property="og:title" content="Aprendizaje por refuerzo | ia desde dentro"><meta property="og:description" content="¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/19-refuerzo.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/19-refuerzo.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/19-refuerzo.html">
 </head>
 <body data-base="../" data-modulo="19-refuerzo">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 19 de 33</p><h1>Aprendizaje por refuerzo</h1>
 <p class="pregunta">¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/02-redes-neuronales.html">Redes neuronales</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="40" y="18" width="21" height="21" rx="2" class="g"/><rect x="40" y="41" width="21" height="21" rx="2" class="g"/><rect x="40" y="64" width="21" height="21" rx="2" class="g"/><rect x="40" y="87" width="21" height="21" rx="2" class="g"/><rect x="40" y="110" width="21" height="21" rx="2" class="g"/><rect x="63" y="18" width="21" height="21" rx="2" class="g"/><rect x="63" y="41" width="21" height="21" rx="2" class="ft"/><rect x="63" y="64" width="21" height="21" rx="2" class="ft"/><rect x="63" y="87" width="21" height="21" rx="2" class="ft"/><rect x="63" y="110" width="21" height="21" rx="2" class="g"/><rect x="86" y="18" width="21" height="21" rx="2" class="g"/><rect x="86" y="41" width="21" height="21" rx="2" class="g"/><rect x="86" y="64" width="21" height="21" rx="2" class="g"/><rect x="86" y="87" width="21" height="21" rx="2" class="g"/><rect x="86" y="110" width="21" height="21" rx="2" class="g"/><rect x="109" y="18" width="21" height="21" rx="2" class="ft"/><rect x="109" y="41" width="21" height="21" rx="2" class="g"/><rect x="109" y="64" width="21" height="21" rx="2" class="ft"/><rect x="109" y="87" width="21" height="21" rx="2" class="ft"/><rect x="109" y="110" width="21" height="21" rx="2" class="g"/><rect x="132" y="18" width="21" height="21" rx="2" class="g"/><rect x="132" y="41" width="21" height="21" rx="2" class="g"/><rect x="132" y="64" width="21" height="21" rx="2" class="g"/><rect x="132" y="87" width="21" height="21" rx="2" class="g"/><rect x="132" y="110" width="21" height="21" rx="2" class="g"/><rect x="155" y="18" width="21" height="21" rx="2" class="g"/><rect x="155" y="41" width="21" height="21" rx="2" class="ft"/><rect x="155" y="64" width="21" height="21" rx="2" class="ft"/><rect x="155" y="87" width="21" height="21" rx="2" class="g"/><rect x="155" y="110" width="21" height="21" rx="2" class="g"/><rect x="178" y="18" width="21" height="21" rx="2" class="g"/><rect x="178" y="41" width="21" height="21" rx="2" class="g"/><rect x="178" y="64" width="21" height="21" rx="2" class="g"/><rect x="178" y="87" width="21" height="21" rx="2" class="g"/><rect x="178" y="110" width="21" height="21" rx="2" class="g"/><path d="M50.5,120.5 H96.5 V51.5 H142.5 V97.5 H188.5 V74.5" class="l4"/><circle cx="51" cy="121" r="7" class="f4"/><circle cx="188" cy="75" r="8" class="f5"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Sueltas a un agente en un laberinto. No tiene mapa. Solo sabe que llegar a la meta da un punto, que hay una trampa que quita otro y que cada paso cuesta un poquito. Los primeros intentos son un desastre. Tras unos cientos, va directo a la salida.</p>
@@ -136,6 +136,32 @@ Q[s][a] += lr * (objetivo - Q[s][a])</code></pre>
 <p><strong>Necesita muchísimos intentos.</strong> En un simulador es barato. Con un robot o con clientes de verdad, no.</p>
 <p><strong>Los premios escasos no enseñan.</strong> Si solo hay premio al final de cien pasos correctos, puede no encontrarlo jamás. Se ayuda con premios intermedios, que a su vez abren nuevas trampas.</p>
 <p><strong>Es inestable.</strong> El mismo código con otra semilla puede funcionar o no. Un resultado con una sola semilla no dice nada.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="aprende-de-un-paso">Aprende de un paso</h3>
+<p>Q-learning guarda en una tabla cuánto espera ganar con cada acción en cada sitio. Tras cada paso, acerca esa cifra a lo que ha visto:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>objetivo</mtext><mo>&#x0003D;</mo><mtext>premio</mtext><mo>&#x0002B;</mo><mtext>descuento</mtext><mo>&#x000B7;</mo><mo>max</mo><mi>Q</mi><mo stretchy="false">[</mo><mtext>siguiente</mtext><mo stretchy="false">]</mo></mrow></math></div>
+<p>Escribe <code>aprender(Q, s, a, premio, siguiente, fin, lr, descuento)</code>, que cambia <code>Q[s, a]</code> una fracción <code>lr</code> de lo que le falta. Si <code>fin</code> es verdadero, no hay siguiente y el objetivo es solo el premio.</p>
+<div class="editor" data-practica="19/q-learning"><pre><code>import numpy as np
+
+def aprender(Q, s, a, premio, siguiente, fin, lr=0.5, descuento=0.9):
+    ...
+
+# Un pasillo de tres casillas. El premio está al final, a la derecha (acción 1).
+Q = np.zeros((3, 2))
+for _ in range(20):
+    aprender(Q, 0, 1, 0, 1, False)
+    aprender(Q, 1, 1, 1, 2, True)
+print(Q)</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="explorar-o-ir-a-lo-seguro">Explorar o ir a lo seguro</h3>
+<p>Si siempre vas a tu restaurante favorito, nunca encuentras otro mejor. Escribe <code>elegir(valores, explorar, rng)</code>: con probabilidad <code>explorar</code> devuelve una acción al azar, y si no, la de más valor. <code>rng</code> es un generador de NumPy.</p>
+<div class="editor" data-practica="19/explorar"><pre><code>import numpy as np
+
+def elegir(valores, explorar, rng):
+    ...
+
+rng = np.random.default_rng(0)
+print([elegir(np.array([1.0, 5.0, 2.0]), 0.3, rng) for _ in range(12)])</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -166,5 +192,5 @@ Q[s][a] += lr * (objetivo - Q[s][a])</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/refuerzo.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/refuerzo.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

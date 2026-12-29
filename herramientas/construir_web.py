@@ -21,6 +21,7 @@ from pathlib import Path
 
 import idiomas
 import markdown
+import practicas
 from latex2mathml.converter import convert as a_mathml
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -327,13 +328,16 @@ def leer_modulos() -> list[dict]:
         modulos.append(dict(
             slug=ruta.parent.name, n=int(numero), titulo=titulo, entradilla=partes[1],
             pregunta=re.search(r"¿[^?]+\?|^[^?]+\?", partes[1])[0], previo=partes[2] if len(partes) > 2 else "",
-            cuerpo="## " + resto, lab=(re.findall(r"<!-- laboratorio: ([\w-]+)", resto) or [None])[0]))
+            cuerpo="## " + resto, practica=practicas.leer_practica(ruta.parent.name, idiomas.actual),
+            lab=(re.findall(r"<!-- laboratorio: ([\w-]+)", resto) or [None])[0]))
     return modulos
 
 
 def pagina_modulo(m: dict, modulos: list[dict]) -> str:
     p = Pagina(f"modulos/{m['slug']}")
-    cuerpo, indice = poner_ids(p.convertir(m["cuerpo"]))
+    antes, ejercicios, despues = re.split(r"(?m)^(## (?:Ejercicios|Exercises)\n)", m["cuerpo"], maxsplit=1)
+    practica = practicas.apartado(m["practica"], p.guardar)
+    cuerpo, indice = poner_ids(p.convertir(antes + practica + ejercicios + despues))
     entradilla = p.convertir(m["entradilla"]).replace("<p>", '<p class="pregunta">', 1)
     previo = p.convertir(m["previo"]).replace("<p>", '<p class="ficha">', 1) if m["previo"] else ""
     vecinos = []
@@ -350,8 +354,9 @@ def pagina_modulo(m: dict, modulos: list[dict]) -> str:
 </article></div>
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho">{"".join(vecinos)}</div></nav>"""
     guiones = (["animaciones/animaciones.js"] if p.animaciones else []) + [f"labs/{x}.js" for x in p.labs]
+    guiones += ["js/editor.js"] if m["practica"] else []
     return armazon(f"{m['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
-                   m["slug"], estilos=["labs"] if p.labs else [], guiones=guiones)
+                   m["slug"], estilos=(["labs"] if p.labs else []) + (["editor"] if m["practica"] else []), guiones=guiones)
 
 
 def pagina_guia(ruta: Path) -> str:
@@ -467,7 +472,15 @@ def temario_js(modulos: list[dict]) -> str:
                for nombre, resumen, a, b in temario()["bloques"]]
     return ("// Lo escribe herramientas/construir_web.py a partir de los README.\n"
             f"export const BLOQUES = {json.dumps(bloques, ensure_ascii=False, indent=1)};\n"
+            f"export const PRACTICA = {json.dumps({m['slug']: [e['id'] for e in m['practica']] for m in modulos}, indent=1)};\n"
             f"export const RUTAS = {json.dumps(temario()['rutas'], ensure_ascii=False, indent=1)};\n")
+
+
+def datos_practica(modulos: list[dict]) -> dict[str, str]:
+    """Los ejercicios que descarga editor.js. Los de otro idioma van con los demás datos, en docs/datos/."""
+    carpeta, final = ("datos", "") if idiomas.actual == "es" else ("../datos", f".{idiomas.actual}")
+    return {f"{carpeta}/practica/{m['slug'][:2]}{final}.json": practicas.datos(m["practica"], Pagina(f"modulos/{m['slug']}").en_linea)
+            for m in modulos if m["practica"]}
 
 
 def paginas() -> dict[str, str]:
@@ -478,6 +491,7 @@ def paginas() -> dict[str, str]:
     todas |= {f"proyectos/{q['slug']}.html": pagina_proyecto(q, proyectos) for q in proyectos}
     todas |= {"index.html": pagina_portada(modulos, proyectos), "glosario.html": pagina_glosario(modulos),
               "laboratorios.html": pagina_laboratorios(modulos, proyectos), "js/temario.js": temario_js(modulos)}
+    todas |= datos_practica(modulos)
     if idiomas.actual != "es":
         todas |= idiomas.guiones()
     return {nombre: idiomas.terminar(nombre, texto, set(todas)) for nombre, texto in todas.items()}

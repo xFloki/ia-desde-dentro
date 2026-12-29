@@ -1,0 +1,42 @@
+{
+ "07/ejemplos": {
+  "titulo": "Fabrica los ejemplos de un GPT",
+  "pista": "La respuesta es <code>ids[inicio + 1 : inicio + 1 + contexto]</code>. Las dos miden lo mismo.",
+  "inicial": "def ejemplo(ids, inicio, contexto):\n    ...\n\nentrada, respuesta = ejemplo(\"en un lugar\", 0, 5) or (\"\", \"\")\nfor i in range(len(entrada)):\n    print(repr(entrada[:i + 1]), \"→\", repr(respuesta[i]))",
+  "solucion": "def ejemplo(ids, inicio, contexto):\n    entrada = ids[inicio:inicio + contexto]\n    respuesta = ids[inicio + 1:inicio + 1 + contexto]\n    return entrada, respuesta\n\nentrada, respuesta = ejemplo(\"en un lugar\", 0, 5) or (\"\", \"\")\nfor i in range(len(entrada)):\n    print(repr(entrada[:i + 1]), \"→\", repr(respuesta[i]))",
+  "pruebas": [
+   [
+    "La respuesta va una posición por delante",
+    "igual(ejemplo([1, 2, 3, 4, 5], 0, 3), ([1, 2, 3], [2, 3, 4]))"
+   ],
+   [
+    "Puede empezar en cualquier sitio",
+    "igual(ejemplo([1, 2, 3, 4, 5], 2, 2), ([3, 4], [4, 5]))"
+   ],
+   [
+    "Funciona con texto",
+    "igual(ejemplo(\"hola\", 0, 3), (\"hol\", \"ola\"))"
+   ]
+  ]
+ },
+ "07/perdida": {
+  "titulo": "Cuánto se sorprende el modelo",
+  "pista": "<code>P[np.arange(len(reales)), reales]</code> saca de cada fila la probabilidad de la letra correcta, sin bucle.",
+  "inicial": "import numpy as np\n\ndef perdida(P, reales):\n    ...\n\nP = np.array([[0.7, 0.2, 0.1], [0.1, 0.1, 0.8]])\nprint(perdida(P, np.array([0, 2])))",
+  "solucion": "import numpy as np\n\ndef perdida(P, reales):\n    acertadas = P[np.arange(len(reales)), reales]\n    return -np.mean(np.log(acertadas))\n\nP = np.array([[0.7, 0.2, 0.1], [0.1, 0.1, 0.8]])\nprint(perdida(P, np.array([0, 2])))",
+  "pruebas": [
+   [
+    "Si acierta seguro, no hay sorpresa",
+    "igual(perdida(np.eye(3) + 1e-12, np.array([0, 1, 2])), 0)"
+   ],
+   [
+    "Si duda entre 50 letras por igual, sale log(50)",
+    "igual(perdida(np.full((4, 50), .02), np.array([3, 0, 49, 7])), np.log(50))"
+   ],
+   [
+    "Es la media de todas las posiciones",
+    "igual(perdida(np.array([[.5, .5], [.25, .75]]), np.array([0, 0])), -(np.log(.5) + np.log(.25)) / 2)"
+   ]
+  ]
+ }
+}

@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.">
 <meta property="og:title" content="Voz y audio | ia desde dentro"><meta property="og:description" content="¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/25-audio.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/25-audio.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/25-audio.html">
 </head>
 <body data-base="../" data-modulo="25-audio">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 25 de 33</p><h1>Voz y audio</h1>
 <p class="pregunta">¿Cómo pasa una voz a ser texto? Primero se convierte el sonido en una especie de imagen, y después se resuelve quién suena cuándo.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="30" y="108" width="20" height="7" rx="2" class="f2"/><rect x="30" y="72" width="20" height="5" rx="2" class="f2 o2"/><rect x="53" y="98" width="20" height="7" rx="2" class="f2"/><rect x="53" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="76" y="90" width="20" height="7" rx="2" class="f2"/><rect x="76" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="99" y="76" width="20" height="7" rx="2" class="f2"/><rect x="99" y="41" width="20" height="5" rx="2" class="f2 o2"/><rect x="122" y="90" width="20" height="7" rx="2" class="f2"/><rect x="122" y="54" width="20" height="5" rx="2" class="f2 o2"/><rect x="145" y="98" width="20" height="7" rx="2" class="f2"/><rect x="145" y="63" width="20" height="5" rx="2" class="f2 o2"/><rect x="168" y="104" width="20" height="7" rx="2" class="f2"/><rect x="168" y="68" width="20" height="5" rx="2" class="f2 o2"/><rect x="191" y="108" width="20" height="7" rx="2" class="f2"/><rect x="191" y="73" width="20" height="5" rx="2" class="f2 o2"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Un segundo de audio son miles de números que suben y bajan. Mirándolos no hay forma de distinguir una «a» de una «o», y sin embargo tu oído lo hace al instante. Lo consigue separando los tonos: unos graves, otros agudos, y cuánto hay de cada uno.</p>
@@ -90,6 +90,25 @@ python modulos/25-audio/ctc.py</code></pre>
 <p><strong>Los acentos y las lenguas pequeñas.</strong> El error se dispara con hablantes poco representados en los datos. Mídelo por separado antes de usarlo con tu público.</p>
 <p><strong>Todo a la vez.</strong> Dos personas que se pisan, música de fondo o una sala con eco siguen siendo difíciles.</p>
 <p><strong>Las voces se pueden copiar.</strong> Con unos segundos de audio basta para imitar a alguien. Usarlo para hacerse pasar por alguien puede ser delito, y en Europa el Reglamento de IA obliga, según el caso, a marcar el contenido sintético y a avisar de las ultrafalsificaciones. Mira la guía de <a href="../guias/impacto-y-regulacion.html">impacto y regulación</a>.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="de-sonidos-a-letras">De sonidos a letras</h3>
+<p>Un modelo de voz da una letra por cada trocito de sonido, así que salen repetidas: <code>hhoo_llla</code>. La regla de CTC las junta: primero se quitan las repetidas seguidas y después los huecos, <code>_</code>. Escribe <code>colapsar(camino)</code>.</p>
+<div class="editor" data-practica="25/colapsar"><pre><code>def colapsar(camino):
+    ...
+
+print(colapsar("hhoo_llla"))
+print(colapsar("cal_le"))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="que-nota-suena">¿Qué nota suena?</h3>
+<p>La transformada de Fourier dice cuánto hay de cada frecuencia en un sonido. Escribe <code>nota(onda, muestras_por_segundo)</code>, que devuelve la frecuencia más fuerte, en hercios.</p>
+<div class="editor" data-practica="25/frecuencia"><pre><code>import numpy as np
+
+def nota(onda, muestras_por_segundo):
+    ...
+
+t = np.arange(8000) / 8000  # un segundo de sonido
+la = np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)
+print(nota(la, 8000))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -120,5 +139,5 @@ python modulos/25-audio/ctc.py</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/audio.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/audio.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

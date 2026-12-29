@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.">
 <meta property="og:title" content="Prompting y salidas estructuradas | ia desde dentro"><meta property="og:description" content="¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/11-prompting.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/11-prompting.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/11-prompting.html">
 </head>
 <body data-base="../" data-modulo="11-prompting">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 11 de 33</p><h1>Prompting y salidas estructuradas</h1>
 <p class="pregunta">¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/08-generacion.html">Generación de texto</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="36" y="54" width="28" height="32" rx="3" class="g"/><path d="M40,58 l20,24" class="l4"/><rect x="70" y="54" width="28" height="32" rx="3" class="f5"/><rect x="104" y="54" width="28" height="32" rx="3" class="g"/><path d="M108,58 l20,24" class="l4"/><rect x="138" y="54" width="28" height="32" rx="3" class="f5"/><rect x="172" y="54" width="28" height="32" rx="3" class="g"/><path d="M176,58 l20,24" class="l4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Tienes miles de reseñas y quieres una tabla con producto, sentimiento y puntuación. Le pides JSON al modelo y contesta:</p>
@@ -102,6 +102,31 @@ escrito += vocab.letras[int(np.argmax(logits + mascara))]</code></pre>
 <p><strong>Forzar el formato puede empeorar la respuesta.</strong> Si el primer campo es <code>resultado</code>, el modelo tiene que decidir antes de pensar. Pon el razonamiento delante.</p>
 <p><strong>Los prompts se rompen solos.</strong> Al cambiar de modelo, lo que funcionaba deja de hacerlo. Guarda el prompt en el repositorio, con su versión y sus casos de prueba.</p>
 <p><strong>Delimitar no es blindar.</strong> Las etiquetas ayudan al modelo a distinguir datos de órdenes, pero un texto malicioso puede engañarlo igual. Está en <a href="../modulos/22-seguridad.html">Seguridad</a>.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="no-te-fies-de-la-respuesta">No te fíes de la respuesta</h3>
+<p>Has pedido a un modelo un JSON con <code>producto</code>, <code>nota</code> (un entero del 1 al 5) y <code>recomienda</code> (sí o no). Escribe <code>errores(texto)</code>, que devuelve la lista de campos que están mal. Si el texto no es JSON, devuelve <code>["json"]</code>.</p>
+<div class="editor" data-practica="11/validar"><pre><code>import json
+
+def errores(texto):
+    ...
+
+print(errores('{"producto": "Lámpara", "nota": 9, "recomienda": true}'))
+print(errores("Claro, aquí tienes el JSON:"))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="pide-que-lo-arregle">Pide que lo arregle</h3>
+<p>Si la respuesta está mal, se la devuelves al modelo con el error y le das otra oportunidad. Escribe <code>extraer(modelo, peticion, revisar, intentos)</code>. <code>modelo</code> recibe la lista de mensajes y devuelve un texto; <code>revisar</code> recibe ese texto y devuelve una lista de errores. Devuelve el primer texto sin errores, o <code>None</code> si se acaban los intentos.</p>
+<div class="editor" data-practica="11/reintentar"><pre><code>def extraer(modelo, peticion, revisar, intentos=3):
+    mensajes = [peticion]
+    ...
+
+# Un modelo de mentira que solo acierta cuando ve su error.
+def modelo(mensajes):
+    return "4" if "no es un número" in mensajes[-1] else "cuatro"
+
+def revisar(texto):
+    return [] if texto.isdigit() else ["no es un número"]
+
+print(extraer(modelo, "¿Cuántas estrellas?", revisar))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -131,5 +156,5 @@ escrito += vocab.letras[int(np.argmax(logits + mascara))]</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/restringida.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/restringida.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

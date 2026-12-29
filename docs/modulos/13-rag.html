@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo responde un modelo con documentos que nunca ha visto? Los busca justo antes de contestar y los lee con la pregunta delante.">
 <meta property="og:title" content="RAG | ia desde dentro"><meta property="og:description" content="¿Cómo responde un modelo con documentos que nunca ha visto? Los busca justo antes de contestar y los lee con la pregunta delante.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/13-rag.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/13-rag.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/13-rag.html">
 </head>
 <body data-base="../" data-modulo="13-rag">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 13 de 33</p><h1>RAG</h1>
 <p class="pregunta">¿Cómo responde un modelo con documentos que nunca ha visto? Los busca justo antes de contestar y los lee con la pregunta delante.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a> y <a href="../modulos/11-prompting.html">Prompting</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="20" width="64" height="14" rx="2" class="g"/><rect x="26" y="40" width="64" height="14" rx="2" class="f3"/><rect x="26" y="60" width="64" height="14" rx="2" class="g"/><rect x="26" y="80" width="64" height="14" rx="2" class="f3"/><rect x="26" y="100" width="64" height="14" rx="2" class="g"/><path d="M96,47 C120,47 120,66 140,68 M96,87 C120,87 120,74 140,72" class="l3"/><rect x="146" y="42" width="68" height="56" rx="4" class="g"/><rect x="154" y="51" width="52" height="5" rx="2" class="f5"/><rect x="154" y="62" width="40" height="5" rx="2" class="f3"/><rect x="154" y="73" width="48" height="5" rx="2" class="f3"/><rect x="154" y="84" width="28" height="5" rx="2" class="f5"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Trabajas en Ínsula Barataria, una empresa de reparto inventada, y preguntas: «¿la empresa me paga la factura de la luz?». Un modelo de lenguaje no puede saberlo. Si contesta, se lo inventa.</p>
@@ -128,6 +128,25 @@ python modulos/13-rag/rag.py --claude "¿La empresa me paga la factura de la luz
 <p><strong>Documentos contradictorios.</strong> Si conviven la política de 2023 y la de 2025, el modelo citará cualquiera. Hacen falta fechas, y borrar lo caducado.</p>
 <p><strong>Citar no es demostrar.</strong> El modelo puede poner [1] junto a algo que el fragmento 1 no dice. Comprueba al menos que la cita existe, que es lo que hace <code>responder</code>.</p>
 <p><strong>Lo que se lee puede dar órdenes.</strong> Un documento con instrucciones escondidas es una vía de ataque. Está en <a href="../modulos/22-seguridad.html">Seguridad</a>.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="parte-el-documento-en-trozos">Parte el documento en trozos</h3>
+<p>Antes de buscar hay que partir los documentos. Escribe <code>trocear(texto, tamano, solape)</code>, que devuelve trozos de <code>tamano</code> palabras. Cada trozo repite las últimas <code>solape</code> palabras del anterior, para no cortar una idea por la mitad. Para en cuanto un trozo llegue al final del texto.</p>
+<div class="editor" data-practica="13/trocear"><pre><code>def trocear(texto, tamano=5, solape=2):
+    palabras = texto.split()
+    ...
+
+texto = "el plazo para devolver un pedido es de treinta días desde la entrega"
+for trozo in trocear(texto) or []:
+    print("-", trozo)</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="une-dos-buscadores">Une dos buscadores</h3>
+<p>Un buscador por palabras y otro por significado dan listas distintas. La fusión RRF las une mirando solo el puesto: cada documento suma <code>1 / (k + puesto)</code> por cada lista en la que sale, contando desde 1. Escribe <code>fusion(listas, k)</code>, que devuelve los documentos de más a menos puntos.</p>
+<div class="editor" data-practica="13/fusion"><pre><code>def fusion(listas, k=60):
+    ...
+
+por_palabras = ["envíos", "devoluciones", "pagos"]
+por_significado = ["devoluciones", "garantía", "envíos"]
+print(fusion([por_palabras, por_significado]))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -157,5 +176,5 @@ python modulos/13-rag/rag.py --claude "¿La empresa me paga la factura de la luz
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/rag.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/rag.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

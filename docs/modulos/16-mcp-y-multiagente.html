@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo se conectan los modelos con herramientas y entre sí? Con un enchufe común para lo primero, y repartiendo el trabajo para lo segundo, solo cuando compensa.">
 <meta property="og:title" content="MCP y sistemas multiagente | ia desde dentro"><meta property="og:description" content="¿Cómo se conectan los modelos con herramientas y entre sí? Con un enchufe común para lo primero, y repartiendo el trabajo para lo segundo, solo cuando compensa.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/16-mcp-y-multiagente.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/16-mcp-y-multiagente.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/16-mcp-y-multiagente.html">
 </head>
 <body data-base="../" data-modulo="16-mcp-y-multiagente">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 16 de 33</p><h1>MCP y sistemas multiagente</h1>
 <p class="pregunta">¿Cómo se conectan los modelos con herramientas y entre sí? Con un enchufe común para lo primero, y repartiendo el trabajo para lo segundo, solo cuando compensa.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/15-agentes.html">Agentes</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><rect x="154" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M96,58 H140 M128,48 L140,58 L128,68" style="fill:none;stroke:var(--marcador);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M144,86 H100 M112,76 L100,86 L112,96" style="fill:none;stroke:var(--linea-fuerte);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M36,56 h36 M36,70 h24 M168,56 h36 M168,70 h28" style="stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Tienes tres aplicaciones con IA y diez servicios que quieres conectarles: el calendario, la base de datos, el almacén. Hechos a mano son treinta conectores. Con un protocolo común son trece: cada aplicación aprende a hablarlo una vez, y cada servicio también. Eso es <strong>MCP</strong>, el <em>Model Context Protocol</em>.</p>
@@ -85,6 +85,39 @@ python modulos/16-mcp-y-multiagente/multiagente.py</code></pre>
 <p><strong>El teléfono escacharrado.</strong> Cada resumen pierde detalles. Si un trabajador malinterpreta su encargo, el orquestador recibe una conclusión limpia y equivocada.</p>
 <p><strong>Encargos vagos.</strong> «Investiga el tema» hace que tres trabajadores busquen lo mismo. Cada uno necesita un objetivo, un formato de salida y unos límites.</p>
 <p><strong>Depurar cuesta mucho más.</strong> Con cinco agentes en paralelo hacen falta trazas de cada uno para entender qué ha pasado.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="un-servidor-mcp-minimo">Un servidor MCP mínimo</h3>
+<p>MCP habla en JSON-RPC: llega una línea de texto con <code>id</code>, <code>method</code> y <code>params</code>, y sale otra con el mismo <code>id</code>. Escribe <code>responder(linea, herramientas)</code>, que devuelve la respuesta como texto JSON. Atiende dos métodos:</p>
+<ul>
+<li><code>tools/list</code>: <code>result</code> es <code>{"tools": [nombres]}</code>.</li>
+<li><code>tools/call</code>: ejecuta <code>params["name"]</code> con los <code>params["arguments"]</code>. <code>result</code> es <code>{"content": lo que devuelva}</code>.</li>
+</ul>
+<p>Con otro método, en lugar de <code>result</code> va <code>"error": {"code": -32601, "message": "Método desconocido"}</code>.</p>
+<div class="editor" data-practica="16/servidor"><pre><code>import json
+
+def responder(linea, herramientas):
+    peticion = json.loads(linea)
+    respuesta = {"jsonrpc": "2.0", "id": peticion["id"]}
+    ...
+
+herramientas = {"sumar": lambda a, b: a + b}
+print(responder('{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}', herramientas))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="reparte-y-junta">Reparte y junta</h3>
+<p>Un orquestador da un documento a cada trabajador y junta lo que encuentran. Escribe <code>orquestar(trabajador, documentos)</code>. <code>documentos</code> va de nombre a texto, y <code>trabajador(texto)</code> devuelve un plazo en días o <code>None</code> si no lo encuentra.</p>
+<p>Devuelve dos cosas: un diccionario con los plazos encontrados y <code>True</code> si se contradicen, es decir, si hay más de un plazo distinto.</p>
+<div class="editor" data-practica="16/orquestador"><pre><code>def orquestar(trabajador, documentos):
+    ...
+
+def trabajador(texto):
+    numeros = [int(p) for p in texto.split() if p.isdigit()]
+    return numeros[0] if numeros else None
+
+print(orquestar(trabajador, {
+    "web": "Tienes 30 días para devolverlo",
+    "contrato": "El plazo es de 14 días",
+    "saludo": "Gracias por tu compra",
+}))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -114,5 +147,5 @@ python modulos/16-mcp-y-multiagente/multiagente.py</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/mcp.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/mcp.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

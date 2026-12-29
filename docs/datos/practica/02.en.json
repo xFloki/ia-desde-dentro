@@ -1,0 +1,42 @@
+{
+ "02/neurona": {
+  "titulo": "Una capa de neuronas",
+  "pista": "El producto de matrices se escribe con <code>@</code>. Para la ReLU sirve <code>np.maximum(0, z)</code>.",
+  "inicial": "import numpy as np\n\ndef capa(X, W, b):\n    ...\n\nX = np.array([[1.0, 2.0], [3.0, -1.0]])\nW = np.array([[1.0, -1.0, 0.5], [0.5, 1.0, 0.0]])\nb = np.array([0.0, 0.0, 1.0])\nprint(capa(X, W, b))",
+  "solucion": "import numpy as np\n\ndef capa(X, W, b):\n    return np.maximum(0, X @ W + b)\n\nX = np.array([[1.0, 2.0], [3.0, -1.0]])\nW = np.array([[1.0, -1.0, 0.5], [0.5, 1.0, 0.0]])\nb = np.array([0.0, 0.0, 1.0])\nprint(capa(X, W, b))",
+  "pruebas": [
+   [
+    "Devuelve una fila por ejemplo y una columna por neurona",
+    "igual(np.shape(capa(np.ones((5, 2)), np.ones((2, 3)), np.zeros(3))), (5, 3))"
+   ],
+   [
+    "Los negativos se quedan en 0",
+    "igual(capa(np.array([[1., 2.]]), np.array([[-1.], [-1.]]), np.array([0.])), np.array([[0.]]))"
+   ],
+   [
+    "Suma el sesgo antes de la ReLU",
+    "igual(capa(np.array([[1.]]), np.array([[-3.]]), np.array([5.])), np.array([[2.]]))"
+   ]
+  ]
+ },
+ "02/gradiente": {
+  "titulo": "Comprueba un gradiente",
+  "pista": "Recorre las posiciones con <code>for i in range(len(x))</code>. Trabaja sobre <code>x.copy()</code>: si cambias <code>x</code>, las siguientes cuentas salen mal.",
+  "inicial": "import numpy as np\n\ndef gradiente(f, x, eps=1e-5):\n    g = np.zeros_like(x)\n    for i in range(len(x)):\n        ...\n    return g\n\n# La derivada de la suma de cuadrados es 2x.\nprint(gradiente(lambda v: np.sum(v ** 2), np.array([1.0, -2.0, 3.0])))",
+  "solucion": "import numpy as np\n\ndef gradiente(f, x, eps=1e-5):\n    g = np.zeros_like(x)\n    for i in range(len(x)):\n        mas, menos = x.copy(), x.copy()\n        mas[i] += eps\n        menos[i] -= eps\n        g[i] = (f(mas) - f(menos)) / (2 * eps)\n    return g\n\n# La derivada de la suma de cuadrados es 2x.\nprint(gradiente(lambda v: np.sum(v ** 2), np.array([1.0, -2.0, 3.0])))",
+  "pruebas": [
+   [
+    "La derivada de la suma de cuadrados es 2x",
+    "igual(gradiente(lambda v: np.sum(v ** 2), np.array([1., -2., 3.])), np.array([2., -4., 6.]), 1e-4)"
+   ],
+   [
+    "La del seno es el coseno",
+    "x = np.array([0., 1., 2.]); igual(gradiente(lambda v: np.sum(np.sin(v)), x), np.cos(x), 1e-4)"
+   ],
+   [
+    "No cambia la x que recibe",
+    "x = np.array([1., 2.]); gradiente(lambda v: np.sum(v), x); igual(x, np.array([1., 2.]))"
+   ]
+  ]
+ }
+}

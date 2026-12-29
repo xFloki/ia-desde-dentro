@@ -6,7 +6,7 @@
 <meta name="description" content="¿Qué hace falta para que un GPT funcione de principio a fin? Las piezas de los módulos anteriores, dos trucos para poder apilarlas y mucho texto.">
 <meta property="og:title" content="Transformer | ia desde dentro"><meta property="og:description" content="¿Qué hace falta para que un GPT funcione de principio a fin? Las piezas de los módulos anteriores, dos trucos para poder apilarlas y mucho texto.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/07-transformer.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/07-transformer.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/07-transformer.html">
 </head>
 <body data-base="../" data-modulo="07-transformer">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 7 de 33</p><h1>Transformer</h1>
 <p class="pregunta">¿Qué hace falta para que un GPT funcione de principio a fin? Las piezas de los módulos anteriores, dos trucos para poder apilarlas y mucho texto.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/06-atencion.html">Atención</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="65" y="16" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="16" width="16" height="16" rx="2" class="g"/><rect x="101" y="16" width="16" height="16" rx="2" class="g"/><rect x="119" y="16" width="16" height="16" rx="2" class="g"/><rect x="137" y="16" width="16" height="16" rx="2" class="g"/><rect x="155" y="16" width="16" height="16" rx="2" class="g"/><rect x="65" y="34" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="34" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="34" width="16" height="16" rx="2" class="g"/><rect x="119" y="34" width="16" height="16" rx="2" class="g"/><rect x="137" y="34" width="16" height="16" rx="2" class="g"/><rect x="155" y="34" width="16" height="16" rx="2" class="g"/><rect x="65" y="52" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="52" width="16" height="16" rx="2" class="g"/><rect x="137" y="52" width="16" height="16" rx="2" class="g"/><rect x="155" y="52" width="16" height="16" rx="2" class="g"/><rect x="65" y="70" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="70" width="16" height="16" rx="2" class="f2 o1"/><rect x="101" y="70" width="16" height="16" rx="2" class="f2 o2"/><rect x="119" y="70" width="16" height="16" rx="2" class="f2 o4"/><rect x="137" y="70" width="16" height="16" rx="2" class="g"/><rect x="155" y="70" width="16" height="16" rx="2" class="g"/><rect x="65" y="88" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="88" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="88" width="16" height="16" rx="2" class="f2 o1"/><rect x="119" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="137" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="155" y="88" width="16" height="16" rx="2" class="g"/><rect x="65" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="137" y="106" width="16" height="16" rx="2" class="f2 o2"/><rect x="155" y="106" width="16" height="16" rx="2" class="f2 o4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Este módulo entrena un GPT de verdad. Es diminuto, con 356.256 parámetros, y solo ha leído el Quijote, pero su arquitectura es la misma familia que la de los grandes modelos. Al empezar escribe letras al azar. Un cuarto de hora después escribe esto:</p>
@@ -97,6 +97,25 @@
 <p><strong>Tiene la memoria que tiene.</strong> Lo que quede a más de 96 letras no existe para él. En los modelos grandes el límite es mucho mayor, pero sigue habiendo límite.</p>
 <p><strong>Aprende a continuar, no a responder.</strong> Un modelo recién preentrenado ante una pregunta puede escribir otra pregunta. Para que conteste hay que <a href="../modulos/09-ajuste-fino.html">ajustarlo</a>.</p>
 <p><strong>Empieza a memorizar.</strong> Al final, la pérdida de entrenamiento está en 1,10 y la de prueba en 1,40. Con más pasos esa distancia crece.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="fabrica-los-ejemplos-de-un-gpt">Fabrica los ejemplos de un GPT</h3>
+<p>Un GPT aprende a adivinar la letra que sigue. De un texto salen los ejemplos solos: la entrada es un trozo y la respuesta es el mismo trozo corrido una posición. Escribe <code>ejemplo(ids, inicio, contexto)</code>, que devuelve la entrada y la respuesta.</p>
+<div class="editor" data-practica="07/ejemplos"><pre><code>def ejemplo(ids, inicio, contexto):
+    ...
+
+entrada, respuesta = ejemplo("en un lugar", 0, 5) or ("", "")
+for i in range(len(entrada)):
+    print(repr(entrada[:i + 1]), "→", repr(respuesta[i]))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="cuanto-se-sorprende-el-modelo">Cuánto se sorprende el modelo</h3>
+<p>La pérdida de un modelo de lenguaje es su sorpresa: menos el logaritmo de la probabilidad que le dio a la letra que venía de verdad. Escribe <code>perdida(P, reales)</code>, la media de esa sorpresa. <code>P</code> tiene una fila de probabilidades por posición y <code>reales</code> dice qué columna era la buena.</p>
+<div class="editor" data-practica="07/perdida"><pre><code>import numpy as np
+
+def perdida(P, reales):
+    ...
+
+P = np.array([[0.7, 0.2, 0.1], [0.1, 0.1, 0.8]])
+print(perdida(P, np.array([0, 2])))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -126,5 +145,5 @@
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/gpt.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/gpt.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

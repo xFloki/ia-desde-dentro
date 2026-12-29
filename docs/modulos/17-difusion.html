@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo sale una imagen del ruido? Enseñando a una red a limpiar un poquito, y dejándola limpiar muchas veces seguidas.">
 <meta property="og:title" content="Difusión y modelos generativos | ia desde dentro"><meta property="og:description" content="¿Cómo sale una imagen del ruido? Enseñando a una red a limpiar un poquito, y dejándola limpiar muchas veces seguidas.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/17-difusion.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/17-difusion.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/17-difusion.html">
 </head>
 <body data-base="../" data-modulo="17-difusion">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 17 de 33</p><h1>Difusión y modelos generativos</h1>
 <p class="pregunta">¿Cómo sale una imagen del ruido? Enseñando a una red a limpiar un poquito, y dejándola limpiar muchas veces seguidas.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/02-redes-neuronales.html">Redes neuronales</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="59" cy="55" r="2.8" class="f2"/><circle cx="74" cy="93" r="2.8" class="f2"/><circle cx="49" cy="68" r="2.8" class="f2"/><circle cx="67" cy="101" r="2.8" class="f2"/><circle cx="70" cy="66" r="2.8" class="f2"/><circle cx="50" cy="116" r="2.8" class="f2"/><circle cx="53" cy="87" r="2.8" class="f2"/><circle cx="53" cy="88" r="2.8" class="f2"/><circle cx="49" cy="95" r="2.8" class="f2"/><circle cx="63" cy="113" r="2.8" class="f2"/><circle cx="22" cy="112" r="2.8" class="f2"/><circle cx="18" cy="95" r="2.8" class="f2"/><circle cx="18" cy="85" r="2.8" class="f2"/><circle cx="5" cy="41" r="2.8" class="f2"/><circle cx="36" cy="44" r="2.8" class="f2"/><circle cx="41" cy="71" r="2.8" class="f2"/><circle cx="36" cy="45" r="2.8" class="f2"/><circle cx="31" cy="75" r="2.8" class="f2"/><circle cx="46" cy="67" r="2.8" class="f2"/><circle cx="32" cy="61" r="2.8" class="f2"/><circle cx="31" cy="71" r="2.8" class="f2"/><circle cx="72" cy="47" r="2.8" class="f2"/><circle cx="50" cy="55" r="2.8" class="f2"/><circle cx="69" cy="50" r="2.8" class="f2"/><circle cx="87" cy="70" r="2.8" class="f2"/><circle cx="38" cy="37" r="2.8" class="f2"/><circle cx="138" cy="64" r="2.8" class="f2"/><circle cx="139" cy="73" r="2.8" class="f2"/><circle cx="152" cy="84" r="2.8" class="f2"/><circle cx="133" cy="110" r="2.8" class="f2"/><circle cx="131" cy="86" r="2.8" class="f2"/><circle cx="130" cy="100" r="2.8" class="f2"/><circle cx="119" cy="94" r="2.8" class="f2"/><circle cx="110" cy="97" r="2.8" class="f2"/><circle cx="108" cy="95" r="2.8" class="f2"/><circle cx="107" cy="92" r="2.8" class="f2"/><circle cx="102" cy="95" r="2.8" class="f2"/><circle cx="100" cy="74" r="2.8" class="f2"/><circle cx="96" cy="82" r="2.8" class="f2"/><circle cx="100" cy="66" r="2.8" class="f2"/><circle cx="102" cy="71" r="2.8" class="f2"/><circle cx="107" cy="56" r="2.8" class="f2"/><circle cx="108" cy="46" r="2.8" class="f2"/><circle cx="112" cy="52" r="2.8" class="f2"/><circle cx="100" cy="55" r="2.8" class="f2"/><circle cx="105" cy="39" r="2.8" class="f2"/><circle cx="125" cy="51" r="2.8" class="f2"/><circle cx="117" cy="50" r="2.8" class="f2"/><circle cx="131" cy="57" r="2.8" class="f2"/><circle cx="140" cy="67" r="2.8" class="f2"/><circle cx="143" cy="53" r="2.8" class="f2"/><circle cx="138" cy="70" r="2.8" class="f2"/><circle cx="219" cy="70" r="2.8" class="f5"/><circle cx="218" cy="76" r="2.8" class="f5"/><circle cx="216" cy="81" r="2.8" class="f5"/><circle cx="213" cy="86" r="2.8" class="f5"/><circle cx="209" cy="90" r="2.8" class="f5"/><circle cx="204" cy="92" r="2.8" class="f5"/><circle cx="198" cy="94" r="2.8" class="f5"/><circle cx="192" cy="94" r="2.8" class="f5"/><circle cx="186" cy="92" r="2.8" class="f5"/><circle cx="181" cy="90" r="2.8" class="f5"/><circle cx="177" cy="86" r="2.8" class="f5"/><circle cx="174" cy="81" r="2.8" class="f5"/><circle cx="172" cy="76" r="2.8" class="f5"/><circle cx="171" cy="70" r="2.8" class="f5"/><circle cx="172" cy="64" r="2.8" class="f5"/><circle cx="174" cy="59" r="2.8" class="f5"/><circle cx="177" cy="54" r="2.8" class="f5"/><circle cx="181" cy="50" r="2.8" class="f5"/><circle cx="186" cy="48" r="2.8" class="f5"/><circle cx="192" cy="46" r="2.8" class="f5"/><circle cx="198" cy="46" r="2.8" class="f5"/><circle cx="204" cy="48" r="2.8" class="f5"/><circle cx="209" cy="50" r="2.8" class="f5"/><circle cx="213" cy="54" r="2.8" class="f5"/><circle cx="216" cy="59" r="2.8" class="f5"/><circle cx="218" cy="64" r="2.8" class="f5"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Coge una foto y añádele un poco de ruido. Se sigue viendo. Añade más, y más, hasta que solo quede nieve de televisor. Estropear es fácil y no hay que aprender nada.</p>
@@ -142,6 +142,38 @@ python modulos/17-difusion/flujo.py</code></pre>
 <p><strong>Cuenta mal y escribe mal.</strong> Aprende qué aspecto tienen las cosas, no reglas. Los modelos actuales han mejorado mucho en manos y letras, pero el motivo de fondo sigue ahí.</p>
 <p><strong>Reproduce lo que vio.</strong> Si pides «una persona al mando de una empresa», saldrá lo que abundaba en sus datos. Y puede devolver <a href="https://arxiv.org/abs/2301.13188">casi copias</a> de imágenes repetidas en el entrenamiento, con lo que eso supone para los derechos de autor.</p>
 <p><strong>Medir la calidad es difícil.</strong> En dos dimensiones basta una distancia. Con imágenes, las métricas automáticas no siempre coinciden con lo que ve la gente.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="ensucia-una-imagen">Ensucia una imagen</h3>
+<p>La difusión aprende a limpiar, así que primero hay que ensuciar. Con <code>limpio</code> entre 0 y 1, que dice cuánto queda del original, la mezcla es</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><mtext>limpio</mtext></mrow></msqrt><mspace width="0.278em" /><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msqrt><mrow><mn>1</mn><mo>&#x02212;</mo><mtext>limpio</mtext></mrow></msqrt><mspace width="0.278em" /><mtext>ruido</mtext></mrow></math></div>
+<p>Escribe <code>ensuciar(x0, limpio, ruido)</code> y la vuelta, <code>limpiar(xt, limpio, ruido)</code>, que recupera <code>x0</code> si sabes qué ruido se puso. Eso es lo que la red aprende a adivinar.</p>
+<div class="editor" data-practica="17/ensuciar"><pre><code>import numpy as np
+
+def ensuciar(x0, limpio, ruido):
+    ...
+
+def limpiar(xt, limpio, ruido):
+    ...
+
+x0 = np.array([1.0, -1.0, 0.5])
+ruido = np.array([0.3, -1.2, 0.8])
+xt = ensuciar(x0, 0.5, ruido)
+print("sucio: ", xt)
+print("limpio:", limpiar(xt, 0.5, ruido))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="haz-caso-a-lo-que-te-piden">Haz caso a lo que te piden</h3>
+<p>Para que el dibujo siga la petición se calcula dos veces: con ella y sin ella. La diferencia dice hacia dónde tira la petición, y la guía exagera ese tirón: <code>sin + guia * (con - sin)</code>.</p>
+<p>Escribe <code>generar(velocidad, x, guia, pasos)</code>. <code>velocidad(x, t, clase)</code> dice hacia dónde moverse; con <code>clase=None</code> no hay petición y con <code>clase=1</code> sí. Empieza en <code>t = 0</code> y da <code>pasos</code> pasos iguales hasta <code>t = 1</code>, sumando la velocidad por el tamaño del paso.</p>
+<div class="editor" data-practica="17/guia"><pre><code>def generar(velocidad, x, guia=1.0, pasos=10):
+    ...
+    return x
+
+# Sin petición, los puntos van hacia la derecha a velocidad 1. Con ella, a velocidad 2.
+def velocidad(x, t, clase):
+    return 1.0 if clase is None else 2.0
+
+for guia in (0, 1, 3):
+    print(guia, generar(velocidad, 0.0, guia))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -172,5 +204,5 @@ python modulos/17-difusion/flujo.py</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/difusion.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/difusion.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

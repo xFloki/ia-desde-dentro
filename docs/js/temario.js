@@ -208,6 +208,140 @@ export const BLOQUES = [
   ]
  ]
 ];
+export const PRACTICA = {
+ "01-aprender-de-datos": [
+  "01/error",
+  "01/entrenar"
+ ],
+ "02-redes-neuronales": [
+  "02/neurona",
+  "02/gradiente"
+ ],
+ "03-arquitecturas-clasicas": [
+  "03/convolucion",
+  "03/recurrente"
+ ],
+ "04-tokenizacion": [
+  "04/pares",
+  "04/fusionar"
+ ],
+ "05-embeddings": [
+  "05/coseno",
+  "05/vecinos"
+ ],
+ "06-atencion": [
+  "06/softmax",
+  "06/atencion"
+ ],
+ "07-transformer": [
+  "07/ejemplos",
+  "07/perdida"
+ ],
+ "08-generacion": [
+  "08/temperatura",
+  "08/top-p"
+ ],
+ "09-ajuste-fino": [
+  "09/lora",
+  "09/dpo"
+ ],
+ "10-arquitecturas-modernas": [
+  "10/memoria",
+  "10/expertos"
+ ],
+ "11-prompting": [
+  "11/validar",
+  "11/reintentar"
+ ],
+ "12-busqueda-vectorial": [
+  "12/vecinos",
+  "12/recall"
+ ],
+ "13-rag": [
+  "13/trocear",
+  "13/fusion"
+ ],
+ "14-rag-avanzado": [
+  "14/mmr",
+  "14/maxsim"
+ ],
+ "15-agentes": [
+  "15/bucle",
+  "15/errores"
+ ],
+ "16-mcp-y-multiagente": [
+  "16/servidor",
+  "16/orquestador"
+ ],
+ "17-difusion": [
+  "17/ensuciar",
+  "17/guia"
+ ],
+ "18-multimodal": [
+  "18/zero-shot",
+  "18/parches"
+ ],
+ "19-refuerzo": [
+  "19/q-learning",
+  "19/explorar"
+ ],
+ "20-evaluacion": [
+  "20/metricas",
+  "20/intervalo"
+ ],
+ "21-inferencia": [
+  "21/cuantizar",
+  "21/cache"
+ ],
+ "22-seguridad": [
+  "22/triada",
+  "22/procedencia"
+ ],
+ "23-razonamiento": [
+  "23/pasos",
+  "23/votar"
+ ],
+ "24-interpretabilidad": [
+  "24/apagar",
+  "24/induccion"
+ ],
+ "25-audio": [
+  "25/colapsar",
+  "25/frecuencia"
+ ],
+ "26-preentrenamiento-y-escala": [
+  "26/potencia",
+  "26/duplicados"
+ ],
+ "27-redes-de-grafos": [
+  "27/mensajes",
+  "27/contagio"
+ ],
+ "28-recomendacion": [
+  "28/factores",
+  "28/variada"
+ ],
+ "29-deteccion-y-segmentacion": [
+  "29/iou",
+  "29/sin-repetir"
+ ],
+ "30-series-temporales": [
+  "30/semana",
+  "30/cortes"
+ ],
+ "31-arboles-y-tablas": [
+  "31/corte",
+  "31/permutar"
+ ],
+ "32-agrupar-y-reducir": [
+  "32/k-medias",
+  "32/pca"
+ ],
+ "33-modelos-del-mundo": [
+  "33/imaginar",
+  "33/deriva"
+ ]
+};
 export const RUTAS = {
  "chat": [
   "Entender cómo funciona un chat",

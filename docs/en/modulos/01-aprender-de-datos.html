@@ -6,7 +6,7 @@
 <meta name="description" content="What does it mean for a machine to learn? It adjusts a few numbers until its predictions miss by little, even on data it has never seen.">
 <meta property="og:title" content="Learning from data | ia desde dentro"><meta property="og:description" content="What does it mean for a machine to learn? It adjusts a few numbers until its predictions miss by little, even on data it has never seen.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css"><link rel="stylesheet" href="../../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/01-aprender-de-datos.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/01-aprender-de-datos.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/01-aprender-de-datos.html">
 </head>
 <body data-base="../" data-modulo="01-aprender-de-datos">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 1 of 33</p><h1>Learning from data</h1>
 <p class="pregunta">What does it mean for a machine to learn? It adjusts a few numbers until its predictions miss by little, even on data it has never seen.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M30,24.0 L35,31.2 L40,38.1 L45,44.6 L50,50.9 L55,56.8 L60,62.5 L65,67.8 L70,72.9 L75,77.6 L80,82.1 L85,86.2 L90,90.0 L95,93.5 L100,96.7 L105,99.6 L110,102.2 L115,104.5 L120,106.5 L125,108.2 L130,109.6 L135,110.6 L140,111.4 L145,111.8 L150,112.0 L155,111.8 L160,111.4 L165,110.6 L170,109.6 L175,108.2 L180,106.5 L185,104.5 L190,102.2 L195,99.6 L200,96.7 L205,93.5 L210,90.0 L215,86.2 L220,82.1 L225,77.6 L230,72.9 L235,67.8" class="lt"/><path d="M45,37.6 L75,70.6 L99,89.1 L117,98.3 L130,102.6 L140,104.4" class="l4"/><circle cx="45" cy="38" r="5" class="f4"/><circle cx="75" cy="71" r="5" class="f4"/><circle cx="99" cy="89" r="5" class="f4"/><circle cx="117" cy="98" r="5" class="f4"/><circle cx="130" cy="103" r="5" class="f4"/><circle cx="150" cy="105" r="9" class="fm"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practica</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="the-idea">The idea</h2>
 <p>You want to estimate the price of a flat from its size. You could write the rule by hand: "€40,000 fixed plus €3,000 per square metre". Or you can show a program 80 flats that have already been sold and let it find those two numbers itself.</p>
@@ -155,6 +155,38 @@ python modulos/01-aprender-de-datos/clasico.py</code></pre>
 <p><strong>Data leakage.</strong> If a column contains the answer in disguise, or if you normalise using the test data too, the result looks magnificent and then collapses in the real world.</p>
 <p><strong>The world changes.</strong> A model trained on prices from three years ago knows nothing about the rise that followed. You have to keep an eye on it after you release it.</p>
 <p><strong>Correlation is not causation.</strong> The model predicts, but it does not tell you what would happen if you changed something.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="el-error-de-una-recta">El error de una recta</h3>
+<p>Una recta predice con <code>w * x + b</code>. Escribe <code>error(w, b, x, y)</code>: la media de las diferencias al cuadrado entre lo que predice y el valor real <code>y</code>.</p>
+<div class="editor" data-practica="01/error"><pre><code>import numpy as np
+
+def error(w, b, x, y):
+    ...
+
+x = np.array([1.0, 2.0, 3.0])
+y = np.array([2.0, 4.0, 6.0])
+print(error(1, 0, x, y))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="bajar-por-el-gradiente">Bajar por el gradiente</h3>
+<p>Ahora haz que la recta aprenda. En cada paso, mueve <code>w</code> y <code>b</code> un poco en contra de su gradiente, con la tasa de aprendizaje <code>lr</code>:</p>
+<ul>
+<li>gradiente de <code>w</code>: la media de <code>2 * fallo * x</code></li>
+<li>gradiente de <code>b</code>: la media de <code>2 * fallo</code></li>
+</ul>
+<p>donde <code>fallo</code> es la predicción menos el valor real. Devuelve <code>w</code> y <code>b</code>.</p>
+<div class="editor" data-practica="01/entrenar"><pre><code>import numpy as np
+
+def entrenar(x, y, lr=0.1, pasos=500):
+    w, b = 0.0, 0.0
+    for _ in range(pasos):
+        fallo = w * x + b - y
+        # Calcula los dos gradientes y da el paso.
+        ...
+    return w, b
+
+x = np.linspace(-1, 1, 20)
+y = 3 * x + 2
+print(entrenar(x, y))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="exercises">Exercises</h2>
 <ol>
 <li>
@@ -184,5 +216,5 @@ python modulos/01-aprender-de-datos/clasico.py</code></pre>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/gradiente.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/gradiente.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

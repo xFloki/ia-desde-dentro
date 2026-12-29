@@ -6,7 +6,7 @@
 <meta name="description" content="¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.">
 <meta property="og:title" content="Inferencia eficiente | ia desde dentro"><meta property="og:description" content="¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/21-inferencia.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/21-inferencia.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/21-inferencia.html">
 </head>
 <body data-base="../" data-modulo="21-inferencia">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 21 de 33</p><h1>Inferencia eficiente</h1>
 <p class="pregunta">¿Dónde se va el tiempo al generar, y cómo se recupera? Casi todo se va en repetir trabajo y en mover memoria. Las dos cosas tienen arreglo.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a> y <a href="../modulos/08-generacion.html">Generación de texto</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="50" width="188" height="40" rx="3" class="g"/><rect x="26" y="50" width="92" height="40" class="f2"/><rect x="118" y="50" width="46" height="40" class="f3"/><path d="M186,36 V104" class="lt"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Para escribir la letra número 100, el modelo mira las 99 anteriores. Para la 101, mira 100, de las que 99 son las mismas de antes. Si no guarda nada, está releyendo el texto entero en cada letra.</p>
@@ -157,6 +157,44 @@
 <p><strong>El principio que cambia un poco.</strong> Una fecha con segundos en la primera línea invalida toda la caché de prefijo. Es un fallo muy común, y muy caro.</p>
 <p><strong>El borrador malo estorba.</strong> Si el pequeño casi nunca acierta, pagas sus propuestas para nada. La ganancia depende de lo previsible que sea el texto.</p>
 <p><strong>Media frente a cola.</strong> Que la respuesta media tarde un segundo no consuela a quien espera diez. Mide también el percentil 95.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="numeros-mas-pequenos">Números más pequeños</h3>
+<p>Un modelo ocupa la cuarta parte si guardas cada peso en 8 bits en vez de en 32. Escribe dos funciones:</p>
+<ul>
+<li><code>cuantizar(W, bits)</code>: devuelve los enteros y la escala. La escala es el mayor valor absoluto dividido entre <code>2 ** (bits - 1) - 1</code>, que con 8 bits es 127.</li>
+<li><code>recuperar(enteros, escala)</code>: vuelve a los números de antes, más o menos.</li>
+</ul>
+<div class="editor" data-practica="21/cuantizar"><pre><code>import numpy as np
+
+def cuantizar(W, bits=8):
+    ...
+
+def recuperar(enteros, escala):
+    ...
+
+W = np.array([0.02, -0.51, 1.27])
+for bits in (8, 4, 2):
+    print(bits, "bits:", cuantizar(W, bits))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="no-repitas-trabajo">No repitas trabajo</h3>
+<p>Al generar, cada letra nueva necesita las claves de todas las anteriores. Sin caché se calculan otra vez en cada paso. Escribe <code>generar(calcular, siguiente, inicio, n)</code>:</p>
+<ul>
+<li><code>calcular(letra)</code> da la clave de una letra. Es lo caro: llámala una vez por letra.</li>
+<li><code>siguiente(claves)</code> elige la letra que sigue a partir de la lista de claves.</li>
+</ul>
+<p>Devuelve el texto completo, con el inicio y las <code>n</code> letras nuevas.</p>
+<div class="editor" data-practica="21/cache"><pre><code>def generar(calcular, siguiente, inicio, n):
+    texto = inicio
+    ...
+    return texto
+
+llamadas = []
+def calcular(letra):
+    llamadas.append(letra)
+    return ord(letra)
+
+print(generar(calcular, lambda claves: chr(claves[-1] + 1), "ab", 5))
+print("llamadas:", len(llamadas))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -186,5 +224,5 @@
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/memoria.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/memoria.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

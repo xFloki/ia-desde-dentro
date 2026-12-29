@@ -1,0 +1,42 @@
+{
+ "21/cuantizar": {
+  "titulo": "Números más pequeños",
+  "pista": "Los enteros son <code>np.round(W / escala)</code>. Recuperar es multiplicar.",
+  "inicial": "import numpy as np\n\ndef cuantizar(W, bits=8):\n    ...\n\ndef recuperar(enteros, escala):\n    ...\n\nW = np.array([0.02, -0.51, 1.27])\nfor bits in (8, 4, 2):\n    print(bits, \"bits:\", cuantizar(W, bits))",
+  "solucion": "import numpy as np\n\ndef cuantizar(W, bits=8):\n    escala = np.abs(W).max() / (2 ** (bits - 1) - 1)\n    return np.round(W / escala).astype(int), escala\n\ndef recuperar(enteros, escala):\n    return enteros * escala\n\nW = np.array([0.02, -0.51, 1.27])\nfor bits in (8, 4, 2):\n    print(bits, \"bits:\", cuantizar(W, bits))",
+  "pruebas": [
+   [
+    "Con 8 bits el mayor es 127",
+    "q, e = cuantizar(np.array([.02, -.51, 1.27])); igual(np.asarray(q), np.array([2, -51, 127])); igual(e, .01)"
+   ],
+   [
+    "Con 4 bits el mayor es 7",
+    "q, e = cuantizar(np.array([.5, -7.]), 4); igual((np.abs(q).max(), e), (7, 1.))"
+   ],
+   [
+    "Recuperar devuelve casi lo mismo",
+    "W = np.linspace(-1, 1, 50); assert np.abs(recuperar(*cuantizar(W)) - W).max() < .005"
+   ]
+  ]
+ },
+ "21/cache": {
+  "titulo": "No repitas trabajo",
+  "pista": "Calcula primero las claves del inicio. En cada paso, elige la letra y calcula solo la clave de la nueva.",
+  "inicial": "def generar(calcular, siguiente, inicio, n):\n    texto = inicio\n    ...\n    return texto\n\nllamadas = []\ndef calcular(letra):\n    llamadas.append(letra)\n    return ord(letra)\n\nprint(generar(calcular, lambda claves: chr(claves[-1] + 1), \"ab\", 5))\nprint(\"llamadas:\", len(llamadas))",
+  "solucion": "def generar(calcular, siguiente, inicio, n):\n    texto = inicio\n    claves = [calcular(letra) for letra in inicio]\n    for _ in range(n):\n        letra = siguiente(claves)\n        texto += letra\n        claves.append(calcular(letra))\n    return texto\n\nllamadas = []\ndef calcular(letra):\n    llamadas.append(letra)\n    return ord(letra)\n\nprint(generar(calcular, lambda claves: chr(claves[-1] + 1), \"ab\", 5))\nprint(\"llamadas:\", len(llamadas))",
+  "pruebas": [
+   [
+    "Genera las letras que tocan",
+    "igual(generar(ord, lambda k: chr(k[-1] + 1), \"ab\", 3), \"abcde\")"
+   ],
+   [
+    "La siguiente ve todas las claves",
+    "igual(generar(ord, lambda k: str(len(k)), \"xy\", 3), \"xy234\")"
+   ],
+   [
+    "No calcula nada dos veces",
+    "n = []; generar(lambda c: n.append(c) or ord(c), lambda k: \"a\", \"hola\", 6); assert len(n) in (9, 10)"
+   ]
+  ]
+ }
+}

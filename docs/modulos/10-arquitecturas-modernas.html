@@ -6,7 +6,7 @@
 <meta name="description" content="¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.">
 <meta property="og:title" content="Arquitecturas modernas | ia desde dentro"><meta property="og:description" content="¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/10-arquitecturas-modernas.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/10-arquitecturas-modernas.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/10-arquitecturas-modernas.html">
 </head>
 <body data-base="../" data-modulo="10-arquitecturas-modernas">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 10 de 33</p><h1>Arquitecturas modernas</h1>
 <p class="pregunta">¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="16" y="44" width="208" height="52" fill="none" stroke-width="3" style="stroke:var(--linea-fuerte)"/><rect x="18" y="46" width="70" height="48" style="fill:var(--tinta)"/><rect x="92" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="114" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="136" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="158" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="180" y="46" width="18" height="48" style="fill:var(--marcador)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Un modelo con 32 cabezas de atención conversa sobre un documento de 100.000 tokens. Solo para recordar lo que ha leído, sin contar sus pesos, necesita 52 GB de memoria (32 capas, 32 cabezas de 128 números y 16 bits por número). No cabe en una tarjeta gráfica normal, y es una sola conversación.</p>
@@ -113,6 +113,25 @@ y[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], y[..., <span
 <p><strong>El MoE ahorra cálculo, no memoria.</strong> Los expertos parados también tienen que estar cargados.</p>
 <p><strong>La memoria fija olvida.</strong> Un estado de tamaño constante no puede contener un texto de longitud arbitraria. Por eso los modelos puramente recurrentes sufren cuando hay que copiar un dato exacto de muy atrás, y triunfan los híbridos.</p>
 <p><strong>Las comparaciones engañan.</strong> Un modelo nuevo suele cambiar a la vez arquitectura, datos y receta. Es difícil saber cuál de las tres lo hizo mejor.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="cuanta-memoria-pide-la-cache">Cuánta memoria pide la caché</h3>
+<p>Al generar, el modelo guarda una clave y un valor por cada token, en cada capa y en cada cabeza. Escribe <code>memoria_gb(capas, cabezas, dim, tokens, bytes_por_numero)</code>, en miles de millones de bytes. La atención agrupada ahorra porque varias cabezas comparten las mismas claves y valores.</p>
+<div class="editor" data-practica="10/memoria"><pre><code>def memoria_gb(capas, cabezas, dim, tokens, bytes_por_numero=2):
+    ...
+
+print("32 cabezas:", memoria_gb(32, 32, 128, 100_000))
+print(" 8 cabezas:", memoria_gb(32, 8, 128, 100_000))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="reparte-entre-expertos">Reparte entre expertos</h3>
+<p>En una mezcla de expertos, un portero puntúa a todos y solo trabajan los <code>k</code> mejores. Escribe <code>reparto(notas, k)</code>: el peso de cada experto, con 0 para los que descansan y la softmax de las notas entre los elegidos.</p>
+<div class="editor" data-practica="10/expertos"><pre><code>import numpy as np
+
+def reparto(notas, k):
+    pesos = np.zeros(len(notas))
+    ...
+    return pesos
+
+print(reparto(np.array([1.0, 3.0, 0.5, 3.0]), 2))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -143,5 +162,5 @@ y[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], y[..., <span
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/memoria-kv.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/memoria-kv.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

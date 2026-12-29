@@ -1,0 +1,42 @@
+{
+ "08/temperatura": {
+  "titulo": "La temperatura",
+  "pista": "Primero <code>z = notas / temperatura</code>. Después, la softmax de siempre, restando el máximo.",
+  "inicial": "import numpy as np\n\ndef probabilidades(notas, temperatura=1.0):\n    ...\n\nnotas = np.array([3.0, 2.0, 0.0])\nfor t in (0.2, 1.0, 5.0):\n    print(t, probabilidades(notas, t))",
+  "solucion": "import numpy as np\n\ndef probabilidades(notas, temperatura=1.0):\n    z = notas / temperatura\n    e = np.exp(z - z.max())\n    return e / e.sum()\n\nnotas = np.array([3.0, 2.0, 0.0])\nfor t in (0.2, 1.0, 5.0):\n    print(t, probabilidades(notas, t))",
+  "pruebas": [
+   [
+    "Con temperatura 1 es la softmax normal",
+    "p = probabilidades(np.array([0., np.log(3)]), 1.); igual(p, np.array([.25, .75]))"
+   ],
+   [
+    "Con temperatura 0,5 las diferencias se doblan",
+    "p = probabilidades(np.array([0., np.log(3)]), .5); igual(p, np.array([.1, .9]))"
+   ],
+   [
+    "Siempre suma 1",
+    "igual(probabilidades(np.array([5., -2., 1.]), 3.).sum(), 1)"
+   ]
+  ]
+ },
+ "08/top-p": {
+  "titulo": "Quédate con lo probable",
+  "pista": "<code>orden = np.argsort(-probs)</code> da las posiciones de más a menos probable. Una opción entra si lo acumulado <strong>antes</strong> de ella no llegaba todavía a <code>p</code>.",
+  "inicial": "import numpy as np\n\ndef top_p(probs, p):\n    ...\n\nprint(top_p(np.array([0.1, 0.5, 0.3, 0.1]), 0.7))",
+  "solucion": "import numpy as np\n\ndef top_p(probs, p):\n    orden = np.argsort(-probs)\n    antes = np.cumsum(probs[orden]) - probs[orden]\n    dentro = orden[antes < p]\n    salida = np.zeros_like(probs)\n    salida[dentro] = probs[dentro]\n    return salida / salida.sum()\n\nprint(top_p(np.array([0.1, 0.5, 0.3, 0.1]), 0.7))",
+  "pruebas": [
+   [
+    "Con 0,7 entran las dos primeras",
+    "igual(top_p(np.array([.1, .5, .3, .1]), .7), np.array([0., .625, .375, 0.]))"
+   ],
+   [
+    "Siempre queda al menos una",
+    "igual(top_p(np.array([.2, .8]), .1), np.array([0., 1.]))"
+   ],
+   [
+    "Con p = 1 entran todas",
+    "igual(top_p(np.array([.2, .5, .3]), 1.), np.array([.2, .5, .3]))"
+   ]
+  ]
+ }
+}

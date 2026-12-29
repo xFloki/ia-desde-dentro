@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo comparten espacio una foto y su descripción? Entrenando dos redes para que lo que va junto caiga en el mismo sitio.">
 <meta property="og:title" content="Modelos multimodales | ia desde dentro"><meta property="og:description" content="¿Cómo comparten espacio una foto y su descripción? Entrenando dos redes para que lo que va junto caiga en el mismo sitio.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/18-multimodal.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/18-multimodal.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/18-multimodal.html">
 </head>
 <body data-base="../" data-modulo="18-multimodal">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 18 de 33</p><h1>Modelos multimodales</h1>
 <p class="pregunta">¿Cómo comparten espacio una foto y su descripción? Entrenando dos redes para que lo que va junto caiga en el mismo sitio.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a> y <a href="../modulos/06-atencion.html">Atención</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="96" height="96" style="fill:var(--tinta)"/><path d="M68,36 L98,96 L38,96 Z" style="fill:var(--marcador)"/><rect x="140" y="30" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="62" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="94" width="14" height="12" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Tienes diez mil fotos sin etiquetar y quieres las que muestran «un triángulo amarillo». Un clasificador normal no sirve: solo conoce las categorías con las que lo entrenaron.</p>
@@ -123,6 +123,26 @@ y = np.arange(len(frases))
 <p><strong>Lee los carteles.</strong> Si pegas a una manzana un papel que dice «iPod», un modelo como CLIP puede creerse el papel. Con modelos que actúan, un texto dentro de una imagen es una vía de <a href="../modulos/22-seguridad.html">ataque</a>.</p>
 <p><strong>Los detalles pequeños desaparecen.</strong> Un número diminuto en una factura puede ocupar menos que un parche. Recorta y amplía antes de preguntar.</p>
 <p><strong>Ve lo que espera ver.</strong> Si preguntas «¿de qué color es el paraguas?» y no hay paraguas, es fácil que conteste un color.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="clasifica-sin-entrenar">Clasifica sin entrenar</h3>
+<p>CLIP pone imágenes y frases en el mismo espacio. Para clasificar una foto basta con ver qué frase le queda más cerca. Escribe <code>clasificar(imagen, textos, nombres)</code>, que devuelve el nombre de la frase más parecida por similitud coseno. <code>textos</code> tiene un vector por fila.</p>
+<div class="editor" data-practica="18/zero-shot"><pre><code>import numpy as np
+
+def clasificar(imagen, textos, nombres):
+    ...
+
+nombres = ["un gato", "un coche"]
+textos = np.array([[0.9, 0.1], [2.0, 9.0]])
+print(clasificar(np.array([1.0, 0.2]), textos, nombres))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="de-imagen-a-palabras">De imagen a palabras</h3>
+<p>Un transformer lee listas, no cuadrículas. Por eso la imagen se corta en cuadrados, los parches, y cada uno se estira en una fila de números. Escribe <code>a_parches(imagen, p)</code> para una imagen de alto × ancho y parches de <code>p</code> × <code>p</code>, de izquierda a derecha y de arriba abajo.</p>
+<div class="editor" data-practica="18/parches"><pre><code>import numpy as np
+
+def a_parches(imagen, p):
+    ...
+
+print(a_parches(np.arange(16).reshape(4, 4), 2))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -153,5 +173,5 @@ y = np.arange(len(frases))
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/clip.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/clip.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

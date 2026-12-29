@@ -6,7 +6,7 @@
 <meta name="description" content="¿Cómo se especializa un modelo sin entrenarlo desde cero? Se parte de lo que ya sabe y se le enseña un poco más, tocando lo mínimo.">
 <meta property="og:title" content="Ajuste fino | ia desde dentro"><meta property="og:description" content="¿Cómo se especializa un modelo sin entrenarlo desde cero? Se parte de lo que ya sabe y se le enseña un poco más, tocando lo mínimo.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/09-ajuste-fino.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/09-ajuste-fino.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/09-ajuste-fino.html">
 </head>
 <body data-base="../" data-modulo="09-ajuste-fino">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 9 de 33</p><h1>Ajuste fino</h1>
 <p class="pregunta">¿Cómo se especializa un modelo sin entrenarlo desde cero? Se parte de lo que ya sabe y se le enseña un poco más, tocando lo mínimo.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/08-generacion.html">Generación de texto</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="96" height="96" style="fill:var(--linea-fuerte)"/><text x="130" y="76" font-size="30" style="fill:var(--tinta)">+</text><rect x="156" y="20" width="12" height="96" style="fill:var(--marcador)"/><rect x="178" y="20" width="44" height="12" style="fill:var(--marcador)"/><text x="186" y="80" font-size="22" style="fill:var(--tinta)">×</text></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Tenemos un modelo que solo ha leído el Quijote. Si le pides que siga «Corta », escribe «la boca, y así como a lo más de aquello que había merced…». Le enseñamos nueve recetas de cocina en menos de un minuto y ahora escribe:</p>
@@ -165,6 +165,36 @@ python modulos/09-ajuste-fino/dpo.py</code></pre>
 <p><strong>Aprende lo que premias, no lo que quieres.</strong> Fíjate en la tabla de DPO: con β = 0,5 el «no lo sé» baja del 3 % al 2,5 %, aunque es una respuesta valorada. La probabilidad que gana la mejor sale de todas las demás. Si a la gente le gustan las respuestas largas y seguras, tendrás un modelo largo y seguro.</p>
 <p><strong>LoRA también olvida.</strong> En la literatura olvida menos que el ajuste completo, y a cambio aprende menos. Aquí la diferencia es pequeña, 3,09 frente a 3,25.</p>
 <p><strong>Se envejece dos veces.</strong> Cuando sale un modelo base mejor, tu ajuste no se traslada. Guarda los datos y la evaluación, que es lo que se reutiliza.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="un-ajuste-que-cabe-en-nada">Un ajuste que cabe en nada</h3>
+<p>LoRA deja quieta la matriz grande <code>W</code> y entrena dos pequeñas, <code>A</code> y <code>B</code>. El resultado es el de siempre más una corrección: <code>x @ W + (x @ A @ B) * escala</code>. Escribe dos funciones:</p>
+<ul>
+<li><code>con_lora(x, W, A, B, escala)</code>: la salida corregida.</li>
+<li><code>parametros(entrada, salida, rango)</code>: cuántos números se entrenan.</li>
+</ul>
+<div class="editor" data-practica="09/lora"><pre><code>import numpy as np
+
+def con_lora(x, W, A, B, escala=1.0):
+    ...
+
+def parametros(entrada, salida, rango):
+    ...
+
+print("matriz entera:", 4096 * 4096)
+print("LoRA de rango 8:", parametros(4096, 4096, 8))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="aprende-de-una-comparacion">Aprende de una comparación</h3>
+<p>DPO aprende de pares: a la gente le gustó más una respuesta que otra. Mide cuánto ha subido el modelo la buena respecto al original, y cuánto la mala. La pérdida es</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>&#x02212;</mo><mi>log</mi><mi>&#x003C3;</mi><mo minsize="1.2em" maxsize="1.2em">(</mo><mi>&#x003B2;</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mtext>subida&#x000A0;de&#x000A0;la&#x000A0;buena</mtext><mo>&#x02212;</mo><mtext>subida&#x000A0;de&#x000A0;la&#x000A0;mala</mtext><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
+<p>donde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>z</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math>. Recibes logaritmos de probabilidades, así que una subida es una resta.</p>
+<div class="editor" data-practica="09/dpo"><pre><code>import numpy as np
+
+def perdida_dpo(buena, mala, buena_ref, mala_ref, beta=1.0):
+    ...
+
+print("sin cambios:       ", perdida_dpo(-2.0, -2.0, -2.0, -2.0))
+print("sube la buena:     ", perdida_dpo(-1.0, -3.0, -2.0, -2.0))
+print("sube la que no era:", perdida_dpo(-3.0, -1.0, -2.0, -2.0))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -195,5 +225,5 @@ python modulos/09-ajuste-fino/dpo.py</code></pre>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/lora.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/lora.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

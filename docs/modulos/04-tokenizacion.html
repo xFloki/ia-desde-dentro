@@ -6,7 +6,7 @@
 <meta name="description" content="¿En qué trozos lee un modelo de lenguaje, y por qué el español suele costarle más? No lee letras ni palabras: lee tokens, trozos frecuentes que se aprenden contando.">
 <meta property="og:title" content="Tokenización | ia desde dentro"><meta property="og:description" content="¿En qué trozos lee un modelo de lenguaje, y por qué el español suele costarle más? No lee letras ni palabras: lee tokens, trozos frecuentes que se aprenden contando.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css"><link rel="stylesheet" href="../estilo/editor.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/04-tokenizacion.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/04-tokenizacion.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/04-tokenizacion.html">
 </head>
 <body data-base="../" data-modulo="04-tokenizacion">
@@ -25,7 +25,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 4 de 33</p><h1>Tokenización</h1>
 <p class="pregunta">¿En qué trozos lee un modelo de lenguaje, y por qué el español suele costarle más? No lee letras ni palabras: lee <strong>tokens</strong>, trozos frecuentes que se aprenden contando.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="28" y="48" width="44" height="34" rx="4" class="g"/><rect x="28" y="78" width="44" height="4" class="f1"/><text x="50.0" y="69">des</text><rect x="78" y="48" width="44" height="34" rx="4" class="g"/><rect x="78" y="78" width="44" height="4" class="f1"/><text x="100.0" y="69">apa</text><rect x="128" y="48" width="42" height="34" rx="4" class="g"/><rect x="128" y="78" width="42" height="4" class="f1"/><text x="149.0" y="69">rec</text><rect x="176" y="48" width="30" height="34" rx="4" class="g"/><rect x="176" y="78" width="30" height="4" class="f1"/><text x="191.0" y="69">ió</text><path d="M28,98 v8 h178 v-8" class="lt"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#practica">Practica</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Un modelo solo maneja números, así que hay que convertir el texto en una lista de ellos. Si usas letras, la lista es larguísima. Si usas palabras, el vocabulario es infinito y el primer apellido raro te deja sin código.</p>
@@ -125,6 +125,25 @@
 <p><strong>Los números se parten mal.</strong> Según el tokenizador, 1234 puede ser <code>12</code> y <code>34</code>, o <code>1</code> y <code>234</code>. Por eso algunos modelos trocean las cifras de una en una o de tres en tres.</p>
 <p><strong>El precio depende del idioma.</strong> Las API cobran por token y el contexto se mide en tokens. El mismo contenido ocupa más en los idiomas con poca presencia en el corpus.</p>
 <p><strong>Un vocabulario congelado envejece.</strong> Las palabras nuevas se pueden escribir, pero en trozos cada vez más pequeños.</p>
+<h2 id="practica">Practica</h2>
+<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
+<h3 id="el-par-mas-repetido">El par más repetido</h3>
+<p>BPE empieza contando qué dos símbolos aparecen juntos más veces. Escribe <code>par_mas_comun(ids)</code>, que devuelve ese par como una tupla.</p>
+<div class="editor" data-practica="04/pares"><pre><code>from collections import Counter
+
+def par_mas_comun(ids):
+    ...
+
+print(par_mas_comun(list("cascada")))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+<h3 id="junta-el-par">Junta el par</h3>
+<p>Una vez elegido el par, se cambia por un símbolo nuevo en todo el texto. Escribe <code>fusionar(ids, par, nuevo)</code>. Con la lista <code>[1, 2, 3, 1, 2]</code>, el par <code>(1, 2)</code> y el símbolo nuevo <code>9</code> queda <code>[9, 3, 9]</code>.</p>
+<div class="editor" data-practica="04/fusionar"><pre><code>def fusionar(ids, par, nuevo):
+    salida = []
+    i = 0
+    ...
+    return salida
+
+print(fusionar([1, 2, 3, 1, 2], (1, 2), 9))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
 <h2 id="ejercicios">Ejercicios</h2>
 <ol>
 <li>
@@ -154,5 +173,5 @@
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/tokenizador.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/tokenizador.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>
