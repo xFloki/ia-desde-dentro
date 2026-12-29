@@ -20,9 +20,9 @@ const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.25 : .44, maximo: 9
 L.vista.append(el("p", { className: "pide-rag", textContent: "A la izquierda (o arriba), la foto. A su lado, la misma con solo esos colores. Debajo, la paleta: cada franja es tan ancha como los píxeles de su grupo." }));
 soltarEn(L.figura, f => usar(f[0]));
 const k = rango("Cuántos colores", { min: 2, max: 16, valor: 6 }, () => buscar());
-L.controles.append(k.nodo, fila(elegirArchivo("Usa tu foto", { accept: "image/*" }, f => usar(f[0])), boton("Atardecer de ejemplo", () => { [alto, ancho, img] = atardecer(); nombre = "el atardecer de ejemplo"; buscar(); }), boton("Otra vez, empezando distinto", () => buscar(Math.floor(Math.random() * 1e6)))));
+L.controles.append(k.nodo, fila(boton("Verlo vuelta a vuelta", () => buscar(), true), elegirArchivo("Usa tu foto", { accept: "image/*" }, f => usar(f[0])), boton("Atardecer de ejemplo", () => { [alto, ancho, img] = atardecer(); nombre = "el atardecer de ejemplo"; buscar(); }), boton("Otra vez, empezando distinto", () => buscar(Math.floor(Math.random() * 1e6)))));
 async function usar(f) {
-  if (!f?.type.startsWith("image/")) return L.leer("Eso no es una imagen. Prueba con una foto en JPG o PNG.");
+  if (!f?.type.startsWith("image/")) return vivo++, L.leer("Eso no es una imagen. Prueba con una foto en JPG o PNG.");
   try {
     const b = await createImageBitmap(f), e = Math.min(1, 120 / Math.max(b.width, b.height)); ancho = Math.max(1, Math.round(b.width * e)); alto = Math.max(1, Math.round(b.height * e));
     const c = new OffscreenCanvas(ancho, alto), g = c.getContext("2d"); g.drawImage(b, 0, 0, ancho, alto); const d = g.getImageData(0, 0, ancho, alto).data;
@@ -30,15 +30,15 @@ async function usar(f) {
     nombre = "tu foto"; buscar();
   } catch { L.leer("No he podido abrir esa imagen. Prueba con otra en JPG o PNG."); }
 }
-function buscar(semilla = 1) {
+function buscar(semilla = 1, seguido = false) {
   const yo = ++vivo, pasos = kmedias(img, k.valor, semilla), vistas = new Set(); distintos = 0;
   for (let i = 0; i < img.length; i += 3) vistas.add(img[i] << 16 | img[i + 1] << 8 | img[i + 2]); distintos = vistas.size;
   let n = 0;
-  const sigue = () => { if (yo !== vivo) return; const r = pasos.next(); if (r.done) return fin(n); paso = r.value; n++; V.pintar(); L.leer(`Vuelta ${n}: cada píxel se va con el color más parecido, y cada color se mueve a la media de los suyos. Error medio: ${num(Math.sqrt(paso.error), 1)}.`); setTimeout(sigue, quieto() ? 0 : 420); };
+  const sigue = () => { if (yo !== vivo) return; const r = pasos.next(); if (r.done) return fin(n); paso = r.value; n++; V.pintar(); if (seguido) return sigue(); L.leer(`Vuelta ${n}: cada píxel se va con el color más parecido, y cada color se mueve a la media de los suyos. Error medio: ${num(Math.sqrt(paso.error), 1)}.`); setTimeout(sigue, quieto() ? 0 : 420); };
   sigue();
 }
 function fin(n) {
   const bits = Math.ceil(Math.log2(k.valor));
   L.leer(`Listo en ${n} vueltas: ya nadie cambia de grupo. ${nombre[0].toUpperCase() + nombre.slice(1)} tenía ${miles(distintos)} colores distintos y ahora ${k.valor}. Cada píxel ya no necesita 24 bits, le bastan ${bits}: ocupa un ${pct(bits / 24)} de lo que ocupaba. Nadie le dijo qué colores buscar.`);
 }
-buscar();
+buscar(1, true); // al abrir se ve el resultado; las vueltas se ven al pedirlas
