@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id), { BLOQUES, RUTAS } = temario;
 const mapa = $("mapa"), panel = $("mapa-panel"), nodos = [...mapa.querySelectorAll("li[data-n]")], caminos = [...mapa.querySelectorAll(".caminos path")];
 const de = n => nodos.find(x => +x.dataset.n === n), antes = li => li.dataset.antes.split(" ").filter(Boolean).map(Number);
 const info = new Map(BLOQUES.flatMap(([bloque, , modulos]) => modulos.map(([slug, titulo, pregunta]) => [slug, { bloque, titulo, pregunta }])));
-const historia = JSON.parse(mapa.dataset.historia || "[]");
+const historia = JSON.parse(mapa.dataset.historia || "[]"), contados = () => new Set(leerObjeto("iadd-historia").hechos ?? []);
 let ya = hechos(), ruta = "", mirado = null, elegido = false; // elegido: lo ha pedido la persona; si no, el mapa propone
 
 // --- estado de cada módulo ---
@@ -16,14 +16,14 @@ function propuesta() {
   return nums.map(de).find(li => !hecho(li)) ?? (ruta ? de(nums.at(-1)) : nodos.find(toca) ?? nodos.at(-1));
 }
 function pintar() {
-  const nums = deRuta(ruta);
+  const nums = deRuta(ruta), capitulosHechos = contados();
   if (ruta) mapa.dataset.ruta = ruta; else delete mapa.dataset.ruta;
   for (const li of nodos) {
     const n = +li.dataset.n, si = hecho(li), ahora = toca(li);
     li.classList.toggle("hecho", si); li.classList.toggle("toca", ahora); li.classList.toggle("en-ruta", nums.includes(n)); li.classList.toggle("mirado", li === mirado);
     li.querySelectorAll(".marca,.estado").forEach(x => x.remove());
     const capitulo = ruta === "historia" ? historia.findIndex(([, ns]) => ns.includes(n)) + 1 : 0;
-    if (si || capitulo) { const m = el("span", { className: "marca", textContent: capitulo || "✓" }); m.setAttribute("aria-hidden", "true"); li.querySelector(".foto").append(m); }
+    if (si || capitulo) { const m = el("span", { className: "marca", textContent: capitulo || "✓" }); m.setAttribute("aria-hidden", "true"); m.classList.toggle("contado", capitulo > 0 && capitulosHechos.has(historia[capitulo - 1][0])); li.querySelector(".foto").append(m); }
     if (si || ahora) li.querySelector("a").append(el("span", { className: "oculto estado", textContent: si ? "Hecho" : "Te toca" }));
   }
   for (const p of caminos) p.classList.toggle("viva", hecho(de(+p.dataset.de)));
@@ -80,9 +80,10 @@ function elegir(clave) {
   pintar(); mirar(propuesta(), false);
 }
 const ver = $("ver-historia");
-if (ver) { ver.hidden = false; ver.addEventListener("click", () => { elegir("historia"); $("rutas").scrollIntoView({ block: "center" }); }); }
+if (ver) { if (contados().size) $("ir-historia").textContent = "Seguir la historia"; ver.hidden = false; ver.addEventListener("click", () => { elegir("historia"); $("rutas").scrollIntoView({ block: "center" }); }); }
 elegir("");
 // Al volver de una lección, o si la marcas en otra pestaña, el mapa se pone al día.
+if (location.hash === "#mapa-historia" && historia.length) { elegir("historia"); $("temario").scrollIntoView(); }
 const refrescar = () => { ya = hechos(); pintar(); mirar(elegido ? mirado : propuesta(), elegido); };
 addEventListener("pageshow", e => { if (e.persisted) refrescar(); });
 addEventListener("storage", e => { if (e.key === "iadd-hechos") refrescar(); });

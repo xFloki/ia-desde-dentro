@@ -60,7 +60,9 @@
   .mapa-panel .fila{margin-top:auto;padding-top:.8rem}
 }
 .ruta-lectura{margin-bottom:1.2rem}
-.entrada-historia{display:grid;gap:1rem 3rem;align-items:center;padding-block:1rem}
-.entrada-historia h2{margin-top:3rem}.entrada-historia p{max-width:34em}
-@media (min-width:64rem){.entrada-historia{grid-template-columns:minmax(0,1fr) auto}.entrada-historia .fila{margin-top:3rem}}
+.nodos .marca.contado{background:var(--marcador);color:#16213D}
+.entrada-historia{display:grid;gap:1.6rem 3.5rem;align-items:center;margin-top:4.5rem}
+.entrada-historia h2{margin-top:0}.entrada-historia p{max-width:34em}.entrada-historia .fila{margin:1.6rem 0 0}
+.entrada-historia .ventana{padding:1.4rem 2rem}.entrada-historia .ventana svg{max-width:17rem;margin-inline:auto}
+@media (min-width:56rem){.entrada-historia{grid-template-columns:22rem minmax(0,1fr)}}
 @media (forced-colors:active){.nodos .hecho .foto{outline:4px solid Highlight}.nodos .toca .foto{outline:3px solid}.caminos path{stroke:CanvasText}}

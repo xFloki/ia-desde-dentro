@@ -602,7 +602,7 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
     contenido = re.sub(r'(<section class="acto"[^>]*>)(.*?data-lab="([\w-]+)")', lambda x: x[1] + dibujo(x[3]) + x[2], contenido, flags=re.S)
     return armazon("ia desde dentro: aprende inteligencia artificial construyéndola",
                    f"{len(modulos)} módulos en español con explicaciones, laboratorios interactivos y código que se ejecuta en tu ordenador, sin claves ni servicios externos.",
-                   contenido, actual="index.html", estilos=["labs", "portada", "mapa"], guiones=["js/portada.js", "js/mapa.js", "js/visor.js"])
+                   contenido, actual="index.html", estilos=["labs", "portada", "mapa", *(["historia"] if capitulos else [])], guiones=["js/portada.js", "js/mapa.js", "js/visor.js"])
 
 
 def temario_js(modulos: list[dict]) -> str:
