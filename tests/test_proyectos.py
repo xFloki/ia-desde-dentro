@@ -519,3 +519,46 @@ def test_los_datos_de_la_web_no_se_pisan():
         for dato in set(re.findall(r"datos/([\w-]+\.\w+)", lab.read_text(encoding="utf-8"))):
             lectores.setdefault(dato, []).append(lab.name)
     assert {d: sorted(v) for d, v in lectores.items() if len(v) > 1} == {}
+
+
+def test_paleta_lee_png_con_cualquier_filtro(modulo, tmp_path):
+    """Un PNG guarda cada fila restándole una predicción (filtros 0 a 4). Se escriben los cinco y se leen."""
+    import struct
+    import zlib
+    m = modulo("proyectos/paleta-de-tu-foto/paleta.py")
+    img = m.atardecer(40, 24)
+    alto, ancho, _ = img.shape
+    filas, previa = [], np.zeros(ancho * 3, int)
+    for y in range(alto):
+        f, linea = y % 5, img[y].reshape(-1).astype(int)
+        izq = np.concatenate([[0, 0, 0], linea[:-3]])
+        arr = np.concatenate([[0, 0, 0], previa[:-3]])
+        pred = [0 * linea, izq, previa, (izq + previa) // 2, None][f]
+        if f == 4:
+            p = izq + previa - arr
+            pa, pb, pc = abs(p - izq), abs(p - previa), abs(p - arr)
+            pred = np.where((pa <= pb) & (pa <= pc), izq, np.where(pb <= pc, previa, arr))
+        filas.append(bytes([f]) + ((linea - pred) & 255).astype(np.uint8).tobytes())
+        previa = linea
+    trozo = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))  # noqa: E731
+    (tmp_path / "f.png").write_bytes(b"\x89PNG\r\n\x1a\n" + trozo(b"IHDR", struct.pack(">IIBBBBB", ancho, alto, 8, 2, 0, 0, 0))
+                                     + trozo(b"IDAT", zlib.compress(b"".join(filas))) + trozo(b"IEND", b""))
+    assert np.array_equal(m.leer_png(tmp_path / "f.png"), img)
+    m.escribir_png(tmp_path / "g.png", img)
+    assert np.array_equal(m.leer_png(tmp_path / "g.png"), img)
+
+
+def test_paleta_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/paleta-de-tu-foto/paleta.py")
+    img = m.atardecer()
+    X = img.reshape(-1, 3)
+    py = []
+    for k, semilla in ((3, 1), (6, 1), (6, 7)):
+        C, grupo, errores = m.kmedias(X, k, semilla)
+        py.append([np.round(C, 6).tolist(), int(np.bincount(grupo, minlength=k).max()), [round(e, 6) for e in errores]])
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/paleta.js').as_uri()}'), [, , img] = m.atardecer(), r = x => Math.round(x * 1e6) / 1e6;"
+                 "const fuera = [[3, 1], [6, 1], [6, 7]].map(([k, s]) => { let u; const e = []; for (const p of m.kmedias(img, k, s)) { u = p; e.push(r(p.error)); }"
+                 "  return [Array.from({ length: k }, (_, j) => [0, 1, 2].map(c => r(u.colores[j * 3 + c]))), Math.max(...u.cuantos), e]; });"
+                 "console.log(JSON.stringify([Array.from(img), fuera]))")
+    assert js[0] == img.reshape(-1).tolist()
+    assert js[1] == py

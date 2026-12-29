@@ -1,12 +1,12 @@
 # IA desde dentro
 
-Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, catorce proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
+Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, quince proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
 
 **[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Proyectos](#proyectos) · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
 
 ## Proyectos
 
-Catorce programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
+Quince programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
 
 <img alt="Los proyectos en la web: ochenta coches aprenden a dar la vuelta a un circuito, una red adivina que el dibujo es una casa antes de que esté terminado, una serpiente pasa de no saber nada a comer una y otra vez, otra red compone una melodía mientras el piano marca las notas que dudaba, cuatro cifras salen poco a poco de una imagen de ruido, un clasificador cambia de idea sobre el idioma de una frase mientras se escribe, hasta acertar que es catalán, y un corrector arregla una frase con faltas y enseña por qué ha elegido cada palabra." src="docs/proyectos.gif" width="800">
 
@@ -27,6 +27,7 @@ Catorce programas completos que juntan varios módulos. Se prueban [en la web](h
 | [Clasificador de mensajes](proyectos/clasificador-de-mensajes/README.md) | Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda. |
 | [Adivina el idioma](proyectos/adivina-el-idioma/README.md) | Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento. |
 | [Corrige mis faltas](proyectos/corrige-mis-faltas/README.md) | Escribe con faltas y las corrige mientras escribes. No sabe gramática ni tiene diccionario: ha leído el Quijote y este curso, ha contado cuántas veces sale cada palabra y sabe cómo suele equivocarse la gente. Con eso arregla «tambien», «aprobechar» y «hechar». |
+| [La paleta de tu foto](proyectos/paleta-de-tu-foto/README.md) | Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace. |
 | [Agente de archivos](proyectos/agente-de-archivos/README.md) | Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho. |
 
 <!-- /proyectos -->
@@ -193,7 +194,7 @@ export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_
 | Carpeta | Contenido |
 |---|---|
 | [`modulos/`](modulos) | Un directorio por módulo, con su explicación y sus programas |
-| [`proyectos/`](proyectos) | Catorce programas completos para usar con tus datos |
+| [`proyectos/`](proyectos) | Quince programas completos para usar con tus datos |
 | [`minia/`](minia) | El motor: tensores con gradiente, capas, optimizador y acceso a modelos |
 | [`datos/`](datos) | El Quijote, los documentos de una empresa inventada, vectores y pesos |
 | [`guias/`](guias) | Textos que cruzan varios módulos |

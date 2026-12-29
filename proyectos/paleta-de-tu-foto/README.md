@@ -1,0 +1,66 @@
+# La paleta de tu foto
+
+Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace.
+
+## Pruébalo
+
+<!-- laboratorio: paleta -->
+**Laboratorio.** [Usa tu foto y mira cómo encuentra su paleta](https://xfloki.github.io/ia-desde-dentro/proyectos/paleta-de-tu-foto.html#laboratorio)
+<!-- /laboratorio -->
+
+En la web, tu foto no sale del navegador. En tu ordenador funciona con PNG, sin instalar nada más que NumPy:
+
+```bash
+python proyectos/paleta-de-tu-foto/paleta.py                     # con un atardecer de ejemplo
+python proyectos/paleta-de-tu-foto/paleta.py mi-foto.png -k 6    # la paleta y mi-foto-6-colores.png
+python proyectos/paleta-de-tu-foto/paleta.py --examen            # ¿cuánto se pierde con pocos colores?
+```
+
+## Cómo funciona
+
+**Cada píxel es un punto.** Su rojo, su verde y su azul son tres números del 0 al 255, así que cada píxel es un punto en un cubo. Los píxeles de un cielo naranja quedan juntos en una esquina; los del mar, en otra.
+
+**Buscar la paleta es agrupar esos puntos.** Es k-medias, el del [módulo 32](../../modulos/32-agrupar-y-reducir/README.md), y se repiten dos pasos:
+
+1. Cada píxel se va con el color de la paleta que más se le parece.
+2. Cada color de la paleta se mueve a la media de los píxeles que se han ido con él.
+
+Cuando nadie cambia de grupo, ha terminado. Suele bastar con menos de diez vueltas.
+
+**Cómo empezar importa.** Si los primeros colores salen de píxeles al azar, dos pueden caer en el mismo cielo y quedarse ahí. k-medias++ elige el primero al azar y cada uno de los siguientes, con más probabilidad cuanto más lejos esté de los que ya hay.
+
+**El programa lee y escribe PNG él solo**, con la biblioteca estándar de Python: descomprime los datos y deshace los cinco filtros con los que PNG guarda cada fila. Así no hace falta instalar nada.
+
+## ¿Funciona?
+
+Error medio por píxel al pintar el atardecer de ejemplo con k colores. Es la distancia en el cubo de colores entre el píxel de verdad y el que lo sustituye, que va de 0 a 442:
+
+| Colores | Los k más frecuentes | k-medias |
+|---|---|---|
+| 2 | 63,2 | 49,2 |
+| 4 | 57,2 | 28,5 |
+| 8 | 31,7 | 13,1 |
+| 16 | 19,2 | 5,6 |
+
+La columna del medio no aprende nada: redondea cada color a ocho niveles y se queda con los k que más salen. Gasta colores en matices del cielo que casi no se distinguen y deja sin color al sol. k-medias reparte los colores donde más se nota el error.
+
+**No siempre acaba en el mismo sitio.** Con 6 colores y diez puntos de partida distintos, el error final va de 19,6 a 26,3 si se empieza con píxeles al azar, y de 19,7 a 24,1 con k-medias++. Ninguno de los dos garantiza la mejor paleta. Por eso el laboratorio tiene un botón para volver a empezar.
+
+**Comprime.** Con 16 colores, cada píxel necesita 4 bits en vez de 24. Es lo que hacían los GIF y lo que siguen haciendo los PNG con paleta.
+
+## Dónde falla
+
+**Mide los colores como un cubo, y nuestros ojos no.** Para el cubo, dos verdes pueden estar tan lejos como un verde y un gris que vemos mucho más distintos. Se arregla pasando a un espacio de color hecho a la medida del ojo, como CIELAB, antes de agrupar.
+
+**Lo pequeño se pierde.** En el atardecer, con 6 colores el sol desaparece: son pocos píxeles, pesan poco en la media y su amarillo acaba mezclado con el naranja del horizonte. Con 7 ya tiene el suyo. Lo mismo le pasa a cualquier detalle pequeño, como unos ojos azules.
+
+**Hay que decirle k.** No sabe cuántos colores tiene la foto. El módulo 32 cuenta cómo elegirlo y por qué no hay una respuesta única.
+
+**Solo PNG normales.** En tu ordenador no lee JPG ni PNG con paleta o de 16 bits. Ábrelos con cualquier programa de fotos y guárdalos como PNG.
+
+## Para seguir
+
+- **Sin programar.** Sube una foto tuya, pon 2 colores y ve subiendo. ¿Con cuántos la reconoces?
+- Pulsa varias veces «Otra vez, empezando distinto» con 6 colores. ¿Sale siempre la misma paleta?
+- En `kmedias`, pon `al_azar=True` y compara las paletas del ejemplo.
+- Agrupa también por posición: añade x e y a cada píxel. Ahora los grupos son trozos de la foto, y eso es una forma sencilla de segmentar ([módulo 29](../../modulos/29-deteccion-y-segmentacion/README.md)).

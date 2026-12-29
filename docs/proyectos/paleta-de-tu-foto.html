@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La paleta de tu foto | ia desde dentro</title>
+<meta name="description" content="Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace.">
+<meta property="og:title" content="La paleta de tu foto | ia desde dentro"><meta property="og:description" content="Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>La paleta de tu foto</h1>
+<p class="pregunta">Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#funciona">¿Funciona?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Usa tu foto y mira cómo encuentra su paleta.</p>
+<figure class="lamina" data-lab="paleta"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>En la web, tu foto no sale del navegador. En tu ordenador funciona con PNG, sin instalar nada más que NumPy:</p>
+<pre class="terminal" tabindex="0"><code>python proyectos/paleta-de-tu-foto/paleta.py                     # con un atardecer de ejemplo
+python proyectos/paleta-de-tu-foto/paleta.py mi-foto.png -k 6    # la paleta y mi-foto-6-colores.png
+python proyectos/paleta-de-tu-foto/paleta.py --examen            # ¿cuánto se pierde con pocos colores?</code></pre>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p><strong>Cada píxel es un punto.</strong> Su rojo, su verde y su azul son tres números del 0 al 255, así que cada píxel es un punto en un cubo. Los píxeles de un cielo naranja quedan juntos en una esquina; los del mar, en otra.</p>
+<p><strong>Buscar la paleta es agrupar esos puntos.</strong> Es k-medias, el del <a href="../modulos/32-agrupar-y-reducir.html">módulo 32</a>, y se repiten dos pasos:</p>
+<ol>
+<li>Cada píxel se va con el color de la paleta que más se le parece.</li>
+<li>Cada color de la paleta se mueve a la media de los píxeles que se han ido con él.</li>
+</ol>
+<p>Cuando nadie cambia de grupo, ha terminado. Suele bastar con menos de diez vueltas.</p>
+<p><strong>Cómo empezar importa.</strong> Si los primeros colores salen de píxeles al azar, dos pueden caer en el mismo cielo y quedarse ahí. k-medias++ elige el primero al azar y cada uno de los siguientes, con más probabilidad cuanto más lejos esté de los que ya hay.</p>
+<p><strong>El programa lee y escribe PNG él solo</strong>, con la biblioteca estándar de Python: descomprime los datos y deshace los cinco filtros con los que PNG guarda cada fila. Así no hace falta instalar nada.</p>
+<h2 id="funciona">¿Funciona?</h2>
+<p>Error medio por píxel al pintar el atardecer de ejemplo con k colores. Es la distancia en el cubo de colores entre el píxel de verdad y el que lo sustituye, que va de 0 a 442:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: ¿Funciona?"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Colores</th>
+<th class="num" scope="col">Los k más frecuentes</th>
+<th class="num" scope="col">k-medias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">2</td>
+<td class="num">63,2</td>
+<td class="num">49,2</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td class="num">57,2</td>
+<td class="num">28,5</td>
+</tr>
+<tr>
+<td class="num">8</td>
+<td class="num">31,7</td>
+<td class="num">13,1</td>
+</tr>
+<tr>
+<td class="num">16</td>
+<td class="num">19,2</td>
+<td class="num">5,6</td>
+</tr>
+</tbody>
+</table></div>
+<p>La columna del medio no aprende nada: redondea cada color a ocho niveles y se queda con los k que más salen. Gasta colores en matices del cielo que casi no se distinguen y deja sin color al sol. k-medias reparte los colores donde más se nota el error.</p>
+<p><strong>No siempre acaba en el mismo sitio.</strong> Con 6 colores y diez puntos de partida distintos, el error final va de 19,6 a 26,3 si se empieza con píxeles al azar, y de 19,7 a 24,1 con k-medias++. Ninguno de los dos garantiza la mejor paleta. Por eso el laboratorio tiene un botón para volver a empezar.</p>
+<p><strong>Comprime.</strong> Con 16 colores, cada píxel necesita 4 bits en vez de 24. Es lo que hacían los GIF y lo que siguen haciendo los PNG con paleta.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Mide los colores como un cubo, y nuestros ojos no.</strong> Para el cubo, dos verdes pueden estar tan lejos como un verde y un gris que vemos mucho más distintos. Se arregla pasando a un espacio de color hecho a la medida del ojo, como CIELAB, antes de agrupar.</p>
+<p><strong>Lo pequeño se pierde.</strong> En el atardecer, con 6 colores el sol desaparece: son pocos píxeles, pesan poco en la media y su amarillo acaba mezclado con el naranja del horizonte. Con 7 ya tiene el suyo. Lo mismo le pasa a cualquier detalle pequeño, como unos ojos azules.</p>
+<p><strong>Hay que decirle k.</strong> No sabe cuántos colores tiene la foto. El módulo 32 cuenta cómo elegirlo y por qué no hay una respuesta única.</p>
+<p><strong>Solo PNG normales.</strong> En tu ordenador no lee JPG ni PNG con paleta o de 16 bits. Ábrelos con cualquier programa de fotos y guárdalos como PNG.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><strong>Sin programar.</strong> Sube una foto tuya, pon 2 colores y ve subiendo. ¿Con cuántos la reconoces?</li>
+<li>Pulsa varias veces «Otra vez, empezando distinto» con 6 colores. ¿Sale siempre la misma paleta?</li>
+<li>En <code>kmedias</code>, pon <code>al_azar=True</code> y compara las paletas del ejemplo.</li>
+<li>Agrupa también por posición: añade x e y a cada píxel. Ahora los grupos son trozos de la foto, y eso es una forma sencilla de segmentar (<a href="../modulos/29-deteccion-y-segmentacion.html">módulo 29</a>).</li>
+</ul>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/paleta-de-tu-foto">Ver el código de este proyecto</a></p></article></div>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 15 proyectos</b></a><a href="agente-de-archivos.html"><span>Siguiente proyecto</span><b>Agente de archivos</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/paleta.js"></script>
+</body></html>

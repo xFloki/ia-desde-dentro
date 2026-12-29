@@ -233,5 +233,10 @@
     "Escribe con faltas y las corrige",
     "Cuenta palabras y sabe qué letras suenan igual.",
     "corrector ortografia faltas tildes canal ruido probabilidad frecuencia"
+  ],
+  "paleta": [
+    "Saca la paleta de tu foto",
+    "Agrupa sus píxeles con k-medias y la pinta con k colores.",
+    "foto imagen colores paleta kmedias k-means agrupar clustering comprimir"
   ]
 }
