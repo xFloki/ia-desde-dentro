@@ -34,7 +34,7 @@ export default {
       { titulo: 'Cada palabra lleva una clave', dur: 2, texto: 'La clave es un vector que anuncia qué ofrece la palabra. Aquí tiene tres casillas inventadas (ser vivo, acción y estado) para que se pueda seguir a ojo.' },
       { titulo: `«${q}» lanza su consulta`, dur: 2, texto: `La consulta dice qué está buscando. La de «${q}» ${busca(cons)}.`, pista: 'Toca otra palabra para que mire ella, o arrastra su consulta.' },
       { titulo: 'Se compara con todas las claves', dur: 3.6, texto: `Se multiplican casilla a casilla y se suman (producto escalar), y se divide entre √3 para que los números no crezcan con el tamaño del vector. Con «${PALABRAS[j1]}» sale ${num(s[j1])}. ${i < N - 1 ? 'Las palabras que vienen después están tapadas: al generar texto aún no existen.' : ''}`, pista: 'Arrastra la consulta y mira qué puntuaciones suben.' },
-      { titulo: 'Las puntuaciones pasan a porcentajes', dur: 2.6, texto: `La función softmax reparte el 100 % de la atención y exagera las diferencias. ${i ? `«${PALABRAS[j1]}» se lleva el ${num(100 * m1, 0)} % y «${PALABRAS[j2]}», el ${num(100 * m2, 0)} %.` : '«El» es la primera palabra y solo puede mirarse a sí misma, así que se lo queda todo.'}`, pista: 'Arrastra la consulta y mueve la atención de una palabra a otra.' },
+      { titulo: 'Las puntuaciones pasan a porcentajes', dur: 2.6, texto: `La función softmax reparte el 100 % de la atención y exagera las diferencias. ${i ? `«${PALABRAS[j1]}» se lleva el ${num(100 * m1, 0)}% y «${PALABRAS[j2]}», el ${num(100 * m2, 0)}%.` : '«El» es la primera palabra y solo puede mirarse a sí misma, así que se lo queda todo.'}`, pista: 'Arrastra la consulta y mueve la atención de una palabra a otra.' },
       { titulo: 'Se mezclan los valores', dur: 3, texto: `Cada palabra aporta otro vector, su valor, en proporción a su porcentaje. ${j1 !== i ? `El resultado es una versión de «${q}» que ya lleva dentro información sobre «${PALABRAS[j1]}».` : i ? `Aquí la que más pesa es la propia «${q}», así que el resultado se parece sobre todo a su valor.` : 'Como «El» solo se mira a sí misma, el resultado es su propio valor.'}`, pista: 'Arrastra la consulta y mira cómo cambia el vector verde.' },
       { titulo: 'Todas las palabras lo hacen a la vez', dur: 3, texto: 'Cada fila es una palabra repartiendo su atención, y la señalada es la que acabamos de calcular. El triángulo vacío es el futuro, que no se puede mirar. Un transformer repite esto con muchas cabezas y muchas capas.', pista: 'Toca una fila para señalarla y volver a los pasos con ella.' },
     ];
@@ -84,7 +84,7 @@ export default {
         const largo = Math.max(2, (est ? L : L - 46) * d.a[j] * pa);
         if (pa > 0) {
           g.caja(x0, y - (est ? 11 : 8), largo, est ? 22 : 16, { relleno: 'd2', radio: 3, alfa: sale * (est ? 0.45 : 1) });
-          if (!est || pa >= 0.5) g.texto(`${num(100 * d.a[j], 0)} %`, est ? x0 + 6 : x0 + largo + 6, y, { tam: 13, peso: 600, alfa: sale * pa });
+          if (!est || pa >= 0.5) g.texto(`${num(100 * d.a[j], 0)}%`, est ? x0 + 6 : x0 + largo + 6, y, { tam: 13, peso: 600, alfa: sale * pa });
         }
         vector(V[j], X.v, y, 'd3', 1, sale * pv * mezcla(1, 0.25 + 0.75 * d.a[j] / d.orden[0][0], tramo(f(4), 0.3, 0.6)));
         // Una copia de cada valor cae a la suma, más visible cuanto más pesa.
@@ -107,7 +107,7 @@ export default {
         g.c.save(); g.c.translate(x0 + (k + 0.5) * lado, y0 - 10); g.c.rotate(-0.6); g.texto(p, 0, 0, { tam: 13, alfa: pm, girado: true }); g.c.restore();
         for (let j = 0; j < N; j++) {
           const x = x0 + j * lado, y = y0 + k * lado, pc = turno(tramo(f(5), 0.35, 1), k, N) * pm, m = d.matriz[k][j];
-          if (f(5) === 1) g.zona(x - 1, y - 1, lado, lado, 'i', String(k), { etiqueta: `Fila de «${PALABRAS[k]}»`, puesto: k === i, nota: j > k ? `Cuando le toca a «${PALABRAS[k]}», «${PALABRAS[j]}» todavía no se ha escrito.` : `«${PALABRAS[k]}» dedica el ${num(100 * m, 0)} % de su atención a ${j === k ? 'sí misma' : `«${PALABRAS[j]}»`}.` });
+          if (f(5) === 1) g.zona(x - 1, y - 1, lado, lado, 'i', String(k), { etiqueta: `Fila de «${PALABRAS[k]}»`, puesto: k === i, nota: j > k ? `Cuando le toca a «${PALABRAS[k]}», «${PALABRAS[j]}» todavía no se ha escrito.` : `«${PALABRAS[k]}» dedica el ${num(100 * m, 0)}% de su atención a ${j === k ? 'sí misma' : `«${PALABRAS[j]}»`}.` });
           if (j > k) { g.caja(x, y, lado - 2, lado - 2, { color: 'linea', raya: [3, 3], grosor: 1, radio: 3, alfa: pm }); continue; }
           g.caja(x, y, lado - 2, lado - 2, { relleno: 'panel', radio: 3, alfa: pm });
           g.caja(x, y, lado - 2, lado - 2, { relleno: 'd2', alfaRelleno: m, radio: 3, alfa: pc });

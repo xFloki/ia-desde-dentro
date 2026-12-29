@@ -35,20 +35,20 @@ class Red {
     return perdida / datos.length;
   }
 }
-const L = lamina("red", "¿Dónde pone la frontera?");
+const L = lamina("red", "Where does it draw the boundary?");
 let datos, red, perdida, semilla = 3, M;
 const N = 44;
-const V = lienzo(L.vista, { proporcion: 1, maximo: 460, etiqueta: "Plano con dos clases de puntos y la zona que la red asigna a cada una" }, (g, W, H, T) => {
+const V = lienzo(L.vista, { proporcion: 1, maximo: 460, etiqueta: "Plane with two classes of points and the zone the network assigns to each" }, (g, W, H, T) => {
   const q = W / N, claro = [mezclar(T.fondo, T.d1, .5), T.fondo, mezclar(T.fondo, T.d4, .5)];
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const p = red.pasar([(i + .5) / N * 2.2 - 1.1, (j + .5) / N * 2.2 - 1.1]); g.fillStyle = p < .5 ? mezclarRGB(claro[1], T.d1, (1 - 2 * p) * .45) : mezclarRGB(claro[1], T.d4, (2 * p - 1) * .45); g.fillRect(i * q, j * q, q + 1, q + 1); }
   g.lineWidth = 1.5;
   for (const [x, y, c] of datos) { const X = (x + 1.1) / 2.2 * W, Y = (y + 1.1) / 2.2 * H; if (c) { g.fillStyle = T.d4; g.strokeStyle = T.fondo; g.beginPath(); g.moveTo(X, Y - 6); g.lineTo(X + 6, Y + 5); g.lineTo(X - 6, Y + 5); g.closePath(); g.fill(); g.stroke(); } else disco(g, X, Y, 5, T.d1, T.fondo); }
 });
 const mezclarRGB = mezclar;
-const cual = lista("Datos", [["espirales", "Dos espirales"], ["anillos", "Anillos"], ["ajedrez", "Tablero de cuatro casillas"], ["recta", "Separables con una recta"]], () => empezar());
-const neuronas = rango("Neuronas por capa", { min: 1, max: 16, valor: 3 }, () => empezar());
-const capas = rango("Capas ocultas", { min: 0, max: 3, valor: 2, ayuda: "Con cero capas ocultas solo puede trazar una recta." }, () => empezar());
-const lr = rango("Tasa de aprendizaje", { min: .001, max: .1, paso: .001, valor: .02, formato: x => num(x, 3) });
+const cual = lista("Data", [["espirales", "Two spirals"], ["anillos", "Rings"], ["ajedrez", "Board of four squares"], ["recta", "Separable with a straight line"]], () => empezar());
+const neuronas = rango("Neurons per layer", { min: 1, max: 16, valor: 3 }, () => empezar());
+const capas = rango("Hidden layers", { min: 0, max: 3, valor: 2, ayuda: "With zero hidden layers it can only draw a straight line." }, () => empezar());
+const lr = rango("Learning rate", { min: .001, max: .1, paso: .001, valor: .02, formato: x => num(x, 3) });
 function empezar(previos = 150) {
   M?.parar(); const r = azar(semilla); datos = DATOS[cual.valor](azar(1));
   red = new Red([2, ...Array(capas.valor).fill(neuronas.valor), 1], r); perdida = .693;
@@ -57,10 +57,10 @@ function empezar(previos = 150) {
 }
 function pintar() {
   const acierto = datos.filter(([x, y, c]) => (red.pasar([x, y]) > .5) === !!c).length / datos.length, n = red.c.reduce((a, c) => a + c.W.length + c.b.length, 0);
-  L.leer(`Tras ${plural(red.t, "paso", "pasos")} acierta el ${pct(acierto)} de los puntos (pérdida ${num(perdida, 3)}). La red tiene ${plural(n, "parámetro", "parámetros")}. ${acierto === 1 ? "Los separa todos." : red.t < 100 ? "Acaba de empezar: pulsa Entrenar." : acierto < .75 ? capas.valor ? "Le cuesta: déjala entrenar más o dale más neuronas." : "Sin capas ocultas solo puede trazar una recta. Añade una." : "Va por buen camino."}`);
+  L.leer(`After ${plural(red.t, "step", "steps")} it gets ${pct(acierto)} of the points right (loss ${num(perdida, 3)}). The network has ${plural(n, "parameter", "parameters")}. ${acierto === 1 ? "It separates them all." : red.t < 100 ? "It has only just started: press Train." : acierto < .75 ? capas.valor ? "It is struggling: let it train longer or give it more neurons." : "Without hidden layers it can only draw a straight line. Add one." : "It is on the right track."}`);
   V.pintar();
 }
-const entrenar = boton("Entrenar", () => {}, true);
-L.controles.append(cual.nodo, neuronas.nodo, capas.nodo, lr.nodo, fila(entrenar, boton("Empezar de cero", () => empezar(0)), boton("Otros pesos iniciales", () => { semilla++; empezar(0); })));
-M = motor(entrenar, ["Entrenar", "Parar"], () => { for (let i = 0; i < 8; i++) perdida = red.aprender(datos, lr.valor); pintar(); return red.t < 6000; });
+const entrenar = boton("Train", () => {}, true);
+L.controles.append(cual.nodo, neuronas.nodo, capas.nodo, lr.nodo, fila(entrenar, boton("Start from scratch", () => empezar(0)), boton("Different initial weights", () => { semilla++; empezar(0); })));
+M = motor(entrenar, ["Train", "Stop"], () => { for (let i = 0; i < 8; i++) perdida = red.aprender(datos, lr.valor); pintar(); return red.t < 6000; });
 empezar();

@@ -1,0 +1,18 @@
+{
+ "menos": "less",
+ "¿Es mejor o ha tenido suerte?": "Is it better, or did it get lucky?",
+ "Preguntas del examen": "Questions in the exam",
+ "Calidad real de A": "True quality of A",
+ "Calidad real de B": "True quality of B",
+ "Preguntas": "Questions",
+ "Las mismas para los dos": "The same for both",
+ "Distintas para cada uno": "Different for each one",
+ "Histograma de la ventaja de B en 600 exámenes": "Histogram of B's advantage in 600 exams",
+ "Gana A": "A wins",
+ "Gana B": "B wins",
+ "Tu examen (la marca amarilla) dice que B saca ${num(Math.abs(uno) * 100, 1)} puntos ${uno < 0 ? \"menos\" : \"más\"}. ${Math.abs(real) < .005 ? \"La verdad es que son igual de buenos.\" : `La verdad son ${num(Math.abs(real) * 100, 0)} puntos ${real < 0 ? \"menos\" : \"más\"}.`} Si repitieras el examen, el resultado iría casi siempre de ${num(o[Math.floor(VECES * .025)] * 100, 1).replace(\"-\", \"−\")} a ${num(o[Math.floor(VECES * .975)] * 100, 1).replace(\"-\", \"−\")}, y B ganaría ${Math.round(gana * 100)} de cada 100 veces.": "Your exam (the yellow mark) says that B scores ${num(Math.abs(uno) * 100, 1)} points ${uno < 0 ? \"less\" : \"more\"}. ${Math.abs(real) < .005 ? \"The truth is that they are equally good.\" : `The truth is ${num(Math.abs(real) * 100, 0)} points ${real < 0 ? \"less\" : \"more\"}.`} If you repeated the exam, the result would almost always go from ${num(o[Math.floor(VECES * .025)] * 100, 1).replace(\"-\", \"−\")} to ${num(o[Math.floor(VECES * .975)] * 100, 1).replace(\"-\", \"−\")}, and B would win ${Math.round(gana * 100)} times out of 100.",
+ "más": "more",
+ "La verdad es que son igual de buenos.": "The truth is that they are equally good.",
+ "La verdad son ${num(Math.abs(real) * 100, 0)} puntos ${real < 0 ? \"menos\" : \"más\"}.": "The truth is ${num(Math.abs(real) * 100, 0)} points ${real < 0 ? \"less\" : \"more\"}.",
+ "Hacer otro examen": "Run another exam"
+}

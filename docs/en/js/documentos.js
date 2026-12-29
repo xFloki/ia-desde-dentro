@@ -1,5 +1,5 @@
 // El buscador y el copista de proyectos/chat-con-documentos, en JavaScript.
-const VACIAS = new Set("a al con cual cuando cuanto de del el en es esta la las lo los me mi no o para por que quien se si sin su un una y ya hay hago hace hacer puedo tengo".split(" "));
+const VACIAS = new Set("a al con cual cuando cuanto de del el en es esta la las lo los me mi no o para por que quien se si sin su un una y ya hay hago hace hacer puedo tengo the an of to in is are and or what which who how when where do does did can my your it on for with at".split(" "));
 export const palabras = t => (t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").match(/[a-z]+-\d+|[a-z]+|\d+/g) ?? []).filter(p => !VACIAS.has(p)).map(p => p.length > 4 ? p.replace(/(es|s)$/, "") : p);
 export class BM25 {
   constructor(textos, k1 = 1.5, b = .75) {
@@ -17,7 +17,7 @@ export function limpiar(nombre, texto) {
 }
 // Un .docx es un .zip con un XML dentro. Se busca en el índice del .zip, se descomprime y se quedan párrafos, títulos y tablas.
 export async function leerWord(f) {
-  const b = await f.arrayBuffer(), v = new DataView(b), letras = new TextDecoder(); let i = b.byteLength - 22; while (i >= 0 && v.getUint32(i, true) !== 0x06054b50) i--; if (i < 0) throw new Error("No es un .docx");
+  const b = await f.arrayBuffer(), v = new DataView(b), letras = new TextDecoder(); let i = b.byteLength - 22; while (i >= 0 && v.getUint32(i, true) !== 0x06054b50) i--; if (i < 0) throw new Error("This is not a .docx file");
   for (let n = v.getUint16(i + 10, true), p = v.getUint32(i + 16, true); n--; p += 46 + v.getUint16(p + 28, true) + v.getUint16(p + 30, true) + v.getUint16(p + 32, true)) {
     if (letras.decode(new Uint8Array(b, p + 46, v.getUint16(p + 28, true))) !== "word/document.xml") continue;
     const q = v.getUint32(p + 42, true), datos = new Blob([new Uint8Array(b, q + 30 + v.getUint16(q + 26, true) + v.getUint16(q + 28, true), v.getUint32(p + 20, true))]);
@@ -26,7 +26,7 @@ export async function leerWord(f) {
     const piezas = x => [...x.children].flatMap(h => h.nodeName === "w:sdt" ? [...h.children].filter(c => c.nodeName === "w:sdtContent").flatMap(piezas) : [h]);
     return piezas(hijos(new DOMParser().parseFromString(xml, "application/xml"), "w:body")[0]).map(x => { if (x.nodeName === "w:tbl") return hijos(x, "w:tr").map(r => hijos(r, "w:tc").map(texto).join(" | ")).join("\n\n"); const m = hijos(x, "w:pStyle")[0]?.getAttribute("w:val").match(/^(?:heading|t[ií]?tulo)\s?([1-6])$/i); return (m ? "#".repeat(+m[1]) + " " : "") + texto(x); }).join("\n\n");
   }
-  throw new Error("No es un .docx");
+  throw new Error("This is not a .docx file");
 }
 // Un trozo por párrafo, con los títulos que lo cubren y el sitio donde empieza.
 export function trocear(nombre, texto, tope = 900) {

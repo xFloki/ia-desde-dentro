@@ -10,19 +10,19 @@ let tema = "", abierto = null; const paneles = {};
 const busca = el("input", { type: "search", autocomplete: "off", spellcheck: false }), cuantos = el("p", { className: "cuantos" });
 cuantos.setAttribute("role", "status");
 const botones = [["", fichas.length], ...Object.entries(temas)].map(([t, n]) => {
-  const b = el("button", { type: "button", className: "boton" }, t || "Todos", el("span", { className: "n", textContent: n }));
+  const b = el("button", { type: "button", className: "boton" }, t || "All", el("span", { className: "n", textContent: n }));
   b.setAttribute("aria-pressed", t === ""); b.addEventListener("click", () => { tema = t; botones.forEach(x => x.setAttribute("aria-pressed", x === b)); conMovimiento(filtrar); }); return b;
 });
-const grupo = el("div", { className: "temas" }, ...botones); grupo.setAttribute("role", "group"); grupo.setAttribute("aria-label", "Tema");
-const sorpresa = el("button", { type: "button", className: "boton boton-principal", textContent: "Abrir uno al azar" });
+const grupo = el("div", { className: "temas" }, ...botones); grupo.setAttribute("role", "group"); grupo.setAttribute("aria-label", "Topic");
+const sorpresa = el("button", { type: "button", className: "boton boton-principal", textContent: "Open one at random" });
 sorpresa.addEventListener("click", () => { const v = fichas.filter(f => !f.hidden && f !== abierto); if (v.length) abrir(v[Math.floor(Math.random() * v.length)]); });
-filtros.append(el("label", { className: "control busca" }, "Buscar un laboratorio", busca), sorpresa, grupo, cuantos); filtros.hidden = false;
+filtros.append(el("label", { className: "control busca" }, "Search for a lab", busca), sorpresa, grupo, cuantos); filtros.hidden = false;
 busca.addEventListener("input", filtrar);
 function filtrar() {
   const q = llano(busca.value).split(/\s+/).filter(Boolean); let n = 0;
   for (const f of fichas) { f.hidden = !!tema && f.dataset.tema !== tema || !q.every(p => textos.get(f).includes(p)); n += !f.hidden; }
   if (abierto?.hidden) cerrar(false); else colocar();
-  cuantos.textContent = n === fichas.length ? "" : n ? `${n} de ${fichas.length} laboratorios.` : "Ninguno con esas palabras. Prueba con otra, o quita el tema.";
+  cuantos.textContent = n === fichas.length ? "" : n ? `${n} of ${fichas.length} labs.` : "None with those words. Try another one, or remove the topic.";
 }
 // Las fichas viajan a su nuevo sitio en vez de saltar.
 function conMovimiento(cambio) {
@@ -56,9 +56,9 @@ for (const f of fichas) {
 // Abrir en el sitio: el panel ocupa una fila entera, debajo de la fila de su ficha.
 function panelDe(f) {
   const lab = f.dataset.labFicha; if (paneles[lab]) return paneles[lab];
-  const a = f.querySelector("a"), nombre = f.querySelector("b").textContent, figura = el("figure", { className: "lamina" }, el("p", { textContent: "Cargando…" })), cierra = el("button", { type: "button", className: "boton", textContent: "Cerrar" });
+  const a = f.querySelector("a"), nombre = f.querySelector("b").textContent, figura = el("figure", { className: "lamina" }, el("p", { textContent: "Loading…" })), cierra = el("button", { type: "button", className: "boton", textContent: "Close" });
   figura.dataset.lab = lab; cierra.addEventListener("click", () => cerrar());
-  const p = el("li", { className: "panel-lab", tabIndex: -1 }, figura, el("div", { className: "fila" }, cierra, el("a", { href: a.href, textContent: f.dataset.tema === "Proyectos" ? "Ir al proyecto" : "Leer la explicación en su módulo" })));
+  const p = el("li", { className: "panel-lab", tabIndex: -1 }, figura, el("div", { className: "fila" }, cierra, el("a", { href: a.href, textContent: f.dataset.tema === "Projects" ? "Go to the project" : "Read the explanation in its module" })));
   p.setAttribute("aria-label", nombre); p.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
   return paneles[lab] = p;
 }
@@ -73,7 +73,7 @@ function abrir(f, mover = true) {
   if (f.hidden) { tema = ""; busca.value = ""; botones.forEach((b, i) => b.setAttribute("aria-pressed", !i)); filtrar(); }
   abierto = f; f.classList.add("abierta"); f.querySelector("a").setAttribute("aria-expanded", "true");
   if (nuevo) lista.append(p); colocar();
-  if (nuevo) import(`../labs/${lab}.js`).catch(() => p.querySelector(".lamina").replaceChildren(el("p", { textContent: "No se ha podido cargar aquí. Ábrelo en su página." })));
+  if (nuevo) import(`../labs/${lab}.js`).catch(() => p.querySelector(".lamina").replaceChildren(el("p", { textContent: "It could not be loaded here. Open it on its own page." })));
   history.replaceState(null, "", "#" + lab);
   if (!mover) return;
   if (!quieto()) p.animate([{ opacity: 0, translate: "0 -18px" }, { opacity: 1, translate: "0 0" }], { duration: 260, easing: "cubic-bezier(.2,.8,.3,1)" });

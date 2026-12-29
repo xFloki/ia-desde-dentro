@@ -1,0 +1,18 @@
+{
+ "Obliga al modelo a elegir": "Force the model to choose",
+ "Letra a letra": "Letter by letter",
+ "El modelo no conoce todas las letras de «${raras[0]}». Solo ha visto las que salen en el Quijote.": "The model does not know all the letters in \"${raras[0]}\". It has only seen the ones that appear in Don Quixote.",
+ "Escribe al menos una opción.": "Write at least one option.",
+ "Quería escribir": "It wanted to write",
+ "Se le permite": "It is allowed",
+ "Escribe": "It writes",
+ "Confianza": "Confidence",
+ "sin elección": "no choice",
+ "Elige «${escrito}». ${forzadas ? `En ${forzadas} de ${filas.length} letras quería escribir otra cosa y no ha podido.` : \"Es justo lo que quería escribir: aquí los límites no han hecho nada.\"} Sin límites habría seguido así: «${libre.slice(texto.value.length).replace(/\\n/g, \" \")}…». El formato está garantizado. Que la elección tenga sentido, no.": "It chooses \"${escrito}\". ${forzadas ? `For ${forzadas} of ${filas.length} letters it wanted to write something else and could not.` : \"It is exactly what it wanted to write: here the limits did nothing.\"} Without limits it would have continued like this: \"${libre.slice(texto.value.length).replace(/\\n/g, \" \")}…\". The format is guaranteed. That the choice makes sense is not.",
+ "En ${forzadas} de ${filas.length} letras quería escribir otra cosa y no ha podido.": "For ${forzadas} of ${filas.length} letters it wanted to write something else and could not.",
+ "Es justo lo que quería escribir: aquí los límites no han hecho nada.": "It is exactly what it wanted to write: here the limits did nothing.",
+ "Comienzo": "Beginning",
+ "Opciones, separadas por comas": "Options, separated by commas",
+ "La Triste Figura": "The Sorrowful Face",
+ "Una reseña": "A review"
+}

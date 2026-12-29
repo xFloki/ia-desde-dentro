@@ -1,0 +1,3 @@
+{
+ "código:ficha.cosas; // [[«un», «gato»], …]": "(await (await fetch(new URL(\"../datos/dibujos.json\", import.meta.url))).json()).cosas; // [[\"a\", \"cat\"], …]"
+}

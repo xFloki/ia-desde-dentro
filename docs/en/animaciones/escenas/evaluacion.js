@@ -28,7 +28,7 @@ export default {
   pasos: (v, d) => {
     const g = d.b - d.a, pista = d.n === 30 ? 'Toca una respuesta para cambiar un acierto por un fallo, o al revés.' : 'Vuelve al examen de 30 si quieres cambiar respuestas.';
     return [
-      { titulo: 'Los dos hacen el mismo examen', dur: 2.6, texto: `Cada cuadrado es una pregunta: relleno si acierta, vacío si falla. ${d.n > 200 ? 'Solo se dibujan las 200 primeras. ' : ''}El modelo A acierta el ${pc(d.a)} % y el B, el ${pc(d.b)} %.`, pista },
+      { titulo: 'Los dos hacen el mismo examen', dur: 2.6, texto: `Cada cuadrado es una pregunta: relleno si acierta, vacío si falla. ${d.n > 200 ? 'Solo se dibujan las 200 primeras. ' : ''}El modelo A acierta el ${pc(d.a)}% y el B, el ${pc(d.b)}%.`, pista },
       { titulo: '¿Y si las preguntas hubieran sido otras?', dur: 2.4, texto: `B ${g > 1e-9 ? `saca ${pc(g, 1)} puntos más` : g < -1e-9 ? `saca ${pc(-g, 1)} puntos menos` : 'no saca más nota'}. Pero el examen es solo una muestra de todo lo que se podría preguntar, y con otras preguntas la diferencia habría cambiado.`, pista },
       { titulo: 'Se simulan muchos exámenes', dur: 6, texto: `Se sortean ${d.n} preguntas de las que ya tenemos, con repetición, y se vuelve a calcular la diferencia. Se hace ${MUESTRAS} veces. Este truco se llama bootstrap.` },
       { titulo: 'El intervalo dice cuánto te puedes fiar', dur: 2.4, texto: `El 95 % central de las diferencias va de ${pc(d.lo, 1)} a ${pc(d.hi, 1)} puntos. ${d.lo > 1e-9 ? 'No incluye el cero, así que la ventaja de B es creíble.' : d.hi < -1e-9 ? 'No incluye el cero y queda a la izquierda: con estas respuestas, el mejor es A.' : 'Incluye el cero: con este examen no se puede asegurar que B sea mejor.'}`, pista },
@@ -45,8 +45,8 @@ export default {
     const sitio = (R, i) => { const b = dos(R, i); if (junta === 1) return b; const a = uno(R, i); return a.map((x, j) => mezcla(x, b[j], junta)); };
     [[d.A, 'A', d.a, 'd1'], [d.B, 'B', d.b, 'd2']].forEach(([X, s, nota, color], R) => {
       const z = sitio(R, 0), y = z[1] + (chico ? z[3] / 2 : 9);
-      if (est) { g.texto(`Modelo ${s}: ${pc(nota)} %`, R ? W - 4 : 4, 10, { alin: R ? 'right' : 'left', peso: 700, tam: 15, color }); if (chico) for (let h = 0; h < 3; h++) g.texto(s, 5, sitio(R, h * 10)[1] + 12.5, { tam: 13, peso: 600, color: 'suave' }); }
-      else { g.texto(`Modelo ${s}`, 4, y, { peso: 600, tam: 15 }); g.texto(`${pc(nota)} %`, W - 4, y, { alin: 'right', peso: 700, tam: 17, alfa: ver }); }
+      if (est) { g.texto(`Modelo ${s}: ${pc(nota)}%`, R ? W - 4 : 4, 10, { alin: R ? 'right' : 'left', peso: 700, tam: 15, color }); if (chico) for (let h = 0; h < 3; h++) g.texto(s, 5, sitio(R, h * 10)[1] + 12.5, { tam: 13, peso: 600, color: 'suave' }); }
+      else { g.texto(`Modelo ${s}`, 4, y, { peso: 600, tam: 15 }); g.texto(`${pc(nota)}%`, W - 4, y, { alin: 'right', peso: 700, tam: 17, alfa: ver }); }
       for (let i = 0; i < Math.floor(m * tramo(f(0), 0, 0.85) + 1e-6); i++) {
         const [x, yy, lw, lh] = sitio(R, i);
         g.caja(x, yy, lw - 2, lh - 2, { relleno: X[i] ? color : 'panel', color, grosor: chico ? 1.5 : 1, radio: chico ? 4 : 2 });

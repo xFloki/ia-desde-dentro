@@ -1,0 +1,10 @@
+{
+ "¿Qué letra viene después?": "Which letter comes next?",
+ "Comienzo": "Beginning",
+ "Temperatura": "Temperature",
+ "Aquí aparecerá el texto que salga con tus ajustes.": "The text that comes out with your settings will appear here.",
+ "Solo queda la «${v}»: no hay sorteo, saldrá siempre.": "Only \"${v}\" is left: there is no draw, it will always come out.",
+ "La raya marca lo que dijo el modelo y la barra lo que queda. Siguen en juego ${d.length} de ${filas.length} letras. La favorita, «${v}», saldría ${Math.round(d[0].final * 100)} de cada 100 veces.": "The line marks what the model said and the bar what is left. ${d.length} of ${filas.length} letters are still in play. The favourite, \"${v}\", would come out ${Math.round(d[0].final * 100)} times out of 100.",
+ "Escribir 150 letras": "Write 150 letters",
+ "Restablecer": "Reset"
+}

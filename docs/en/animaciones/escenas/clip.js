@@ -45,7 +45,7 @@ export default {
     return { ...e, s, P, gana: P.indexOf(Math.max(...P)), cambiadas, fallos };
   },
   pasos: (v, d) => {
-    const mal = d.cambiadas.length > 0, j = v.par[v.nueva], cien = `${num(100 * d.P[d.gana], 0)} %`, gana = `«una foto de ${TEXTOS[d.gana]}», con un ${cien}`;
+    const mal = d.cambiadas.length > 0, j = v.par[v.nueva], cien = `${num(100 * d.P[d.gana], 0)}%`, gana = `«una foto de ${TEXTOS[d.gana]}», con un ${cien}`;
     return [
       { titulo: 'Se parte de parejas', dur: 2, texto: `El material son imágenes con su descripción, sacadas de la web: cientos de millones. Nadie las ha clasificado a mano en categorías.${mal ? ` Aquí ${d.cambiadas.length} descripciones están cambiadas.` : ''}`, pista: 'Arrastra una descripción hasta otra imagen para equivocar la pareja.' },
       { titulo: 'Dos modelos, un mismo espacio', dur: 2.2, texto: 'Un modelo convierte cada imagen en un vector y otro hace lo mismo con cada texto. Los dos vectores tienen el mismo tamaño, así que se pueden comparar.' },
@@ -112,7 +112,7 @@ export default {
         if (gana > 0) g.caja(xt, y - 14, an + 12, 28, { relleno: 'marcador', radio: 4, alfa: gana }); else g.caja(xt, y - 14, an + 12, 28, { relleno: si ? 'panel' : 'fondo', color: 'lineaFuerte', raya: si ? [] : [4, 4], grosor: 1, radio: 4, alfa: p });
         g.texto(st, xt + 6, y, { tam: 16, peso: 600, alfa: p * (si ? 1 : 0.6), color: gana > 0.5 ? 'marcadorTinta' : 'tinta' });
         g.caja(xt, y + 20, (wB - 56) * d.P[i] * a, 16, { relleno: 'd5', radio: 3 });
-        g.texto(si ? `${num(100 * d.P[i], 0)} %` : 'quitada', xt + (wB - 56) * d.P[i] * a + (si ? 8 : 0), y + 28, { tam: 14, peso: 600, alfa: a, color: si ? 'tinta' : 'suave' });
+        g.texto(si ? `${num(100 * d.P[i], 0)}%` : 'quitada', xt + (wB - 56) * d.P[i] * a + (si ? 8 : 0), y + 28, { tam: 14, peso: 600, alfa: a, color: si ? 'tinta' : 'suave' });
         if (f(4) === 1) g.zona(xt, y - 16, an + 12, 32, 'frases', (l) => (l[i] && l.reduce((z, w) => z + w, 0) < 2 ? l : l.map((z, k) => (k === i ? 1 - z : z))), { puesto: !!si, etiqueta: `Frase «${st}»`, nota: `Parecido con el dibujo: ${num(d.s[i])}` });
       });
     }

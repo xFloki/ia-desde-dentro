@@ -1,0 +1,18 @@
+{
+ "¿A quién hace caso esta consulta?": "Whom does this query listen to?",
+ "Peso de cada clave": "Weight of each key",
+ "Tres claves dibujadas como flechas y una consulta que se puede arrastrar": "Three keys drawn as arrows and a query you can drag",
+ "Longitud de los vectores": "Length of the vectors",
+ "Con vectores largos salen productos grandes, y el softmax se vuelca en una sola clave.": "Long vectors give large products, and the softmax puts everything on a single key.",
+ "Dividir entre la raíz de d": "Divide by the square root of d",
+ "Sí": "Yes",
+ "Consulta. Muévela con las flechas.": "Query. Move it with the arrow keys.",
+ "${nada ? \"La consulta no apunta a ninguna parte y las tres claves pesan lo mismo.\" : w[g] > .97 ? `Casi todo el peso va a «${CLAVES[g].n}». Ya no es una mezcla: es una elección, y ahí el gradiente apenas llega a las demás.` : w.filter(p => w[g] - p < .02).length > 1 ? \"Hay un empate, así que la respuesta mezcla los dos valores a partes iguales.\" : `La clave más parecida es «${CLAVES[g].n}».`} Los productos dan ${z.map(v => num(v, 1).replace(\"-\", \"−\")).join(\", \")}. Sale ${w.map((p, i) => `${num(p)}·${CLAVES[i].v}`).join(\" + \")} = ${num(sale, 1)}.": "${nada ? \"The query does not point anywhere and all three keys weigh the same.\" : w[g] > .97 ? `Almost all the weight goes to \"${CLAVES[g].n}\". It is no longer a mixture: it is a choice, and then the gradient hardly reaches the others.` : w.filter(p => w[g] - p < .02).length > 1 ? \"There is a tie, so the answer mixes the two values in equal parts.\" : `The most similar key is \"${CLAVES[g].n}\".`} The products are ${z.map(v => num(v, 1).replace(\"-\", \"−\")).join(\", \")}. The output is ${w.map((p, i) => `${num(p)}·${CLAVES[i].v}`).join(\" + \")} = ${num(sale, 1)}.",
+ "La consulta no apunta a ninguna parte y las tres claves pesan lo mismo.": "The query does not point anywhere and all three keys weigh the same.",
+ "Casi todo el peso va a «${CLAVES[g].n}». Ya no es una mezcla: es una elección, y ahí el gradiente apenas llega a las demás.": "Almost all the weight goes to \"${CLAVES[g].n}\". It is no longer a mixture: it is a choice, and then the gradient hardly reaches the others.",
+ "Hay un empate, así que la respuesta mezcla los dos valores a partes iguales.": "There is a tie, so the answer mixes the two values in equal parts.",
+ "La clave más parecida es «${CLAVES[g].n}».": "The most similar key is \"${CLAVES[g].n}\".",
+ "Preguntar por «animal»": "Ask about \"animal\"",
+ "Mitad comida, mitad lugar": "Half food, half place",
+ "No preguntar nada": "Ask for nothing"
+}

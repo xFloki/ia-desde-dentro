@@ -5,7 +5,9 @@ diccionarios «texto en español: texto en inglés» en `herramientas/web/en/`:
 
     web.json          lo que escribe construir_web.py, la portada, el temario y los .json de web/
     js/comun.json     textos que se repiten en varios archivos de JavaScript
-    js/labs/rag.json  textos de docs/labs/rag.js, y así con cada archivo
+    js/labs/rag.json  textos de docs/labs/rag.js, y así con cada archivo. Una clave que empieza por
+                      «código:» cambia un trozo de código, no un texto: un artículo, una expresión regular
+    datos/clip.json   textos de docs/datos/clip.json; la copia traducida va a docs/en/datos/
 
 construir_web.py genera la web en español y después la inglesa en docs/en/, con los mismos nombres
 de archivo. Lo que no esté traducido sale en español. Para saber qué falta:
@@ -242,8 +244,36 @@ def traducir_js(nombre: str, js: str) -> str:
         salida += [js[fin:a], comilla, nuevo, comilla]
         fin = b
     js = "".join(salida) + js[fin:]
+    for es, en in textos.items():
+        if es.startswith("código:"):
+            js = js.replace(es.removeprefix("código:"), en)
+    js = PORCIENTO.sub("%", js)
     subir = "../" * nombre.count("/")
-    return js.replace(f'"{subir}datos/', f'"{subir}../datos/').replace(f"`{subir}datos/", f"`{subir}../datos/")
+    js = js.replace(f'"{subir}datos/', f'"{subir}../datos/').replace(f"`{subir}datos/", f"`{subir}../datos/")
+    for ruta in (DICCIONARIOS / "datos").glob("*.json"):
+        js = js.replace(f"{subir}../datos/{ruta.name}", f"{subir}datos/{ruta.name}")
+    return js
+
+
+PORCIENTO = re.compile(r"(?<=\}) %(?=[^\n]*`)|(?<=\")(?: |\\u00a0)%(?=\")")  # «69 %» en español, «69%» en inglés
+
+
+def datos() -> dict[str, str]:
+    """Los .json de docs/datos/ que llevan textos a la vista, traducidos."""
+    def cambia(x, textos):
+        if isinstance(x, str):
+            return textos.get(x, x)
+        if isinstance(x, list):
+            entera = textos.get(json.dumps(x, ensure_ascii=False)) if len(x) < 5 else None  # ["una", "manzana"]
+            return json.loads(entera) if entera else [cambia(y, textos) for y in x]
+        if isinstance(x, dict):
+            return {textos.get(k, k): cambia(v, textos) for k, v in x.items()}
+        return x
+    salida = {}
+    for ruta in sorted((DICCIONARIOS / "datos").glob("*.json")):
+        original = json.loads((DOCS / "datos" / ruta.name).read_text(encoding="utf-8"))
+        salida[f"datos/{ruta.name}"] = json.dumps(cambia(original, leer(f"datos/{ruta.name}")), ensure_ascii=False, separators=(",", ":")) + "\n"
+    return salida
 
 
 def guiones() -> dict[str, str]:
@@ -279,6 +309,7 @@ def faltan(paginas_en: dict[str, str]) -> list[str]:
     for nombre in nombres_js():
         js = (DOCS / nombre).read_text(encoding="utf-8")
         textos = {**leer("js/comun.json"), **leer(f"js/{nombre.removesuffix('.js')}.json")}
+        lista += [f"{nombre}: ya no está este código: {es[7:150]}" for es in textos if es.startswith("código:") and es[7:] not in js]
         hechas = [(a, b) for a, b, _ in cadenas(js) if js[a + 1:b - 1] in textos]
         for a, b, _ in cadenas(js):
             t = js[a + 1:b - 1]

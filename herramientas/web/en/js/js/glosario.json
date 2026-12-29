@@ -1,0 +1,5 @@
+{
+ "Ningún término contiene «${caja.value.trim()}». Prueba con menos letras o con su nombre en inglés.": "No term contains \"${caja.value.trim()}\". Try fewer letters.",
+ "1 término": "1 term",
+ "${n} términos": "${n} terms"
+}

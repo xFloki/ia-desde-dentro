@@ -16,7 +16,7 @@ export class Juego {
     const [cabeza, r] = this.delante(giro); this.rumbo = r; this.pasos++; this.hambre++;
     const choque = this.choca(cabeza); if (choque || this.hambre > LADO * LADO) { this.vivo = false; this.muerte = choque || "hambre"; return -10; }
     this.cuerpo.unshift(cabeza);
-    if (igual(cabeza, this.comida)) { this.comidas++; this.hambre = 0; if (this.cuerpo.length === LADO * LADO) { this.vivo = false; this.muerte = "ganó"; return 10; } this.ponerComida(); return 10; }
+    if (igual(cabeza, this.comida)) { this.comidas++; this.hambre = 0; if (this.cuerpo.length === LADO * LADO) { this.vivo = false; this.muerte = "won"; return 10; } this.ponerComida(); return 10; }
     this.cuerpo.pop(); return -.01;
   }
 }

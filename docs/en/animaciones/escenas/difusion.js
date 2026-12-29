@@ -57,7 +57,7 @@ export default {
   pasos: (v, d) => [
     { titulo: 'Los datos tienen una forma', dur: 1.8, texto: 'Cada punto es un ejemplo. En un generador de imágenes, cada foto sería un punto en un espacio de millones de dimensiones, y las fotos creíbles formarían una figura muy concreta dentro de él.', pista: 'Pinta o borra casillas para cambiar los datos.' },
     { titulo: 'Se destruyen con ruido', dur: 5, texto: 'En cada paso se encoge un poco la señal y se suma un poco de ruido al azar. Al final no queda rastro de la figura. Esta parte no se aprende: es solo una fórmula.' },
-    { titulo: 'La red aprende a señalar el camino', dur: 2.8, texto: `Aquí queda un ${num(100 * pierde(d.nivel), 0)} % de ruido. Se le enseña un punto ruidoso y se le pide adivinar de dónde venía. Apunta a la media de los datos que encajan, en amarillo. Con mucho ruido encajan casi todos; con poco, solo los cercanos.`, pista: 'Arrastra el punto morado y la barra de ruido.' },
+    { titulo: 'La red aprende a señalar el camino', dur: 2.8, texto: `Aquí queda un ${num(100 * pierde(d.nivel), 0)}% de ruido. Se le enseña un punto ruidoso y se le pide adivinar de dónde venía. Apunta a la media de los datos que encajan, en amarillo. Con mucho ruido encajan casi todos; con poco, solo los cercanos.`, pista: 'Arrastra el punto morado y la barra de ruido.' },
     { titulo: 'Se parte de ruido nuevo', dur: 1.8, texto: 'Para generar se sortean puntos que no vienen de ningún dato. Es puro azar, y cada sorteo distinto dará un resultado distinto. El punto grande lo colocas tú.', pista: 'Arrastra el punto grande para elegir de dónde parte.' },
     { titulo: 'Se quita el ruido poco a poco', dur: 6.5, texto: 'En cada paso se predice el destino, se avanza un poco hacia él y se vuelve a predecir. Primero aparece la silueta general y al final los detalles, igual que en las imágenes.', pista: 'Mueve la salida y mira a qué parte de la figura llega.' },
     { titulo: 'Lo generado se parece a los datos', dur: 2.2, texto: 'En gris, los datos originales; en color, lo generado. Aquí se usa la solución exacta para estos puntos, que casi los copia. Una red de verdad solo se aproxima, y gracias a eso puede crear ejemplos que no había visto.', pista: 'Mueve la salida: siempre acaba sobre los datos.' },
@@ -110,8 +110,8 @@ export default {
     if (f(1) > 0) {
       const r = pierde(nivel), bw = Math.min(260, W - 130), bx = cx - bw / 2 + 4, y = H - 18, fijo = enRed && f(2) === 1;
       g.texto('Ruido', bx - 14, y, { alin: 'right', color: 'suave' }); g.caja(bx, y - 6, bw, 12, { relleno: 'panel2', radio: 4 }); g.caja(bx, y - 6, bw * r, 12, { relleno: 'd4', radio: 4 });
-      g.texto(`${num(100 * r, 0)} %`, bx + bw + 16, y, { peso: 600 });
-      if (fijo) g.asa(bx + bw * r, y, 'nivel', (x) => { const q = (x - bx) / bw; let m = 3; for (let k = 3; k <= M; k++) if (Math.abs(pierde(k) - q) < Math.abs(pierde(m) - q)) m = k; return m; }, { eje: 'x', r: 13, paso: 9, etiqueta: `Cantidad de ruido: ${num(100 * r, 0)} %` });
+      g.texto(`${num(100 * r, 0)}%`, bx + bw + 16, y, { peso: 600 });
+      if (fijo) g.asa(bx + bw * r, y, 'nivel', (x) => { const q = (x - bx) / bw; let m = 3; for (let k = 3; k <= M; k++) if (Math.abs(pierde(k) - q) < Math.abs(pierde(m) - q)) m = k; return m; }, { eje: 'x', r: 13, paso: 9, etiqueta: `Cantidad de ruido: ${num(100 * r, 0)}%` });
     }
   },
 };

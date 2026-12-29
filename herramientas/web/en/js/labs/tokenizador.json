@@ -1,0 +1,17 @@
+{
+ "letra": "letter",
+ "letras": "letters",
+ "¿En cuántos trozos parte tu frase?": "How many pieces does it cut your sentence into?",
+ "Fusiones aprendidas": "Learned merges",
+ "Con cero, cada byte es un token. Los modelos comerciales usan entre 30.000 y 250.000.": "With zero, every byte is a token. Commercial models use between 30,000 and 250,000.",
+ "Un trozo de una letra que ocupa varios bytes": "One piece of a letter that takes up several bytes",
+ "Escribe algo para ver sus tokens.": "Type something to see its tokens.",
+ "${plural(letras, \"letra\", \"letras\")}, ${plural(b, \"byte\", \"bytes\")} y ${plural(ids.length, \"token\", \"tokens\")}: ${num(letras / ids.length, 1)} letras por token. ${fusiones.valor ? `La última fusión activa es «${(ver(255 + fusiones.valor) ?? \"…\").replace(/ /g, \"␣\")}».` : \"Sin fusiones, un token por byte.\"}": "${plural(letras, \"letter\", \"letters\")}, ${plural(b, \"byte\", \"bytes\")} and ${plural(ids.length, \"token\", \"tokens\")}: ${num(letras / ids.length, 1)} letters per token. ${fusiones.valor ? `The last active merge is \"${(ver(255 + fusiones.valor) ?? \"…\").replace(/ /g, \"␣\")}\".` : \"Without merges, one token per byte.\"}",
+ "La última fusión activa es «${(ver(255 + fusiones.valor) ?? \"…\").replace(/ /g, \"␣\")}».": "The last active merge is \"${(ver(255 + fusiones.valor) ?? \"…\").replace(/ /g, \"␣\")}\".",
+ "Sin fusiones, un token por byte.": "Without merges, one token per byte.",
+ "Inglés": "English",
+ "Código": "Code",
+ "Japonés": "Japanese",
+ "Quijote": "Don Quixote (Spanish)",
+ "Tu texto": "Your text"
+}

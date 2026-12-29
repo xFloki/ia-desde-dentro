@@ -1,7 +1,7 @@
 // Las redes del módulo 29: dos detectores y una U-Net, con sus mismos pesos. Las imágenes son de 32 × 32.
 import { cargarPesos, densa } from "./pesos.js";
 const { pesos } = await cargarPesos("vision");
-export const LADO = 32, CLASES = ["círculo", "cuadrado", "cruz"];
+export const LADO = 32, CLASES = ["circle", "square", "cross"];
 let i = 0; const capa = () => ({ W: pesos[i++], b: pesos[i++] });
 const detector = () => [capa(), capa(), capa(), capa(), capa()], redes = { todas: detector(), centro: detector() }, unet = [capa(), capa(), capa(), capa(), capa(), capa()];
 const relu = x => { for (let k = 0; k < x.length; k++) if (x[k] < 0) x[k] = 0; return x; };

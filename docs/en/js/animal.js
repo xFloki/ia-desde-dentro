@@ -41,4 +41,4 @@ export class Adivino {
 
 // «un león», «una cebra», «un águila». Basta para los animales de la tabla y casi todos los que enseñes.
 const EL = new Set(["panda", "koala", "gorila", "puma", "águila"]), LA = new Set(["serpiente", "liebre", "perdiz", "codorniz", "orca", "nutria"]);
-export const articulo = n => (LA.has(n) || (n.endsWith("a") && !EL.has(n)) ? "una " : "un ") + n;
+export const articulo = n => (/^[aeiou]/.test(n) ? "an " : "a ") + n;

@@ -24,9 +24,9 @@ export default {
     const t = `«${d.nombres[1]}»`, [a, b] = d.elige[1], ap = v.caidos.length, sin = d.vivos.filter((e) => !d.carga[e]).map((e) => `el ${e + 1}`);
     return [
       { titulo: 'La red neuronal se divide en expertos', dur: 2, texto: 'En un transformer normal, todos los tokens pasan por la misma red. Aquí hay cuatro redes en su lugar. Un modelo real puede tener decenas o cientos en cada capa.', pista: 'Toca un token para cambiarlo por otro.' },
-      { titulo: 'Un repartidor puntúa', dur: 2.6, texto: `Una capa muy pequeña mira cada token y reparte una probabilidad entre los expertos${ap ? ' encendidos' : ''}. Para ${t}, el favorito es el ${d.fav[1] + 1} con un ${num(100 * d.p[1][d.fav[1]], 0)} %.`, pista: 'Cambia tokens tocándolos y mira a quién prefieren.' },
-      { titulo: `Cada token va a ${d.k === 1 ? 'un experto' : 'dos expertos'}`, dur: 3, texto: `Solo se activan los mejor puntuados${d.conSesgo ? ', contando el sesgo,' : ''} y el resto ni se calcula. Con ${d.k} de 4, cada token usa el ${25 * d.k} % de los pesos de los expertos.${ap ? ` ${ap === 1 ? 'El que está apagado cede sus tokens' : 'Los que están apagados ceden sus tokens'} a los demás.` : ''}`, pista: 'Toca un experto para apagarlo y mira adónde van sus tokens.' },
-      { titulo: 'Se combinan las respuestas', dur: 2.6, texto: d.k === 1 ? 'Con un solo experto por token, su respuesta pasa tal cual.' : `Cada respuesta cuenta según su probabilidad, reajustada para que sumen el 100 %. ${t} mezcla un ${num(100 * d.peso[1][a], 0)} % del experto ${a + 1} y un ${num(100 * d.peso[1][b], 0)} % del ${b + 1}.`, pista: 'Toca tokens y expertos: la mezcla se recalcula.' },
+      { titulo: 'Un repartidor puntúa', dur: 2.6, texto: `Una capa muy pequeña mira cada token y reparte una probabilidad entre los expertos${ap ? ' encendidos' : ''}. Para ${t}, el favorito es el ${d.fav[1] + 1} con un ${num(100 * d.p[1][d.fav[1]], 0)}%.`, pista: 'Cambia tokens tocándolos y mira a quién prefieren.' },
+      { titulo: `Cada token va a ${d.k === 1 ? 'un experto' : 'dos expertos'}`, dur: 3, texto: `Solo se activan los mejor puntuados${d.conSesgo ? ', contando el sesgo,' : ''} y el resto ni se calcula. Con ${d.k} de 4, cada token usa el ${25 * d.k}% de los pesos de los expertos.${ap ? ` ${ap === 1 ? 'El que está apagado cede sus tokens' : 'Los que están apagados ceden sus tokens'} a los demás.` : ''}`, pista: 'Toca un experto para apagarlo y mira adónde van sus tokens.' },
+      { titulo: 'Se combinan las respuestas', dur: 2.6, texto: d.k === 1 ? 'Con un solo experto por token, su respuesta pasa tal cual.' : `Cada respuesta cuenta según su probabilidad, reajustada para que sumen el 100 %. ${t} mezcla un ${num(100 * d.peso[1][a], 0)}% del experto ${a + 1} y un ${num(100 * d.peso[1][b], 0)}% del ${b + 1}.`, pista: 'Toca tokens y expertos: la mezcla se recalcula.' },
       { titulo: 'El reto es repartir bien', dur: 2.2, texto: `Aquí los expertos reciben ${lista(d.carga)} tokens. ${sin.length ? `${(sin.length > 1 ? `${lista(sin)} no aprenderían` : `${sin[0]} no aprendería`).replace('e', 'E')} nada, así que al entrenar se corrige el reparto.` : 'Si todos fueran al mismo, los demás no aprenderían, así que al entrenar se corrige el reparto.'} En la práctica los expertos rara vez tienen un tema tan claro como en este ejemplo.`, pista: 'Arrastra el sesgo de un experto para atraer o alejar tokens.' },
     ];
   },
@@ -64,15 +64,15 @@ export default {
     }
     d.nombres.forEach((t, i) => {
       g.ficha(t, xF, yf(i) - 17, wF, 34, { alfa: turno(f(0), i, 5), peso: 600, color: 'd1', tam: est ? 14 : 16 });
-      if (f(0) === 1) g.zona(xF, yf(i) - 17, wF, 34, 'tok', (z) => z.map((x, j) => (j === i ? 1 - x : x)), { etiqueta: `«${t}». Cambiarlo por «${FICHAS[i].find((x) => x !== t)}»`, nota: p1 === 1 ? d.vivos.map((e) => `Experto ${e + 1}: ${num(100 * d.p[i][e], 0)} %`).join('. ') + '.' : undefined });
-      if (p1 > 0) g.texto(`${num(100 * d.p[i][d.fav[i]], 0)} % al ${d.fav[i] + 1}`, xF + wF / 2, yf(i) + 26, { alin: 'center', tam: 12, color: 'suave', alfa: turno(p1, i, 5) });
+      if (f(0) === 1) g.zona(xF, yf(i) - 17, wF, 34, 'tok', (z) => z.map((x, j) => (j === i ? 1 - x : x)), { etiqueta: `«${t}». Cambiarlo por «${FICHAS[i].find((x) => x !== t)}»`, nota: p1 === 1 ? d.vivos.map((e) => `Experto ${e + 1}: ${num(100 * d.p[i][e], 0)}%`).join('. ') + '.' : undefined });
+      if (p1 > 0) g.texto(`${num(100 * d.p[i][d.fav[i]], 0)}% al ${d.fav[i] + 1}`, xF + wF / 2, yf(i) + 26, { alin: 'center', tam: 12, color: 'suave', alfa: turno(p1, i, 5) });
       if (p3 > 0) {
         let ac = 0;
         d.elige[i].forEach((e) => { const h = 38 * d.peso[i][e]; g.caja(xS, yf(i) - 19 + ac, wS, h - 1.5, { relleno: 'd5', alfaRelleno: 0.3 + 0.7 * d.peso[i][e], radio: 3, alfa: p3 }); ac += h; });
-        if (p3 === 1) g.nota(xS - 2, yf(i) - 20, wS + 4, 40, `Mezcla de «${t}»: ${d.elige[i].map((e) => `${num(100 * d.peso[i][e], 0)} % del experto ${e + 1}`).join(' y ')}.`);
+        if (p3 === 1) g.nota(xS - 2, yf(i) - 20, wS + 4, 40, `Mezcla de «${t}»: ${d.elige[i].map((e) => `${num(100 * d.peso[i][e], 0)}% del experto ${e + 1}`).join(' y ')}.`);
       }
     });
-    const pu = tramo(p2, 0.5, 1), s = `Pesos de expertos en uso por token: ${(100 * d.k) / NE} %`, tam = est ? 13 : 15;
+    const pu = tramo(p2, 0.5, 1), s = `Pesos de expertos en uso por token: ${(100 * d.k) / NE}%`, tam = est ? 13 : 15;
     g.texto(s, 4, H - 20, { peso: 600, tam, alfa: pu });
     if (!est) for (let e = 0; e < NE; e++) g.caja(16 + g.ancho(s, { peso: 600, tam }) + e * 20, H - 29, 17, 17, { relleno: 'd2', alfaRelleno: e < d.k ? 1 : 0.12, color: 'd2', grosor: 1.5, radio: 3, alfa: pu });
   },

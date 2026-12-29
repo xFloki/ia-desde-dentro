@@ -30,7 +30,7 @@ const buscar = (q, ef) => {
 };
 // Mapa de preguntas: en cada casilla del plano, ¿la búsqueda encuentra de verdad el más cercano?
 const M = 48, mapas = {}, mapa = (ef) => (mapas[ef] ??= [...Array(M * M)].map((_, k) => { const b = buscar([((k % M) + 0.5) / M, (Math.floor(k / M) + 0.5) / M], ef); return b.hallado !== b.real; }));
-const fallos = (ef) => { const k = mapa(ef).filter(Boolean).length; return k ? (k / (M * M) < 0.001 ? 'menos del 0,1 % del plano' : `el ${num((100 * k) / (M * M), 1)} % del plano`) : 'aquí no queda ninguna'; };
+const fallos = (ef) => { const k = mapa(ef).filter(Boolean).length; return k ? (k / (M * M) < 0.001 ? 'menos del 0,1 % del plano' : `el ${num((100 * k) / (M * M), 1)}% del plano`) : 'aquí no queda ninguna'; };
 const saltos = (c) => c.length - 1;
 
 export default {

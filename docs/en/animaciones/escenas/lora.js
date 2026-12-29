@@ -4,7 +4,7 @@ import { rejilla } from '../nucleo/piezas.js';
 // Una matriz de 12 × 12 y su corrección de rango bajo: ΔW = B · A. El producto se calcula de verdad, redondeado a centésimas para que las cuentas cuadren a la vista.
 const red = (x) => Math.round(x * 100) / 100 || 0, N = 12, r0 = azar(21), M = (a, b) => [...Array(a)].map(() => [...Array(b)].map(() => red(limitar(normal(r0) * 0.5, -1, 1))));
 const W0 = M(N, N), B0 = M(N, 4), A0 = M(4, N), TAM = [512, 1024, 2048, 4096], RANGOS = [8, 16, 64];
-const miles = (x) => (x >= 1e6 ? `${num(x / 1e6, 1)} millones` : String(x).replace(/\B(?=(\d{3})+$)/g, '\u00a0')), parte = (n, r) => { const x = (200 * r) / n; return `${num(x, x < 10 ? 1 : 0)} %`; };
+const miles = (x) => (x >= 1e6 ? `${num(x / 1e6, 1)} millones` : String(x).replace(/\B(?=(\d{3})+$)/g, '\u00a0')), parte = (n, r) => { const x = (200 * r) / n; return `${num(x, x < 10 ? 1 : 0)}%`; };
 
 export default {
   titulo: 'LoRA',

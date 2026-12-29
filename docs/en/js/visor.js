@@ -11,9 +11,9 @@ function pintar(foco) {
   $("candidatas").replaceChildren(...lista.map(([letra, p]) => {
     const pc = Math.round(p * 100);
     const barra = el("span", { className: "b" }); barra.style.width = p / Math.max(.35, lista[0][1]) * 100 + "%";
-    const b = el("button", { type: "button" }, el("span", { className: "oculto", textContent: "Añadir " }),
-      el("span", { className: "l" + (letra === " " ? " nombre" : ""), textContent: visible(letra) }), " ",
-      el("span", { className: "v", textContent: pc < 1 ? "<1 %" : pc + " %" }), barra);
+    const b = el("button", { type: "button" }, el("span", { className: "oculto", textContent: "Add " }),
+      el("span", { className: "l" + (letra === " " ? " name" : ""), textContent: visible(letra) }), " ",
+      el("span", { className: "v", textContent: pc < 1 ? "<1 %" : pc + "%" }), barra);
     b.addEventListener("click", () => { parar(); anadir(letra); $("candidatas").querySelector("button").focus({ preventScroll: true }); });
     return el("li", {}, b);
   }));
@@ -21,10 +21,10 @@ function pintar(foco) {
   $("todo").replaceChildren(INICIO, el("mark", { textContent: texto.slice(INICIO.length) }));
 }
 function anadir(letra) { texto += letra; pintar(); }
-function parar() { clearInterval(reloj); reloj = null; $("solo").setAttribute("aria-pressed", "false"); $("solo").textContent = "Que siga solo"; }
+function parar() { clearInterval(reloj); reloj = null; $("solo").setAttribute("aria-pressed", "false"); $("solo").textContent = "Let it carry on"; }
 $("solo").addEventListener("click", () => {
   if (reloj) return parar();
-  $("solo").setAttribute("aria-pressed", "true"); $("solo").textContent = "Parar";
+  $("solo").setAttribute("aria-pressed", "true"); $("solo").textContent = "Stop";
   reloj = setInterval(() => { if (texto.length > 320) return parar(); anadir(sortear(ajustar(distribucion(texto), { temperatura: .6 }))); }, 130);
 });
 $("reiniciar").addEventListener("click", () => { parar(); texto = INICIO; pintar(); });

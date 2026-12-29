@@ -47,7 +47,7 @@ export default {
   pasos: (v, d) => [
     { titulo: 'El modelo puntúa todos los tokens', dur: 2.2, texto: 'Para cada token de su vocabulario saca una puntuación que dice cuánto encaja a continuación. Aquí se ven siete palabras; un modelo real puntúa decenas de miles de tokens.', pista: 'Arrastra el final de una barra para cambiar su puntuación.' },
     { titulo: `Temperatura ${num(v.T, 1)}: de puntos a probabilidades`, dur: 2.6, texto: `Las puntuaciones se dividen entre la temperatura y se pasan por softmax. ${d.c.filter((x) => x[1] === d.c[d.fav][1]).length > 1 ? 'Aquí hay empate en cabeza, y eso no lo rompe ninguna temperatura.' : v.T < 0.7 ? 'Con una temperatura baja la favorita gana terreno y el texto sale previsible.' : v.T > 1.3 ? 'Con una temperatura alta las opciones raras ganan terreno: más variedad y más disparates.' : 'Bájala y la favorita arrasará; súbela y las raras tendrán su oportunidad.'}` },
-    { titulo: `Top-p ${num(v.P)}: fuera la cola`, dur: 2.4, texto: `Se conservan las palabras más probables hasta sumar el ${num(100 * v.P, 0)} %. ${d.queda.includes(false) ? (d.queda.filter(Boolean).length === 1 ? 'Solo queda una, así que no hay nada que sortear.' : `Quedan ${d.queda.filter(Boolean).length} y las demás no pueden salir. Lo que tenían se reparte entre las que quedan.`) : 'Con este valor no se descarta ninguna.'}`, pista: 'Arrastra la línea de corte por la barra.' },
+    { titulo: `Top-p ${num(v.P)}: fuera la cola`, dur: 2.4, texto: `Se conservan las palabras más probables hasta sumar el ${num(100 * v.P, 0)}%. ${d.queda.includes(false) ? (d.queda.filter(Boolean).length === 1 ? 'Solo queda una, así que no hay nada que sortear.' : `Quedan ${d.queda.filter(Boolean).length} y las demás no pueden salir. Lo que tenían se reparte entre las que quedan.`) : 'Con este valor no se descarta ninguna.'}`, pista: 'Arrastra la línea de corte por la barra.' },
     { titulo: 'Se sortea una', dur: 3.2, texto: `Cada palabra ocupa un trozo de la barra según su probabilidad y se tira un número al azar entre 0 y 1. ${d.puesta ? 'Tú has puesto' : 'Ha salido'} ${num(d.bola)}, que cae en «${d.c[d.i][0]}».`, pista: 'Arrastra el número por la barra, o toca la palabra que quieras que salga.' },
     { titulo: 'Se añade a la frase y vuelta a empezar', dur: 6, texto: `La palabra elegida pasa a formar parte del texto y el modelo vuelve a puntuar con la frase más larga. Así sale «${CONTEXTO} ${d.frase.join(' ')}». Nunca escribe la frase de golpe: sale un token cada vez.`, pista: 'Toca una palabra verde para volver a su sorteo, y elige otra candidata.' },
     { titulo: 'Cien sorteos con el mismo texto', dur: 3, texto: `Si se repite el sorteo cien veces, «${d.c[d.fav][0]}» sale ${d.cien[d.fav]}. ${d.cien.filter(Boolean).length > 1 ? 'Por eso la misma pregunta puede dar respuestas distintas. Cambia la temperatura y mira cómo cambia el reparto.' : 'Con estos ajustes ha salido siempre la misma. Sube la temperatura o top-p y podrán salir otras.'}` },
@@ -84,19 +84,19 @@ export default {
       if (!cien) {
         g.caja(bx, yy - 9, largo, 18, { relleno: p1 > 0.5 ? 'd5' : 'd2', radio: 3, alfa });
         const hueco = f(0) === 1 && f(1) === 0 ? 20 : raya ? Math.max(8, d.base[i] * bw - largo + 8) : 8;
-        g.texto(p1 > 0.5 ? `${num(100 * prob, prob > 0.0995 || prob === 0 ? 0 : 1)} %` : num(s, 1), bx + largo + hueco, yy, { tam: 14, peso: 600, alfa });
+        g.texto(p1 > 0.5 ? `${num(100 * prob, prob > 0.0995 || prob === 0 ? 0 : 1)}%` : num(s, 1), bx + largo + hueco, yy, { tam: 14, peso: 600, alfa });
         if (raya) g.linea(bx + d.base[i] * bw, yy - 12, bx + d.base[i] * bw, yy + 12, { color: 'tinta', grosor: 2 });
         if (fuera && p2 > 0) g.linea(4, yy, 4 + (bx - 12) * p2, yy, { color: 'd4', grosor: 2, alfa: z });
         if (f(0) === 1 && f(1) === 0) g.circulo(bx + largo, yy, 6, { relleno: 'd2' });
         if (f(0) === 1 && f(1) === 0) g.asa(bx + largo, yy, 'z', (px) => R.c.map((c, k) => (k === i ? +limitar(((px - bx) / bw) * 4.9 - 1.6, MIN, MAX).toFixed(1) : c[1])), { eje: 'x', r: 9, paso: bw / 49, etiqueta: `Puntuación de «${w}»: ${num(s, 1)}` });
         if (tocar && !fuera) g.zona(0, yy - 15, W, 30, 'bolas', fijar(+(R.iniQ[i] + R.q[i] / 2).toFixed(4)), { etiqueta: `Que salga «${w}»`, puesto: i === R.i });
-        else if (tocar) g.nota(0, yy - 15, W, 30, `«${w}» tenía un ${num(100 * R.p[i], 1)} %, pero top-p la ha dejado fuera del sorteo.`);
+        else if (tocar) g.nota(0, yy - 15, W, 30, `«${w}» tenía un ${num(100 * R.p[i], 1)}%, pero top-p la ha dejado fuera del sorteo.`);
       } else {
         const sep = Math.min(9, bw / Math.max(...d.cien) / 1.02), vistos = Math.floor(d.cien[i] * tramo(f(5), 0.05, 0.9) + 1e-6);
         if (sep < 5) g.caja(bx, yy - 9, 5 + vistos * sep, 18, { relleno: 'd5', radio: 3 });
         else for (let k = 0; k < vistos; k++) g.circulo(bx + 5 + k * sep, yy, Math.min(4, sep * 0.44), { relleno: 'd5' });
         g.texto(String(vistos), bx + 12 + vistos * sep, yy, { tam: 14, peso: 600 });
-        if (f(5) === 1) g.nota(0, yy - 15, W, 30, `«${w}» tiene un ${num(100 * R.q[i], 1)} % de probabilidad y ha salido ${d.cien[i]} de 100. El azar no reparte exacto.`);
+        if (f(5) === 1) g.nota(0, yy - 15, W, 30, `«${w}» tiene un ${num(100 * R.q[i], 1)}% de probabilidad y ha salido ${d.cien[i]} de 100. El azar no reparte exacto.`);
       }
     });
     // Barra con las probabilidades una detrás de otra: aquí se corta y aquí se sortea.

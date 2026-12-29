@@ -1,0 +1,13 @@
+{
+ "¿Cuántas celdas hay que mirar?": "How many cells do you have to look at?",
+ "Mil quinientos puntos repartidos en celdas. Las celdas visitadas están resaltadas.": "One thousand five hundred points divided into cells. The visited cells are highlighted.",
+ "Puntos comparados": "Points compared",
+ "Vecinos encontrados": "Neighbours found",
+ "Vecinos que se escapan (✕)": "Neighbours missed (✕)",
+ "Mapa de puntos. Usa las flechas para mover la consulta.": "Map of points. Use the arrow keys to move the query.",
+ "Sondas (celdas que se miran)": "Probes (cells that are searched)",
+ "Celdas del índice": "Cells in the index",
+ "Ha encontrado ${h} de los ${K} vecinos verdaderos con ${miles(c)} comparaciones, el ${pct(c / N)} de las ${miles(N)} que haría una búsqueda exacta. ${h === K ? \"\" : \"Los que faltan están al otro lado de una frontera: sube las sondas.\"}": "It has found ${h} of the ${K} true neighbours with ${miles(c)} comparisons, ${pct(c / N)} of the ${miles(N)} an exact search would make. ${h === K ? \"\" : \"The missing ones are on the other side of a border: raise the probes.\"}",
+ "Los que faltan están al otro lado de una frontera: sube las sondas.": "The missing ones are on the other side of a border: raise the probes.",
+ "Mover la consulta al azar": "Move the query at random"
+}

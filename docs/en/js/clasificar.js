@@ -45,6 +45,6 @@ export function examinar(ejemplos, k = 5) {
 export function leerCsv(crudo) {
   const filas = [[""]]; let dentro = false; crudo = crudo.replace(/^\ufeff/, "").replace(/\r\n?/g, "\n"); const cabeza = crudo.split("\n", 1)[0], separa = [";", "\t"].find(s => cabeza.split(s).length > cabeza.split(",").length) ?? ",";
   for (let i = 0; i < crudo.length; i++) { const c = crudo[i], f = filas.at(-1); if (c === '"') { if (dentro && crudo[i + 1] === '"') { f[f.length - 1] += c; i++; } else dentro = !dentro; } else if (!dentro && c === separa) f.push(""); else if (!dentro && c === "\n") filas.push([""]); else f[f.length - 1] += c; }
-  const [t, e] = ["texto", "etiqueta"].map(n => filas[0].findIndex(x => x.trim().toLowerCase() === n)); if (t < 0 || e < 0) throw new Error("El CSV necesita las columnas texto y etiqueta en la primera línea.");
+  const [t, e] = ["texto", "etiqueta"].map(n => filas[0].findIndex(x => x.trim().toLowerCase() === n)); if (t < 0 || e < 0) throw new Error("The CSV needs the columns texto (text) and etiqueta (label) in its first line.");
   return filas.slice(1).map(f => ({ texto: (f[t] ?? "").trim(), etiqueta: (f[e] ?? "").trim() })).filter(x => x.texto && x.etiqueta);
 }

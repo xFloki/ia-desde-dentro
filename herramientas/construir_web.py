@@ -597,7 +597,7 @@ def paginas() -> dict[str, str]:
     if idiomas.actual == "es":  # los datos se comparten entre idiomas
         todas["datos/historia-piezas.json"] = piezas_historia(historia)
     else:
-        todas |= idiomas.guiones()
+        todas |= idiomas.guiones() | idiomas.datos()
     return {nombre: idiomas.terminar(nombre, texto, set(todas)) for nombre, texto in todas.items()}
 
 

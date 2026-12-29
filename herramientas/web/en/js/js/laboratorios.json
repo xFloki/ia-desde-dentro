@@ -1,0 +1,14 @@
+{
+ "Todos": "All",
+ "Tema": "Topic",
+ "Abrir uno al azar": "Open one at random",
+ "Buscar un laboratorio": "Search for a lab",
+ "${n} de ${fichas.length} laboratorios.": "${n} of ${fichas.length} labs.",
+ "Ninguno con esas palabras. Prueba con otra, o quita el tema.": "None with those words. Try another one, or remove the topic.",
+ "Cargando…": "Loading…",
+ "Cerrar": "Close",
+ "Proyectos": "Projects",
+ "Ir al proyecto": "Go to the project",
+ "Leer la explicación en su módulo": "Read the explanation in its module",
+ "No se ha podido cargar aquí. Ábrelo en su página.": "It could not be loaded here. Open it on its own page."
+}

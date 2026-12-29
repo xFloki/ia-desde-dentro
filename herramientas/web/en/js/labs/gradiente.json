@@ -1,0 +1,19 @@
+{
+ "¿Llega la bola al valle más hondo?": "Does the ball reach the deepest valley?",
+ "Curva de pérdida con dos valles y el recorrido de la bola": "Loss curve with two valleys and the path of the ball",
+ "valle hondo": "deep valley",
+ "valle corto": "shallow valley",
+ "Tasa de aprendizaje": "Learning rate",
+ "Inercia": "Momentum",
+ "Parte de la velocidad que conserva de un paso al siguiente.": "Share of the speed it keeps from one step to the next.",
+ "Punto de salida": "Starting point",
+ "La bola está a una altura de ${num(f(x))}. En cada paso mira la pendiente bajo sus pies, ${num(df(x))}, y se mueve en sentido contrario.": "The ball is at a height of ${num(f(x))}. At each step it looks at the slope beneath its feet, ${num(df(x))}, and moves in the opposite direction.",
+ "Se ha salido de la curva en ${pasos + 1} pasos. Con una tasa de ${num(tasa.valor)} cada salto la deja más arriba que antes.": "It has left the curve in ${pasos + 1} steps. With a rate of ${num(tasa.valor)} each jump leaves it higher than before.",
+ "Ha llegado al valle hondo en ${pasos} pasos. Altura ${num(f(x))}.": "It has reached the deep valley in ${pasos} steps. Height ${num(f(x))}.",
+ "Se ha parado en el valle corto tras ${pasos} pasos, a una altura de ${num(f(x))}. Ahí la pendiente es casi cero, y para ella ese es el fondo.": "It has stopped in the shallow valley after ${pasos} steps, at a height of ${num(f(x))}. The slope there is almost zero, and as far as it knows that is the bottom.",
+ "Paso ${pasos}: altura ${num(f(x))} y pendiente ${num(df(x))}.": "Step ${pasos}: height ${num(f(x))} and slope ${num(df(x))}.",
+ "Bajar": "Go down",
+ "Un paso": "One step",
+ "Volver a empezar": "Start again",
+ "Parar": "Stop"
+}

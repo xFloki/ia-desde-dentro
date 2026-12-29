@@ -6,7 +6,7 @@ const INICIO = [8, 6, 5, 2, 3, 0], N = INICIO.length, LARGA = 30;
 const cadena = (cifras, errores) => { let p = 0; return cifras.map((c, i) => { const suma = p + c, antes = p; p = (suma + errores[i] + 10) % 10; return { antes, suma, sale: p }; }); };
 // Acierto medido en modulos/23-razonamiento/paso_a_paso.py
 const MEDIDO = [['300', 11, 100], ['3000', 9, 100], ['30 000', 10, 100]];
-const pct = (p, n) => { const x = Math.round(100 * p ** n); return x ? `el ${x} %` : 'menos del 1 %'; };
+const pct = (p, n) => { const x = Math.round(100 * p ** n); return x ? `el ${x}%` : 'menos del 1 %'; };
 const ORD = ['1', '2', '3', '4', '5', '6'], lista = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} y ${a.at(-1)}` : a[0]), signo = (e) => (e > 0 ? '+1' : '−1');
 
 export default {
@@ -21,7 +21,7 @@ export default {
     return { cifras, errores, fallo, bien, mala, F, suma: cifras.reduce((a, b) => a + b, 0), ok: bien[N - 1].sale === mala[N - 1].sale };
   },
   pasos: (v, { suma, bien, F, ok, fallo }) => {
-    const q = 1 - fallo / 100, sigue = `Con un ${fallo} % de fallos por paso, una cadena de 6 llega sin ninguno ${pct(q, 6)} de las veces, y una de 30, ${pct(q, LARGA)}.`;
+    const q = 1 - fallo / 100, sigue = `Con un ${fallo}% de fallos por paso, una cadena de 6 llega sin ninguno ${pct(q, 6)} de las veces, y una de 30, ${pct(q, LARGA)}.`;
     const que = !F.length ? 'Sin fallos, la cadena llega bien.' : F.length === 1 ? `Aquí el paso ${ORD[F[0]]} se equivoca por uno${F[0] < N - 1 ? ' y los demás, aunque sumen bien, parten de un dato malo' : ' y ya no queda ninguno que lo compruebe'}.`
       : ok ? `Fallan los pasos ${lista(F.map((i) => ORD[i]))}, pero sus errores se anulan y la respuesta sale bien por casualidad.` : `Fallan los pasos ${lista(F.map((i) => ORD[i]))}, y sus errores no llegan a anularse.`;
     return [
@@ -92,13 +92,13 @@ export default {
     if (ult) {
       const a = tramo(f(4), 0.8, 1), y1 = H - 24, y0 = est ? 326 : 312, h = y1 - y0, xb = est ? 6 : izq, w = W - xb - 4, u = w / LARGA, q = 1 - d.fallo / 100, B = (n) => q ** n * h;
       g.texto(est ? 'Cadenas sin ningún fallo' : 'Cadenas que llegan sin ningún fallo, según los pasos que tengan', xb, y0 - 16, { tam: 13, color: 'suave', alfa: a });
-      g.texto(`${d.fallo} % por paso`, W - 4, y0 - 16, { alin: 'right', tam: 13.5, peso: 700, color: 'd4', alfa: a });
+      g.texto(`${d.fallo}% por paso`, W - 4, y0 - 16, { alin: 'right', tam: 13.5, peso: 700, color: 'd4', alfa: a });
       for (let n = 1; n <= LARGA; n++) { const x = xb + (n - 1) * u, marca = n === N || n === LARGA; g.caja(x, y0, u - 2, h, { relleno: 'mal', alfaRelleno: 0.12, radio: 2, alfa: a }); g.caja(x, y1 - B(n) * a, u - 2, B(n) * a, { relleno: 'd5', alfaRelleno: marca ? 1 : 0.45, radio: 2, alfa: a }); }
       g.linea(xb, y1, W - 4, y1, { color: 'lineaFuerte', grosor: 1.5, alfa: a });
       [[1, '1', 'left'], [N, '6 pasos', 'center'], [LARGA, '30 pasos', 'right']].forEach(([n, s, alin]) => g.texto(s, alin === 'left' ? xb : alin === 'right' ? W - 4 : xb + (n - 0.5) * u, y1 + 14, { alin, tam: 13, color: 'suave', alfa: a }));
-      const x6 = xb + (N - 0.5) * u, por = (n) => { const x = 100 * q ** n; return `${x < 0.5 ? '<1' : num(x, 0)} %`; };
+      const x6 = xb + (N - 0.5) * u, por = (n) => { const x = 100 * q ** n; return `${x < 0.5 ? '<1' : num(x, 0)}%`; };
       g.texto(por(N), x6 + 24, Math.min(y1 - 12, y1 - B(N) + 2), { tam: 16, peso: 700, alfa: a, halo: true }); g.texto(por(LARGA), W - 4, Math.min(y1 - 12, y1 - B(LARGA) - 12), { alin: 'right', tam: 16, peso: 700, alfa: a, halo: true });
-      if (f(4) === 1) { g.circulo(x6 - 1, y1 - B(N), 6, { relleno: 'd4', color: 'fondo', grosor: 2 }); g.asa(x6 - 1, y1 - B(N), 'fallo', (_, y) => limitar(Math.round(100 * (1 - limitar((y1 - y) / h, 0.01, 1) ** (1 / N))), 1, 20), { eje: 'y', r: 12, etiqueta: `Fallos por paso: ${d.fallo} %` }); }
+      if (f(4) === 1) { g.circulo(x6 - 1, y1 - B(N), 6, { relleno: 'd4', color: 'fondo', grosor: 2 }); g.asa(x6 - 1, y1 - B(N), 'fallo', (_, y) => limitar(Math.round(100 * (1 - limitar((y1 - y) / h, 0.01, 1) ** (1 / N))), 1, 20), { eje: 'y', r: 12, etiqueta: `Fallos por paso: ${d.fallo}%` }); }
     }
     if (graf > 0) {
       const xi = est ? 8 : 140, w = W - xi - 66;
@@ -109,7 +109,7 @@ export default {
         [[a, 'd1', 'de golpe'], [b, 'd5', 'paso a paso']].forEach(([z, c, s], k) => {
           const yy = y + k * (hb + 6); g.caja(xi, yy - hb / 2, (z / 100) * w * q, hb, { relleno: c, radio: 3, alfa: graf });
                     if (!k && !est) { g.linea(xi + 0.1 * w, y - hb / 2 - 6, xi + 0.1 * w, y + hb / 2 + 2, { color: 'mal', grosor: 2.5, raya: [5, 4], alfa: q * graf }); if (!i) g.texto('al azar', xi + 0.1 * w, y - hb / 2 - 16, { alin: 'center', tam: 13, color: 'mal', alfa: q * graf }); }
-          g.texto(`${z} %`, xi + (z / 100) * w * q + 12, yy, { peso: 700, tam: 16, alfa: q * graf, halo: true });
+          g.texto(`${z}%`, xi + (z / 100) * w * q + 12, yy, { peso: 700, tam: 16, alfa: q * graf, halo: true });
           if (k === 0) g.texto(s, xi + (z / 100) * w * q + 58, yy, { tam: 14, color: 'suave', alfa: q * graf });
           else g.texto(s, xi + 10, yy, { tam: 14, peso: 600, color: 'fondo', alfa: q * graf });
         });

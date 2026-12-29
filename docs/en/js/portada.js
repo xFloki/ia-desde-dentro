@@ -4,8 +4,8 @@ import { el, hechos } from "./web.js";
 const $ = id => document.getElementById(id);
 const temario = $("temario");
 const ya = hechos();
-temario.querySelectorAll("li[data-slug]").forEach(li => { if (ya.has(li.dataset.slug)) li.querySelector(".t").after(el("span", { className: "hecho", textContent: "✓ Hecho" })); });
-const botones = [["", ["Todo el temario"]], ...Object.entries(RUTAS)].map(([clave, [nombre]]) => {
+temario.querySelectorAll("li[data-slug]").forEach(li => { if (ya.has(li.dataset.slug)) li.querySelector(".t").after(el("span", { className: "hecho", textContent: "✓ Done" })); });
+const botones = [["", ["The whole syllabus"]], ...Object.entries(RUTAS)].map(([clave, [nombre]]) => {
   const b = el("button", { type: "button", className: "boton", textContent: nombre });
   b.setAttribute("aria-pressed", clave === "");
   b.addEventListener("click", () => elegir(clave)); b.dataset.clave = clave; return b;
@@ -16,7 +16,7 @@ function elegir(clave) {
   const nums = RUTAS[clave]?.[1] ?? [];
   if (clave) temario.dataset.ruta = clave; else delete temario.dataset.ruta;
   temario.querySelectorAll("li[data-n]").forEach(li => { const k = nums.indexOf(+li.dataset.n); li.classList.toggle("en-ruta", k >= 0); li.style.setProperty("--orden", Math.max(k, 0)); });
-  $("ruta-lectura").textContent = clave ? `${nums.length} módulos: ${nums.slice(0, -1).join(", ")} y ${nums.at(-1)}. Los tienes marcados en la lista.` : "";
+  $("ruta-lectura").textContent = clave ? `${nums.length} modules: ${nums.slice(0, -1).join(", ")} and ${nums.at(-1)}. They are marked in the list.` : "";
 }
 
 // Los proyectos: pestañas con un marcador que viaja y un laboratorio que se descarga al elegirlo.
@@ -34,13 +34,13 @@ const pestanas = actos.map((acto, i) => {
 // Donde la lista no cabe entera, dice cuántos proyectos hay y deja pasar de uno a otro.
 const cuantos = el("span", { textContent: "" }); cuantos.setAttribute("role", "status");
 const pasar = (texto, nombre, d) => { const b = el("button", { type: "button", className: "boton", textContent: texto }); b.setAttribute("aria-label", nombre); b.addEventListener("click", () => mostrar((actual + d + actos.length) % actos.length)); return b; };
-const paso = el("div", { className: "pasar-proyecto" }, pasar("Anterior", "Proyecto anterior", -1), cuantos, pasar("Siguiente", "Proyecto siguiente", 1));
+const paso = el("div", { className: "pasar-proyecto" }, pasar("Previous", "Previous project", -1), cuantos, pasar("Next", "Next project", 1));
 lista.append(marca, ...pestanas); tablado.prepend(lista, paso); tablado.classList.add("con-pestanas");
 function colocar() { const b = pestanas[actual]; marca.style.translate = `${b.offsetLeft}px ${b.offsetTop}px`; marca.style.width = b.offsetWidth + "px"; marca.style.height = b.offsetHeight + "px"; }
 function mostrar(i, cargar = true) {
   const antes = actual; actual = i;
   pestanas.forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; actos[k].hidden = k !== i; });
-  cuantos.textContent = `${i + 1} de ${actos.length}`; colocar();
+  cuantos.textContent = `${i + 1} of ${actos.length}`; colocar();
   const b = pestanas[i]; if (lista.scrollWidth > lista.clientWidth) lista.scrollTo({ left: b.offsetLeft - (lista.clientWidth - b.offsetWidth) / 2, behavior: quieto() ? "auto" : "smooth" });
   if (cargar) montar(actos[i]);
   if (antes >= 0 && antes !== i && !quieto()) { // entra desde el lado de la pestaña pulsada
@@ -50,8 +50,8 @@ function mostrar(i, cargar = true) {
 }
 function montar(acto) {
   if (acto.dataset.listo) return; acto.dataset.listo = "1";
-  const figura = acto.querySelector(".lamina"); figura.firstElementChild.textContent = "Cargando…";
-  import(`../labs/${figura.dataset.lab}.js`).catch(() => figura.replaceChildren(el("p", { textContent: "Este proyecto no se ha podido cargar aquí. En su página tienes el programa y cómo usarlo." })));
+  const figura = acto.querySelector(".lamina"); figura.firstElementChild.textContent = "Loading…";
+  import(`../labs/${figura.dataset.lab}.js`).catch(() => figura.replaceChildren(el("p", { textContent: "This project could not be loaded here. Its page has the program and how to use it." })));
 }
 lista.addEventListener("keydown", e => {
   const n = actos.length, a = { ArrowRight: actual + 1, ArrowDown: actual + 1, ArrowLeft: actual - 1, ArrowUp: actual - 1, Home: 0, End: n - 1 }[e.key];

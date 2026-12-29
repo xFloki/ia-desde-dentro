@@ -1,0 +1,16 @@
+{
+ "palabra": "word",
+ "palabras": "words",
+ "Enséñale a cocinar tocando un 5 % del modelo": "Teach it to cook by touching 5% of the model",
+ "Empieza la frase": "Start the sentence (in Spanish)",
+ "El adaptador cambia ${miles(PROPIOS)} números de ${miles(total)}: el ${num(PROPIOS / total * 100, 0)} %. Ocupa 72 KB, y el modelo, en 8 bits, 357.": "The adapter changes ${miles(PROPIOS)} numbers out of ${miles(total)}: ${num(PROPIOS / total * 100, 0)}%. It takes up 72 KB, and the model, in 8 bits, 357.",
+ "Fuerza del adaptador": "Strength of the adapter",
+ "0 es el modelo original. 1, tal como se entrenó.": "0 is the original model. 1, just as it was trained.",
+ "Escribir otra vez": "Write again",
+ "Sin adaptador: el Quijote": "Without the adapter: Don Quixote",
+ "Con el adaptador de recetas, fuerza ${num(fuerza.valor, 1)}": "With the recipe adapter, strength ${num(fuerza.valor, 1)}",
+ "Escribiendo las dos a la vez, con la misma suerte…": "Writing both at once, with the same luck…",
+ "Con fuerza 0 las dos son el mismo modelo: escriben exactamente lo mismo.": "At strength 0 the two are the same model: they write exactly the same thing.",
+ "El que lleva el adaptador ha escrito ${cocina} ${cocina === 1 ? \"palabra\" : \"palabras\"} de cocina. Aprendió con nueve recetas cortas. El precio: el Quijote lo escribe mucho peor que antes, y en el texto se ve lo que memorizó a medias.${fuerza.valor > 1.4 ? \" Con tanta fuerza empieza a romperse.\" : \"\"}": "The one with the adapter has written ${cocina} cooking ${cocina === 1 ? \"word\" : \"words\"}. It learned from nine short recipes. The price: it writes Don Quixote much worse than before, and in the text you can see what it half memorised.${fuerza.valor > 1.4 ? \" At this strength it starts to break.\" : \"\"}",
+ " Con tanta fuerza empieza a romperse.": " At this strength it starts to break."
+}

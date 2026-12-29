@@ -26,7 +26,7 @@ export default {
       { titulo: '¿Qué viene ahora?', dur: 2.2, texto: `La secuencia es inventada, así que el modelo no la ha podido memorizar. ${!hay.length ? `Y ${ult} no había salido antes, así que no hay ninguna pista de qué va detrás.` : tras.length > 1 ? `Detrás de ${ult} ya han venido ${lista(tras)}, así que hay varias apuestas razonables.` : `Pero antes, detrás de ${ult} vino ${tras[0]}. Lo razonable es apostar por ${tras[0]}.`}`, pista: 'Toca los símbolos para escribir otra secuencia.' },
       { titulo: 'Primera capa: apuntar quién iba delante', dur: 3.6, texto: capa1 ? 'Una cabeza de atención mira siempre una posición atrás y copia lo que ve. Así cada símbolo lleva, además de lo que es, una nota con el anterior.' : 'Aquí está apagada, así que ningún símbolo lleva nota. Encendida, cada uno llevaría apuntado el anterior.', pista: 'Toca un símbolo y mira dónde cambia la nota.' },
       { titulo: 'Segunda capa: buscar la nota', dur: 3.4, texto: `La última posición es ${ult}, así que busca quién lleva la nota «${ult}». ${!capa1 ? 'Como la primera capa está apagada, no hay notas y no encuentra nada.' : una ? 'Compara su pregunta con todas las notas a la vez y solo coincide una.' : van.length ? `Compara su pregunta con todas las notas a la vez. Coinciden ${van.length} y reparte su atención entre ellas.` : 'Compara su pregunta con todas las notas a la vez y no coincide ninguna.'}`, pista: 'Repite un símbolo para que haya más coincidencias, o apaga la primera capa.' },
-      { titulo: 'Copiar lo encontrado', dur: 2.2, texto: !van.length ? 'Sin ninguna nota que coincida no hay nada que copiar. Esta cabeza no puede ayudar y el modelo tendría que adivinar.' : una ? `Quien lleva esa nota es ${votos[0][0]}. La cabeza copia ese símbolo y el modelo lo propone como siguiente. Esto es una cabeza de inducción.` : votos.length === 1 ? `Las ${van.length} notas las lleva ${votos[0][0]}, así que lo copia sin dudar. Esto es una cabeza de inducción.` : `Copia lo que hay encima de cada nota, a partes iguales: ${lista(votos.map(([s, p]) => `${s} con un ${num(100 * p, 0)} %`))}. ${mejores.length > 1 ? 'Hay empate, así que duda.' : `Gana ${mejores[0]}, que es lo que más ha visto detrás de ${ult}.`}`, pista: 'Cambia símbolos y mira qué propone el modelo.' },
+      { titulo: 'Copiar lo encontrado', dur: 2.2, texto: !van.length ? 'Sin ninguna nota que coincida no hay nada que copiar. Esta cabeza no puede ayudar y el modelo tendría que adivinar.' : una ? `Quien lleva esa nota es ${votos[0][0]}. La cabeza copia ese símbolo y el modelo lo propone como siguiente. Esto es una cabeza de inducción.` : votos.length === 1 ? `Las ${van.length} notas las lleva ${votos[0][0]}, así que lo copia sin dudar. Esto es una cabeza de inducción.` : `Copia lo que hay encima de cada nota, a partes iguales: ${lista(votos.map(([s, p]) => `${s} con un ${num(100 * p, 0)}%`))}. ${mejores.length > 1 ? 'Hay empate, así que duda.' : `Gana ${mejores[0]}, que es lo que más ha visto detrás de ${ult}.`}`, pista: 'Cambia símbolos y mira qué propone el modelo.' },
       { titulo: 'Con una sola capa no basta', dur: 3, texto: 'Sin la primera capa, nadie lleva notas y no hay nada que buscar. En el experimento de este módulo, con una capa se acierta el 39 % de la parte repetida, y con dos, el 99 %.' },
     ];
   },
@@ -52,7 +52,7 @@ export default {
           if (q > 0 && q < 0.75) g.texto(d.S[i - 1], X(i - 1) + (X(i) - X(i - 1)) * tramo(q, 0.1, 0.75), y + (yn - y) * tramo(q, 0, 0.75), { alin: 'center', tam: 17, peso: 700, color: 'd3', halo: true, alfa: a });
           g.caja(x, yn - l / 2, l, l, { relleno: 'd3', alfaRelleno: sel ? 0.45 : 0.15, color: sel ? 'tinta' : 'd3', grosor: sel ? 3 : 1.5, alfa: b * apaga });
           g.texto(d.S[i - 1], X(i), yn, { alin: 'center', tam: 17, peso: 600, alfa: b * apaga });
-          if (q === 1 && f(4) === 0) g.nota(x, yn - l / 2, l, l, `Nota de ${s}: delante iba ${d.S[i - 1]}.${f(2) === 1 ? (sel ? ` Coincide, así que recibe ${d.van.length > 1 ? `el ${num(100 / d.van.length, 0)} % de la atención` : 'toda la atención'}.` : ' No coincide.') : ''}`);
+          if (q === 1 && f(4) === 0) g.nota(x, yn - l / 2, l, l, `Nota de ${s}: delante iba ${d.S[i - 1]}.${f(2) === 1 ? (sel ? ` Coincide, así que recibe ${d.van.length > 1 ? `el ${num(100 / d.van.length, 0)}% de la atención` : 'toda la atención'}.` : ' No coincide.') : ''}`);
         }
       });
       // Hueco que hay que rellenar
@@ -61,7 +61,7 @@ export default {
       if (pr < 1) g.texto('?', xs, y, { alin: 'center', tam: 21, peso: 700, color: 'suave', alfa: turno(f(0), n - 1, n) * a * (1 - pr) });
       if (pr > 0) {
         g.caja(xs - l / 2, y - l / 2, l, l, { relleno: 'd5', alfaRelleno: 0.25, alfa: pr * a }); g.texto(gana, xs, y, { alin: 'center', tam: gana.length > 1 ? (est ? 14 : 17) : 21, peso: 700, alfa: pr * a });
-        if (d.votos.length > 1) d.votos.forEach(([s, p], k) => g.texto(`${s} ${num(100 * p, 0)} %`, Math.min(W - 1, xs + l / 2), y + l / 2 + 14 + k * 16, { alin: 'right', tam: 13, peso: d.mejores.includes(s) ? 700 : 450, alfa: pr * a, halo: true }));
+        if (d.votos.length > 1) d.votos.forEach(([s, p], k) => g.texto(`${s} ${num(100 * p, 0)}%`, Math.min(W - 1, xs + l / 2), y + l / 2 + 14 + k * 16, { alin: 'right', tam: 13, peso: d.mejores.includes(s) ? 700 : 450, alfa: pr * a, halo: true }));
       }
       // Capa 2: la pregunta recorre las notas
       if (busca > 0) {
@@ -92,7 +92,7 @@ export default {
     if (p5 > 0) {
       const xi = 46, w = W - xi - (est ? 74 : 96), yb = H - 42, h = yb - 44, Y = (z) => yb - (z / 100) * h;
       g.texto('Aciertos en la parte repetida', 4, 12, { tam: 14, color: 'suave', alfa: p5 });
-      [0, 50, 100].forEach((z) => { g.linea(xi, Y(z), xi + w, Y(z), { grosor: 1, alfa: p5 }); g.texto(`${z} %`, xi - 8, Y(z), { alin: 'right', tam: 13, color: 'suave', alfa: p5 }); });
+      [0, 50, 100].forEach((z) => { g.linea(xi, Y(z), xi + w, Y(z), { grosor: 1, alfa: p5 }); g.texto(`${z}%`, xi - 8, Y(z), { alin: 'right', tam: 13, color: 'suave', alfa: p5 }); });
       g.texto('Empieza', xi, yb + 20, { tam: 13, color: 'suave', alfa: p5 }); g.texto(est ? 'Acaba' : 'Acaba el entrenamiento', xi + w, yb + 20, { alin: 'right', tam: 13, color: 'suave', alfa: p5 });
       const s = tramo(f(4), 0.2, 0.9) * 5, arriba = [];
       for (const [k, c] of [[2, 'd2'], [1, 'd1']]) {
@@ -104,7 +104,7 @@ export default {
         g.camino(ps, { color: c, grosor: 3, alfa: p5 }); ps.forEach(([x, yy], j) => j <= i && g.circulo(x, yy, 4.5, { relleno: c, alfa: p5 }));
         g.texto(`${k} ${k > 1 ? 'capas' : 'capa'}`, xi + w + 12, Y(D[5]), { peso: 600, tam: 15, alfa: limitar(tramo(f(4), 0.85, 1)) });
       }
-      if (f(4) === 1) for (let i = 0; i < 6; i++) g.nota(Math.max(0, xi + (i / 5) * w - w / 10), 40, w / 5, yb - 36, `Tras ${300 * i} pasos de entrenamiento: ${MEDIDO[1][i]} % con una capa y ${MEDIDO[2][i]} % con dos.`);
+      if (f(4) === 1) for (let i = 0; i < 6; i++) g.nota(Math.max(0, xi + (i / 5) * w - w / 10), 40, w / 5, yb - 36, `Tras ${300 * i} pasos de entrenamiento: ${MEDIDO[1][i]}% con una capa y ${MEDIDO[2][i]}% con dos.`);
     }
   },
 };

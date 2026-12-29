@@ -2,10 +2,10 @@
 // Toca el fondo para añadir una página; arrastra de una a otra para enlazarlas (o quitar el enlace); toca un enlace para borrarlo.
 import { lamina, boton, rango, lienzo, el, pct, miles, motor, quieto, disco, segmentos, lista } from "./base.js";
 import { pagerank, entrantes, SALTO } from "../js/pagerank.js";
-const L = lamina("pagerank", "¿Cuál es la página más importante?");
+const L = lamina("pagerank", "Which page is the most important?");
 const EJEMPLO = {
-  paginas: [["Inicio", .5, .13], ["Blog", .18, .34], ["Receta", .2, .7], ["Tienda", .5, .48], ["Ofertas", .82, .7], ["Sobre mí", .8, .28], ["Contacto", .58, .8]],
-  enlaces: [["Inicio", "Blog"], ["Inicio", "Tienda"], ["Inicio", "Sobre mí"], ["Blog", "Receta"], ["Blog", "Inicio"], ["Receta", "Tienda"], ["Tienda", "Ofertas"], ["Tienda", "Inicio"], ["Ofertas", "Tienda"], ["Sobre mí", "Contacto"]],
+  paginas: [["Home", .5, .13], ["Blog", .18, .34], ["Recipe", .2, .7], ["Shop", .5, .48], ["Offers", .82, .7], ["About me", .8, .28], ["Contact", .58, .8]],
+  enlaces: [["Home", "Blog"], ["Home", "Shop"], ["Home", "About me"], ["Blog", "Recipe"], ["Blog", "Home"], ["Recipe", "Shop"], ["Shop", "Offers"], ["Shop", "Home"], ["Offers", "Shop"], ["About me", "Contact"]],
 };
 let paginas, grafo, salto = SALTO, fiar = false, elegida = null, res, visitas = new Map(), clics = 0, surfistas = [];
 let arrastre = null; // { desde, x, y, movido }
@@ -32,21 +32,21 @@ function explicar() {
   const [top] = [...reales].sort((a, b) => p.get(b) - p.get(a)), [masEnlaces] = [...reales].sort((a, b) => e.get(b) - e.get(a) || p.get(b) - p.get(a));
   if (elegida && grafo.has(elegida)) {
     const vienen = nombres().filter(n => grafo.get(n).has(elegida));
-    return L.leer(`${elegida}: ${pct(p.get(elegida), 1)} de las visitas. ${vienen.length ? `Le enlazan ${enumerar(vienen)}` : "Nadie le enlaza: solo le llegan los saltos al azar"}${grafo.get(elegida).size ? `, y reparte lo suyo entre ${grafo.get(elegida).size === 1 ? "su único enlace" : `sus ${grafo.get(elegida).size} enlaces`}.` : ". No enlaza a nadie: quien llega aquí, salta a una página cualquiera."}`);
+    return L.leer(`${elegida}: ${pct(p.get(elegida), 1)} of the visits. ${vienen.length ? `It is linked from ${enumerar(vienen)}` : "Nobody links to it: only the random jumps reach it"}${grafo.get(elegida).size ? `, and it shares its own among ${grafo.get(elegida).size === 1 ? "its only link" : `its ${grafo.get(elegida).size} links`}.` : ". It links to nobody: whoever gets here jumps to any page at all."}`);
   }
   const granja = falsas().length;
-  let t = `La más visitada es ${top}, con el ${pct(p.get(top), 1)}. ${res.vueltas < 1000 ? `Hacen falta ${res.vueltas} vueltas de repartir para que los números dejen de moverse.` : "Tras 1.000 vueltas los números siguen moviéndose: hay páginas que se pasan las visitas de una a otra sin parar. Para eso están los saltos al azar: súbelos un poco."}`;
-  if (masEnlaces !== top) t += ` ${masEnlaces} recibe más enlaces (${e.get(masEnlaces)} frente a ${e.get(top)}), pero a ${top} le enlazan páginas que a su vez reciben muchas visitas.`;
+  let t = `The most visited is ${top}, with ${pct(p.get(top), 1)}. ${res.vueltas < 1000 ? `It takes ${res.vueltas} rounds of sharing for the numbers to stop moving.` : "After 1,000 rounds the numbers are still moving: some pages keep passing the visits to each other without stopping. That is what the random jumps are for: raise them a little."}`;
+  if (masEnlaces !== top) t += ` ${masEnlaces} receives more links (${e.get(masEnlaces)} against ${e.get(top)}), but ${top} is linked from pages that receive many visits themselves.`;
   if (granja) {
     const victima = [...grafo.get(falsas()[0].nombre)][0], puesto = [...reales].sort((a, b) => p.get(b) - p.get(a)).indexOf(victima) + 1;
-    t += ` Con ${granja} páginas falsas, ${victima} recibe ${e.get(victima)} enlaces y queda en el puesto ${puesto} de ${reales.length}.${fiar ? " Como los saltos solo caen en páginas de fiar, a las falsas no les llega nada que repartir." : " Pulsa «Saltar solo a páginas de fiar» y mira qué pasa."}`;
+    t += ` With ${granja} fake pages, ${victima} receives ${e.get(victima)} links and comes ${puesto} out of ${reales.length}.${fiar ? " Since the jumps only land on trusted pages, nothing reaches the fake ones for them to share out." : " Press \"Jump only to trusted pages\" and see what happens."}`;
   }
   L.leer(t);
 }
-const enumerar = xs => xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}`;
+const enumerar = xs => xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
 
 // --- dibujo ---------------------------------------------------------------
-const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.15 : .62, maximo: 900, etiqueta: "Una web de páginas unidas por flechas; cada página es más grande cuanto más la visitaría alguien que pincha al azar" }, dibujar);
+const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.15 : .62, maximo: 900, etiqueta: "A website of pages joined by arrows; each page is larger the more a random clicker would visit it" }, dibujar);
 const radio = (n, W, H = W * V.c.height / V.c.width) => { const max = Math.max(...res.p.values()); return Math.min(W, H) * (.022 + .06 * Math.sqrt(res.p.get(n) / max)); };
 const sitio = (p, W, H) => [p.x * W, p.y * H];
 function dibujar(g, W, H, T) {
@@ -87,7 +87,7 @@ function dibujar(g, W, H, T) {
     const rotulo = (t, y) => { g.lineWidth = 5; g.lineJoin = "round"; g.strokeStyle = T.panel; g.strokeText(t, dentro(t), y); g.lineWidth = 2; g.fillText(t, dentro(t), y); };
     rotulo(p.nombre, y + rr + 12);
     g.font = "500 12px Gabarito, sans-serif"; g.fillStyle = T.suave;
-    const cifra = clics > 200 ? `${pct(res.p.get(p.nombre))} · surfistas ${pct(visitas.get(p.nombre) / clics)}` : pct(res.p.get(p.nombre));
+    const cifra = clics > 200 ? `${pct(res.p.get(p.nombre))} · surfers ${pct(visitas.get(p.nombre) / clics)}` : pct(res.p.get(p.nombre));
     rotulo(cifra, y + rr + 28);
   }
 }
@@ -126,12 +126,12 @@ V.c.addEventListener("pointerup", e => {
   }
   const enl = enlaceBajo(pt);
   if (enl) { grafo.get(enl[0]).delete(enl[1]); return calcular(); }
-  if (paginas.length >= 16) return L.leer("Con dieciséis páginas ya no caben más. Quita alguna antes.");
-  let k = paginas.length + 1; while (grafo.has(`Página ${k}`)) k++;
-  const nombre = `Página ${k}`;
+  if (paginas.length >= 16) return L.leer("With sixteen pages there is no more room. Remove one first.");
+  let k = paginas.length + 1; while (grafo.has(`Page ${k}`)) k++;
+  const nombre = `Page ${k}`;
   paginas.push({ nombre, x: Math.max(.06, Math.min(.94, pt[0])), y: Math.max(.08, Math.min(.86, pt[1])), falsa: false }); grafo.set(nombre, new Set());
   elegida = nombre; quitar.disabled = false; calcular();
-  L.leer(`${nombre} es nueva y nadie le enlaza: solo le llegan los saltos al azar. Arrastra desde otra página hasta ella para enlazarla.`);
+  L.leer(`${nombre} is new and nobody links to it: only the random jumps reach it. Drag from another page to it to link it.`);
 });
 V.c.addEventListener("pointercancel", () => { arrastre = null; V.pintar(); });
 
@@ -145,49 +145,49 @@ function siguiente(s) {
 }
 const contador = el("p", { className: "ayuda-lab" });
 L.vista.append(contador);
-const suelta = boton("Soltar surfistas", () => {}, true);
-motor(suelta, ["Soltar surfistas", "Parar a los surfistas"], () => {
+const suelta = boton("Let surfers loose", () => {}, true);
+motor(suelta, ["Let surfers loose", "Stop the surfers"], () => {
   if (!surfistas.length) surfistas = Array.from({ length: 40 }, nuevoSurfista);
   const v = quieto() ? 1 : .06;
   surfistas = surfistas.map(s => { s.t += s.salta ? .25 : v; return s.t >= 1 ? siguiente(s) : s; });
   V.pintar();
-  const cuenta = `Los surfistas llevan ${miles(clics)} clics. Cuantos más dan, más se parece lo que cuentan (el segundo número de cada página) a lo que sale del cálculo. Los puntos de color son saltos a una página cualquiera.`;
+  const cuenta = `The surfers have made ${miles(clics)} clicks. The more they make, the closer their counts (the second number on each page) get to the calculated ones. The coloured dots are jumps to any page.`;
   if (clics > 200 && contador.textContent !== cuenta) contador.textContent = cuenta;
 });
 
 // --- mandos --------------------------------------------------------------------
-const quitar = boton("Quitar la página elegida", () => {
+const quitar = boton("Remove the chosen page", () => {
   if (!elegida) return;
   paginas = paginas.filter(p => p.nombre !== elegida); grafo.delete(elegida); for (const s of grafo.values()) s.delete(elegida);
   elegida = null; quitar.disabled = true; calcular();
 });
 quitar.disabled = true;
-const granja = boton("Hacer trampa: granja de enlaces", () => {
+const granja = boton("Cheat: link farm", () => {
   elegida = null; quitar.disabled = true;
-  if (falsas().length) { for (const p of falsas()) grafo.delete(p.nombre); paginas = paginas.filter(p => !p.falsa); granja.textContent = "Hacer trampa: granja de enlaces"; return calcular(); }
+  if (falsas().length) { for (const p of falsas()) grafo.delete(p.nombre); paginas = paginas.filter(p => !p.falsa); granja.textContent = "Cheat: link farm"; return calcular(); }
   const reales = paginas.map(p => p.nombre), victima = [...reales].sort((a, b) => res.p.get(a) - res.p.get(b))[0];
   // Las falsas, en abanico alrededor de su víctima, hacia fuera del dibujo.
   const v = paginas.find(p => p.nombre === victima), base = Math.atan2(v.y - .5, v.x - .5);
   for (let i = 0; i < 8; i++) {
-    const a = base + (i - 3.5) * .32, nombre = `falsa ${i + 1}`;
+    const a = base + (i - 3.5) * .32, nombre = `fake ${i + 1}`;
     paginas.push({ nombre, x: Math.max(.03, Math.min(.97, v.x + Math.cos(a) * .17)), y: Math.max(.04, Math.min(.92, v.y + Math.sin(a) * .2)), falsa: true }); grafo.set(nombre, new Set([victima]));
   }
-  granja.textContent = "Quitar la granja"; calcular();
+  granja.textContent = "Remove the farm"; calcular();
 });
-const modo = segmentos("Al saltar, cae en", [["todas", "Cualquier página"], ["fiar", "Saltar solo a páginas de fiar"]], "todas", v => { fiar = v === "fiar"; elegida = null; quitar.disabled = true; calcular(); });
-const s = rango("De cada 100 clics, saltos a una página cualquiera", { min: 0, max: 60, valor: 15, formato: x => `${x}` }, v => { salto = v / 100; elegida = null; quitar.disabled = true; calcular(); });
+const modo = segmentos("A jump lands on", [["todas", "Any page"], ["fiar", "Jump only to trusted pages"]], "todas", v => { fiar = v === "fiar"; elegida = null; quitar.disabled = true; calcular(); });
+const s = rango("Out of every 100 clicks, jumps to any page", { min: 0, max: 60, valor: 15, formato: x => `${x}` }, v => { salto = v / 100; elegida = null; quitar.disabled = true; calcular(); });
 // Con teclado: elegir dos páginas y enlazarlas (o quitar el enlace).
-const desde = lista("Desde", []), hasta = lista("Hasta", []);
+const desde = lista("From", []), hasta = lista("To", []);
 function rellenar() {
   for (const l of [desde, hasta]) { const antes = l.valor; l.entrada.replaceChildren(...paginas.filter(p => !p.falsa).map(p => el("option", { value: p.nombre, textContent: p.nombre }))); if (grafo.has(antes)) l.valor = antes; }
   if (desde.valor === hasta.valor && hasta.entrada.options.length > 1) hasta.entrada.selectedIndex = (desde.entrada.selectedIndex + 1) % hasta.entrada.options.length;
 }
-const enlazar = boton("Enlazar o desenlazar", () => {
+const enlazar = boton("Link or unlink", () => {
   const a = desde.valor, b = hasta.valor;
-  if (!a || !b || a === b) return L.leer("Elige dos páginas distintas.");
+  if (!a || !b || a === b) return L.leer("Choose two different pages.");
   const s = grafo.get(a), habia = s.has(b); habia ? s.delete(b) : s.add(b); calcular();
-  L.leer(`${habia ? "Quitado" : "Añadido"} el enlace de ${a} a ${b}. Ahora ${b} tiene el ${pct(res.p.get(b), 1)} de las visitas.`);
+  L.leer(`The link from ${a} to ${b} has been ${habia ? "removed" : "added"}. Now ${b} has ${pct(res.p.get(b), 1)} of the visits.`);
 });
-L.controles.append(el("div", { className: "fila" }, suelta, granja, quitar, boton("Volver al ejemplo", () => { cargar(EJEMPLO); granja.textContent = "Hacer trampa: granja de enlaces"; })), s.nodo, modo.nodo, el("div", { className: "fila" }, desde.nodo, hasta.nodo, enlazar),
-  el("p", { className: "ayuda-lab", textContent: "Toca el fondo para añadir una página. Arrastra de una página a otra para enlazarlas, o para quitar el enlace. Toca un enlace para borrarlo y una página para ver de dónde le vienen las visitas." }));
+L.controles.append(el("div", { className: "fila" }, suelta, granja, quitar, boton("Back to the example", () => { cargar(EJEMPLO); granja.textContent = "Cheat: link farm"; })), s.nodo, modo.nodo, el("div", { className: "fila" }, desde.nodo, hasta.nodo, enlazar),
+  el("p", { className: "ayuda-lab", textContent: "Tap the background to add a page. Drag from one page to another to link them, or to remove the link. Tap a link to delete it and a page to see where its visits come from." }));
 cargar(EJEMPLO);

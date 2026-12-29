@@ -1,0 +1,15 @@
+{
+ "¿Quién vive cerca de quién?": "Who lives near whom?",
+ "alegría": "joy",
+ "Mapa de palabras en dos dimensiones, con la elegida unida a sus cinco vecinas": "Map of words in two dimensions, with the chosen one linked to its five neighbours",
+ "Palabra": "Word (the model read it in Spanish)",
+ "Compararla con": "Compare it with",
+ "Las más parecidas a «${palabras[sel]}» son ${v.slice(0, 5).map(i => `${palabras[i]} (${num(similitud[sel][i])})`).join(\", \")}. ${j === sel ? \"\" : `«${palabras[j]}» queda en el puesto ${puesto} de ${v.length}, con ${num(similitud[sel][j])}.`}": "The words most similar to \"${palabras[sel]}\" are ${v.slice(0, 5).map(i => `${palabras[i]} (${num(similitud[sel][i])})`).join(\", \")}. ${j === sel ? \"\" : `\"${palabras[j]}\" is number ${puesto} of ${v.length}, with ${num(similitud[sel][j])}.`}",
+ "«${palabras[j]}» queda en el puesto ${puesto} de ${v.length}, con ${num(similitud[sel][j])}.": "\"${palabras[j]}\" is number ${puesto} of ${v.length}, with ${num(similitud[sel][j])}.",
+ "Mismo grupo: ${grupos[sel]}": "Same group: ${grupos[sel]}",
+ "Vecina de otro grupo": "Neighbour from another group",
+ "Una al azar": "One at random",
+ "código:const { palabras, grupos, xy, similitud } =": "const { grupos: enEspanol, xy, similitud } =",
+ "código:.then(r => r.json());": ".then(r => r.json());\n// The model was given the Spanish words; these are their translations, in the same order.\nconst palabras = [\"dog\", \"cat\", \"horse\", \"cow\", \"tiger\", \"lion\", \"eagle\", \"shark\", \"whale\", \"mouse\", \"hen\", \"snake\", \"bread\", \"cheese\", \"apple\", \"orange\", \"omelette\", \"paella\", \"chocolate\", \"coffee\", \"wine\", \"salad\", \"soup\", \"ice cream\", \"Madrid\", \"Barcelona\", \"Seville\", \"Paris\", \"London\", \"Rome\", \"Tokyo\", \"Buenos Aires\", \"Berlin\", \"Lima\", \"doctor\", \"nurse\", \"teacher\", \"engineer\", \"lawyer\", \"cook\", \"firefighter\", \"journalist\", \"carpenter\", \"painter\", \"joy\", \"sadness\", \"fear\", \"anger\", \"surprise\", \"love\", \"jealousy\", \"calm\", \"pride\", \"shame\", \"car\", \"train\", \"plane\", \"ship\", \"bicycle\", \"bus\", \"underground\", \"helicopter\", \"lorry\", \"motorbike\", \"computer\", \"telephone\", \"internet\", \"robot\", \"program\", \"screen\", \"keyboard\", \"satellite\", \"algorithm\", \"data\", \"football\", \"basketball\", \"tennis\", \"swimming\", \"cycling\", \"athletics\", \"chess\", \"boxing\", \"skiing\", \"gymnastics\"];\nconst traduce = {\"animales\": \"animals\", \"comida\": \"food\", \"ciudades\": \"cities\", \"oficios\": \"jobs\", \"emociones\": \"emotions\", \"transporte\": \"transport\", \"tecnología\": \"technology\", \"deporte\": \"sport\"}, grupos = enEspanol.map(g => traduce[g] ?? g);",
+ "código:localeCompare(b[1], \"es\")": "localeCompare(b[1], \"en\")"
+}

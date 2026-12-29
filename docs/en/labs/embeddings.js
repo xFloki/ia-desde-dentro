@@ -1,14 +1,17 @@
 // Mapa de 84 palabras. Las distancias de verdad se calculan con los 384 números; el dibujo los aplasta a dos.
 import { lamina, lista, lienzo, boton, fila, el, num, limitar } from "./base.js";
-const L = lamina("embeddings", "¿Quién vive cerca de quién?");
-const { palabras, grupos, xy, similitud } = await fetch(new URL("../../datos/palabras.json", import.meta.url)).then(r => r.json());
+const L = lamina("embeddings", "Who lives near whom?");
+const { grupos: enEspanol, xy, similitud } = await fetch(new URL("../../datos/palabras.json", import.meta.url)).then(r => r.json());
+// The model was given the Spanish words; these are their translations, in the same order.
+const palabras = ["dog", "cat", "horse", "cow", "tiger", "lion", "eagle", "shark", "whale", "mouse", "hen", "snake", "bread", "cheese", "apple", "orange", "omelette", "paella", "chocolate", "coffee", "wine", "salad", "soup", "ice cream", "Madrid", "Barcelona", "Seville", "Paris", "London", "Rome", "Tokyo", "Buenos Aires", "Berlin", "Lima", "doctor", "nurse", "teacher", "engineer", "lawyer", "cook", "firefighter", "journalist", "carpenter", "painter", "joy", "sadness", "fear", "anger", "surprise", "love", "jealousy", "calm", "pride", "shame", "car", "train", "plane", "ship", "bicycle", "bus", "underground", "helicopter", "lorry", "motorbike", "computer", "telephone", "internet", "robot", "program", "screen", "keyboard", "satellite", "algorithm", "data", "football", "basketball", "tennis", "swimming", "cycling", "athletics", "chess", "boxing", "skiing", "gymnastics"];
+const traduce = {"animales": "animals", "comida": "food", "ciudades": "cities", "oficios": "jobs", "emociones": "emotions", "transporte": "transport", "tecnología": "technology", "deporte": "sport"}, grupos = enEspanol.map(g => traduce[g] ?? g);
 const xs = xy.map(p => p[0]), ys = xy.map(p => p[1]);
 const [ax, bx, ay, by] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-let sel = Math.max(0, palabras.indexOf("alegría"));
+let sel = Math.max(0, palabras.indexOf("joy"));
 const vecinos = i => palabras.map((_, j) => j).filter(j => j !== i).sort((a, b) => similitud[i][b] - similitud[i][a]);
 const forma = (g, k, x, y, r, c) => { g.fillStyle = c; g.beginPath(); const n = [0, 4, 3, 6, 5][k % 5]; if (!n) g.arc(x, y, r, 0, 7); else for (let i = 0; i < n; i++) g.lineTo(x + r * 1.2 * Math.sin(6.283 * i / n), y - r * 1.2 * Math.cos(6.283 * i / n)); g.closePath(); g.fill(); };
 let sitios = [];
-const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.05 : .72, etiqueta: "Mapa de palabras en dos dimensiones, con la elegida unida a sus cinco vecinas" }, (g, W, H, T) => {
+const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.05 : .72, etiqueta: "Map of words in two dimensions, with the chosen one linked to its five neighbours" }, (g, W, H, T) => {
   const m = W < 480 ? 26 : 46; sitios = xy.map(([x, y]) => [m + (x - ax) / (bx - ax) * (W - 2 * m), H - m * .7 - (y - ay) / (by - ay) * (H - 1.4 * m)]);
   const cinco = vecinos(sel).slice(0, 5), [sx, sy] = sitios[sel];
   cinco.forEach((j, k) => { g.strokeStyle = T.tinta; g.lineWidth = 3.2 - k * .5; g.beginPath(); g.moveTo(sx, sy); g.lineTo(...sitios[j]); g.stroke(); });
@@ -29,16 +32,16 @@ const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.05 : .72, etiqueta:
 });
 V.c.style.cursor = "pointer";
 V.c.addEventListener("click", e => { const r = V.c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; sel = sitios.map((s, i) => [Math.hypot(s[0] - x, s[1] - y), i]).sort((a, b) => a[0] - b[0])[0][1]; pintar(); });
-const orden = palabras.map((p, i) => [String(i), p]).sort((a, b) => a[1].localeCompare(b[1], "es"));
-const cual = lista("Palabra", orden, v => { sel = +v; pintar(); }), otra = lista("Compararla con", orden, pintar);
+const orden = palabras.map((p, i) => [String(i), p]).sort((a, b) => a[1].localeCompare(b[1], "en"));
+const cual = lista("Word (the model read it in Spanish)", orden, v => { sel = +v; pintar(); }), otra = lista("Compare it with", orden, pintar);
 otra.valor = palabras.indexOf("tristeza");
 const nombres = el("p", { className: "leyenda-lab" }); L.vista.append(nombres);
 function pintar() {
   cual.valor = sel; const v = vecinos(sel), j = +otra.valor, puesto = v.indexOf(j) + 1;
-  L.leer(`Las más parecidas a «${palabras[sel]}» son ${v.slice(0, 5).map(i => `${palabras[i]} (${num(similitud[sel][i])})`).join(", ")}. ${j === sel ? "" : `«${palabras[j]}» queda en el puesto ${puesto} de ${v.length}, con ${num(similitud[sel][j])}.`}`);
+  L.leer(`The words most similar to "${palabras[sel]}" are ${v.slice(0, 5).map(i => `${palabras[i]} (${num(similitud[sel][i])})`).join(", ")}. ${j === sel ? "" : `"${palabras[j]}" is number ${puesto} of ${v.length}, with ${num(similitud[sel][j])}.`}`);
   const fuera = v.slice(0, 5).filter(i => grupos[i] !== grupos[sel]).length;
-  nombres.replaceChildren(...[[1, `Mismo grupo: ${grupos[sel]}`], ...(fuera ? [[4, "Vecina de otro grupo"]] : [])].map(([p, t]) => el("span", { className: `papel p${p}`, textContent: t })));
+  nombres.replaceChildren(...[[1, `Same group: ${grupos[sel]}`], ...(fuera ? [[4, "Neighbour from another group"]] : [])].map(([p, t]) => el("span", { className: `papel p${p}`, textContent: t })));
   V.pintar();
 }
-L.controles.append(cual.nodo, otra.nodo, fila(boton("Una al azar", () => { sel = Math.floor(Math.random() * palabras.length); pintar(); })));
+L.controles.append(cual.nodo, otra.nodo, fila(boton("One at random", () => { sel = Math.floor(Math.random() * palabras.length); pintar(); })));
 pintar();

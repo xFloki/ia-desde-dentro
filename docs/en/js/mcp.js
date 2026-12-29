@@ -1,7 +1,7 @@
 // El servidor MCP de modulos/16-mcp-y-multiagente/servidor_mcp.py, en JavaScript y sin red: mismos mensajes.
 export const VERSION = "2026-07-28", CLAVE_VERSION = "io.modelcontextprotocol/protocolVersion", IDENTIDAD = { name: "barataria", version: "0.1.0" };
 const RESPONSABLES = { rocinante: "Sansón Carrasco", rucio: "Dorotea Micomicona", yelmo: "Ginés Pasamonte" };
-export const HERRAMIENTAS = [{ name: "responsable_de", description: "Devuelve quién dirige un equipo de Ínsula Barataria.", inputSchema: { type: "object", properties: { equipo: { type: "string" } }, required: ["equipo"], additionalProperties: false } }];
+export const HERRAMIENTAS = [{ name: "responsable_de", description: "Returns who leads a team at Ínsula Barataria.", inputSchema: { type: "object", properties: { equipo: { type: "string" } }, required: ["equipo"], additionalProperties: false } }];
 class ErrorRPC extends Error { constructor(code, message, data) { super(message); this.error = { code, message, ...(data ? { data } : {}) }; } }
 function atender(metodo, params) {
   const meta = params._meta && typeof params._meta === "object" ? params._meta : {}, version = meta[CLAVE_VERSION] ?? null;
@@ -12,7 +12,7 @@ function atender(metodo, params) {
     if (params.name !== "responsable_de") throw new ErrorRPC(-32602, `Unknown tool: ${params.name ?? "None"}`);
     const args = params.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments) ? params.arguments : {}, equipo = String(args.equipo ?? "").toLowerCase();
     if (Object.hasOwn(RESPONSABLES, equipo)) return { content: [{ type: "text", text: RESPONSABLES[equipo] }], isError: false };
-    return { content: [{ type: "text", text: `No existe el equipo '${equipo}'. Equipos: ${Object.keys(RESPONSABLES).join(", ")}` }], isError: true };
+    return { content: [{ type: "text", text: `There is no team called '${equipo}'. Teams: ${Object.keys(RESPONSABLES).join(", ")}` }], isError: true };
   }
   throw new ErrorRPC(-32601, `Method not found: ${metodo}`);
 }

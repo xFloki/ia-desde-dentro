@@ -1,0 +1,4 @@
+{
+ "Devuelve quién dirige un equipo de Ínsula Barataria.": "Returns who leads a team at Ínsula Barataria.",
+ "No existe el equipo '${equipo}'. Equipos: ${Object.keys(RESPONSABLES).join(\", \")}": "There is no team called '${equipo}'. Teams: ${Object.keys(RESPONSABLES).join(\", \")}"
+}

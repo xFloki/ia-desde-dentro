@@ -1,7 +1,7 @@
 // La red de proyectos/adivina-mi-dibujo y su forma de pintar los trazos, en JavaScript.
 import { cargarPesos, densa, relu, softmax } from "./pesos.js";
 const { ficha, pesos: [W1, b1, W2, b2, W3, b3, W4, b4] } = await cargarPesos("dibujos");
-export const cosas = ficha.cosas; // [[«un», «gato»], …]
+export const cosas = (await (await fetch(new URL("../datos/dibujos.json", import.meta.url))).json()).cosas; // [["a", "cat"], …]
 // De trazos (listas de puntos [x, y]) a 28 × 28: se encaja en el recuadro y cada píxel mira a qué distancia le queda la línea.
 export function pintar(trazos, grosor = .85) {
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const t of trazos) for (const [x, y] of t) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }

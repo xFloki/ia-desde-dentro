@@ -1,9 +1,9 @@
 // Coloca figuras y mira qué cajas propone el detector y qué píxeles marca la U-Net del módulo 29.
 import { lamina, segmentos, rango, boton, fila, lienzo, azar, el, num, plural, pct, limitar, mezclar, leyenda } from "./base.js";
 import { detectar, sinRepetir, segmentar, solape, CLASES } from "../js/modelo-vision.js";
-const L = lamina("deteccion", "Coloca figuras y mira qué ve la red");
+const L = lamina("deteccion", "Place shapes and see what the network sees");
 const PAPEL = ["d1", "d4", "d3"], R = azar(7); let figuras = [], imagen = new Float32Array(1024), cajas = [], crudas = [], mapa = null, ruido = 0, agarrada = -1, elegida = 0;
-const V = lienzo(L.vista, { proporcion: 1, maximo: 440, etiqueta: "Imagen de 32 por 32 píxeles con figuras que se pueden arrastrar" }, (g, W, H, T) => {
+const V = lienzo(L.vista, { proporcion: 1, maximo: 440, etiqueta: "32 by 32 pixel image with shapes you can drag" }, (g, W, H, T) => {
   const k = W / 32, colores = PAPEL.map(p => T[p]);
   for (let i = 0; i < 1024; i++) { const v = limitar(imagen[i], 0, 1), m = mapa?.[i]; g.fillStyle = m ? mezclar(T.fondo, colores[m - 1], .55 + .45 * v) : mezclar(T.fondo, T.tinta, v * .75); g.fillRect(i % 32 * k, Math.floor(i / 32) * k, k + .5, k + .5); }
   g.lineWidth = 3; g.font = "600 14px Gabarito, sans-serif"; g.textBaseline = "bottom";
@@ -16,14 +16,14 @@ const V = lienzo(L.vista, { proporcion: 1, maximo: 440, etiqueta: "Imagen de 32 
   if (f && V.c.matches(":focus-visible")) { g.setLineDash([5, 4]); g.lineWidth = 3; g.strokeStyle = T.tinta; g.strokeRect((f.x - f.r - 1.5) * k, (f.y - f.r - 1.5) * k, (2 * f.r + 3) * k, (2 * f.r + 3) * k); g.setLineDash([]); }
   g.strokeStyle = T.fuerte; g.lineWidth = 2; g.strokeRect(1, 1, W - 2, H - 2);
 });
-L.vista.append(leyenda([[1, "Círculo"], [4, "Cuadrado"], [3, "Cruz"]]), el("p", { className: "ayuda-lab", id: "ayuda-deteccion", textContent: "Arrastra las figuras. Con teclado: Intro elige otra, las flechas la mueven y Supr la quita." }));
+L.vista.append(leyenda([[1, "Circle"], [4, "Square"], [3, "Cross"]]), el("p", { className: "ayuda-lab", id: "ayuda-deteccion", textContent: "Drag the shapes. With the keyboard: Enter chooses another, the arrows move it and Delete removes it." }));
 const toca = (f, x, y, r = f.r) => { const a = Math.abs(x - f.x), b = Math.abs(y - f.y); return f.clase === 0 ? a * a + b * b < r * r : f.clase === 1 ? Math.max(a, b) < r : Math.max(a, b) < r && Math.min(a, b) < r / 3; };
-const modo = segmentos("Qué hace la red", [["cajas", "Detectar: cajas"], ["pixeles", "Segmentar: píxeles"]], "cajas", () => ver());
-const quien = segmentos("Cómo se entrenó", [["todas", "Avisan todas las casillas"], ["centro", "Avisa solo la del centro"]], "todas", () => ver());
-const limpiar = segmentos("Cajas repetidas", [["no", "Dejarlas"], ["si", "Quitarlas con NMS"]], "no", () => ver());
-const minimo = rango("Confianza mínima", { min: .1, max: .95, paso: .05, valor: .5, formato: v => num(v) }, () => ver());
-const tope = rango("Solape para ser repetidas", { min: .1, max: .9, paso: .05, valor: .5, formato: v => num(v) }, () => ver());
-const nieve = rango("Ruido de la imagen", { min: 0, max: .6, paso: .05, valor: .15, formato: v => num(v) }, v => { ruido = v; ver(); }); ruido = nieve.valor;
+const modo = segmentos("What the network does", [["boxes", "Detect: boxes"], ["pixeles", "Segment: pixels"]], "boxes", () => ver());
+const quien = segmentos("How it was trained", [["todas", "Every cell speaks up"], ["centro", "Only the centre one speaks up"]], "todas", () => ver());
+const limpiar = segmentos("Repeated boxes", [["no", "Leave them"], ["si", "Remove them with NMS"]], "no", () => ver());
+const minimo = rango("Minimum confidence", { min: .1, max: .95, paso: .05, valor: .5, formato: v => num(v) }, () => ver());
+const tope = rango("Overlap to count as repeated", { min: .1, max: .9, paso: .05, valor: .5, formato: v => num(v) }, () => ver());
+const nieve = rango("Noise in the image", { min: 0, max: .6, paso: .05, valor: .15, formato: v => num(v) }, v => { ruido = v; ver(); }); ruido = nieve.valor;
 const granos = Float32Array.from({ length: 1024 }, () => R.normal());
 function ver() {
   for (let i = 0; i < 1024; i++) { const f = figuras.findLast(f => toca(f, i % 32 + .5, Math.floor(i / 32) + .5)); imagen[i] = (f ? f.brillo : 0) + granos[i] * ruido; }
@@ -34,13 +34,13 @@ function ver() {
   if (porPixel) {
     mapa = segmentar(imagen); let bien = 0, total = 0;
     for (let i = 0; i < 1024; i++) { const f = figuras.findLast(f => toca(f, i % 32 + .5, Math.floor(i / 32) + .5)), v = f ? f.clase + 1 : 0; if (v || mapa[i]) { total++; bien += v === mapa[i]; } }
-    L.leer(!n ? total ? `No hay figuras y aun así ha marcado ${plural(total, "píxel", "píxeles")}.` : "No hay nada, y no marca nada. Añade una figura." : `Cada píxel tiene su respuesta. De los que son figura o se han marcado como tal, acierta el ${pct(bien / total)}. ${n > 1 ? "Si juntas dos figuras iguales se funden en una mancha: sabe qué es cada píxel, no de cuál de las dos es." : "Prueba a subir el ruido."}`);
+    L.leer(!n ? total ? `There are no shapes and even so it has marked ${plural(total, "pixel", "pixels")}.` : "There is nothing there, and it marks nothing. Add a shape." : `Every pixel has its answer. Of the ones that are part of a shape or were marked as such, it gets ${pct(bien / total)} right. ${n > 1 ? "If you put two identical shapes together they merge into one patch: it knows what each pixel is, not which of the two it belongs to." : "Try raising the noise."}`);
   } else {
     mapa = null; crudas = detectar(imagen, quien.valor, minimo.valor); cajas = limpiar.valor === "si" ? sinRepetir(crudas, tope.valor) : crudas;
     const ve = new Set(); let buenas = 0;
     for (const c of [...cajas].sort((a, b) => b.seguro - a.seguro)) { const j = figuras.findIndex((f, i) => !ve.has(i) && f.clase === c.clase && solape(c.caja, [f.x - f.r, f.y - f.r, f.x + f.r, f.y + f.r]) >= .5); if (j >= 0) { ve.add(j); buenas++; } }
     const sobran = cajas.length - buenas, faltan = n - ve.size;
-    L.leer(!n ? cajas.length ? `No hay figuras y propone ${plural(cajas.length, "caja", "cajas")}.` : "No hay nada, y no dice nada. Añade una figura." : `${plural(n, "figura", "figuras")} y ${plural(cajas.length, "caja", "cajas")}. ${faltan ? `Se le ${faltan === 1 ? "escapa una" : `escapan ${faltan}`}. ` : "Encuentra todas. "}${sobran ? `${sobran === 1 ? "Sobra una" : `Sobran ${sobran}`}: ${limpiar.valor === "no" ? "prueba a quitar las repetidas." : "se equivoca de figura o de sitio."}` : "No sobra ninguna caja."}`);
+    L.leer(!n ? cajas.length ? `There are no shapes and it proposes ${plural(cajas.length, "box", "boxes")}.` : "There is nothing there, and it says nothing. Add a shape." : `${plural(n, "shape", "shapes")} and ${plural(cajas.length, "box", "boxes")}. ${faltan ? `It misses ${faltan === 1 ? "one" : faltan}. ` : "It finds them all. "}${sobran ? `${sobran === 1 ? "One is" : `${sobran} are`} wrong: ${limpiar.valor === "no" ? "try removing the repeated ones." : "the shape or the place is mistaken."}` : "There are no extra boxes."}`);
   }
   V.pintar();
 }
@@ -60,12 +60,12 @@ V.c.addEventListener("keydown", e => {
   const paso = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!figuras.length || e.ctrlKey || e.metaKey || e.altKey) return;
   elegida = Math.min(elegida, figuras.length - 1); const f = figuras[elegida];
   if (paso) mover(f, f.x + paso[0], f.y + paso[1]);
-  else if (e.key === "Enter" || e.key === " ") { elegida = (elegida + 1) % figuras.length; L.leer(`Mueves la figura ${elegida + 1} de ${figuras.length}: ${CLASES[figuras[elegida].clase]}.`); V.pintar(); }
+  else if (e.key === "Enter" || e.key === " ") { elegida = (elegida + 1) % figuras.length; L.leer(`You are moving shape ${elegida + 1} of ${figuras.length}: ${CLASES[figuras[elegida].clase]}.`); V.pintar(); }
   else if (e.key === "Delete" || e.key === "Backspace") { figuras.splice(elegida, 1); elegida = 0; ver(); }
   else return;
   e.preventDefault();
 });
 const con = (t, c) => el("div", { className: "control ancho-total" }, t, c.nodo);
-L.controles.append(con("Qué hace la red", modo), con("Cómo se entrenó", quien), con("Cajas repetidas", limpiar), minimo.nodo, tope.nodo, nieve.nodo,
-  fila(boton("Otra escena", escena, true), ...CLASES.map((c, i) => boton(`Añadir ${c}`, () => anadir(i))), boton("Quitar todo", () => { figuras = []; ver(); })));
+L.controles.append(con("What the network does", modo), con("How it was trained", quien), con("Repeated boxes", limpiar), minimo.nodo, tope.nodo, nieve.nodo,
+  fila(boton("Another scene", escena, true), ...CLASES.map((c, i) => boton(`Add ${c}`, () => anadir(i))), boton("Remove them all", () => { figuras = []; ver(); })));
 figuras = [{ clase: 0, r: 6, x: 9, y: 10, brillo: .9 }, { clase: 2, r: 6, x: 23, y: 12, brillo: .8 }, { clase: 1, r: 5, x: 14, y: 25, brillo: .7 }]; ver();

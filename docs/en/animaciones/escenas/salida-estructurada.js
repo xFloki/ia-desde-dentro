@@ -90,14 +90,14 @@ export default {
         const y = y0 + (est ? 30 : 36) + i * dy, a = (f(3) === 0 ? turno(f(0), i, 4) : 1) * a0, q = filtro ? mezcla(pr, p.q[i], filt) : pr, x0 = 4, gana = i === p.i ? elige : 0, vale = p.q[i] > 0, ap = ok || !filtro ? 1 : 1 - 0.5 * filt, malo = !ok && (filtro ? filt > 0 : gana > 0);
         const L = (wB - wN - 62) * q;
         g.caja(x0 + wN + 10, y - 9, L, 18, { relleno: 'd2', radio: 3, alfa: a * ap });
-        g.texto(`${num(100 * q, 0)} %`, x0 + wN + 18 + L, y, { tam: 14, peso: 600, alfa: a * ap });
+        g.texto(`${num(100 * q, 0)}%`, x0 + wN + 18 + L, y, { tam: 14, peso: 600, alfa: a * ap });
         g.ficha(s.trim(), x0, y - hC / 2, wN, hC, { mono: true, tam: 14, peso: 600, alfa: a * ap, relleno: gana > 0.5 ? 'marcador' : 'panel', tinta: gana > 0.5 ? 'marcadorTinta' : 'tinta', color: malo ? 'mal' : 'lineaFuerte', grosor: malo && gana > 0 ? 3 : 1.5 });
         if (!ok && filtro && filt > 0) g.linea(x0 + 4, y, x0 + 4 + (wN - 8) * filt, y, { color: 'mal', grosor: 2.5, alfa: a0 });
         // El token elegido sube a su sitio
         if (gana > 0 && gana < 1) { const [sx, sy, sw] = sitios[k]; g.ficha(s.trim(), mezcla(x0, sx, gana), mezcla(y - hC / 2, sy, gana), mezcla(wN, sw, gana), 29, { ...m, relleno: 'marcador', tinta: 'marcadorTinta', color: 'marcadorTinta' }); }
         if (!juega) return;
-        if (vale) g.zona(x0, y - hC / 2, wN, hC, 'juego', ({ elige: e }) => ({ elige: [...Array.from({ length: k }, (_, j) => e[j] ?? null), i], mira: limitar(k + (ok || t.c[i][3] ? 1 : 0), 0, N - 1) }), { etiqueta: `Elegir ${s.trim()}, con un ${num(100 * p.q[i], 0)} %`, puesto: i === p.i });
-        else g.nota(x0, y - hC / 2, wN, hC, `Prohibido aquí. ${t.regla}. El modelo le daba un ${num(100 * pr, 0)} %.`);
+        if (vale) g.zona(x0, y - hC / 2, wN, hC, 'juego', ({ elige: e }) => ({ elige: [...Array.from({ length: k }, (_, j) => e[j] ?? null), i], mira: limitar(k + (ok || t.c[i][3] ? 1 : 0), 0, N - 1) }), { etiqueta: `Elegir ${s.trim()}, con un ${num(100 * p.q[i], 0)}%`, puesto: i === p.i });
+        else g.nota(x0, y - hC / 2, wN, hC, `Prohibido aquí. ${t.regla}. El modelo le daba un ${num(100 * pr, 0)}%.`);
       });
     }
     if (fin > 0) {

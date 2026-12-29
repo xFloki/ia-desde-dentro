@@ -1,0 +1,3 @@
+{
+ "código:export const articulo = n => (LA.has(n) || (n.endsWith(\"a\") && !EL.has(n)) ? \"una \" : \"un \") + n;": "export const articulo = n => (/^[aeiou]/.test(n) ? \"an \" : \"a \") + n;"
+}

@@ -1,0 +1,12 @@
+{
+ "✓ Hecho": "✓ Done",
+ "Todo el temario": "The whole syllabus",
+ "${nums.length} módulos: ${nums.slice(0, -1).join(\", \")} y ${nums.at(-1)}. Los tienes marcados en la lista.": "${nums.length} modules: ${nums.slice(0, -1).join(\", \")} and ${nums.at(-1)}. They are marked in the list.",
+ "Anterior": "Previous",
+ "Proyecto anterior": "Previous project",
+ "Siguiente": "Next",
+ "Proyecto siguiente": "Next project",
+ "${i + 1} de ${actos.length}": "${i + 1} of ${actos.length}",
+ "Cargando…": "Loading…",
+ "Este proyecto no se ha podido cargar aquí. En su página tienes el programa y cómo usarlo.": "This project could not be loaded here. Its page has the program and how to use it."
+}

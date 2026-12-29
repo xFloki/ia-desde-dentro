@@ -1,0 +1,20 @@
+{
+ "Escribe una cifra": "Write a digit",
+ "Zona para dibujar una cifra con el ratón o con el dedo": "Area for drawing a digit with the mouse or your finger",
+ "Dibuja aquí": "Draw here",
+ "Lo que recibe la red: 28 × 28 números": "What the network receives: 28 × 28 numbers",
+ "Lo que responde cada filtro de la primera capa": "How each filter in the first layer responds",
+ "La cifra reducida a 28 por 28 casillas": "The digit reduced to 28 by 28 cells",
+ "Doce mapas de 14 por 14, uno por filtro": "Twelve 14 by 14 maps, one per filter",
+ "Preparación": "Preparation",
+ "Centrar y ajustar el tamaño": "Centre it and adjust the size",
+ "Tal como la dibujo": "Just as I draw it",
+ "Dibuja una cifra del 0 al 9, o elige un ejemplo.": "Draw a digit from 0 to 9, or choose an example.",
+ "Lee un ${orden[0]} con un ${pct(p[orden[0]])}, y quien lo escribió quiso poner un ${ejemplo.cifra}. Estar segura no es tener razón.": "It reads a ${orden[0]} with ${pct(p[orden[0]])}, and the person who wrote it meant a ${ejemplo.cifra}. Being sure is not the same as being right.",
+ "Lee un ${orden[0]}, con un ${pct(p[orden[0]])}.${ejemplo ? \"\" : \" Prueba a dibujar una letra o una cara: también contestará con una cifra, porque no conoce otra cosa.\"}": "It reads a ${orden[0]}, with ${pct(p[orden[0]])}.${ejemplo ? \"\" : \" Try drawing a letter or a face: it will answer with a digit too, because it knows nothing else.\"}",
+ " Prueba a dibujar una letra o una cara: también contestará con una cifra, porque no conoce otra cosa.": " Try drawing a letter or a face: it will answer with a digit too, because it knows nothing else.",
+ "Duda entre ${orden[0]} (${pct(p[orden[0]])}) y ${orden[1]} (${pct(p[orden[1]])}).": "It hesitates between ${orden[0]} (${pct(p[orden[0]])}) and ${orden[1]} (${pct(p[orden[1]])}).",
+ "Borrar": "Clear",
+ "Ver una cifra de otra persona": "See someone else's digit",
+ "Ver un error": "See a mistake"
+}

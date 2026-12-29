@@ -8,5 +8,5 @@ caja.addEventListener("input", () => {
   let n = 0;
   for (const e of entradas) { e.nodo.hidden = !(q.length < 3 ? e.termino.includes(q) : e.todo.includes(q)); if (!e.nodo.hidden) n++; }
   document.querySelectorAll(".letra-glosario").forEach(s => s.hidden = !s.querySelector("dl > div:not([hidden])"));
-  aviso.textContent = !q ? "" : n === 0 ? `Ningún término contiene «${caja.value.trim()}». Prueba con menos letras o con su nombre en inglés.` : n === 1 ? "1 término" : `${n} términos`;
+  aviso.textContent = !q ? "" : n === 0 ? `No term contains "${caja.value.trim()}". Try fewer letters.` : n === 1 ? "1 term" : `${n} terms`;
 });

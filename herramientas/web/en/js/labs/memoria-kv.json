@@ -1,0 +1,23 @@
+{
+ "¿Cuántas conversaciones caben en la GPU?": "How many conversations fit in the GPU?",
+ "Modelo": "Model",
+ "8.000 millones de parámetros": "8 billion parameters",
+ "Claves y valores": "Keys and values",
+ "Una por cabeza": "One per head",
+ "Agrupadas": "Grouped",
+ "Una para todas": "One for all",
+ "Números de": "Numbers of",
+ "Largo de cada conversación": "Length of each conversation",
+ "Una GPU de 80 GB llena con los pesos del modelo y la memoria de cada conversación": "An 80 GB GPU filled with the model's weights and the memory of each conversation",
+ "Los pesos del modelo": "The model's weights",
+ "Una conversación cada una": "One conversation each",
+ "Cada conversación de ${miles(t)} tokens necesita ${num(cuenta.una, cuenta.una < 10 ? 2 : 1)} GB": "Each conversation of ${miles(t)} tokens needs ${num(cuenta.una, cuenta.una < 10 ? 2 : 1)} GB",
+ "Ni siquiera caben los pesos: ocupan ${num(cuenta.pesos, 0)} GB. Hacen falta varias GPU, o números de menos bits.": "Not even the weights fit: they take up ${num(cuenta.pesos, 0)} GB. You need several GPUs, or numbers with fewer bits.",
+ "${una}: ${kv === 1 ? \"un solo par de clave y valor por capa y token\" : `${kv} pares de clave y valor por capa y token`}. Después de los ${num(cuenta.pesos, 0)} GB de pesos ${cuenta.caben === 0 ? \"no cabe ninguna\" : cuenta.caben === 1 ? \"cabe una sola\" : `caben ${miles(cuenta.caben)} a la vez`}.${forma.valor !== \"mha\" ? ` Con una por cabeza serían ${miles(Math.max(0, Math.floor((GPU - cuenta.pesos) / gb(capas, cabezas, dim, t, b))))}.` : \"\"}": "${una}: ${kv === 1 ? \"a single key and value pair per layer and token\" : `${kv} key and value pairs per layer and token`}. After the ${num(cuenta.pesos, 0)} GB of weights ${cuenta.caben === 0 ? \"none fit\" : cuenta.caben === 1 ? \"only one fits\" : `${miles(cuenta.caben)} fit at once`}.${forma.valor !== \"mha\" ? ` With one per head it would be ${miles(Math.max(0, Math.floor((GPU - cuenta.pesos) / gb(capas, cabezas, dim, t, b))))}.` : \"\"}",
+ "un solo par de clave y valor por capa y token": "a single key and value pair per layer and token",
+ "${kv} pares de clave y valor por capa y token": "${kv} key and value pairs per layer and token",
+ "no cabe ninguna": "none fit",
+ "cabe una sola": "only one fits",
+ "caben ${miles(cuenta.caben)} a la vez": "${miles(cuenta.caben)} fit at once",
+ " Con una por cabeza serían ${miles(Math.max(0, Math.floor((GPU - cuenta.pesos) / gb(capas, cabezas, dim, t, b))))}.": " With one per head it would be ${miles(Math.max(0, Math.floor((GPU - cuenta.pesos) / gb(capas, cabezas, dim, t, b))))}."
+}

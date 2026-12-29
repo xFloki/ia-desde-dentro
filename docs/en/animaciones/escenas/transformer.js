@@ -80,7 +80,7 @@ export default {
       g.ficha(t, X(i) - Math.min(38, col / 2 - 4), Y.ficha - 16, Math.min(76, col - 8), 32, { alfa: a, peso: 600, tam: 15, color: 'd1' });
       if (f(0) === 1) g.zona(X(i) - Math.min(38, col / 2 - 4), Y.ficha - 16, Math.min(76, col - 8), 32, 'tok', (z) => z.map((x, j) => (j === i ? 1 - x : x)), { etiqueta: `«${t}». Cambiarla por «${FICHAS[i].find((x) => x !== t)}»` });
       vec(d.e[i], i, Y.e, turno(p0, i, 4), d.notaE[i], `Vector de «${t}»:`);
-      vec(d.X1[i], i, Y.x1, turno(p2, i, 4), d.nota1[i], `${at ? `«${t}» ha atendido a ${lista(A[i].map((x, j) => `${d.ps[j]} (${num(100 * x, 0)} %)`))}. Queda` : `«${t}» sigue igual:`}`);
+      vec(d.X1[i], i, Y.x1, turno(p2, i, 4), d.nota1[i], `${at ? `«${t}» ha atendido a ${lista(A[i].map((x, j) => `${d.ps[j]} (${num(100 * x, 0)}%)`))}. Queda` : `«${t}» sigue igual:`}`);
       const w = Math.min(84, col - 14);
       if (pm > 0) { g.caja(X(i) - w / 2, Y.mlp, w, 30, { relleno: 'd2', alfaRelleno: red ? 0.22 : 0, color: red ? 'd2' : 'lineaFuerte', raya: red ? [] : [5, 4], grosor: 1.5, alfa: pm }); g.texto(red ? 'red' : 'apagada', X(i), Y.mlp + 15, { alin: 'center', tam: 13, color: red ? 'tinta' : 'suave', alfa: pm }); }
       if (f(3) === 1) g.zona(X(i) - w / 2, Y.mlp - 1, w, 32, 'red', !red, { etiqueta: red ? 'Red neuronal encendida. Apagarla' : 'Red neuronal apagada. Encenderla', puesto: red });

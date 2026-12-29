@@ -1,6 +1,6 @@
 // El CLIP en miniatura del módulo 18: una red para imágenes de 10 × 10 y otra para frases, en el mismo espacio.
 const carpeta = new URL("../../datos/", import.meta.url);
-const [ficha, crudo] = await Promise.all([fetch(new URL("clip.json", carpeta)).then(r => r.json()), fetch(new URL("clip.bin", carpeta)).then(r => r.arrayBuffer())]);
+const [ficha, crudo] = await Promise.all([fetch(new URL("../datos/clip.json", import.meta.url)).then(r => r.json()), fetch(new URL("clip.bin", carpeta)).then(r => r.arrayBuffer())]);
 export const { vocab, colores, figuras, retenidas, lado } = ficha;
 const todo = new Float32Array(crudo); let o = 0;
 const [W1, b1, W2, b2, T1, c1, T2, c2, escala] = ficha.formas.map(f => todo.subarray(o, o += f.reduce((a, b) => a * b, 1)));
@@ -21,7 +21,7 @@ export function dibujar(color, forma, azar = Math.random) {
   const [cf, cc] = [4 + azar(), 4 + azar()], r = 3 + azar(), x = new Float32Array(lado * lado * 3), [R, G, B] = colores[color];
   for (let f = 0; f < lado; f++) for (let c = 0; c < lado; c++) {
     const df = f - cf, dc = c - cc, a = Math.abs(df), b = Math.abs(dc);
-    const dentro = { "círculo": df * df + dc * dc < r * r, "cuadrado": Math.max(a, b) < r * .85, "triángulo": df < r * .8 && b < (df + r) * .6, "cruz": Math.min(a, b) < 1.1 && Math.max(a, b) < r }[forma];
+    const dentro = { "circle": df * df + dc * dc < r * r, "square": Math.max(a, b) < r * .85, "triangle": df < r * .8 && b < (df + r) * .6, "cross": Math.min(a, b) < 1.1 && Math.max(a, b) < r }[forma];
     if (dentro) x.set([R, G, B], (f * lado + c) * 3);
   }
   return x;

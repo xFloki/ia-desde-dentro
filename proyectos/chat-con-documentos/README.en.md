@@ -18,7 +18,7 @@ python proyectos/chat-con-documentos/chat.py --examen              # mide cuánt
 
 It reads `.md`, `.txt`, `.html` and Word `.docx` files (without headers, footers or notes), including those in subfolders. For a PDF, convert it to text first, for example with `pdftotext`.
 
-The example documents are in Spanish. Here it is asked what to do about error E-417, and it answers with the sentence and the line it comes from:
+The example documents are in Spanish (on the website they are in English). Here it is asked what to do about error E-417, and it answers with the sentence and the line it comes from:
 
 ```text
 > ¿Qué hago con el error E-417?

@@ -1,0 +1,7 @@
+{
+ "cuadrado": "square",
+ "cruz": "cross",
+ "círculo": "circle",
+ "triángulo": "triangle",
+ "código:new URL(\"clip.json\", carpeta)": "new URL(\"../datos/clip.json\", import.meta.url)"
+}

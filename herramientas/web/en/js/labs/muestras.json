@@ -1,0 +1,19 @@
+{
+ "intento": "attempt",
+ "intentos": "attempts",
+ "¿Cuántos intentos hacen falta?": "How many attempts does it take?",
+ "Acierta cada intento": "Each attempt is right",
+ "Errores que caen en la misma trampa": "Mistakes that fall into the same trap",
+ "El resto de los errores se reparte entre otras nueve respuestas.": "The rest of the mistakes are shared among nine other answers.",
+ "Intentos": "Attempts",
+ "Curvas de acierto según el número de intentos": "Accuracy curves by number of attempts",
+ "Con un verificador perfecto (línea continua)": "With a perfect verifier (solid line)",
+ "Votando (línea a trazos)": "Voting (dashed line)",
+ "Una votación de ejemplo": "An example vote",
+ "Con ${plural(m, \"intento\", \"intentos\")}, votar acierta el ${pct(vot)} y un verificador perfecto, el ${pct(ver)}. ${m === 1 ? \"Con uno solo da igual cómo elijas.\" : vot < p.valor - .02 ? \"Votar sale peor que preguntar una vez: alguna respuesta mala se repite más que la buena.\" : vot > ver - .03 ? \"Aquí no hace falta verificador.\" : \"La diferencia es lo que vale poder comprobar la respuesta.\"}": "With ${plural(m, \"attempt\", \"attempts\")}, voting is right ${pct(vot)} of the time and a perfect verifier, ${pct(ver)}. ${m === 1 ? \"With just one it makes no difference how you choose.\" : vot < p.valor - .02 ? \"Voting turns out worse than asking once: some wrong answer comes up more often than the right one.\" : vot > ver - .03 ? \"You do not need a verifier here.\" : \"The difference is what it is worth to be able to check the answer.\"}",
+ "Con uno solo da igual cómo elijas.": "With just one it makes no difference how you choose.",
+ "Votar sale peor que preguntar una vez: alguna respuesta mala se repite más que la buena.": "Voting turns out worse than asking once: some wrong answer comes up more often than the right one.",
+ "Aquí no hace falta verificador.": "You do not need a verifier here.",
+ "La diferencia es lo que vale poder comprobar la respuesta.": "The difference is what it is worth to be able to check the answer.",
+ "Repetir la votación": "Vote again"
+}

@@ -21,9 +21,9 @@ const preparar = ({ palabra, caminos: tuyos, hueco }) => {
   const prob = (c) => [...c].reduce((a, s, t) => a * P[t][letras.indexOf(s)], 1), buenas = [...new Set(filas.filter((c) => leer(c) === palabra))];
   return { palabra, modelo, camino, junto, filas, letras, P, hueco, prob, leido: leer(camino), buenas, vistas: buenas.reduce((a, c) => a + prob(c), 0), caminos: suma(() => 1), total: suma((t, s) => P[t][letras.indexOf(s)]), mejor: P.reduce((a, p) => a * Math.max(...p), 1), posibles: letras.length ** T };
 };
-const pct = (x) => (x < 0.001 ? 'menos de un 0,1 %' : `un ${num(100 * x, 1)} %`);
+const pct = (x) => (x < 0.001 ? 'menos de un 0,1 %' : `un ${num(100 * x, 1)}%`);
 /** Porcentaje con los decimales justos para que se vea una cifra. */
-const cien = (p) => `${num(100 * p, p > 0.0001 ? 2 : Math.ceil(-Math.log10(100 * p)))} %`;
+const cien = (p) => `${num(100 * p, p > 0.0001 ? 2 : Math.ceil(-Math.log10(100 * p)))}%`;
 /** Cambia el símbolo del instante t en la fila i y devuelve el control entero. */
 const con = (d, i, t, s) => ({ p: d.palabra, c: d.filas.map((c, k) => (k === i ? c.slice(0, t) + s + c.slice(t + 1) : c)) });
 const nom = (s) => (s === VACIO ? '∅' : s), deci = (s) => (s === VACIO ? 'vacío' : `«${s}»`);
@@ -43,7 +43,7 @@ export default {
       { titulo: 'Se unen los repetidos', dur: 2.4, texto: 'Una letra puede durar varios instantes. Si el mismo símbolo sale varias veces seguidas, cuenta como uno.', pista: 'Cambia el camino en la rejilla y mira qué se une.' },
       { titulo: 'Se quitan los vacíos', dur: 2.6, texto: d.camino === d.modelo ? `Al borrar los vacíos queda «${d.leido}». Nadie ha tenido que apuntar en qué momento empezaba cada letra.` : `${d.leido ? `Al borrar los vacíos queda «${d.leido}».` : 'Todo eran vacíos y no queda ninguna letra.'} El modelo le da a tu camino ${pct(d.prob(d.camino))} de probabilidad, ${bien ? `y también cuenta para «${d.palabra}».` : `pero no cuenta para «${d.palabra}».`}`, pista: 'Dibuja caminos en la rejilla y lee qué palabra sale.' },
       { titulo: 'El vacío permite las letras dobles', dur: 3, texto: d.hueco ? `Con un vacío entre las dos «${doble}» no se unen, y se lee «${leer(d.modelo)}». Sin él, el mismo audio se leería «${leer(d.junto)}».` : `Si no hubiera un vacío entre las dos «${doble}», se unirían en una. El mismo audio se leería «${leer(d.junto)}».`, pista: 'Toca la casilla amarilla para poner o quitar el vacío.' },
-      { titulo: 'Muchos caminos, un solo texto', dur: 4, texto: `De los ${miles(d.posibles)} caminos posibles, ${miles(d.caminos)} dan «${d.palabra}». La probabilidad del texto es la suma de todos: un ${num(100 * d.total, 1)} %, cuando el mejor camino por sí solo tiene un ${num(100 * d.mejor, 1)} %. Al entrenar se sube esa suma.`, pista: 'Toca una casilla para cambiar su símbolo y mira si el camino sigue valiendo.' },
+      { titulo: 'Muchos caminos, un solo texto', dur: 4, texto: `De los ${miles(d.posibles)} caminos posibles, ${miles(d.caminos)} dan «${d.palabra}». La probabilidad del texto es la suma de todos: un ${num(100 * d.total, 1)}%, cuando el mejor camino por sí solo tiene un ${num(100 * d.mejor, 1)}%. Al entrenar se sube esa suma.`, pista: 'Toca una casilla para cambiar su símbolo y mira si el camino sigue valiendo.' },
     ];
   },
   alto: (W) => (W < 560 ? 400 : 380),
@@ -60,7 +60,7 @@ export default {
       });
       if (!est) { g.texto(d.camino === d.modelo || junto ? 'Más probable' : 'Tu camino', 0, yC, { tam: 14, color: 'suave', alfa: tramo(f(0), 0.2, 0.4) * a }); g.texto('Unidos', 0, yU, { tam: 14, color: 'suave', alfa: tramo(f(1), 0, 0.3) * a }); g.texto('Texto', 0, yT, { tam: 14, color: 'suave', alfa: tramo(f(2), 0, 0.3) * a }); }
       else { g.texto('Camino', 0, yC, { tam: 12, color: 'suave', alfa: tramo(f(0), 0.2, 0.4) * a }); g.texto('Unidos', 0, yU, { tam: 12, color: 'suave', alfa: tramo(f(1), 0, 0.3) * a }); g.texto('Texto', 0, yT, { tam: 12, color: 'suave', alfa: tramo(f(2), 0, 0.3) * a }); }
-      if (!junto && [0, 1, 2].some((q) => f(q) === 1 && f(q + 1) === 0)) L.forEach((s, k) => { for (let t = 0; t < T; t++) g.zona(X(t) - c / 2, y0 + k * l, c, l, 'caminos', () => con(d, 0, t, s), { pintar: true, etiqueta: `Instante ${t + 1}, ${deci(s)}${d.camino[t] === s ? ', elegido' : ''}`, nota: `Instante ${t + 1}, ${deci(s)}: ${num(100 * d.P[t][k], 0)} %` }); });
+      if (!junto && [0, 1, 2].some((q) => f(q) === 1 && f(q + 1) === 0)) L.forEach((s, k) => { for (let t = 0; t < T; t++) g.zona(X(t) - c / 2, y0 + k * l, c, l, 'caminos', () => con(d, 0, t, s), { pintar: true, etiqueta: `Instante ${t + 1}, ${deci(s)}${d.camino[t] === s ? ', elegido' : ''}`, nota: `Instante ${t + 1}, ${deci(s)}: ${num(100 * d.P[t][k], 0)}%` }); });
       const pinta = (C, al, uni, tex, marca) => {
         if (al <= 0) return;
         if (!marca) { const tt = limitar(av - 1.1, 0, T - 1), pt = (t) => [X(t), y0 + (L.indexOf(C[t]) + 0.5) * l], i = Math.min(T - 2, Math.floor(tt)), A = pt(i), B = pt(i + 1); g.camino([...Array(i + 1).keys()].map(pt).concat([[mezcla(A[0], B[0], tt - i), mezcla(A[1], B[1], tt - i)]]), { color: 'tinta', grosor: 2, alfa: 0.5 * al * (av > 1.1) }); }
@@ -104,8 +104,8 @@ export default {
         else if (!est) { g.linea(xL + 6, y, xL + 24, y, { color: 'd4', grosor: 2, alfa: q * fin }); g.texto(lee || 'nada', xL + 32, y, { tam: 16, peso: 600, color: 'd4', alfa: q * fin, halo: true }); }
       });
       const b = tramo(f(4), 0.75, 1);
-      g.caja(xt, ym - 24, w - 2, 48, { relleno: 'd5', alfaRelleno: 0.22, color: 'd5', grosor: 2.5, alfa: b }); g.texto(d.palabra, xt + w / 2 - 1, ym, { alin: 'center', tam: est ? 19 : 26, peso: 700, alfa: b }); g.texto(`${num(100 * d.total, 1)} %`, xt + w / 2 - 1, ym + 38, { alin: 'center', tam: est ? 14 : 17, peso: 600, alfa: b, halo: true });
-      g.texto(`y ${miles(d.caminos - d.buenas.length)} caminos más, que suman un ${num(100 * (d.total - d.vistas), 1)} %`, 2, yy + 5 * sep - 6, { tam: est ? 13 : 16, peso: 600, alfa: b });
+      g.caja(xt, ym - 24, w - 2, 48, { relleno: 'd5', alfaRelleno: 0.22, color: 'd5', grosor: 2.5, alfa: b }); g.texto(d.palabra, xt + w / 2 - 1, ym, { alin: 'center', tam: est ? 19 : 26, peso: 700, alfa: b }); g.texto(`${num(100 * d.total, 1)}%`, xt + w / 2 - 1, ym + 38, { alin: 'center', tam: est ? 14 : 17, peso: 600, alfa: b, halo: true });
+      g.texto(`y ${miles(d.caminos - d.buenas.length)} caminos más, que suman un ${num(100 * (d.total - d.vistas), 1)}%`, 2, yy + 5 * sep - 6, { tam: est ? 13 : 16, peso: 600, alfa: b });
     }
   },
 };
