@@ -1,6 +1,6 @@
 # IA desde dentro
 
-Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, dieciséis proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
+Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, diecisiete proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
 
 **[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Proyectos](#proyectos) · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
 
@@ -29,6 +29,7 @@ Quince programas completos que juntan varios módulos. Se prueban [en la web](ht
 | [Corrige mis faltas](proyectos/corrige-mis-faltas/README.md) | Escribe con faltas y las corrige mientras escribes. No sabe gramática ni tiene diccionario: ha leído el Quijote y este curso, ha contado cuántas veces sale cada palabra y sabe cómo suele equivocarse la gente. Con eso arregla «tambien», «aprobechar» y «hechar». |
 | [La paleta de tu foto](proyectos/paleta-de-tu-foto/README.md) | Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace. |
 | [Adivina tu animal](proyectos/adivina-tu-animal/README.md) | Piensa en un animal y contesta sí o no. El programa lo adivina en menos de diez preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende. |
+| [La página más importante](proyectos/pagina-mas-importante/README.md) | Dale una carpeta con páginas que se enlazan entre sí, como una web, una wiki o tus apuntes, y te dice cuáles son las más importantes. No lee lo que dicen: solo mira quién enlaza a quién. Es la idea con la que empezó Google, PageRank. |
 | [Agente de archivos](proyectos/agente-de-archivos/README.md) | Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho. |
 
 <!-- /proyectos -->

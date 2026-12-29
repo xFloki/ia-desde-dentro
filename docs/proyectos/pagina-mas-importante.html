@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La página más importante | ia desde dentro</title>
+<meta name="description" content="Dale una carpeta con páginas que se enlazan entre sí, como una web, una wiki o tus apuntes, y te dice cuáles son las más importantes. No lee lo que dicen: solo mira quién enlaza a quién. Es la idea con la que empezó Google, PageRank.">
+<meta property="og:title" content="La página más importante | ia desde dentro"><meta property="og:description" content="Dale una carpeta con páginas que se enlazan entre sí, como una web, una wiki o tus apuntes, y te dice cuáles son las más importantes. No lee lo que dicen: solo mira quién enlaza a quién. Es la idea con la que empezó Google, PageRank.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>La página más importante</h1>
+<p class="pregunta">Dale una carpeta con páginas que se enlazan entre sí, como una web, una wiki o tus apuntes, y te dice cuáles son las más importantes. No lee lo que dicen: solo mira quién enlaza a quién. Es la idea con la que empezó Google, PageRank.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M60,40 L112,70 M180,36 L130,64 M64,110 L110,82 M178,108 L134,84 M60,40 L170,34" style="fill:none;stroke:var(--linea-fuerte);stroke-width:4"/><circle cx="122" cy="74" r="22" style="fill:var(--marcador)"/><circle cx="56" cy="38" r="12" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="184" cy="34" r="14" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="58" cy="112" r="9" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="186" cy="110" r="9" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="92" cy="58" r="4" style="fill:var(--tinta)"/><circle cx="152" cy="94" r="4" style="fill:var(--dato-2)"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#se-puede-hacer-trampa">¿Se puede hacer trampa?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
+<p id="laboratorio">Dibuja una web, suelta surfistas y haz trampas.</p>
+<figure class="lamina" data-lab="pagerank"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>En tu ordenador, sin instalar nada:</p>
+<pre class="terminal" tabindex="0"><code>python proyectos/pagina-mas-importante/pagerank.py                 # las páginas de este curso
+python proyectos/pagina-mas-importante/pagerank.py ~/mis-apuntes   # cualquier carpeta con .md o .html
+python proyectos/pagina-mas-importante/pagerank.py --examen        # ¿cuadran las cuentas? ¿se puede hacer trampa?</code></pre>
+<p>Con este curso sale primero el módulo del <a href="../modulos/07-transformer.html">transformer</a>, con el 13,3 % de las visitas: casi todo lo que viene después lo da por leído.</p>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p><strong>Un surfista que pincha al azar.</strong> Imagina a alguien que abre una página, elige uno de sus enlaces al azar, lo pincha, y así sin parar. De vez en cuando, 15 de cada 100 clics, se aburre y salta a una página cualquiera. Tras muchísimos clics, ¿en qué página habrá pasado más tiempo? Esa es la más importante.</p>
+<p><strong>No hace falta soltar al surfista.</strong> La visita de cada página se reparte a partes iguales entre sus enlaces. Si empiezas con el mismo trozo para todas y repites el reparto, los números dejan de moverse tras unas decenas de vueltas: con este curso, 44. El examen suelta además un surfista de verdad, 200.000 clics, y la mayor diferencia con el cálculo es de 0,14 puntos.</p>
+<p><strong>Por qué no basta con contar enlaces.</strong> Un enlace desde una página muy visitada vale más que diez desde páginas que nadie ve. Y una página que enlaza a cuarenta reparte su visita en cuarenta trozos pequeños. Por eso «Ajuste fino» queda séptimo con solo 3 enlaces, por delante de muchas páginas que reciben más: uno de esos tres viene del transformer.</p>
+<p><strong>Los saltos al azar arreglan dos problemas.</strong> Sin ellos, una página sin enlaces de salida sería un pozo donde el surfista se queda atrapado, y dos páginas que solo se enlazan entre sí se quedarían todas las visitas. Con más saltos todo se iguala: con la mitad de clics saltando, el transformer baja al 6,7 %; con uno de cada cien, sube al 17,3 % y hacen falta más vueltas.</p>
+<p><strong>Es una cadena de Markov.</strong> Dónde irá el surfista solo depende de dónde está ahora, no de cómo llegó. Lo que calcula PageRank es dónde se reparte a la larga, su distribución estacionaria. Las mismas cuentas aparecen en las <a href="../modulos/27-redes-de-grafos.html">redes de grafos</a>, donde cada nodo también mezcla lo que le llega de sus vecinos.</p>
+<h2 id="se-puede-hacer-trampa">¿Se puede hacer trampa?</h2>
+<p>Contar enlaces es fácil de engañar: basta con crear páginas falsas que enlacen a la tuya. El examen lo prueba con la página de proyecto que menos visitas tenía, la 47 de 66 (en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/pagina-mas-importante/curso.json"><code>curso.json</code></a> están los enlaces del curso de ese día, para que las cuentas no cambien al crecer):</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: ¿Se puede hacer trampa?"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Páginas falsas</th>
+<th class="num" scope="col">Contando enlaces</th>
+<th class="num" scope="col">PageRank</th>
+<th class="num" scope="col">Saltando solo a páginas de fiar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">0</td>
+<td class="num">46</td>
+<td class="num">47</td>
+<td class="num">47</td>
+</tr>
+<tr>
+<td class="num">10</td>
+<td class="num">2</td>
+<td class="num">14</td>
+<td class="num">47</td>
+</tr>
+<tr>
+<td class="num">50</td>
+<td class="num">1</td>
+<td class="num">5</td>
+<td class="num">47</td>
+</tr>
+<tr>
+<td class="num">200</td>
+<td class="num">1</td>
+<td class="num">2</td>
+<td class="num">47</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>PageRank resiste más, pero no del todo.</strong> Nadie enlaza a las páginas falsas, así que solo tienen lo que les llega por los saltos al azar. Con 10 falsas eso es poco. Con 200, en una web de 66, son la mayoría de las páginas, y los saltos las alimentan bien.</p>
+<p><strong>La defensa: saltar solo a páginas de fiar.</strong> Si el surfista, al aburrirse, solo cae en páginas conocidas, a las falsas no les llega nada que repartir y la trampa no sirve. Esa variante, PageRank personalizado, es la base de TrustRank y de recomendaciones del tipo «lo que leen quienes leen lo mismo que tú».</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>No sabe de qué trata nada.</strong> Una página importante sobre un tema que no buscas sigue siendo importante. Los buscadores combinan esto con lo que se parece a tu búsqueda, como en el <a href="../modulos/12-busqueda-vectorial.html">módulo 12</a>.</p>
+<p><strong>Solo ve lo que está en la carpeta.</strong> Los enlaces a otras webs no cuentan, y una página a la que solo se llega desde fuera parece abandonada.</p>
+<p><strong>Los enlaces no son votos.</strong> «Mira qué mal está esto» también es un enlace. PageRank no distingue un enlace de recomendación de uno de queja.</p>
+<p><strong>Nuevo es igual a invisible.</strong> Una página recién escrita no tiene enlaces todavía. En el laboratorio, cada página nueva empieza solo con lo que le llega por los saltos.</p>
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><strong>Sin programar.</strong> En el laboratorio, haz que dos páginas solo se enlacen entre sí y baja los saltos a 0. ¿Qué pasa con las demás?</li>
+<li>Pásale tus apuntes, una wiki exportada o la carpeta <code>docs</code> de cualquier proyecto. ¿Sale primero lo que esperabas?</li>
+<li>Cambia <code>SALTO</code> y mira cuántas vueltas hacen falta. ¿Por qué tarda más cuanto menos salta?</li>
+<li>Haz que los enlaces de la primera mitad de una página valgan el doble que los del final, como si la gente pinchara más lo de arriba.</li>
+</ul>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/pagina-mas-importante">Ver el código de este proyecto</a></p></article></div>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 17 proyectos</b></a><a href="agente-de-archivos.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M28,38 H66 L74,48 H114 V104 H28 Z" class="gg"/><rect x="150" y="24" width="56" height="16" rx="2" class="f1"/><rect x="150" y="50" width="56" height="16" rx="2" class="f3"/><rect x="150" y="76" width="56" height="16" rx="2" class="g"/><rect x="150" y="102" width="56" height="16" rx="2" class="f4"/><path d="M146,32 L118,62 M146,58 L118,72" class="lm"/></svg><span>Siguiente proyecto</span><b>Agente de archivos</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/pagerank.js"></script>
+</body></html>

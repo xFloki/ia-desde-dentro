@@ -10,6 +10,8 @@ Tienes 300 artículos científicos y quieres saber de qué tema es cada uno. Sol
 
 Eso es un **grafo**: puntos, que se llaman nodos, unidos por líneas, que se llaman aristas. Una **red de grafos** usa las dos cosas a la vez, lo que dice cada nodo y con quién se junta.
 
+El proyecto [La página más importante](../../proyectos/pagina-mas-importante/README.md) usa un grafo así, el de los enlaces de una web, para encontrar sus páginas clave.
+
 <!-- pregunta: apuesta -->
 **Leyendo solo las palabras se acierta el 43 % de los temas. ¿Cuánto acierta quien ignora las palabras y solo mira los enlaces?**
 

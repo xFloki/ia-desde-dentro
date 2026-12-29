@@ -146,3 +146,6 @@
 .respuestas-animal .boton { min-width: 5.5rem; }
 .nombre-animal { font: inherit; padding: .5rem .7rem; border: 2px solid var(--linea-fuerte); background: var(--fondo); color: var(--tinta); min-width: 14ch; }
 .nombre-animal:focus-visible { outline: 3px solid var(--marcador); outline-offset: 2px; }
+
+/* La página más importante: en el lienzo se arrastra, no se desplaza la página. */
+[data-lab=pagerank] .lienzo { touch-action: none; cursor: crosshair; }

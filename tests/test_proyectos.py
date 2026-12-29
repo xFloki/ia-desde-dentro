@@ -594,3 +594,31 @@ def test_animal_adivina_y_es_igual_en_python_y_en_el_navegador(modulo, tmp_path)
                  " pasos.push(q); r === null ? j.noSe(q) : j.responder(q, r === 1); }"
                  "console.log(JSON.stringify([pasos, j.ranking(5).map(([a, p]) => [a, Math.round(p * 1e9) / 1e9]), m.articulo('cebra')]))")
     assert js == [pasos, ranking, "una cebra"] and len(pasos) >= 6
+
+
+def test_pagerank_lee_enlaces_y_es_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/pagina-mas-importante/pagerank.py")
+    web = tmp_path / "web"
+    (web / "sub").mkdir(parents=True)
+    (web / "README.md").write_text("[a](a.md) [b](sub/) [fuera](https://x.org) [ancla](#t) [yo](README.md) [no existe](z.md)", encoding="utf-8")
+    (web / "a.md").write_text("[vuelta](README.md#arriba) [b](sub/index.html)", encoding="utf-8")
+    (web / "sub" / "index.html").write_text('<a href="../a.md">a</a> <a href="mailto:x@y">m</a>', encoding="utf-8")
+    nodos, grafo = m.enlaces(web)
+    assert grafo == {"README.md": {"a.md", "sub/index.html"}, "a.md": {"README.md", "sub/index.html"}, "sub/index.html": {"a.md"}}
+    p, _ = m.pagerank(nodos, grafo)
+    assert abs(sum(p.values()) - 1) < 1e-9 and max(p, key=p.get) == "a.md"
+
+    foto = json.loads((RAIZ / "proyectos/pagina-mas-importante/curso.json").read_text(encoding="utf-8"))
+    nodos, grafo = list(foto), {x: set(v) for x, v in foto.items()}
+    p, vueltas = m.pagerank(nodos, grafo)
+    s = m.surfista(nodos, grafo, clics=50_000)
+    assert max(abs(s[x] - p[x]) for x in nodos) < 0.01
+    victima = min(nodos, key=p.get)
+    n2, g2 = m.granja(nodos, grafo, victima, 30)
+    assert m.pagerank(n2, g2, confianza=nodos)[0][victima] < 2 * p[victima] < m.pagerank(n2, g2)[0][victima]
+    py = [vueltas] + [[x, round(p[x], 9)] for x in sorted(nodos)]
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/pagerank.js').as_uri()}');"
+                 f"const f = JSON.parse(fs.readFileSync('{(RAIZ / 'proyectos/pagina-mas-importante/curso.json').as_posix()}', 'utf8'));"
+                 "const nodos = Object.keys(f), g = new Map(nodos.map(x => [x, new Set(f[x])])), r = m.pagerank(nodos, g);"
+                 "console.log(JSON.stringify([r.vueltas, ...[...nodos].sort().map(x => [x, Math.round(r.p.get(x) * 1e9) / 1e9])]))")
+    assert js == py

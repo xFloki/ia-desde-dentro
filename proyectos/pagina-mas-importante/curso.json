@@ -1,0 +1,311 @@
+{
+"CONTRIBUTING.md": [
+"herramientas/diagramas/README.md"
+],
+"README.md": [
+"CONTRIBUTING.md",
+"guias/impacto-y-regulacion.md",
+"guias/proyecto-final.md",
+"modulos/01-aprender-de-datos/README.md",
+"modulos/02-redes-neuronales/README.md",
+"modulos/03-arquitecturas-clasicas/README.md",
+"modulos/04-tokenizacion/README.md",
+"modulos/05-embeddings/README.md",
+"modulos/06-atencion/README.md",
+"modulos/07-transformer/README.md",
+"modulos/08-generacion/README.md",
+"modulos/09-ajuste-fino/README.md",
+"modulos/10-arquitecturas-modernas/README.md",
+"modulos/11-prompting/README.md",
+"modulos/12-busqueda-vectorial/README.md",
+"modulos/13-rag/README.md",
+"modulos/14-rag-avanzado/README.md",
+"modulos/15-agentes/README.md",
+"modulos/16-mcp-y-multiagente/README.md",
+"modulos/17-difusion/README.md",
+"modulos/18-multimodal/README.md",
+"modulos/19-refuerzo/README.md",
+"modulos/20-evaluacion/README.md",
+"modulos/21-inferencia/README.md",
+"modulos/22-seguridad/README.md",
+"modulos/23-razonamiento/README.md",
+"modulos/24-interpretabilidad/README.md",
+"modulos/25-audio/README.md",
+"modulos/26-preentrenamiento-y-escala/README.md",
+"modulos/27-redes-de-grafos/README.md",
+"modulos/28-recomendacion/README.md",
+"modulos/29-deteccion-y-segmentacion/README.md",
+"modulos/30-series-temporales/README.md",
+"modulos/31-arboles-y-tablas/README.md",
+"modulos/32-agrupar-y-reducir/README.md",
+"modulos/33-modelos-del-mundo/README.md",
+"proyectos/adivina-el-idioma/README.md",
+"proyectos/adivina-mi-dibujo/README.md",
+"proyectos/adivina-tu-animal/README.md",
+"proyectos/agente-de-archivos/README.md",
+"proyectos/chat-con-documentos/README.md",
+"proyectos/clasificador-de-mensajes/README.md",
+"proyectos/coche-que-aprende/README.md",
+"proyectos/compone-una-melodia/README.md",
+"proyectos/corrige-mis-faltas/README.md",
+"proyectos/cuatro-en-raya/README.md",
+"proyectos/ensena-tus-gestos/README.md",
+"proyectos/inventa-cifras/README.md",
+"proyectos/lee-tu-letra/README.md",
+"proyectos/paleta-de-tu-foto/README.md",
+"proyectos/serpiente-que-aprende/README.md",
+"proyectos/tu-propio-gpt/README.md"
+],
+"datos/barataria/clavileno.md": [],
+"datos/barataria/clientes.md": [],
+"datos/barataria/equipos.md": [],
+"datos/barataria/formacion.md": [],
+"datos/barataria/gastos.md": [],
+"datos/barataria/seguridad.md": [],
+"datos/barataria/teletrabajo.md": [],
+"datos/barataria/vacaciones.md": [],
+"guias/impacto-y-regulacion.md": [
+"modulos/21-inferencia/README.md"
+],
+"guias/proyecto-final.md": [
+"modulos/11-prompting/README.md",
+"modulos/13-rag/README.md",
+"modulos/15-agentes/README.md",
+"modulos/20-evaluacion/README.md",
+"modulos/22-seguridad/README.md",
+"proyectos/chat-con-documentos/README.md"
+],
+"herramientas/diagramas/README.md": [],
+"herramientas/web/portada.html": [],
+"modulos/01-aprender-de-datos/README.md": [
+"guias/impacto-y-regulacion.md"
+],
+"modulos/02-redes-neuronales/README.md": [
+"modulos/01-aprender-de-datos/README.md",
+"modulos/07-transformer/README.md"
+],
+"modulos/03-arquitecturas-clasicas/README.md": [
+"modulos/02-redes-neuronales/README.md",
+"modulos/05-embeddings/README.md",
+"modulos/06-atencion/README.md",
+"modulos/07-transformer/README.md",
+"modulos/17-difusion/README.md"
+],
+"modulos/04-tokenizacion/README.md": [],
+"modulos/05-embeddings/README.md": [
+"modulos/04-tokenizacion/README.md",
+"modulos/12-busqueda-vectorial/README.md",
+"modulos/13-rag/README.md",
+"modulos/14-rag-avanzado/README.md"
+],
+"modulos/06-atencion/README.md": [
+"modulos/05-embeddings/README.md",
+"modulos/07-transformer/README.md",
+"modulos/10-arquitecturas-modernas/README.md",
+"modulos/21-inferencia/README.md",
+"modulos/24-interpretabilidad/README.md"
+],
+"modulos/07-transformer/README.md": [
+"modulos/06-atencion/README.md",
+"modulos/09-ajuste-fino/README.md",
+"modulos/26-preentrenamiento-y-escala/README.md"
+],
+"modulos/08-generacion/README.md": [
+"modulos/07-transformer/README.md"
+],
+"modulos/09-ajuste-fino/README.md": [
+"modulos/08-generacion/README.md",
+"modulos/11-prompting/README.md",
+"modulos/13-rag/README.md"
+],
+"modulos/10-arquitecturas-modernas/README.md": [
+"modulos/03-arquitecturas-clasicas/README.md",
+"modulos/07-transformer/README.md"
+],
+"modulos/11-prompting/README.md": [
+"README.md",
+"modulos/08-generacion/README.md",
+"modulos/20-evaluacion/README.md",
+"modulos/21-inferencia/README.md",
+"modulos/22-seguridad/README.md",
+"modulos/23-razonamiento/README.md"
+],
+"modulos/12-busqueda-vectorial/README.md": [
+"modulos/05-embeddings/README.md"
+],
+"modulos/13-rag/README.md": [
+"modulos/05-embeddings/README.md",
+"modulos/11-prompting/README.md",
+"modulos/14-rag-avanzado/README.md",
+"modulos/22-seguridad/README.md",
+"proyectos/chat-con-documentos/README.md"
+],
+"modulos/14-rag-avanzado/README.md": [
+"modulos/13-rag/README.md",
+"modulos/15-agentes/README.md"
+],
+"modulos/15-agentes/README.md": [
+"modulos/11-prompting/README.md",
+"modulos/13-rag/README.md",
+"modulos/21-inferencia/README.md",
+"modulos/22-seguridad/README.md"
+],
+"modulos/15-agentes/habilidades/informe-de-gastos/SKILL.md": [],
+"modulos/15-agentes/habilidades/respuesta-a-cliente/SKILL.md": [],
+"modulos/16-mcp-y-multiagente/README.md": [
+"modulos/13-rag/README.md",
+"modulos/15-agentes/README.md"
+],
+"modulos/17-difusion/README.md": [
+"modulos/02-redes-neuronales/README.md"
+],
+"modulos/18-multimodal/README.md": [
+"modulos/05-embeddings/README.md",
+"modulos/06-atencion/README.md",
+"modulos/22-seguridad/README.md"
+],
+"modulos/19-refuerzo/README.md": [
+"modulos/02-redes-neuronales/README.md",
+"modulos/23-razonamiento/README.md",
+"proyectos/serpiente-que-aprende/README.md"
+],
+"modulos/20-evaluacion/README.md": [
+"modulos/01-aprender-de-datos/README.md"
+],
+"modulos/21-inferencia/README.md": [
+"modulos/07-transformer/README.md",
+"modulos/08-generacion/README.md"
+],
+"modulos/22-seguridad/README.md": [
+"modulos/15-agentes/README.md",
+"modulos/16-mcp-y-multiagente/README.md"
+],
+"modulos/23-razonamiento/README.md": [
+"modulos/11-prompting/README.md",
+"modulos/15-agentes/README.md",
+"modulos/19-refuerzo/README.md"
+],
+"modulos/24-interpretabilidad/README.md": [
+"modulos/07-transformer/README.md"
+],
+"modulos/25-audio/README.md": [
+"guias/impacto-y-regulacion.md",
+"modulos/03-arquitecturas-clasicas/README.md"
+],
+"modulos/26-preentrenamiento-y-escala/README.md": [
+"guias/impacto-y-regulacion.md",
+"modulos/07-transformer/README.md"
+],
+"modulos/27-redes-de-grafos/README.md": [
+"modulos/03-arquitecturas-clasicas/README.md",
+"modulos/06-atencion/README.md",
+"modulos/28-recomendacion/README.md",
+"proyectos/pagina-mas-importante/README.md"
+],
+"modulos/28-recomendacion/README.md": [
+"modulos/01-aprender-de-datos/README.md",
+"modulos/05-embeddings/README.md",
+"modulos/07-transformer/README.md",
+"modulos/12-busqueda-vectorial/README.md",
+"modulos/14-rag-avanzado/README.md",
+"modulos/19-refuerzo/README.md"
+],
+"modulos/29-deteccion-y-segmentacion/README.md": [
+"modulos/03-arquitecturas-clasicas/README.md",
+"modulos/07-transformer/README.md",
+"modulos/17-difusion/README.md"
+],
+"modulos/30-series-temporales/README.md": [
+"modulos/01-aprender-de-datos/README.md",
+"modulos/20-evaluacion/README.md"
+],
+"modulos/31-arboles-y-tablas/README.md": [
+"modulos/01-aprender-de-datos/README.md",
+"modulos/11-prompting/README.md",
+"proyectos/adivina-tu-animal/README.md"
+],
+"modulos/32-agrupar-y-reducir/README.md": [
+"modulos/03-arquitecturas-clasicas/README.md",
+"modulos/05-embeddings/README.md",
+"modulos/31-arboles-y-tablas/README.md",
+"proyectos/clasificador-de-mensajes/README.md"
+],
+"modulos/33-modelos-del-mundo/README.md": [
+"modulos/05-embeddings/README.md",
+"modulos/19-refuerzo/README.md",
+"proyectos/cuatro-en-raya/README.md"
+],
+"proyectos/adivina-el-idioma/README.md": [
+"modulos/01-aprender-de-datos/README.md"
+],
+"proyectos/adivina-mi-dibujo/README.md": [
+"modulos/03-arquitecturas-clasicas/README.md",
+"proyectos/lee-tu-letra/README.md"
+],
+"proyectos/adivina-tu-animal/README.md": [
+"modulos/01-aprender-de-datos/README.md",
+"modulos/31-arboles-y-tablas/README.md"
+],
+"proyectos/agente-de-archivos/README.md": [
+"modulos/15-agentes/README.md",
+"modulos/20-evaluacion/README.md",
+"modulos/22-seguridad/README.md"
+],
+"proyectos/chat-con-documentos/README.md": [
+"README.md",
+"guias/proyecto-final.md",
+"modulos/13-rag/README.md",
+"modulos/22-seguridad/README.md"
+],
+"proyectos/clasificador-de-mensajes/README.md": [
+"modulos/05-embeddings/README.md",
+"modulos/11-prompting/README.md",
+"modulos/24-interpretabilidad/README.md"
+],
+"proyectos/coche-que-aprende/README.md": [
+"modulos/01-aprender-de-datos/README.md",
+"modulos/02-redes-neuronales/README.md",
+"modulos/19-refuerzo/README.md"
+],
+"proyectos/compone-una-melodia/README.md": [
+"modulos/04-tokenizacion/README.md",
+"modulos/07-transformer/README.md",
+"modulos/11-prompting/README.md"
+],
+"proyectos/corrige-mis-faltas/README.md": [
+"modulos/07-transformer/README.md"
+],
+"proyectos/cuatro-en-raya/README.md": [
+"modulos/19-refuerzo/README.md"
+],
+"proyectos/ensena-tus-gestos/README.md": [
+"modulos/01-aprender-de-datos/README.md",
+"modulos/09-ajuste-fino/README.md"
+],
+"proyectos/inventa-cifras/README.md": [
+"modulos/17-difusion/README.md",
+"modulos/29-deteccion-y-segmentacion/README.md",
+"proyectos/adivina-mi-dibujo/README.md",
+"proyectos/lee-tu-letra/README.md"
+],
+"proyectos/lee-tu-letra/README.md": [
+"modulos/03-arquitecturas-clasicas/README.md"
+],
+"proyectos/pagina-mas-importante/README.md": [
+"modulos/07-transformer/README.md",
+"modulos/12-busqueda-vectorial/README.md",
+"modulos/27-redes-de-grafos/README.md"
+],
+"proyectos/paleta-de-tu-foto/README.md": [
+"modulos/29-deteccion-y-segmentacion/README.md",
+"modulos/32-agrupar-y-reducir/README.md"
+],
+"proyectos/serpiente-que-aprende/README.md": [
+"modulos/19-refuerzo/README.md"
+],
+"proyectos/tu-propio-gpt/README.md": [
+"modulos/07-transformer/README.md",
+"modulos/08-generacion/README.md",
+"modulos/26-preentrenamiento-y-escala/README.md"
+]
+}
