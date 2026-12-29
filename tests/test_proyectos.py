@@ -3,6 +3,7 @@
 import json
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -258,6 +259,25 @@ def test_coches_iguales_en_python_y_en_el_navegador(modulo, tmp_path):
     assert [n for n, _ in js] == list(m.PUNTOS)
     for nombre, vueltas in js:
         np.testing.assert_allclose(vueltas, m.correr(genes, m.Circuito(m.PUNTOS[nombre])), atol=1e-9)
+
+
+WORD = """<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+<w:p><w:pPr><w:pStyle w:val="Ttulo1"/></w:pPr><w:r><w:t>Vacaciones</w:t></w:r></w:p>
+<w:p><w:r><w:t xml:space="preserve">Son veintitrés </w:t></w:r><w:r><w:t>días al año.</w:t></w:r></w:p>
+<w:tbl><w:tr><w:tc><w:p><w:r><w:t>Planta</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Plazas</w:t></w:r></w:p></w:tc></w:tr></w:tbl>
+</w:body></w:document>"""
+
+
+def test_lee_word_y_utf16(modulo, tmp_path):
+    chat, clasificar = modulo("proyectos/chat-con-documentos/chat.py"), modulo("proyectos/clasificador-de-mensajes/clasificar.py")
+    with zipfile.ZipFile(tmp_path / "a.docx", "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("word/document.xml", WORD)
+    assert chat.leer(tmp_path / "a.docx") == "# Vacaciones\n\nSon veintitrés días al año.\n\nPlanta | Plazas"
+    (tmp_path / "b.txt").write_bytes("Mañana".encode("utf-16"))
+    assert chat.leer(tmp_path / "b.txt") == "Mañana"
+    filas = "texto\tetiqueta\n" + "".join(f"hola {i}\t{'ab'[i % 2]}\n" for i in range(12))
+    (tmp_path / "c.csv").write_bytes(filas.encode("utf-16"))
+    assert len(clasificar.cargar(tmp_path / "c.csv")[0]) == 12
 
 
 def test_los_coches_mejoran(modulo):

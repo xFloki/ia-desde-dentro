@@ -33,7 +33,7 @@ def leer(ruta: Path, minimo=20) -> str:
     """Quita las letras rarísimas: ocupan sitio en el vocabulario y no da tiempo a aprenderlas."""
     crudo = ruta.read_bytes()
     try:
-        texto = crudo.decode("utf-8-sig")
+        texto = crudo.decode("utf-16" if crudo[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
     except UnicodeDecodeError:  # muchos .txt de Windows
         texto = crudo.decode("cp1252", errors="replace")
     texto = texto.replace("\r\n", "\n").replace("\t", " ")

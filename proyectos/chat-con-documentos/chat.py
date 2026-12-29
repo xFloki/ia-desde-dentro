@@ -9,12 +9,15 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import re
 import sys
+import zipfile
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree
 
 import numpy as np
 
@@ -61,10 +64,33 @@ class _SoloTexto(HTMLParser):
             self.salida.append(re.sub(r"\s+", " ", texto))
 
 
+def leer_word(crudo: bytes) -> str:
+    """Un .docx es un .zip con un XML dentro. Solo interesan los párrafos, los títulos y las tablas."""
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    with zipfile.ZipFile(io.BytesIO(crudo)) as z:
+        cuerpo = ElementTree.fromstring(z.read("word/document.xml")).find(f"{w}body")
+
+    def texto(nodo):
+        return "".join(n.text or "" if n.tag == f"{w}t" else " " if n.tag in (f"{w}tab", f"{w}br") else ""
+                       for n in nodo.iter())
+
+    salida = []
+    for nodo in cuerpo:
+        if nodo.tag == f"{w}tbl":
+            salida += [" | ".join(texto(c).strip() for c in f.iter(f"{w}tc")) for f in nodo.iter(f"{w}tr")]
+            continue
+        estilo = nodo.find(f"{w}pPr/{w}pStyle")
+        nivel = re.fullmatch(r"(?:heading|t[ií]?tulo)\s?([1-6])", estilo.get(f"{w}val", ""), re.I) if estilo is not None else None
+        salida.append(("#" * int(nivel[1]) + " " if nivel else "") + texto(nodo).strip())
+    return "\n\n".join(salida)
+
+
 def leer(ruta: Path) -> str:
     crudo = ruta.read_bytes()
+    if ruta.suffix.lower() == ".docx":
+        return leer_word(crudo)
     try:
-        texto = crudo.decode("utf-8-sig")
+        texto = crudo.decode("utf-16" if crudo[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
     except UnicodeDecodeError:  # muchos .txt de Windows
         texto = crudo.decode("cp1252", errors="replace")
     texto = texto.replace("\r\n", "\n")
@@ -115,12 +141,12 @@ def cargar(carpeta: Path) -> list[Trozo]:
     # Lo oculto (.git, .env...) no se lee: puede llevar contraseñas y acabaría en el modelo.
     todas = [r for r in sorted(carpeta.rglob("*"))
              if r.is_file() and not any(p.startswith(".") for p in r.relative_to(carpeta).parts)]
-    rutas = [r for r in todas if r.suffix.lower() in (".md", ".txt", ".html", ".htm")]
+    rutas = [r for r in todas if r.suffix.lower() in (".md", ".txt", ".html", ".htm", ".docx")]
     if len(rutas) < len(todas):
-        print(f"Aviso: no sé leer {len(todas) - len(rutas)} archivos que no son .md, .txt ni .html")
+        print(f"Aviso: no sé leer {len(todas) - len(rutas)} archivos que no son .md, .txt, .html ni .docx")
     trozos = [t for r in rutas for t in trocear(r.relative_to(carpeta).as_posix(), leer(r))]
     if not trozos:
-        raise SystemExit(f"No hay textos .md, .txt o .html en {carpeta}")
+        raise SystemExit(f"No hay textos .md, .txt, .html o .docx en {carpeta}")
     return trozos
 
 

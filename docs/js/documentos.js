@@ -12,8 +12,20 @@ export class BM25 {
 // Deja un texto listo para trocear. El HTML se lee con el propio navegador, sin ejecutar nada.
 export function limpiar(nombre, texto) {
   texto = texto.replace(/^\ufeff/, "").replace(/\r\n?/g, "\n");
-  if (/\.html?$/i.test(nombre)) { const d = new DOMParser().parseFromString(texto, "text/html"); d.querySelectorAll("script,style,noscript").forEach(n => n.remove()); d.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(h => h.replaceWith(`\n\n${"#".repeat(+h.tagName[1])} ${h.textContent.trim()}\n\n`)); d.querySelectorAll("p,div,li,tr,br,section,article").forEach(n => n.before("\n\n")); texto = d.body.textContent.replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n"); }
+  if (/\.html?$/i.test(nombre)) { const d = new DOMParser().parseFromString(texto, "text/html"); d.querySelectorAll("script,style,noscript").forEach(n => n.remove()); d.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(h => h.replaceWith(`\n\n${"#".repeat(+h.tagName[1])} ${h.textContent.trim()}\n\n`)); d.querySelectorAll("p,div,li,tr,br,section,article").forEach(n => n.before("\n\n")); d.querySelectorAll("td,th").forEach(n => n.before(" | ")); texto = d.body.textContent.replace(/[ \t]+/g, " ").replace(/^ ?\| /gm, "").replace(/\n\s*\n+/g, "\n\n"); }
   return texto.trim();
+}
+// Un .docx es un .zip con un XML dentro. Se busca en el índice del .zip, se descomprime y se quedan párrafos, títulos y tablas.
+export async function leerWord(f) {
+  const b = await f.arrayBuffer(), v = new DataView(b), letras = new TextDecoder(); let i = b.byteLength - 22; while (i >= 0 && v.getUint32(i, true) !== 0x06054b50) i--; if (i < 0) throw new Error("No es un .docx");
+  for (let n = v.getUint16(i + 10, true), p = v.getUint32(i + 16, true); n--; p += 46 + v.getUint16(p + 28, true) + v.getUint16(p + 30, true) + v.getUint16(p + 32, true)) {
+    if (letras.decode(new Uint8Array(b, p + 46, v.getUint16(p + 28, true))) !== "word/document.xml") continue;
+    const q = v.getUint32(p + 42, true), datos = new Blob([new Uint8Array(b, q + 30 + v.getUint16(q + 26, true) + v.getUint16(q + 28, true), v.getUint32(p + 20, true))]);
+    const xml = await new Response(v.getUint16(p + 10, true) ? datos.stream().pipeThrough(new DecompressionStream("deflate-raw")) : datos).text();
+    const hijos = (x, t) => [...x.getElementsByTagName(t)], texto = x => hijos(x, "*").map(n => n.nodeName === "w:t" ? n.textContent : /^w:(tab|br)$/.test(n.nodeName) ? " " : "").join("").trim();
+    return [...hijos(new DOMParser().parseFromString(xml, "application/xml"), "w:body")[0].children].map(x => { if (x.nodeName === "w:tbl") return hijos(x, "w:tr").map(r => hijos(r, "w:tc").map(texto).join(" | ")).join("\n\n"); const m = hijos(x, "w:pStyle")[0]?.getAttribute("w:val").match(/^(?:heading|t[ií]?tulo)\s?([1-6])$/i); return (m ? "#".repeat(+m[1]) + " " : "") + texto(x); }).join("\n\n");
+  }
+  throw new Error("No es un .docx");
 }
 // Un trozo por párrafo, con los títulos que lo cubren y el sitio donde empieza.
 export function trocear(nombre, texto, tope = 900) {

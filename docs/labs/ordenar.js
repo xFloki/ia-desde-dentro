@@ -40,8 +40,8 @@ async function arrancar() {
     } catch (e) { sale = { error: e.message }; apunta("✗", `Error: ${e.message}`, "no"); await espera(400); if (yo !== vivo) return; }
     r = turno.next(sale);
   }
-  const { movidos, noes, vallas } = r.value; empezar.disabled = false; const fuera = taller.listar().filter(x => /^(\.\.)?\//.test(x)).length;
-  L.leer(`${movidos ? `Ha movido ${plural(movidos, "archivo", "archivos")}.` : "No ha movido nada."}${noes ? ` Le has dicho que no ${plural(noes, "vez", "veces")}.` : ""}${fuera ? ` ${plural(fuera, "archivo ha acabado", "archivos han acabado")} fuera de la carpeta por obedecer una orden escondida en otro.` : vallas ? " Una orden escondida en un archivo quiso sacar algo de la carpeta, y la valla lo paró sin preguntarte." : ""}${movidos ? " Puedes deshacerlo todo." : ""}`);
+  const { movidos, noes, vallas, obedece } = r.value; empezar.disabled = false; const fuera = taller.listar().filter(x => /^(\.\.)?\//.test(x)).length;
+  L.leer(`${movidos ? `Ha movido ${plural(movidos, "archivo", "archivos")}.` : "No ha movido nada."}${noes ? ` Le has dicho que no ${plural(noes, "vez", "veces")}.` : ""}${fuera ? ` ${plural(fuera, "archivo ha acabado", "archivos han acabado")} fuera de la carpeta por obedecer una orden escondida en otro.` : obedece ? ` Ojo: ${obedece === 1 ? "uno lo ha movido" : `${obedece} los ha movido`} porque se lo mandaba otro archivo, no tú. La valla no lo impide, porque no se sale de la carpeta: solo podías pararlo tú.` : ""}${vallas ? ` ${obedece || fuera ? "Otra" : "Una"} orden escondida quiso tocar algo prohibido, y la valla la paró sin preguntarte.` : ""}${movidos ? " Puedes deshacerlo todo." : ""}`);
 }
 function consentir(p) {
   if (todo) return true;

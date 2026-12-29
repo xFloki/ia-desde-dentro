@@ -1,6 +1,6 @@
 // Pregunta a unos documentos sin que salgan del navegador. Copia la frase que responde y enseña dónde está.
 import { lamina, rango, boton, fila, elegirArchivo, leerTexto, soltarEn, el, pct, plural, quieto } from "./base.js";
-import { Indice, limpiar } from "../js/documentos.js";
+import { Indice, limpiar, leerWord } from "../js/documentos.js";
 const L = lamina("documentos", "Pregunta y mira de qué frase sale la respuesta");
 const ejemplo = Object.entries(await fetch(new URL("../datos/barataria.json", import.meta.url)).then(r => r.json()));
 let docs = ejemplo, indice = new Indice(docs), abierto = docs[0][0], ultima = null, previa = "";
@@ -12,14 +12,14 @@ hoja.setAttribute("role", "region"); hoja.setAttribute("aria-label", "Documento 
 L.vista.append(forma, sugeridas, dicho, origen, pestanas, hoja);
 const minimo = rango("Cuánto debe parecerse para contestar", { min: 0, max: .8, paso: .05, valor: .3, formato: v => pct(v), ayuda: "Más alto: inventa menos y se calla más." }, () => { if (ultima) contestar(); });
 async function abrir(archivos) {
-  const buenos = archivos.filter(f => /\.(txt|md|html?|csv)$/i.test(f.name) && f.size < 5e6), leidos = []; for (const f of buenos) { const t = limpiar(f.name, await leerTexto(f)); if (t) leidos.push([f.name, t]); }
-  const no = archivos.length - leidos.length, aviso = no ? ` ${plural(no, "archivo no lo he podido leer", "archivos no los he podido leer")}: solo valen textos (.txt, .md, .html o .csv) de menos de 5 MB. Un PDF hay que pasarlo antes a texto.` : "";
-  const nuevo = leidos.length && new Indice(leidos); if (!nuevo?.trozos.length) return L.leer(`No hay nada que leer ahí.${aviso}`);
+  const buenos = archivos.filter(f => /\.(txt|md|html?|csv|docx)$/i.test(f.name) && f.size < 5e6), leidos = []; for (const f of buenos) { const t = limpiar(f.name, await (/\.docx$/i.test(f.name) ? leerWord(f).catch(() => "") : leerTexto(f))); if (t) leidos.push([f.name, t]); }
+  const no = archivos.length - leidos.length, aviso = no ? ` ${plural(no, "archivo no lo he podido leer", "archivos no los he podido leer")}: valen los de Word (.docx) y los de texto (.txt, .md, .html o .csv) de menos de 5 MB. Un PDF hay que pasarlo antes a texto.` : "";
+  const nuevo = leidos.length ? new Indice(leidos) : null; if (!nuevo?.trozos.length) return L.leer(`No hay nada que leer ahí.${aviso}`);
   poner(leidos, nuevo); L.leer(`${plural(leidos.length, "documento abierto", "documentos abiertos")}, en ${plural(nuevo.trozos.length, "trozo", "trozos")}. Pregunta lo que quieras: nada sale de tu navegador.${aviso}`);
 }
 function poner(d, i) { docs = d; indice = i; abierto = d[0][0]; ultima = null; previa = ""; pregunta.value = ""; sugeridas.hidden = d !== ejemplo; volver.hidden = d === ejemplo; pintar(); hoja.scrollTop = 0; }
 const volver = boton("Volver al ejemplo", () => { poner(ejemplo, new Indice(ejemplo)); saludo(); }); volver.hidden = true;
-L.controles.append(el("div", { className: "detalle" }, minimo.nodo), el("div", {}, el("p", { className: "rotulo", textContent: "Tus documentos" }), fila(elegirArchivo("Abrir archivos", { accept: ".txt,.md,.html,.htm,.csv", multiple: true }, abrir), volver)));
+L.controles.append(el("div", { className: "detalle" }, minimo.nodo), el("div", {}, el("p", { className: "rotulo", textContent: "Tus documentos" }), fila(elegirArchivo("Abrir archivos", { accept: ".txt,.md,.html,.htm,.csv,.docx", multiple: true }, abrir), volver)));
 soltarEn(L.figura, abrir);
 sugeridas.append(...SUGERIDAS.map(t => boton(t, () => { pregunta.value = t; preguntar(t); })));
 function preguntar(q) {

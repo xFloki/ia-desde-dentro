@@ -51,7 +51,7 @@ export function elegirArchivo(texto, { accept, multiple = false }, alElegir) {
   entrada.addEventListener("change", () => { const f = [...entrada.files]; entrada.value = ""; if (f.length) alElegir(f); }); b.append(entrada); return b;
 }
 // Lee un archivo de texto, también los que guarda Windows sin UTF-8.
-export async function leerTexto(f) { const b = new Uint8Array(await f.arrayBuffer()); try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch { return new TextDecoder("windows-1252").decode(b); } }
+export async function leerTexto(f) { const b = new Uint8Array(await f.arrayBuffer()), dos = b[0] << 8 | b[1]; if (dos === 0xfffe || dos === 0xfeff) return new TextDecoder(dos === 0xfffe ? "utf-16le" : "utf-16be").decode(b); try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch { return new TextDecoder("windows-1252").decode(b); } }
 // Deja soltar archivos encima de la lámina.
 export function soltarEn(nodo, alSoltar) {
   let n = 0; const marca = v => { n = Math.max(0, n + v); nodo.classList.toggle("sueltalo", n > 0); }, trae = e => e.dataTransfer?.types.includes("Files");

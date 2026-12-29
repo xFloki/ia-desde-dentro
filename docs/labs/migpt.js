@@ -5,9 +5,9 @@ const papel = el("p", { className: "papel-gpt" }), rotulo = el("p", { className:
 let obrero, historia = [], info = null, viendo = -1, estado = "nada"; // nada, cargando, entrena, pausa, fin
 const duda = s => Math.exp(s), textoDuda = s => num(duda(s), duda(s) < 10 ? 1 : 0);
 const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? .6 : .3, maximo: 860, etiqueta: "Entre cuántas letras duda el modelo según pasan los segundos" }, (g, W, H, T) => {
-  const fin = Math.max(20, historia.at(-1)?.segundos ?? 0) * 1.06, sube = 80, baja = 2.5, X = s => 40 + s / fin * (W - 52), Y = p => 10 + (Math.log(sube) - p) / Math.log(sube / baja) * (H - 38);
+  const fin = Math.max(20, historia.at(-1)?.segundos ?? 0) * 1.06, sube = 80, baja = Math.min(2.5, Math.max(1, .85 * Math.min(...historia.map(h => duda(h.sorpresa))))), X = s => 40 + s / fin * (W - 52), Y = p => 10 + (Math.log(sube) - p) / Math.log(sube / baja) * (H - 38);
   g.font = "500 13px Gabarito, sans-serif"; g.lineWidth = 1; g.strokeStyle = T.linea; g.fillStyle = T.suave;
-  for (const n of [64, 32, 16, 8, 4]) { const y = Y(Math.log(n)); g.textAlign = "right"; g.fillText(n, 32, y + 4); g.beginPath(); g.moveTo(40, y); g.lineTo(W - 12, y); g.stroke(); }
+  for (const n of [64, 32, 16, 8, 4, 2].filter(n => n > baja)) { const y = Y(Math.log(n)); g.textAlign = "right"; g.fillText(n, 32, y + 4); g.beginPath(); g.moveTo(40, y); g.lineTo(W - 12, y); g.stroke(); }
   const paso = [5, 10, 20, 60].find(p => fin / p <= 7) ?? 60; g.textAlign = "center"; for (let s = 0; s <= fin; s += paso) g.fillText(s + " s", X(s), H - 6);
   if (info) for (const [v, t] of [[info.uno, "Contar parejas de letras"], [info.dos, "Contar tríos de letras"]]) { g.setLineDash([6, 5]); g.lineWidth = 2; g.strokeStyle = T.d3; g.beginPath(); g.moveTo(40, Y(v)); g.lineTo(W - 12, Y(v)); g.stroke(); g.setLineDash([]); g.fillStyle = T.tinta; g.textAlign = "right"; g.fillText(t, W - 14, Y(v) - 6); }
   if (!historia.length) return;
@@ -35,7 +35,7 @@ function ajustes() { if (!obrero || !historia.length) return; viendo = -1; obrer
 function soltar() { obrero?.terminate(); obrero = null; historia = []; info = null; viendo = -1; estado = "nada"; papel.textContent = "Aún no ha leído nada. Al principio pondrá letras al azar."; pintar(); }
 async function pulsar() {
   if (estado === "entrena") { obrero.postMessage({ tipo: "parar" }); estado = "pausa"; return pintar(); }
-  if (estado === "pausa") { estado = "entrena"; obrero.postMessage({ tipo: "seguir" }); return pintar(); }
+  if (estado === "pausa") { estado = "entrena"; viendo = -1; obrero.postMessage({ tipo: "seguir" }); return pintar(); }
   if (estado !== "nada") return;
   const cual = fuente.valor; let texto = propio.value;
   if (cual === "mio" && texto.length < 3000) return tamano();
@@ -61,7 +61,7 @@ function pintar() {
   if (!historia.length) return estado === "nada" && fuente.valor !== "mio" ? L.leer(`Pulsa «Entrenar». Un modelo de 60.000 números empezará de cero con ${FUENTES[fuente.valor][1]}, y verás cómo pasa de letras al azar a palabras.`) : 0;
   const h = historia.at(viendo), n = limitar(principio.value.length, 0, 60); papel.replaceChildren(...h.texto.startsWith(principio.value) ? [el("b", { textContent: h.texto.slice(0, n) }), h.texto.slice(n)] : [h.texto]);
   const gana = h.sorpresa < info.dos ? "Ya gana a los dos rivales que solo cuentan." : h.sorpresa < info.uno ? "Ya gana a contar parejas de letras. Le falta el siguiente rival." : "Contar qué letra va detrás de cuál aún le gana.";
-  L.leer(`${h.paso ? `Tras ${miles(h.paso)} pasos` : "Sin entrenar"}, duda entre ${textoDuda(h.sorpresa)} letras cada vez. ${h.paso ? gana : "Son casi todas las que conoce."}${h.copiado.length > 24 ? ` Copia tal cual «${h.copiado.replace(/\s+/g, " ")}».` : ""}`);
+  L.leer(`${viendo < 0 ? "" : "Estás mirando atrás. "}${h.paso ? `Tras ${miles(h.paso)} pasos` : "Sin entrenar"}, duda entre ${textoDuda(h.sorpresa)} letras cada vez. ${h.paso ? gana : "Son casi todas las que conoce."}${h.copiado.length > 24 ? ` Copia tal cual «${h.copiado.replace(/\s+/g, " ")}».` : ""}`);
 }
 soltar();
 document.addEventListener("visibilitychange", () => { if (document.hidden && estado === "entrena") pulsar(); }); // no gasta batería a escondidas

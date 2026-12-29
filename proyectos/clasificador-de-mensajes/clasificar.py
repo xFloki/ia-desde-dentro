@@ -146,11 +146,11 @@ def cargar(ruta=MENSAJES):
     except OSError:
         raise SystemExit(f"No puedo leer {ruta}") from None
     try:
-        texto = crudo.decode("utf-8-sig")
+        texto = crudo.decode("utf-16" if crudo[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
     except UnicodeDecodeError:  # lo que guarda Excel en Windows
         texto = crudo.decode("cp1252", errors="replace")
     cabecera = texto.partition("\n")[0]
-    separa = ";" if cabecera.count(";") > cabecera.count(",") else ","  # Excel en español usa punto y coma
+    separa = max(",;\t", key=cabecera.count)  # Excel en español usa punto y coma
     filas = [{(c or "").strip().lower(): v for c, v in f.items()}
              for f in csv.DictReader(io.StringIO(texto, newline=""), delimiter=separa)]
     if not filas or not {"texto", "etiqueta"} <= set(filas[0]):
