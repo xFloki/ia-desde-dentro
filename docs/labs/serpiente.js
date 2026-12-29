@@ -4,7 +4,7 @@ import { Juego, Cerebro, LADO, GIROS } from "../js/serpiente.js";
 const L = lamina("serpiente", "Mira cómo aprende a jugar");
 const VELOCIDADES = [1, 4, 40, 400], REGLA = 20.7, VE = ["Delante", "A la izquierda", "A la derecha"];
 let a = azar(3), cerebro = new Cerebro(), juego = new Juego(a), comidas = [], ultimo = null, aprende = true;
-const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.75 : .5, maximo: 900, etiqueta: "El tablero, los tres números de la tabla para la situación de ahora y las comidas de cada partida" }, (g, W, H, T) => {
+const V = lienzo(L.vista, { proporcion: innerWidth < 350 ? 2 : innerWidth < 640 ? 1.75 : .5, maximo: 900, etiqueta: "El tablero, los tres números de la tabla para la situación de ahora y las comidas de cada partida" }, (g, W, H, T) => {
   const alto = innerWidth < 640, l = alto ? W * .9 : H * .94, c = l / LADO, x0 = alto ? (W - l) / 2 : 4, y0 = alto ? 4 : (H - l) / 2;
   g.fillStyle = T.panel2; g.fillRect(x0, y0, l, l); g.strokeStyle = T.fuerte; g.lineWidth = 2; g.strokeRect(x0, y0, l, l);
   const caja = (p, color, r = .12) => { g.fillStyle = color; g.beginPath(); g.roundRect(x0 + p[0] * c + c * r, y0 + p[1] * c + c * r, c * (1 - 2 * r), c * (1 - 2 * r), c * .2); g.fill(); };

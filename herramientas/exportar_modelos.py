@@ -242,7 +242,7 @@ def exportar_rag():
                         filas.append(orden[:3])
                     if filas is not None:
                         salida["busquedas"][f"{tipo}-{int(titulo)}-{modo}-{int(reordenar)}"] = filas
-    (DESTINO / "rag.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8")
+    (DESTINO / "rag-avanzado.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8")
     for clave, filas in salida["busquedas"].items():
         ts = salida["trozos"][clave.split("-")[0]]
         print(clave, sum(p[1] in ts[f[0]][1] for p, f in zip(salida["preguntas"], filas)), sum(any(p[1] in ts[i][1] for i in f) for p, f in zip(salida["preguntas"], filas)))

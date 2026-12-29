@@ -1,7 +1,7 @@
 // Piezas comunes de los laboratorios: lámina, controles y lienzo.
 import { el, color } from "../js/web.js";
 export { el, color };
-export const num = (x, decimales = 2) => x.toFixed(decimales).replace(".", ",");
+export const num = (x, decimales = 2) => (Math.abs(x) < .5 / 10 ** decimales ? 0 : x).toFixed(decimales).replace(".", ",");
 export const pct = (x, decimales = 0) => num(x * 100, decimales) + "\u00a0%";
 export const miles = n => Math.round(n).toLocaleString("es-ES", { useGrouping: "always" });
 export const plural = (n, uno, varios) => `${miles(n)} ${n === 1 ? uno : varios}`;
@@ -21,9 +21,9 @@ export function lamina(nombre, titulo) {
   lectura.setAttribute("role", "status");
   figura.setAttribute("aria-labelledby", id);
   figura.replaceChildren(el("span", { className: "lamina-titulo", id, textContent: titulo }), vista, lectura, controles);
-  // En pantallas pequeñas los mandos quedan lejos de la figura: al pulsar uno, si no se ve ni la mitad, la página sube hasta ella.
+  // En pantallas pequeñas los mandos quedan lejos de la figura: al pulsar uno, si no se ve ni la mitad, la página sube hasta ella (o hasta el texto, si no hay figura).
   controles.addEventListener("click", e => { if (!e.detail || !e.target.closest("button")) return; requestAnimationFrame(() => {
-    const c = vista.querySelector(".lienzo"), r = c?.getBoundingClientRect(); if (!r?.height) return;
+    const c = vista.querySelector(".lienzo") ?? lectura, r = c.getBoundingClientRect(); if (!r.height) return;
     if (Math.min(innerHeight, r.bottom) - Math.max(70, r.top) < r.height / 2) c.scrollIntoView({ block: "nearest", behavior: quieto() ? "auto" : "smooth" });
   }); });
   return { figura, vista, lectura, controles, leer: texto => { if (lectura.textContent !== texto) lectura.textContent = texto; } };
@@ -98,7 +98,8 @@ export function motor(b, [parado, enMarcha], paso, cada = 0) {
   let id = 0, ultimo = 0;
   const parar = () => { cancelAnimationFrame(id); id = 0; b.textContent = parado; };
   const tic = t => { if (!id) return; if (t - ultimo >= cada) { ultimo = t; if (paso() === false) return parar(); } id = requestAnimationFrame(tic); };
-  b.addEventListener("click", () => { if (id) return parar(); b.textContent = enMarcha; id = requestAnimationFrame(tic); });
-  new IntersectionObserver(e => { if (!e.at(-1).isIntersecting && id) parar(); }).observe(b);
+  // Vigila la lámina entera, no el botón: en móvil el botón queda fuera de la pantalla mientras se mira la figura.
+  const vigia = new IntersectionObserver(e => { if (!e.at(-1).isIntersecting && id) parar(); });
+  b.addEventListener("click", () => { if (id) return parar(); vigia.observe(b.closest(".lamina") ?? b); b.textContent = enMarcha; id = requestAnimationFrame(tic); });
   return { parar, get activo() { return !!id; } };
 }
