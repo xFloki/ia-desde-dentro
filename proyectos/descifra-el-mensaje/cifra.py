@@ -193,9 +193,13 @@ def main():
             ap.error(f"no encuentro {ruta}")
         cifrado, original = normalizar(ruta.read_text(encoding="utf-8", errors="replace")), None
     else:
+        if a.mensaje is not None and not a.mensaje.strip():
+            ap.error("el mensaje está vacío")
         original = normalizar(a.mensaje or "En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo")
         cifrado, _ = cifrar(original)
         print(f"Cifrado:     {cifrado}\n")
+    if not cifrado.replace(" ", ""):
+        ap.error("no hay ni una letra que descifrar")
     if len(cifrado.replace(" ", "")) < 40:
         print("(Con menos de 40 letras hay muy pocas parejas para saber qué es español: casi seguro que falla.)\n")
     clave, mejor = None, -math.inf

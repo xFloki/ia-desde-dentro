@@ -30,9 +30,9 @@ python proyectos/descifra-el-mensaje/cifra.py --examen                      # ¿
 2. Si el texto suena más a español, se queda el cambio.
 3. Si suena peor, a veces también se lo queda: tanto menos cuanto peor suene. Sin eso se atascaría en la primera clave que no mejora con ningún cambio pequeño, aunque esté lejos de la buena.
 
-Ese paso 3 tiene nombre: es el algoritmo de **Metropolis**, de 1953, pensado para simular átomos. Con él la búsqueda pasa más tiempo en las claves que mejor suenan, y la mejor de todas es casi siempre la verdadera.
+Ese paso 3 tiene nombre: es el algoritmo de **Metropolis**, de 1953, pensado para simular átomos. Con él la búsqueda pasa más tiempo en las claves que mejor suenan. Y la que mejor suena se parece mucho a la verdadera, aunque no siempre es ella: en 26 de 30 mensajes del examen la clave encontrada suena mejor que la de verdad, con dos o tres letras raras cambiadas. Ahí el límite no es la búsqueda, es el modelo de parejas.
 
-**Cuatro intentos mejor que uno.** Un intento puede quedarse dando vueltas a una clave casi buena, con dos letras raras cambiadas para siempre. Por eso reparte los pasos en cuatro intentos con distinto azar y se queda con el que mejor suena.
+**Cuatro intentos mejor que uno.** Un intento puede quedarse dando vueltas a una clave casi buena, con dos letras raras cambiadas para siempre. Por eso reparte los pasos en cuatro intentos con distinto azar y se queda con el que mejor suena. Eso arregla los atascos, no las letras raras: si una clave equivocada suena mejor, más azar no la cambia.
 
 ## ¿Cuánto texto hace falta?
 
@@ -46,7 +46,7 @@ Ese paso 3 tiene nombre: es el algoritmo de **Metropolis**, de 1953, pensado par
 | 400 | 0 de 10, 29 % | 5 de 10, 78 % | 6 de 10, 84 % |
 | 800 | 0 de 10, 34 % | 9 de 10, 89 % | 9 de 10, 89 % |
 
-**Hace falta un párrafo.** Con una frase hay demasiadas claves que dan algo pronunciable. Con 400 letras sale más de la mitad de las veces, y con 800, casi siempre. Las letras raras (j, ñ, x, z, k, w) son las últimas en encajar, porque salen poco y cuentan poco en la nota: en el ejemplo de la abuela queda «nijos» en vez de «niños».
+**Hace falta un párrafo.** Con una frase hay demasiadas claves que dan algo pronunciable. Con 400 letras sale más de la mitad de las veces, y con 800, casi siempre. Las letras raras (j, ñ, x, z, k, w) son las últimas en encajar, porque salen poco y cuentan poco en la nota: en el ejemplo de la abuela queda «nijos» en vez de «niños», y para las parejas «nijos» suena tan bien como «niños». Las cifras cuentan solo las letras, no los espacios.
 
 **Repartir en intentos ayuda con textos medianos**, de 100 a 400 letras: ahí un solo intento se atasca a menudo. Con textos largos da igual.
 
@@ -54,7 +54,7 @@ Ese paso 3 tiene nombre: es el algoritmo de **Metropolis**, de 1953, pensado par
 
 **Solo este cifrado.** Si cada letra no se cambia siempre por la misma (como en Enigma, o en cualquier cifrado moderno), las parejas no sirven de nada. Esto rompe cifrados de pasatiempo, no tu banco.
 
-**Sin espacios cuesta mucho más.** Los espacios dicen dónde empieza y acaba cada palabra, y «a » o « y » son pistas enormes. Quitarlos era lo primero que hacían los que cifraban en serio.
+**Sin espacios cuesta mucho más.** Los espacios dicen dónde empieza y acaba cada palabra, y «a » o « y » son pistas enormes. En una prueba aparte, con los mismos diez textos de cada largo sin espacios, quedaron legibles 0 de 10 con 200 letras, 2 con 400 y 6 con 800: bastante menos que en la tabla de arriba. Quitarlos era lo primero que hacían los que cifraban en serio.
 
 **Habla como el Quijote.** Ha contado parejas en un libro de 1605. Un mensaje lleno de «whatsapp» o de nombres raros se le resiste más.
 
@@ -64,5 +64,5 @@ Ese paso 3 tiene nombre: es el algoritmo de **Metropolis**, de 1953, pensado par
 
 - **Sin programar.** En el laboratorio, baja «Letras del mensaje que usa» hasta que deje de funcionar. ¿Dónde está el límite con tu mensaje?
 - Cuenta tríos de letras en vez de parejas. ¿Hace falta menos texto? ¿Y más pasos?
-- Quita los espacios: cambia el espacio por una letra más en `cifrar`. ¿Cuánto texto hace falta ahora?
+- Quita los espacios del mensaje antes de cifrarlo (y del texto con el que cuenta las parejas). ¿Cuánto texto hace falta ahora?
 - En el paso 3, multiplica la diferencia de notas por 2 antes de sortear (es como bajar la temperatura). ¿Se atasca más o menos?

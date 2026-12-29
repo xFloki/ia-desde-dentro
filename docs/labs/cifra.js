@@ -17,7 +17,7 @@ L.vista.prepend(escribe, el("p", { className: "etiqueta-cifra", textContent: "Ci
 
 function preparar() {
   const todo = normalizar(escribe.value), n = largo.valor;
-  original = todo.length > n ? todo.slice(0, n).replace(/ \S*$/, "") : todo;
+  original = n >= 400 || todo.length <= n ? todo : todo.slice(0, n).replace(/ \S*$/, "");
   [cifrado] = cifrar(original, 7 + semilla);
   secreto.textContent = cifrado;
   intento = 0; curvas = []; ultimo = null; ganador = null; g = null;
@@ -65,7 +65,7 @@ const largo = rango("Letras del mensaje que usa", { min: 40, max: 400, paso: 10,
 const boton1 = boton("Cifrar y descifrar", () => {}, true);
 const m = motor(boton1, ["Cifrar y descifrar", "Parar"], () => { if (intento >= INTENTOS) preparar(); return paso(); }, 40);
 const otra = boton("Otra vez, con otro azar", () => { m.parar(); semilla++; preparar(); boton1.click(); });
-escribe.addEventListener("input", () => { m.parar(); preparar(); });
+escribe.addEventListener("input", () => { m.parar(); preparar(); L.leer("Mensaje nuevo. Pulsa «Cifrar y descifrar» para verlo descifrarse."); });
 // Los botones, encima de los dos textos: así se ve cómo cambian las letras al pulsarlos.
 escribe.after(el("div", { className: "fila" }, boton1, otra)); L.controles.append(largo.nodo);
 preparar();
