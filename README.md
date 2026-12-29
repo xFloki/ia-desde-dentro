@@ -1,20 +1,21 @@
 # IA desde dentro
 
-Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, diez proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
+Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, once proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
 
 **[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Proyectos](#proyectos) · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
 
 ## Proyectos
 
-Diez programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
+Once programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
 
-<img alt="Los proyectos en la web: un GPT pasa de letras al azar a palabras mientras se entrena, un agente ordena una carpeta pidiendo permiso, un buscador marca la frase que responde y un clasificador aprende al corregirle." src="docs/proyectos.gif" width="800">
+<img alt="Los proyectos en la web: ochenta coches aprenden a dar la vuelta a un circuito, cuatro cifras salen poco a poco de una imagen de ruido, una red compone una melodía mientras el piano marca las notas que dudaba, y otra adivina un pulpo antes de que termine el dibujo." src="docs/proyectos.gif" width="800">
 
 <!-- proyectos -->
 
 | Proyecto | Qué hace |
 |---|---|
 | [Coches que aprenden a conducir](proyectos/coche-que-aprende/README.md) | Ochenta coches que empiezan estrellándose y en unas pocas generaciones dan la vuelta solos, sin que nadie les explique nada. |
+| [Dibuja y lo adivina](proyectos/adivina-mi-dibujo/README.md) | Te pide que dibujes un gato y tienes veinte segundos para que una red pequeña lo reconozca. Mira cada trazo mientras lo haces y va cambiando de opinión. |
 | [Compone una melodía](proyectos/compone-una-melodia/README.md) | Toca cuatro notas al piano y una red pequeña sigue la canción, con sus acordes. También compone sola. Es el mismo GPT que en este curso escribe letra a letra como el Quijote, sin cambiarle una línea. |
 | [Enséñale tus gestos](proyectos/ensena-tus-gestos/README.md) | Haz un gesto delante de la cámara, pulsa un botón, y en segundo y medio lo ha aprendido. Con tres gestos puedes jugar sin tocar el teclado. |
 | [Inventa cifras](proyectos/inventa-cifras/README.md) | Pides un número y una red lo saca de una imagen de puro ruido. Es la idea que hay detrás de los programas que dibujan a partir de una frase, en pequeño y entera. |
@@ -189,7 +190,7 @@ export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_
 | Carpeta | Contenido |
 |---|---|
 | [`modulos/`](modulos) | Un directorio por módulo, con su explicación y sus programas |
-| [`proyectos/`](proyectos) | Diez programas completos para usar con tus datos |
+| [`proyectos/`](proyectos) | Once programas completos para usar con tus datos |
 | [`minia/`](minia) | El motor: tensores con gradiente, capas, optimizador y acceso a modelos |
 | [`datos/`](datos) | El Quijote, los documentos de una empresa inventada, vectores y pesos |
 | [`guias/`](guias) | Textos que cruzan varios módulos |

@@ -183,5 +183,10 @@
     "Tu propio modelo grande",
     "Reparte GPU, días y tamaño, y mira cuánto cuesta y cómo de bueno sale.",
     "entrenar dinero coste energia chinchilla presupuesto reto juego"
+  ],
+  "adivina": [
+    "Dibuja y lo adivina",
+    "Te pide un dibujo y tiene veinte segundos para acertarlo.",
+    "juego jugar dibujar pictionary imagenes convolucion"
   ]
 }

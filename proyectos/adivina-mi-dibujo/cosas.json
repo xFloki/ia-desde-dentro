@@ -1,0 +1,202 @@
+{
+ "airplane": [
+  "un",
+  "avión"
+ ],
+ "apple": [
+  "una",
+  "manzana"
+ ],
+ "banana": [
+  "un",
+  "plátano"
+ ],
+ "bicycle": [
+  "una",
+  "bicicleta"
+ ],
+ "bird": [
+  "un",
+  "pájaro"
+ ],
+ "book": [
+  "un",
+  "libro"
+ ],
+ "butterfly": [
+  "una",
+  "mariposa"
+ ],
+ "cactus": [
+  "un",
+  "cactus"
+ ],
+ "candle": [
+  "una",
+  "vela"
+ ],
+ "car": [
+  "un",
+  "coche"
+ ],
+ "castle": [
+  "un",
+  "castillo"
+ ],
+ "cat": [
+  "un",
+  "gato"
+ ],
+ "chair": [
+  "una",
+  "silla"
+ ],
+ "clock": [
+  "un",
+  "reloj"
+ ],
+ "cloud": [
+  "una",
+  "nube"
+ ],
+ "crab": [
+  "un",
+  "cangrejo"
+ ],
+ "crown": [
+  "una",
+  "corona"
+ ],
+ "cup": [
+  "una",
+  "taza"
+ ],
+ "dog": [
+  "un",
+  "perro"
+ ],
+ "donut": [
+  "una",
+  "rosquilla"
+ ],
+ "door": [
+  "una",
+  "puerta"
+ ],
+ "elephant": [
+  "un",
+  "elefante"
+ ],
+ "envelope": [
+  "un",
+  "sobre"
+ ],
+ "eye": [
+  "un",
+  "ojo"
+ ],
+ "eyeglasses": [
+  "unas",
+  "gafas"
+ ],
+ "fish": [
+  "un",
+  "pez"
+ ],
+ "flower": [
+  "una",
+  "flor"
+ ],
+ "guitar": [
+  "una",
+  "guitarra"
+ ],
+ "hand": [
+  "una",
+  "mano"
+ ],
+ "hat": [
+  "un",
+  "sombrero"
+ ],
+ "house": [
+  "una",
+  "casa"
+ ],
+ "ice cream": [
+  "un",
+  "helado"
+ ],
+ "key": [
+  "una",
+  "llave"
+ ],
+ "ladder": [
+  "una",
+  "escalera"
+ ],
+ "light bulb": [
+  "una",
+  "bombilla"
+ ],
+ "moon": [
+  "una",
+  "luna"
+ ],
+ "mountain": [
+  "una",
+  "montaña"
+ ],
+ "mushroom": [
+  "una",
+  "seta"
+ ],
+ "octopus": [
+  "un",
+  "pulpo"
+ ],
+ "pizza": [
+  "una",
+  "pizza"
+ ],
+ "rabbit": [
+  "un",
+  "conejo"
+ ],
+ "sailboat": [
+  "un",
+  "velero"
+ ],
+ "scissors": [
+  "unas",
+  "tijeras"
+ ],
+ "snake": [
+  "una",
+  "serpiente"
+ ],
+ "snowman": [
+  "un",
+  "muñeco de nieve"
+ ],
+ "spider": [
+  "una",
+  "araña"
+ ],
+ "star": [
+  "una",
+  "estrella"
+ ],
+ "sun": [
+  "un",
+  "sol"
+ ],
+ "tree": [
+  "un",
+  "árbol"
+ ],
+ "umbrella": [
+  "un",
+  "paraguas"
+ ]
+}

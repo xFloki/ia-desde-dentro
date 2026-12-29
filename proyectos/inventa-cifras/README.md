@@ -59,6 +59,6 @@ La red tiene 217.041 parámetros y se entrenó cincuenta minutos en un ordenador
 
 - **Sin programar.** En «Mezclar dos cifras», busca una pareja que dé algo que no sea ninguna de las dos. Después dibuja un garabato en «Arreglar mi dibujo» y pide una cifra que no se le parezca.
 - Entrénala tú: `--entrenar 10` tarda diez minutos. ¿Cuánto se nota la diferencia?
-- Dale otras imágenes de 28×28, como las de Fashion-MNIST, y haz que invente zapatos.
+- Dale los dibujos de [Dibuja y lo adivina](../adivina-mi-dibujo/README.md) y haz que invente gatos.
 
 Cifras: [MNIST](https://huggingface.co/datasets/ylecun/mnist), de Yann LeCun y Corinna Cortes.

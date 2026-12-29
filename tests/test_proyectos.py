@@ -382,6 +382,23 @@ def test_gpt_separa_y_mide_copias(modulo):
     assert m.Contador(ids[:900], 2, 3).perdida(ids[900:]) < 0.05
 
 
+def test_adivinar_dibujos_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/adivina-mi-dibujo/adivinar.py")
+    red = m.Red.cargar(RAIZ / "proyectos/adivina-mi-dibujo/pesos.npz")
+    # Un sol hecho a mano: un círculo y ocho rayos. No hace falta descargar nada.
+    a = np.linspace(0, 2 * np.pi, 25)
+    sol = [np.stack([100 + 40 * np.cos(a), 100 + 40 * np.sin(a)], 1)]
+    sol += [np.array([[100 + r * np.cos(b), 100 + r * np.sin(b)] for r in (52, 85)]) for b in a[:-1:3]]
+    imagen = m.pintar(sol).astype(np.float32)
+    p = m.probabilidades(red, imagen[None])[0]
+    assert m.NOMBRES[p.argmax()] == "sol"
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/adivinar.js').as_uri()}');"
+                 f"const x = m.pintar({json.dumps([t.tolist() for t in sol])}); console.log(JSON.stringify([[...x], [...m.adivinar(x)]]));")
+    np.testing.assert_allclose(js[0], imagen.ravel(), atol=1e-5)
+    np.testing.assert_allclose(js[1], p, atol=0.03)  # allí, en 8 bits
+    assert len(m.recortar(sol, 0.2)) < len(sol)
+
+
 def test_inventar_cifras_igual_en_python_y_en_el_navegador(modulo, tmp_path):
     m = modulo("proyectos/inventa-cifras/inventar.py")
     red = m.Red.cargar(RAIZ / "proyectos/inventa-cifras/pesos.npz")
