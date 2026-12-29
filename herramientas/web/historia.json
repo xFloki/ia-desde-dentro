@@ -1,0 +1,15 @@
+{
+  "capitulos": [
+    {"id": "habla", "titulo": "Que hable", "url": "historia/01-habla.html", "pieza": "Voz", "modulos": ["04-tokenizacion", "08-generacion"]},
+    {"id": "mide", "titulo": "Que se deje examinar", "url": "historia/02-mide.html", "pieza": "Examen", "modulos": ["20-evaluacion"]},
+    {"id": "compara", "titulo": "Que entienda de qué le hablan", "url": "historia/03-compara.html", "pieza": "Significado", "modulos": ["05-embeddings"]},
+    {"id": "busca", "titulo": "Que vaya al grano", "url": "historia/04-busca.html", "pieza": "Buscador", "modulos": ["12-busqueda-vectorial", "13-rag"]},
+    {"id": "afina", "titulo": "Que se fije en los detalles", "url": "historia/05-afina.html", "pieza": "Puntería", "modulos": ["14-rag-avanzado"]},
+    {"id": "cita", "titulo": "Que sepa callarse", "url": "historia/06-cita.html", "pieza": "Citas", "modulos": ["11-prompting"]},
+    {"id": "distingue", "titulo": "Que note el tono", "url": "historia/07-distingue.html", "pieza": "Oído", "modulos": ["01-aprender-de-datos"]},
+    {"id": "recuerda", "titulo": "Que se acuerde", "url": "historia/08-recuerda.html", "pieza": "Memoria", "modulos": ["06-atencion"]},
+    {"id": "actua", "titulo": "Que haga cosas", "url": "historia/09-actua.html", "pieza": "Manos", "modulos": ["15-agentes"]},
+    {"id": "enchufa", "titulo": "Que se enchufe a todo", "url": "historia/10-enchufa.html", "pieza": "Enchufe", "modulos": ["16-mcp-y-multiagente"]},
+    {"id": "desconfia", "titulo": "Que desconfíe", "url": "historia/11-desconfia.html", "pieza": "Cerradura", "modulos": ["22-seguridad"]}
+  ]
+}

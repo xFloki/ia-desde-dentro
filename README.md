@@ -42,6 +42,7 @@ Dieciocho programas completos que juntan varios módulos. Se prueban [en la web]
 - **Funciona en cualquier ordenador.** Sin GPU, sin claves y sin pagar nada. Casi todo depende solo de NumPy, y casi todos los programas terminan en menos de un minuto.
 - **No hay cajas negras.** El motor que entrena las redes está en [`minia/`](minia), en menos de 400 líneas. Con él se entrena un GPT que ha leído el Quijote, y ese mismo modelo reaparece en otros cinco módulos y en la web.
 - **Se programa en la página.** Cada módulo tiene dos ejercicios de Python que se corrigen solos en el navegador, sin instalar nada.
+- **Tiene un modo historia.** En [once capítulos](historia/README.md) programas tu propio asistente, pieza a pieza. En cada uno hablas con él y le repites el mismo examen.
 - **Los números son de verdad.** Las tablas salen de ejecutar los programas, también cuando el resultado es incómodo. En el módulo de RAG, por ejemplo, la búsqueda híbrida pierde.
 - **Se puede tocar.** Cada módulo tiene su animación paso a paso, y hay laboratorios donde mover los controles.
 - **Cada módulo cuenta dónde falla.** Es la parte que suele faltar en los tutoriales.
@@ -201,6 +202,7 @@ export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_
 |---|---|
 | [`modulos/`](modulos) | Un directorio por módulo, con su explicación y sus programas |
 | [`proyectos/`](proyectos) | Dieciocho programas completos para usar con tus datos |
+| [`historia/`](historia) | El modo historia: once capítulos, con sus ejercicios y sus soluciones |
 | [`minia/`](minia) | El motor: tensores con gradiente, capas, optimizador y acceso a modelos |
 | [`datos/`](datos) | El Quijote, los documentos de una empresa inventada, vectores y pesos |
 | [`guias/`](guias) | Textos que cruzan varios módulos |

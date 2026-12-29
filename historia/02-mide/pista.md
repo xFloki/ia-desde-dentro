@@ -1,0 +1,1 @@
+Son dos casos, así que hace falta un `if clave is None:` con su `else:`. Para no mirar mayúsculas, compara `clave.lower()` con `respuesta.lower()`. Las palabras de una respuesta se cuentan con `len(respuesta.split())`.

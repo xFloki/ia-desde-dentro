@@ -1,0 +1,63 @@
+/* Modo historia. Requiere tokens.css, componentes.css y labs.css. */
+
+/* El asistente: once piezas. Sin poner, solo la silueta; la del capítulo, en amarillo */
+.pz-hueco,.pz-tallo,.pz-mira,.pz-brazo,.pz-cable,.pz-clavija,.pz-candado{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pz-hueco{stroke:var(--fondo)}.pz-ojo{fill:var(--tinta)}.pz-mira{stroke:var(--dato-4);stroke-width:2.5}
+.pz-tallo,.pz-candado{stroke:var(--tinta)}.pz-brazo{stroke:var(--dato-1);stroke-width:7}.pz-cable{stroke:var(--dato-3);stroke-width:4}
+.pz-clavija{fill:var(--dato-3);stroke:var(--dato-3)}
+.pz.falta *{fill:none;stroke:var(--linea-fuerte);stroke-width:1.5;stroke-dasharray:3 5}
+.pz.falta .pz-hueco,.pz.falta .pz-mira{stroke:none}
+.pz.nueva rect,.pz.nueva circle,.pz.nueva path:not(.pz-hueco):not(.pz-tallo):not(.pz-candado):not(.pz-brazo):not(.pz-cable){fill:var(--marcador)}
+.pz.nueva .pz-brazo,.pz.nueva .pz-cable,.pz.nueva .pz-clavija,.pz.nueva .pz-mira{stroke:var(--marcador)}
+
+/* La escena: una conversación de oficina */
+.escena{margin:2.5rem 0;display:grid;gap:.9rem}
+.escena p{margin:0;padding:.7rem 1.1rem .8rem;background:var(--panel);border-radius:3px 14px 14px 14px;width:fit-content;max-width:32em;line-height:1.5}
+.escena strong{display:block;font:600 1rem/1.4 var(--fuente-titulo);color:var(--tinta-suave)}
+.escena p.sigue strong{display:none}
+
+/* Hablar con él */
+.charla{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;max-height:32rem;overflow-y:auto;overscroll-behavior:contain}
+.charla:not(:empty){margin-top:1rem}
+.charla li{margin:0;padding:.7rem 1rem;max-width:34em;background:var(--fondo);border-radius:3px 14px 14px 14px;width:fit-content}
+.charla li.tuyo{justify-self:end;background:var(--acento);color:var(--acento-tinta);border-radius:14px 3px 14px 14px}
+.charla .quien{display:block;font:600 .95rem/1.4 var(--fuente-titulo);opacity:.8}
+.charla p{margin:0;overflow-wrap:anywhere}
+.charla .alarma{border:3px solid var(--mal)}
+.charla details{border:0;margin:.4rem 0 0;padding:0}.charla summary{min-height:2.75rem;font-size:1rem;padding:0}
+.charla dl{margin:0 0 .3rem;font-size:1.02rem;line-height:1.45}.charla dt{font:600 1rem/1.4 var(--fuente-titulo);margin-top:.5rem}.charla dd{margin:0}
+.escribe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:end;margin-top:1.2rem}
+.escribe input{width:100%;min-height:2.75rem;font:400 1.0625rem/1.4 var(--fuente-texto);color:var(--tinta);background:var(--fondo);border:2px solid var(--linea-fuerte);border-radius:var(--radio);padding:.45rem .7rem}
+.escribe label{font:500 1rem/1.3 var(--fuente-titulo);grid-column:1/-1}
+.pide+.fila{margin-top:1rem}
+.pide{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}.pide .boton{font-weight:400;text-align:left}
+
+/* El examen: un cuadro por pregunta. La marca, y no solo el color, dice si acertó */
+.fila-examen{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;margin-bottom:1.2rem}
+.fila-examen .rotulo{margin:0;display:flex;flex-wrap:wrap;gap:.2rem 1rem;justify-content:space-between}
+.cuadros{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem}
+@media (min-width:40rem){.cuadros{grid-template-columns:repeat(10,1fr)}}
+.cuadros button{min-height:2.75rem;border:2px solid var(--linea-fuerte);background:var(--fondo);color:var(--tinta);border-radius:4px;font:600 1.05rem/1 var(--fuente-titulo);cursor:pointer;padding:0}
+.cuadros .bien{background:var(--dato-5);border-color:var(--dato-5);color:var(--fondo)}
+.cuadros .nuevo{box-shadow:0 0 0 3px var(--marcador)}
+.cuadros [aria-pressed=true]{outline:3px solid var(--tinta);outline-offset:2px}
+
+/* El índice */
+.capitulos{list-style:none;margin:1.5rem 0 0;padding:0}
+.capitulos li{margin:0;border-top:1px solid var(--linea)}
+.capitulos a{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:.1rem .9rem;align-items:baseline;padding:.9rem 0;text-decoration:none}
+.capitulos .n{font:600 1.05rem/1.6 var(--fuente-codigo);text-align:center;border-radius:3px}
+.capitulos .t{font:600 1.35rem/1.25 var(--fuente-titulo)}
+.capitulos .d{grid-column:2/-1;color:var(--tinta-suave);line-height:1.45;font-size:1.08rem}
+.capitulos .nota{font:500 1rem/1.3 var(--fuente-codigo)}
+.capitulos .hecho{color:var(--bien)}
+.capitulos .toca .n{background:var(--marcador);color:var(--marcador-tinta)}
+.capitulos a:hover .t{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:5px;text-underline-offset:.2em}
+.cuerpo>.capitulos{max-width:46rem;margin-bottom:2rem}
+@media (max-width:40rem){.charla{max-height:26rem}.escena p{max-width:100%}}
+/* El asistente es más alto que los otros dibujos: en el móvil va más pequeño y el título empieza debajo */
+@media (max-width:55.99rem){
+  .cabecera .con-ventana>.ventana:not(.letras){width:6.8rem}
+  .cabecera .con-ventana:has(>.ventana:not(.letras)) .numero{min-height:5.4rem;padding-right:7.6rem}
+  .cabecera .con-ventana:has(>.ventana:not(.letras)) h1:first-child{padding-top:5.4rem}
+}

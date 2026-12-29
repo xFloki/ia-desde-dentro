@@ -1,0 +1,1 @@
+Dentro de un `try:` va `resultado = herramientas[nombre](**argumentos)`, y en `except Exception as fallo:`, el texto del error. Los dos asteriscos reparten el diccionario: `f(**{"a": 2})` es `f(a=2)`. Después, `pasos.append({...})`, fuera del `try`.

@@ -1,0 +1,1 @@
+En la primera, `total += rareza(p) * VECTORES[p]`. En la segunda, `float(a @ b / largo)`: el producto escalar crece cuando las flechas apuntan al mismo sitio, y dividir entre los largos quita la ventaja de las flechas largas.

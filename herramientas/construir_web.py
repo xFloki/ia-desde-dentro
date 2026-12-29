@@ -100,6 +100,8 @@ class Pagina:
             return f"{self.base}guias/{m[1]}.html{almohadilla}"
         if m := re.fullmatch(r"proyectos/([^/]+)(/README(?:\.en)?\.md)?", destino):
             return f"{self.base}proyectos/{m[1]}.html{almohadilla}"
+        if m := re.fullmatch(r"historia/([^/]+)(/README(\.en)?\.md)?", destino):
+            return f"{self.base}historia/{'index' if m[1].startswith('README') else m[1]}.html{almohadilla}"
         if destino.startswith("docs/") and not destino.endswith(".md"):
             return self.base + destino[5:]
         tipo = "tree" if (RAIZ / destino).is_dir() else "blob"
@@ -301,6 +303,7 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
   {nav("index.html", MARCA + "ia desde dentro", ' class="marca"')}
   <a href="{base}index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="{base}index.html#proyectos">Proyectos</a>
+  {nav("historia/index.html", "Historia", ' class="solo-ancho"')}
   {nav("laboratorios.html", "Laboratorios")}
   {nav("glosario.html", "Glosario")}
   <a class="solo-ancho" href="{GITHUB}">GitHub</a>
@@ -311,7 +314,7 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema">{MARCA}ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="{GITHUB}/issues">cuéntalo en GitHub</a>.</p></div>
-<ul><li><a href="{base}index.html#temario">Temario</a></li><li><a href="{base}index.html#proyectos">Proyectos</a></li><li><a href="{base}laboratorios.html">Laboratorios</a></li><li><a href="{base}glosario.html">Glosario</a></li></ul>
+<ul><li><a href="{base}index.html#temario">Temario</a></li><li><a href="{base}index.html#proyectos">Proyectos</a></li><li><a href="{base}historia/index.html">Modo historia</a></li><li><a href="{base}laboratorios.html">Laboratorios</a></li><li><a href="{base}glosario.html">Glosario</a></li></ul>
 <ul><li><a href="{base}guias/proyecto-final.html">Proyecto final</a></li><li><a href="{base}guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="{GITHUB}">Código en GitHub</a></li></ul></div></footer>
 {js}
 </body></html>
@@ -400,6 +403,103 @@ def pagina_proyecto(q: dict, proyectos: list[dict]) -> str:
 <nav class="final" aria-label="Más proyectos"><div class="ancho">{vecino("../index.html#t-proyectos", "Todos", f"Los {len(proyectos)} proyectos")}{vecino(f'{sig["slug"]}.html', "Siguiente proyecto", sig["titulo"], sig["lab"])}</div></nav>"""
     return armazon(f"{q['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
                    estilos=["labs"] if p.labs else [], guiones=[f"labs/{x}.js" for x in p.labs])
+
+
+# ---------------------------------------------------------------- modo historia
+
+def leer_historia() -> list[dict]:
+    """Los capítulos: su ficha de historia.json y los archivos de su carpeta."""
+    capitulos = idiomas.traducir_todo(json.loads((PLANTILLAS / "historia.json").read_text(encoding="utf-8")))["capitulos"]
+    for n, c in enumerate(capitulos, 1):
+        c["n"], c["carpeta"] = n, c["url"].removesuffix(".html")
+        titulo, resto = idiomas.fuente(RAIZ / c["carpeta"] / "README.md").read_text(encoding="utf-8").split("\n", 1)
+        if idiomas.actual == "es" and titulo != f"# {n} · {c['titulo']}":
+            raise SystemExit(f"{c['carpeta']}: el título no coincide con historia.json")
+        c["entradilla"], _, c["cuerpo"] = resto.strip().partition("\n\n")
+        for parte in ("inicial.py", "solucion.py", "pruebas.py", "pista.md"):
+            c[parte] = idiomas.fuente(RAIZ / c["carpeta"] / parte).read_text(encoding="utf-8").strip()
+    return capitulos
+
+
+def asistente(hasta: int | None = None) -> str:
+    """El dibujo del asistente. Con `hasta`, las piezas de después quedan sin poner y esa, en amarillo."""
+    orden = [c["id"] for c in json.loads((PLANTILLAS / "historia.json").read_text(encoding="utf-8"))["capitulos"]]
+    def pieza(m):
+        n = orden.index(m[1]) + 1
+        clase = "" if hasta is None or n < hasta else " nueva" if n == hasta else " falta"
+        return f'<g class="pz{clase}" data-pieza="{m[1]}"'
+    return re.sub(r'<g class="pz" data-pieza="(\w+)"', pieza, dibujo("historia"))
+
+
+def escena(m: re.Match, p: Pagina) -> str:
+    salida, anterior = [], ""
+    for quien, texto in re.findall(r"\*\*(.+?):\*\* (.+)", m[1]):
+        clase = ' class="sigue"' if quien == anterior else ""
+        salida.append(f"<p{clase}><strong>{quien}</strong> {p.en_linea(texto)}</p>")
+        anterior = quien
+    return "\n\n" + p.guardar(f'<div class="escena">{"".join(salida)}</div>') + "\n\n"
+
+
+def sin_notas(texto: str) -> str:
+    return re.sub(r"<!-- /?nota[^>]*-->", "", texto)
+
+
+def pagina_capitulo(c: dict, capitulos: list[dict]) -> str:
+    p = Pagina(c["carpeta"])
+    texto = re.sub(r"<!-- escena -->(.*?)<!-- /escena -->", lambda m: escena(m, p), sin_notas(c["cuerpo"]), flags=re.S)
+    texto = re.sub(r"<!-- pieza -->.*?<!-- /pieza -->", lambda _: p.guardar(
+        '<div class="lamina" data-pieza-editor><p>El editor necesita JavaScript.</p></div>'), texto, flags=re.S)
+    sugerencias = re.search(r"<!-- charla: (.+?) -->", texto)[1].split(" | ")
+    texto = re.sub(r"<!-- charla: .+?<!-- /charla -->", lambda _: p.guardar(
+        '<div class="lamina" data-charla></div>') + "\n\n" + p.guardar('<div class="lamina" data-examen></div>'), texto, flags=re.S)
+    cuerpo, indice = poner_ids(p.convertir(texto))
+    entradilla = p.convertir(c["entradilla"]).replace("<p>", '<p class="pregunta">', 1)
+    ayudas, *pruebas = re.split(r"^# ✓ (.+)\n", c["pruebas.py"], flags=re.M)
+    datos = json.dumps({"id": c["id"], "n": c["n"], "inicial": c["inicial.py"], "solucion": c["solucion.py"], "pista": p.convertir(c["pista.md"]),
+                        "ayudas": ayudas.strip(), "pruebas": [[t, x.strip()] for t, x in zip(pruebas[::2], pruebas[1::2])],
+                        "sugerencias": sugerencias}, ensure_ascii=False).replace("<", "\\u003c")
+    vecinos = [vecino("index.html", "Modo historia", "Todos los capítulos") if c["n"] == 1 else
+               vecino(capitulos[c["n"] - 2]["url"].split("/")[1], "Capítulo anterior", capitulos[c["n"] - 2]["titulo"]),
+               vecino("index.html#la-inspeccion", "El final", "La inspección") if c["n"] == len(capitulos) else
+               vecino(capitulos[c["n"]]["url"].split("/")[1], "Capítulo siguiente", capitulos[c["n"]]["titulo"])]
+    contenido = f"""{cabecera(c["titulo"], entradilla, f'Modo historia, capítulo {c["n"]} de {len(capitulos)}', asistente(c["n"]))}
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este capítulo"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
+<article class="cuerpo">
+{cuerpo}
+</article></div>
+<nav class="final" aria-label="Capítulos vecinos"><div class="ancho">{"".join(vecinos)}</div></nav>
+<script type="application/json" id="capitulo">{datos}</script>"""
+    return armazon(f"{c['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
+                   estilos=["labs", "editor", "historia"], guiones=["js/historia.js"])
+
+
+def pagina_historia(capitulos: list[dict]) -> str:
+    titulo, resto = idiomas.fuente(RAIZ / "historia" / "README.md").read_text(encoding="utf-8").split("\n", 1)
+    entradilla, _, texto = sin_notas(resto).strip().partition("\n\n")
+    titulo = titulo.removeprefix("# ").strip()
+    p = Pagina("historia")
+    filas = "".join(f'<li data-id="{c["id"]}"><a href="{c["url"].split("/")[1]}"><span class="n">{c["n"]}</span><span class="t">{c["titulo"]}</span>'
+                    f'<span class="d">{sin_etiquetas(p.en_linea(c["entradilla"]))}</span></a></li>' for c in capitulos)
+    lista = (f'<ol class="capitulos">{filas}</ol><p hidden><label class="control">¿Cómo se va a llamar tu asistente?'
+             '<input id="nombre" type="text" maxlength="24" autocomplete="off"></label></p>')
+    texto = re.sub(r"<!-- capitulos -->.*?<!-- /capitulos -->", lambda _: "## Los capítulos\n\n" + p.guardar(lista), texto, flags=re.S)
+    texto = re.sub(r"<!-- inspeccion -->.*?<!-- /inspeccion -->", lambda _: p.guardar('<div class="lamina" data-inspeccion></div>'), texto, flags=re.S)
+    cuerpo, indice = poner_ids(p.convertir(texto))
+    entrada = p.convertir(entradilla).replace("<p>", '<p class="pregunta">', 1)
+    contenido = f"""{cabecera(titulo, entrada, ventana=asistente())}
+<div class="ancho leccion">
+<nav class="indice" aria-label="En esta página"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
+<article class="cuerpo">{cuerpo}</article></div>"""
+    return armazon(f"{titulo} | ia desde dentro", sin_etiquetas(entrada), contenido, "../", actual="historia/index.html",
+                   estilos=["labs", "historia"], guiones=["js/historia.js"])
+
+
+def piezas_historia(capitulos: list[dict]) -> str:
+    """Lo que la web necesita para montar el asistente en el navegador."""
+    leer = lambda nombre: (RAIZ / "historia" / nombre).read_text(encoding="utf-8")  # noqa: E731
+    return json.dumps({"base": leer("base.py"), "montaje": leer("montaje.py"),
+                       "capitulos": [{"id": c["id"], "pieza": c["pieza"], "solucion": c["solucion.py"]} for c in capitulos]}, ensure_ascii=False) + "\n"
 
 
 def pagina_glosario(modulos: list[dict]) -> str:
@@ -492,7 +592,11 @@ def paginas() -> dict[str, str]:
     todas |= {"index.html": pagina_portada(modulos, proyectos), "glosario.html": pagina_glosario(modulos),
               "laboratorios.html": pagina_laboratorios(modulos, proyectos), "js/temario.js": temario_js(modulos)}
     todas |= datos_practica(modulos)
-    if idiomas.actual != "es":
+    historia = leer_historia()
+    todas |= {c["url"]: pagina_capitulo(c, historia) for c in historia} | {"historia/index.html": pagina_historia(historia)}
+    if idiomas.actual == "es":  # los datos se comparten entre idiomas
+        todas["datos/historia-piezas.json"] = piezas_historia(historia)
+    else:
         todas |= idiomas.guiones()
     return {nombre: idiomas.terminar(nombre, texto, set(todas)) for nombre, texto in todas.items()}
 
