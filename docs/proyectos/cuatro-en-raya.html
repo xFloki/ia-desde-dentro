@@ -33,11 +33,12 @@ python proyectos/cuatro-en-raya/jugar.py --torneo            # la pone a prueba 
 python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero</code></pre>
 <p><code>entrenar.py</code> sustituye los pesos que vienen con el proyecto. Si quieres conservarlos, copia antes <code>pesos.npz</code>.</p>
 <h2 id="como-funciona">Cómo funciona</h2>
-<p>Es la receta de <a href="https://arxiv.org/abs/1712.01815">AlphaZero</a>, el programa que aprendió ajedrez y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.</p>
-<p><strong>La intuición</strong> es una red de 107.000 parámetros. Ve el tablero y contesta dos cosas: qué columnas le gustan y quién cree que va ganando. Antes de pensar, mira con los mismos filtros cada una de las 69 líneas de cuatro que caben en el tablero. Es la idea de la convolución, adaptada a lo que importa aquí.</p>
+<p>Es la receta de <a href="https://arxiv.org/abs/1712.01815">AlphaZero</a>, el programa que aprendió ajedrez, shogi y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.</p>
+<p><strong>La intuición</strong> es una red de 107.000 parámetros. Ve el tablero y contesta dos cosas: qué columnas le gustan y quién cree que va ganando. Antes de pensar, mira con los mismos filtros cada una de las 69 líneas de cuatro que caben en el tablero. Es la idea de la convolución, adaptada a lo que importa aquí. También es una ayuda que le damos: sabe de entrada qué casillas forman línea, y la red de AlphaZero no tenía una pista así.</p>
 <p><strong>La búsqueda</strong> comprueba esa intuición. Imagina jugadas, respuestas y respuestas a las respuestas, y dedica más tiempo a lo que promete. Cada simulación elige la jugada con mejor</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>media</mtext><mo>&#x0002B;</mo><mi>c</mi><mo>&#x000B7;</mo><mtext>intuición</mtext><mo>&#x000B7;</mo><mfrac><mrow><msqrt><mrow><mi>N</mi></mrow></msqrt></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi></mrow></mfrac></mrow></math></div>
 <p>La media es cómo ha ido hasta ahora por ese camino, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> las visitas a la posición, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> las visitas a esa jugada y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> cuánto se explora. Lo poco visitado recibe un empujón, y ese empujón se apaga al visitarlo.</p>
+<p>Hay una sola regla puesta a mano: si puede ganar en ese turno, gana. Sin ella a veces lo dejaba para más tarde, porque ganar luego le parecía igual de bueno.</p>
 <p>El aprendizaje es un círculo (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/cuatro-en-raya/entrenar.py"><code>entrenar.py</code></a>):</p>
 <ol>
 <li>Juega cientos de partidas contra sí misma, usando la búsqueda en cada jugada.</li>
@@ -47,7 +48,7 @@ python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero</
 <p>Nadie le dice que el centro es bueno o que hay que tapar tres en raya. Lo único que recibe es el resultado de cada partida (<a href="../modulos/19-refuerzo.html">módulo 19</a>).</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Sin buscar, se despista.</strong> Elige «Nada: solo intuición» y prepárale una amenaza doble. La red ve patrones, no calcula.</p>
-<p><strong>No es perfecta.</strong> El cuatro en raya está resuelto desde 1988: quien empieza gana si no falla nunca. Esta red falla, y un programa que calcule hasta el final le gana.</p>
+<p><strong>No es perfecta.</strong> El cuatro en raya de 7×6 está resuelto desde 1988: quien empieza por el centro gana si no falla nunca. Esta red puede fallar, y un programa que calcule hasta el final le gana siempre que empiece él.</p>
 <p><strong>Solo sabe esto.</strong> Cambia el tablero a 8×8 y no sirve de nada: hay que entrenarla otra vez.</p>
 <h2 id="para-seguir">Para seguir</h2>
 <ul>

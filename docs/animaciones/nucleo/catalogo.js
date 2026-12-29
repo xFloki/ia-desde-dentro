@@ -26,4 +26,8 @@ export const CATALOGO = {
   induccion: { titulo: 'La cabeza de inducción', modulo: '24-interpretabilidad' },
   ctc: { titulo: 'De la voz a las letras', modulo: '25-audio' },
   escala: { titulo: 'Repartir el presupuesto', modulo: '26-preentrenamiento-y-escala' },
+  'mensajes-grafo': { titulo: 'Mensajes en un grafo', modulo: '27-redes-de-grafos' },
+  factorizacion: { titulo: 'Rellenar los huecos', modulo: '28-recomendacion' },
+  detector: { titulo: 'De muchas cajas a la buena', modulo: '29-deteccion-y-segmentacion' },
+  'prueba-temporal': { titulo: 'Probar sin mirar el futuro', modulo: '30-series-temporales' },
 };

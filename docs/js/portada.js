@@ -18,3 +18,5 @@ function elegir(clave) {
   temario.querySelectorAll("li[data-n]").forEach(li => li.classList.toggle("en-ruta", nums.includes(+li.dataset.n)));
   $("ruta-lectura").textContent = clave ? `${nums.length} módulos: ${nums.slice(0, -1).join(", ")} y ${nums.at(-1)}. Los tienes marcados en la lista.` : "";
 }
+// Las dos redes de la portada se descargan al acercarse a ellas.
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); import("../labs/letra.js"); import("../labs/raya.js"); } }, { rootMargin: "400px" }).observe($("tocar"));

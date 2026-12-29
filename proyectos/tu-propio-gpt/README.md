@@ -36,7 +36,7 @@ Con el Quijote y dos núcleos de un ordenador normal. La pérdida mide la sorpre
 | Tu GPT, medio minuto (tamaño mini) | 1,71 | 5,6 letras |
 | **Tu GPT, 10 minutos** | **1,32** | **3,7 letras** |
 
-Diez minutos de entrenamiento le ganan por muy poco a contar. No es un fallo: contar cinco letras es un rival serio con un texto así, y conviene saberlo antes de presumir. La diferencia es que el contador no puede mejorar. Con más letras de contexto casi nunca ha visto la combinación exacta, mientras que la red sigue bajando si le das más tiempo y más texto.
+Diez minutos de entrenamiento le ganan por muy poco a contar. No es un fallo: contar cinco letras es un rival serio con un texto así, y conviene saberlo antes de presumir. La diferencia es que al contador no le sirve de nada tener más tiempo. Con más letras de contexto casi nunca ha visto la combinación exacta, mientras que la red sigue bajando si le das más tiempo y más texto.
 
 De lo que escribe, el 86 % de las palabras existen en el original. El trozo más largo copiado tal cual es « respondió don Quijote », así que no está recitando.
 

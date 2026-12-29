@@ -32,4 +32,11 @@ python herramientas/construir_web.py     # regenera docs/ a partir de los README
 | `<!-- animacion: nombre -->` … | Pone la animación en lugar del GIF |
 | `<!-- laboratorio: nombre -->` … | Pone el laboratorio de `docs/labs/` |
 
+## Añadir algo
+
+- **Un módulo.** Carpeta `modulos/NN-nombre/` con su README y su programa, y su número dentro de un bloque de `herramientas/web/temario.json`.
+- **Un proyecto.** Carpeta `proyectos/nombre/` con su README (título, una frase de entrada y el resto) y su nombre en la lista `proyectos` de `temario.json`. Pruebas en `tests/test_proyectos.py`, sin red.
+- **Un laboratorio.** `docs/labs/nombre.js`, su entrada en `herramientas/web/laboratorios.json`, un dibujo en `herramientas/web/miniaturas/` y la marca en el README donde vaya.
+- **Un modelo para la web.** Una función en `herramientas/exportar_modelos.py`, que lo guarda en 8 bits y vuelve a medirlo. Si cambias los pesos de un proyecto, expórtalos otra vez: una prueba compara Python con el navegador.
+
 Los diagramas se explican en [`herramientas/diagramas`](herramientas/diagramas/README.md) y las animaciones en [`docs/animaciones`](docs/animaciones/README.md).

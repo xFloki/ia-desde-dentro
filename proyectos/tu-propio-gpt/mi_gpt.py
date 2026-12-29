@@ -31,7 +31,12 @@ TAMANOS = {"mini": (48, 48, 4, 2), "normal": (96, 96, 4, 3), "grande": (128, 160
 # --- 1. el texto ------------------------------------------------------------------------
 def leer(ruta: Path, minimo=20) -> str:
     """Quita las letras rarísimas: ocupan sitio en el vocabulario y no da tiempo a aprenderlas."""
-    texto = ruta.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").replace("\t", " ")
+    crudo = ruta.read_bytes()
+    try:
+        texto = crudo.decode("utf-8-sig")
+    except UnicodeDecodeError:  # muchos .txt de Windows
+        texto = crudo.decode("cp1252", errors="replace")
+    texto = texto.replace("\r\n", "\n").replace("\t", " ")
     cuenta = Counter(texto)
     raras = {c for c, n in cuenta.items() if n < minimo}
     if raras:
@@ -81,7 +86,7 @@ class Contador:
 def entrenar(modelo: GPT, ids, prueba, minutos: float, vocab, ruta=SALIDA, lr=3e-3, tamano=32):
     rng, opt = np.random.default_rng(), Adam(modelo.parametros(), lr=lr, decaimiento=0.01)
     inicio, aviso, paso, mejor = time.time(), 0.0, 0, float("inf")
-    while (avance := (time.time() - inicio) / (60 * minutos)) < 1:
+    while (avance := (time.time() - inicio) / max(60 * minutos, 1)) < 1:
         # Subida corta y bajada en coseno, medidas en tiempo y no en pasos.
         opt.lr = lr * min(1, (paso + 1) / 50) * (0.05 + 0.95 * (1 + np.cos(np.pi * avance)) / 2)
         x, y = lote(ids, modelo.contexto, tamano, rng)

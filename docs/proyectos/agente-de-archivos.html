@@ -52,6 +52,10 @@ python proyectos/agente-de-archivos/agente_archivos.py mi_carpeta --deshacer</co
 <td>Borrar, ejecutar programas o usar la red</td>
 </tr>
 <tr>
+<td><strong>Sin enlaces.</strong> No mueve un archivo a través de un acceso que apunta a otro</td>
+<td>Mover otra cosa de la que se ve</td>
+</tr>
+<tr>
 <td><strong>Nunca pisa.</strong> Si el destino existe, da error</td>
 <td>Perder un archivo</td>
 </tr>
@@ -73,7 +77,8 @@ python proyectos/agente-de-archivos/agente_archivos.py mi_carpeta --deshacer</co
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>El permiso cansa.</strong> Tras veinte preguntas, cualquiera pulsa «sí» sin leer. <code>--si-a-todo</code> existe porque hay un diario para deshacer, no porque sea seguro.</p>
 <p><strong>Dentro de la carpeta puede hacer un desastre.</strong> La valla no evita que mezcle dos proyectos. El diario sí permite volver.</p>
-<p><strong>Lee lo que haya.</strong> Si metes en la carpeta un archivo con contraseñas, el modelo puede leerlo. No tiene cómo mandarlo fuera, y esa es la defensa: <a href="../modulos/22-seguridad.html">quitar una de las tres patas</a>.</p>
+<p><strong>Lee lo que haya.</strong> Si metes en la carpeta un archivo con contraseñas, el modelo puede leerlo. Con <code>--claude</code>, eso llega al servicio del modelo. Lo que no tiene es una herramienta para mandarlo a otro sitio, y esa es la defensa: <a href="../modulos/22-seguridad.html">quitar una de las tres patas</a>.</p>
+<p><strong>Deshacer lo deshace todo.</strong> Vuelve al principio del diario, no a la última sesión. Y el diario es un archivo más: quien pueda escribir en la carpeta puede cambiarlo. Por eso, al deshacer, sus rutas pasan por la misma valla.</p>
 <p><strong>Solo entiende texto.</strong> Las fotos y los PDF los ordena por el nombre.</p>
 <h2 id="para-seguir">Para seguir</h2>
 <ul>

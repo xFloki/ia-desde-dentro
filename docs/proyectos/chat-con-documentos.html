@@ -42,7 +42,7 @@ El error E-417 significa que un pedido no tiene coordenadas válidas. Se resuelv
 <li><strong>Completar la pregunta.</strong> «¿Y en Londres?» no se puede buscar. Antes se junta con lo anterior.</li>
 <li><strong>Buscar</strong> con BM25, el del <a href="../modulos/13-rag.html">módulo 13</a>.</li>
 <li><strong>Responder con citas.</strong> El modelo tiene que copiar la frase en la que se apoya.</li>
-<li><strong>Comprobar.</strong> El programa busca cada cita, letra por letra, en el fragmento citado. Si no está, se lo dice al modelo y le da otra oportunidad. Si sigue mal, lo ves marcado con ✗.</li>
+<li><strong>Comprobar.</strong> El programa busca cada cita en el fragmento citado, sin cambiar una palabra (solo perdona mayúsculas y espacios). También comprueba que cada número de la respuesta esté en alguna cita. Si no está, se lo dice al modelo y le da otra oportunidad. Si sigue mal, lo ves marcado con ✗.</li>
 </ol>
 <p>El paso 5 es el que marca la diferencia. No garantiza que la respuesta sea buena, pero una cita inventada no pasa:</p>
 <pre tabindex="0"><code><span class="cod-k">elif</span> <span class="cod-k">not</span> _plano(frase) <span class="cod-k">or</span> _plano(frase) <span class="cod-k">not</span> <span class="cod-k">in</span> _plano(encontrados[n - <span class="cod-n">1</span>].texto):
@@ -85,6 +85,7 @@ El error E-417 significa que un pedido no tiene coordenadas válidas. Se resuelv
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Lo que no se encuentra no se responde.</strong> El buscador es de palabras y trae el fragmento bueno en 16 de 18. Pierde las que dicen lo mismo de otra forma. Los embeddings lo mejorarían, a cambio de descargar un modelo.</p>
 <p><strong>Una cita verdadera puede no venir a cuento.</strong> Se comprueba que la frase existe, no que responda.</p>
+<p><strong>Una cita correcta puede no venir a cuento.</strong> Se comprueba que la frase existe y que los números coinciden, no que la frase responda a la pregunta.</p>
 <p><strong>Los documentos pueden traer órdenes.</strong> Se le avisa al modelo de que son datos, y se impide que un texto cierre la etiqueta que lo encierra. Aun así, no le des herramientas peligrosas (<a href="../modulos/22-seguridad.html">módulo 22</a>).</p>
 <h2 id="para-seguir">Para seguir</h2>
 <ul>

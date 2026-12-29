@@ -5,14 +5,16 @@
     ["Construir con LLM", "De llamar a un modelo a darle documentos, herramientas y compañeros.", 11, 16],
     ["Más allá del texto", "Imágenes, varios sentidos a la vez y aprender a base de recompensas.", 17, 19],
     ["Llevarlo a producción", "Medirlo, abaratarlo y que no te la cuelen.", 20, 22],
-    ["Fronteras", "Lo que más se está moviendo: razonar, mirar dentro, escuchar y crecer.", 23, 26]
+    ["Fronteras", "Lo que más se está moviendo: razonar, mirar dentro, escuchar y crecer.", 23, 26],
+    ["Otros datos", "Redes de amigos, catálogos, escenas y calendarios: lo que no es texto seguido.", 27, 30]
   ],
   "proyectos": ["lee-tu-letra", "cuatro-en-raya", "chat-con-documentos", "tu-propio-gpt", "clasificador-de-mensajes", "agente-de-archivos"],
   "rutas": {
     "chat": ["Entender cómo funciona un chat", [1, 2, 4, 5, 6, 7, 8, 9]],
     "documentos": ["Buscar en mis documentos", [5, 11, 12, 13, 14, 20]],
     "agentes": ["Construir agentes", [8, 11, 13, 15, 16, 20, 22]],
-    "imagenes": ["Generar imágenes", [1, 2, 3, 17, 18]],
+    "imagenes": ["Trabajar con imágenes", [1, 2, 3, 29, 17, 18]],
+    "empresa": ["Predecir y recomendar en una empresa", [1, 2, 5, 20, 28, 30]],
     "investigacion": ["Asomarme a la investigación", [7, 10, 19, 23, 24, 26]]
   }
 }

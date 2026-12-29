@@ -48,6 +48,8 @@ class _SoloTexto(HTMLParser):
             self.salida.append("\n\n" + "#" * int(etiqueta[1]) + " ")
         elif etiqueta in ("p", "div", "li", "tr", "br", "section", "article"):
             self.salida.append("\n\n")
+        elif etiqueta in ("td", "th"):
+            self.salida.append(" | ")
 
     def handle_endtag(self, etiqueta):
         self.oculto -= etiqueta in ("script", "style")
@@ -60,13 +62,19 @@ class _SoloTexto(HTMLParser):
 
 
 def leer(ruta: Path) -> str:
-    texto = ruta.read_text(encoding="utf-8", errors="replace")
+    crudo = ruta.read_bytes()
+    try:
+        texto = crudo.decode("utf-8-sig")
+    except UnicodeDecodeError:  # muchos .txt de Windows
+        texto = crudo.decode("cp1252", errors="replace")
+    texto = texto.replace("\r\n", "\n")
     if ruta.suffix.lower() in (".html", ".htm"):
         lector = _SoloTexto()
         lector.feed(texto)
         texto = "".join(lector.salida)
     elif ruta.suffix.lower() == ".md":
-        texto = re.sub(r"<!--.*?-->|</?[a-z][^>]*>", "", texto, flags=re.S)  # Markdown admite HTML
+        # Markdown admite HTML. Se quitan las etiquetas, pero no <ayuda@molinos.es> ni «x <y», ni los saltos de línea.
+        texto = re.sub(r"<!--.*?-->|</?[a-z][a-z0-9]*(\s[^<>]*)?/?>", lambda m: "\n" * m[0].count("\n"), texto, flags=re.S)
     return texto
 
 
@@ -85,21 +93,31 @@ def trocear(nombre: str, texto: str, tope=900) -> list[Trozo]:
             inicio += bool(salto)
             limpio = limpio.strip()
             if not limpio:
-                continue
+                if len(palabras(camino[-1])) < 3:
+                    continue
+                limpio = camino[-1]  # «La sauna cierra los martes»: a veces el título ya lo dice todo
         if not palabras(limpio):
             continue  # separadores, dibujos y demás
-        partes = [""]
-        for frase in re.split(r"(?<=[.!?;:]) +", limpio):
-            if partes[-1] and len(partes[-1]) + len(frase) > tope:
-                partes.append("")
-            partes[-1] = f"{partes[-1]} {frase}".strip()
-        trozos += [Trozo(f"{nombre}:{inicio}", " > ".join(camino), p) for p in partes]
+        partes = [["", inicio]]
+        for frase in re.split(r"(?<=[.!?;:]) +|(?<=\n)", limpio):
+            if partes[-1][0].strip() and len(partes[-1][0]) + len(frase) > tope:
+                partes.append(["", inicio])
+            junta = "" if not partes[-1][0] or partes[-1][0].endswith("\n") else " "
+            partes[-1][0] += junta + frase
+            inicio += frase.count("\n")
+        trozos += [Trozo(f"{nombre}:{n}", " > ".join(camino), p.strip()) for p, n in partes]
     return trozos
 
 
 def cargar(carpeta: Path) -> list[Trozo]:
-    rutas = [r for r in sorted(carpeta.rglob("*"))
-             if r.suffix.lower() in (".md", ".txt", ".html", ".htm") and r.is_file()]
+    if not carpeta.is_dir():
+        raise SystemExit(f"{carpeta} no es una carpeta")
+    # Lo oculto (.git, .env...) no se lee: puede llevar contraseñas y acabaría en el modelo.
+    todas = [r for r in sorted(carpeta.rglob("*"))
+             if r.is_file() and not any(p.startswith(".") for p in r.relative_to(carpeta).parts)]
+    rutas = [r for r in todas if r.suffix.lower() in (".md", ".txt", ".html", ".htm")]
+    if len(rutas) < len(todas):
+        print(f"Aviso: no sé leer {len(todas) - len(rutas)} archivos que no son .md, .txt ni .html")
     trozos = [t for r in rutas for t in trocear(r.relative_to(carpeta).as_posix(), leer(r))]
     if not trozos:
         raise SystemExit(f"No hay textos .md, .txt o .html en {carpeta}")
@@ -166,11 +184,18 @@ def comprobar(bruto: str, encontrados: list[Trozo]) -> Respuesta:
             problemas.append(f"cita el fragmento {n}, que no existe")
         elif not _plano(frase) or _plano(frase) not in _plano(encontrados[n - 1].texto):
             problemas.append(f"la cita {n} no aparece tal cual en su fragmento: {frase}")
+        elif len(palabras(frase)) < 2:
+            problemas.append(f"la cita {n} es demasiado corta para respaldar nada: {frase}")
         else:
             citas.append((encontrados[n - 1], frase.strip(" «»\"")))
     marcadas = {int(n) for n in re.findall(r"\[(\d+)\]", texto)}
     con_cita = {int(n) for n in re.findall(r"^\s*CITA (\d+):", bruto, re.M)}
     if NO_CONSTA not in texto:
+        # Un número inventado es el error más caro y el más fácil de pillar: tiene que estar en alguna cita.
+        cifras = set(re.findall(r"\d+(?:[.,:]\d+)*", re.sub(r"\[\d+\]", "", texto)))
+        respaldo = " ".join(f for _, f in citas)
+        problemas += [f"el número {c} no está en ninguna cita" for c in sorted(cifras)
+                      if citas and not re.search(rf"(?<!\d){re.escape(c)}(?!\d)", respaldo)]
         if not marcadas:
             problemas.append("la respuesta no cita ningún fragmento")
         problemas += [f"falta la frase que respalda [{n}]" for n in sorted(marcadas - con_cita)]

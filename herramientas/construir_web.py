@@ -422,7 +422,7 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
         f'<span class="q">{sin_etiquetas(q["entradilla"])}</span></a></li>' for q in proyectos))
     return armazon("ia desde dentro: aprende inteligencia artificial construyéndola",
                    f"{len(modulos)} módulos en español con explicaciones, laboratorios interactivos y código que se ejecuta en tu ordenador, sin claves ni servicios externos.",
-                   contenido, actual="index.html", estilos=["portada"], guiones=["js/portada.js", "js/visor.js"])
+                   contenido, actual="index.html", estilos=["labs", "portada"], guiones=["js/portada.js", "js/visor.js"])
 
 
 def temario_js(modulos: list[dict]) -> str:

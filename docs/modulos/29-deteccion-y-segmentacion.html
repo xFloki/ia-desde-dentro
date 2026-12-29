@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detección y segmentación | ia desde dentro</title>
+<meta name="description" content="¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? Dejando que conteste en cada sitio de la imagen, y no una sola vez al final.">
+<meta property="og:title" content="Detección y segmentación | ia desde dentro"><meta property="og:description" content="¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? Dejando que conteste en cada sitio de la imagen, y no una sola vez al final.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="29-deteccion-y-segmentacion">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 29 de 30</p>
+  <h1>Detección y segmentación</h1>
+  <p class="pregunta">¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? Dejando que conteste en cada sitio de la imagen, y no una sola vez al final.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/03-arquitecturas-clasicas.html">Arquitecturas clásicas</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: La idea"><img class="solo-claro" src="../diagramas/29-tareas-de-vision-claro.svg" alt="La misma escena, dos gatos que se tapan un poco y un perro, en cuatro tareas. Clasificar: hay gato y perro. Detectar: una caja por animal. Segmentar por clases: los píxeles de los dos gatos tienen el mismo color. Segmentar por objetos: cada gato tiene el suyo." width="640" height="502" loading="lazy"><img class="solo-oscuro" src="../diagramas/29-tareas-de-vision-oscuro.svg" alt="La misma escena, dos gatos que se tapan un poco y un perro, en cuatro tareas. Clasificar: hay gato y perro. Detectar: una caja por animal. Segmentar por clases: los píxeles de los dos gatos tienen el mismo color. Segmentar por objetos: cada gato tiene el suyo." width="640" height="502" loading="lazy"></div></figure>
+<p>La red convolucional del <a href="../modulos/03-arquitecturas-clasicas.html">módulo 3</a> resumía toda la imagen en un número por clase, y al hacerlo olvidaba dónde estaba cada cosa. Contar coches, medir un tumor o esquivar a un peatón exige no olvidarlo.</p>
+<p>Hay dos maneras de señalar. <strong>Detectar</strong> es poner una caja alrededor de cada objeto. <strong>Segmentar</strong> es decidir a qué pertenece cada píxel.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Un detector busca figuras en imágenes que tienen dos de media. Encuentra el 97 %, pero solo el 31 % de sus cajas se dan por buenas. ¿Qué le pasa?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Confunde unas figuras con otras</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Señala cada figura varias veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Ve figuras donde solo hay ruido</span></label></div><div class="respuesta"><p>Da 3,1 cajas por objeto. Varias casillas vecinas ven la misma figura y todas levantan la mano. Quitando las repetidas, la precisión pasa del 31 % al 86 % sin volver a entrenar.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="medir-el-solape">Medir el solape</h3>
+<p>Una caja casi nunca coincide exacta, así que hace falta decir cuánto se parecen dos. Se usa el <strong>IoU</strong>: lo que comparten entre lo que ocupan juntas.</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>IoU</mtext><mo>&#x0003D;</mo><mfrac><mrow><mtext>superficie&#x000A0;común</mtext></mrow><mrow><mtext>superficie&#x000A0;total</mtext></mrow></mfrac></mrow></math></div>
+<p>Vale 1 si son iguales y 0 si no se tocan. Lo normal es dar por buena una caja a partir de 0,5. Para los píxeles de una clase se calcula igual.</p>
+<h3 id="detectar-una-rejilla-que-levanta-la-mano">Detectar: una rejilla que levanta la mano</h3>
+<p>La red reduce la imagen de 32×32 a una rejilla de 8×8. Cada casilla contesta tres cosas: si hay algo, qué es, y a qué distancia quedan los cuatro bordes. Todo sale de una pasada.</p>
+<p>Como las casillas no se ponen de acuerdo entre ellas, al final se limpia con <strong>NMS</strong>: quédate con la caja más segura, tira las que la pisan mucho, y repite con las que quedan.</p>
+<ia-animacion nombre="detector" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/detector.gif" alt="Una rejilla propone muchas cajas sobre un dibujo, cada una con su confianza. Se descartan las débiles, se mide el solape entre dos y se quitan las repetidas."></noscript>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Coloca figuras y mira qué ve el detector.</p>
+<figure class="lamina" data-lab="deteccion"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h3 id="sin-limpieza-final">Sin limpieza final</h3>
+<p>Hay otra salida: enseñar a la red a levantar la mano una sola vez por objeto. Durante el entrenamiento solo se premia a la casilla del centro, y las demás aprenden a callarse. Es la idea de los detectores recientes. DETR la llevó más lejos con un <a href="../modulos/07-transformer.html">transformer</a> que reparte los objetos entre sus respuestas, una para cada uno.</p>
+<h3 id="segmentar-bajar-y-volver-a-subir">Segmentar: bajar y volver a subir</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Segmentar: bajar y volver a subir"><img class="solo-claro" src="../diagramas/29-u-net-claro.svg" alt="La imagen de 64 por 64 baja a 32 por 32 y a 16 por 16 mientras los canales pasan de 16 a 32 y 64. Después sube otra vez hasta 64 por 64. Dos atajos copian los mapas de la bajada a la subida del mismo tamaño. La salida da una clase por píxel." width="640" height="432" loading="lazy"><img class="solo-oscuro" src="../diagramas/29-u-net-oscuro.svg" alt="La imagen de 64 por 64 baja a 32 por 32 y a 16 por 16 mientras los canales pasan de 16 a 32 y 64. Después sube otra vez hasta 64 por 64. Dos atajos copian los mapas de la bajada a la subida del mismo tamaño. La salida da una clase por píxel." width="640" height="432" loading="lazy"></div></figure>
+<p>Hay dos necesidades que chocan. Para saber que un píxel es de un círculo y no de un cuadrado hay que ver la figura entera, y eso se consigue reduciendo la imagen. Pero al reducirla se pierde el borde exacto.</p>
+<p>La <strong>U-Net</strong> hace las dos cosas. Baja para entender, sube para señalar, y unos atajos llevan el detalle de la bajada directamente a la subida. Es también la red que limpia el ruido en muchos modelos de <a href="../modulos/17-difusion.html">difusión</a>.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/29-deteccion-y-segmentacion/vision.py</code></pre>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/29-deteccion-y-segmentacion/vision.py"><code>vision.py</code></a> entrena cinco redes a la vez, alrededor de un minuto, con dibujos que se inventa sobre la marcha: círculos, cuadrados y cruces con ruido. El atajo de la U-Net es pegar dos mapas del mismo tamaño:</p>
+<pre tabindex="0"><code>h, fino = subir(h), guardado.pop()
+h = capa(concatenar([h, fino])).relu()</code></pre>
+<p><strong>Segmentar.</strong> IoU de cada figura en 200 imágenes nuevas:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Red</th>
+<th class="num" scope="col">Círculo</th>
+<th class="num" scope="col">Cuadrado</th>
+<th class="num" scope="col">Cruz</th>
+<th class="num" scope="col">Media</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo mira de cerca (7×7 píxeles)</td>
+<td class="num">0,43</td>
+<td class="num">0,67</td>
+<td class="num">0,52</td>
+<td class="num">0,54</td>
+</tr>
+<tr>
+<td>Baja y sube, sin atajos</td>
+<td class="num">0,78</td>
+<td class="num">0,89</td>
+<td class="num">0,73</td>
+<td class="num">0,80</td>
+</tr>
+<tr>
+<td><strong>U-Net, con atajos</strong></td>
+<td class="num"><strong>0,85</strong></td>
+<td class="num"><strong>0,93</strong></td>
+<td class="num"><strong>0,91</strong></td>
+<td class="num"><strong>0,90</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>La cruz es la que más gana con los atajos, de 0,73 a 0,91: tiene los brazos finos, justo lo que se borra al reducir.</p>
+<p><strong>Detectar.</strong> Dos formas de entrenar la misma red:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
+<thead>
+<tr>
+<th scope="col">Quién aprende a levantar la mano</th>
+<td></td>
+<th class="num" scope="col">Cajas por objeto</th>
+<th class="num" scope="col">Precisión</th>
+<th class="num" scope="col">Cobertura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Todas las casillas del objeto</td>
+<td>sin limpiar</td>
+<td class="num">3,1</td>
+<td class="num">31 %</td>
+<td class="num">97 %</td>
+</tr>
+<tr>
+<td></td>
+<td>con NMS</td>
+<td class="num">1,1</td>
+<td class="num">86 %</td>
+<td class="num">96 %</td>
+</tr>
+<tr>
+<td>Solo la del centro</td>
+<td>sin limpiar</td>
+<td class="num">1,0</td>
+<td class="num">94 %</td>
+<td class="num">91 %</td>
+</tr>
+<tr>
+<td></td>
+<td>con NMS</td>
+<td class="num">0,9</td>
+<td class="num">96 %</td>
+<td class="num">91 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>La precisión dice cuántas de sus cajas son buenas, y la cobertura, cuántos objetos ha encontrado. La segunda forma casi no necesita limpieza. A cambio se le escapan más, porque cada objeto le enseña a una sola casilla y no a varias.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>NMS tira objetos de verdad.</strong> Si dos personas están muy juntas, sus cajas se pisan y una desaparece. Subir el tope las salva, pero deja pasar repetidas.</p>
+<p><strong>La confianza no es una probabilidad.</strong> Un 0,9 no significa acertar 9 de cada 10. Elige el mínimo mirando tus datos: buscar tumores y contar coches piden límites distintos.</p>
+<p><strong>La media esconde lo importante.</strong> Un modelo puede sacar un 0,90 y fallar siempre en los objetos pequeños. Mira la nota por clase y por tamaño.</p>
+<p><strong>Estos dibujos son fáciles.</strong> Fondo liso, tres figuras, un solo canal. Con fotos hacen falta redes ya entrenadas con millones de imágenes. Para usarlas hoy no se empieza de cero: se ajusta un detector ya hecho, o se usa un modelo de la familia SAM, que segmenta lo que le señalas o le nombras.</p>
+<p><strong>Las cajas ancla ya no son obligatorias.</strong> Muchos cursos dedican medio tema a ellas y a los detectores de dos fases. Los más recientes prescinden de las anclas y cada vez más también de NMS. Entender NMS sigue mereciendo la pena: son diez líneas, está en muchos sistemas en uso y explica qué problema quieren quitarse de encima.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Baja el tope de <code>sin_repetir</code> a 0,1 y súbelo a 0,9. ¿Qué cambia, la precisión o la cobertura?</p>
+<details><summary>Pista</summary><p>Con 0,1 se quitan cajas que solo se rozan. Con 0,9 solo se quita lo que es casi idéntico.</p></details>
+</li>
+<li>
+<p>Dale a la U-Net una bajada más y una menos. ¿Con cuál basta para figuras de 12 píxeles?</p>
+<details><summary>Pista</summary><p>Es el argumento <code>bajadas</code>. Cada una duplica el trozo de imagen que ve cada punto del fondo.</p></details>
+</li>
+<li>
+<p>Convierte la segmentación por clases en segmentación por objetos, sin entrenar nada más.</p>
+<details><summary>Pista</summary><p>Separa las manchas de la misma clase que no se tocan. ¿Qué pasa cuando dos círculos se tocan? Ahí te ayuda el detector.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1505.04597">U-Net</a> (Ronneberger, Fischer y Brox, 2015). Bajar, subir y conectar los dos lados.</li>
+<li><a href="https://arxiv.org/abs/1506.02640">You Only Look Once</a> (Redmon y otros, 2015). Detectar de una sola pasada.</li>
+<li><a href="https://arxiv.org/abs/2005.12872">End-to-End Object Detection with Transformers</a> (Carion y otros, 2020). DETR: sin anclas y sin NMS.</li>
+<li><a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words</a> (Dosovitskiy y otros, 2020). La imagen como una frase de parches.</li>
+<li><a href="https://arxiv.org/abs/2405.14458">YOLOv10</a> (Wang y otros, 2024). La misma idea de una caja por objeto, en tiempo real.</li>
+<li><a href="https://arxiv.org/abs/2511.16719">SAM 3: Segment Anything with Concepts</a> (Carion y otros, 2025). Segmentar lo que nombras con una frase.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/29-deteccion-y-segmentacion">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="28-recomendacion.html"><span>Anterior</span><b>Sistemas de recomendación</b></a><a href="30-series-temporales.html"><span>Siguiente</span><b>Series temporales</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/deteccion.js"></script>
+</body></html>

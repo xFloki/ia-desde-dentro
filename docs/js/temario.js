@@ -165,6 +165,32 @@ export const BLOQUES = [
     "¿De dónde sale un modelo grande?"
    ]
   ]
+ ],
+ [
+  "Otros datos",
+  "Redes de amigos, catálogos, escenas y calendarios: lo que no es texto seguido.",
+  [
+   [
+    "27-redes-de-grafos",
+    "Redes de grafos",
+    "¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula?"
+   ],
+   [
+    "28-recomendacion",
+    "Sistemas de recomendación",
+    "¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella?"
+   ],
+   [
+    "29-deteccion-y-segmentacion",
+    "Detección y segmentación",
+    "¿Cómo pasa una red de decir «hay un gato» a señalar dónde está?"
+   ],
+   [
+    "30-series-temporales",
+    "Series temporales",
+    "¿Cuánto pan hay que hornear el sábado que viene?"
+   ]
+  ]
  ]
 ];
 export const RUTAS = {
@@ -205,13 +231,25 @@ export const RUTAS = {
   ]
  ],
  "imagenes": [
-  "Generar imágenes",
+  "Trabajar con imágenes",
   [
    1,
    2,
    3,
+   29,
    17,
    18
+  ]
+ ],
+ "empresa": [
+  "Predecir y recomendar en una empresa",
+  [
+   1,
+   2,
+   5,
+   20,
+   28,
+   30
   ]
  ],
  "investigacion": [

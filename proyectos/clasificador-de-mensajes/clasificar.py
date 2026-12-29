@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import re
 import unicodedata
 from collections import Counter
@@ -140,11 +141,28 @@ def validar(textos, etiquetas, k=5, semilla=0, por_clase=None, **ajustes):
 
 
 def cargar(ruta=MENSAJES):
-    with open(ruta, encoding="utf-8-sig", newline="") as f:
-        filas = list(csv.DictReader(f))
+    try:
+        crudo = Path(ruta).read_bytes()
+    except OSError:
+        raise SystemExit(f"No puedo leer {ruta}") from None
+    try:
+        texto = crudo.decode("utf-8-sig")
+    except UnicodeDecodeError:  # lo que guarda Excel en Windows
+        texto = crudo.decode("cp1252", errors="replace")
+    cabecera = texto.partition("\n")[0]
+    separa = ";" if cabecera.count(";") > cabecera.count(",") else ","  # Excel en español usa punto y coma
+    filas = list(csv.DictReader(io.StringIO(texto, newline=""), delimiter=separa))
     if not filas or not {"texto", "etiqueta"} <= set(filas[0]):
         raise SystemExit("El CSV necesita las columnas texto y etiqueta")
-    return [f["texto"] for f in filas], [f["etiqueta"] for f in filas]
+    filas = [(f["texto"].strip(), f["etiqueta"].strip()) for f in filas if f["texto"] and f["etiqueta"]]
+    cuenta = Counter(e for _, e in filas)
+    pocas = [e for e, n in cuenta.items() if n < 5]
+    if pocas:
+        print(f"Me salto las etiquetas con menos de 5 ejemplos: {', '.join(pocas)}")
+    filas = [f for f in filas if f[1] not in pocas]
+    if len(cuenta) - len(pocas) < 2:
+        raise SystemExit("Hacen falta al menos dos etiquetas con 5 ejemplos cada una")
+    return [t for t, _ in filas], [e for _, e in filas]
 
 
 def informe(textos, etiquetas):
@@ -176,9 +194,10 @@ def informe(textos, etiquetas):
     P, clases = validar(textos, etiquetas)
     dice = np.array(clases)[P.argmax(1)]
     print("\n3) ¿Dónde falla? Filas: lo que era. Columnas: lo que dice")
-    print(" " * 14 + "".join(f"{c[:10]:>12}" for c in clases))
+    ancho = max(10, *(len(c) for c in clases))
+    print(" " * (ancho + 4) + "".join(f"{c:>{ancho + 2}}" for c in clases))
     for c in clases:
-        print(f"   {c[:10]:<11}" + "".join(f"{((real == c) & (dice == d)).sum():>12}" for d in clases))
+        print(f"   {c:<{ancho + 1}}" + "".join(f"{((real == c) & (dice == d)).sum():>{ancho + 2}}" for d in clases))
 
     print("\n4) Si duda, que lo mire una persona")
     print(f"   {'confianza mínima':<20}{'contesta':>10}{'acierta':>10}")

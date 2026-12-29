@@ -686,5 +686,124 @@
   "definicion": "Descomposición en valores singulares. Resume una tabla enorme quedándose con las pocas direcciones que más explican.",
   "modulo": "05-embeddings",
   "ingles": "singular value decomposition"
+ },
+ {
+  "termino": "Grafo",
+  "definicion": "Un conjunto de puntos, los nodos, unidos por líneas, las aristas. Sirve para representar redes de amigos, moléculas o carreteras.",
+  "modulo": "27-redes-de-grafos",
+  "ingles": "graph"
+ },
+ {
+  "termino": "Paso de mensajes",
+  "definicion": "Cada nodo recibe información de sus vecinos, la junta y actualiza su propio vector. Es la operación básica de las redes de grafos.",
+  "modulo": "27-redes-de-grafos",
+  "ingles": "message passing"
+ },
+ {
+  "termino": "Sobresuavizado",
+  "definicion": "Al apilar muchas capas en una red de grafos, los vectores de los nodos acaban pareciéndose tanto que ya no se distinguen.",
+  "modulo": "27-redes-de-grafos",
+  "ingles": "over-smoothing"
+ },
+ {
+  "termino": "Embudo de información",
+  "definicion": "En una red de grafos, lo que llega de muchos nodos lejanos tiene que caber en un vector de tamaño fijo, y se pierde parte.",
+  "modulo": "27-redes-de-grafos",
+  "ingles": "over-squashing"
+ },
+ {
+  "termino": "Homofilia",
+  "definicion": "Tendencia de los nodos conectados a ser de la misma clase. Lo contrario se llama heterofilia.",
+  "modulo": "27-redes-de-grafos",
+  "ingles": "homophily"
+ },
+ {
+  "termino": "Filtrado colaborativo",
+  "definicion": "Recomendar a partir de lo que hicieron personas con gustos parecidos, sin mirar el contenido de los artículos.",
+  "modulo": "28-recomendacion",
+  "ingles": "collaborative filtering"
+ },
+ {
+  "termino": "Factorización de matrices",
+  "definicion": "Representar a cada persona y cada artículo con un vector, de modo que su producto escalar prediga el interés.",
+  "modulo": "28-recomendacion",
+  "ingles": "matrix factorization"
+ },
+ {
+  "termino": "Señal implícita",
+  "definicion": "Una pista sobre los gustos que se deduce de lo que alguien hace, como un clic o una compra. Que falte no significa que algo no guste.",
+  "modulo": "28-recomendacion",
+  "ingles": "implicit feedback"
+ },
+ {
+  "termino": "Arranque en frío",
+  "definicion": "El problema de recomendar cuando la persona o el artículo son nuevos y apenas hay datos.",
+  "modulo": "28-recomendacion",
+  "ingles": "cold start"
+ },
+ {
+  "termino": "Identificador semántico",
+  "definicion": "Un código de varias piezas que describe un artículo, de modo que los parecidos comparten piezas. Permite que un modelo generativo escriba su recomendación.",
+  "modulo": "28-recomendacion",
+  "ingles": "semantic ID"
+ },
+ {
+  "termino": "IoU",
+  "definicion": "La superficie que comparten dos cajas o máscaras, dividida entre la que cubren juntas. Vale 1 si coinciden y 0 si no se tocan.",
+  "modulo": "29-deteccion-y-segmentacion",
+  "ingles": "intersection over union"
+ },
+ {
+  "termino": "NMS",
+  "definicion": "Paso final de muchos detectores que se queda con la caja más segura y descarta las que se solapan demasiado con ella.",
+  "modulo": "29-deteccion-y-segmentacion",
+  "ingles": "non-maximum suppression"
+ },
+ {
+  "termino": "mAP",
+  "definicion": "Nota habitual de un detector. Resume la precisión a distintos niveles de cobertura y hace la media entre clases.",
+  "modulo": "29-deteccion-y-segmentacion",
+  "ingles": "mean average precision"
+ },
+ {
+  "termino": "Segmentación",
+  "definicion": "Decidir a qué objeto o clase pertenece cada píxel de una imagen.",
+  "modulo": "29-deteccion-y-segmentacion",
+  "ingles": "segmentation"
+ },
+ {
+  "termino": "U-Net",
+  "definicion": "Red que reduce la imagen para entenderla y la vuelve a ampliar, con atajos que recuperan el detalle. Se usa para segmentar y en modelos de difusión.",
+  "modulo": "29-deteccion-y-segmentacion"
+ },
+ {
+  "termino": "Estacionalidad",
+  "definicion": "Un patrón que se repite con un periodo fijo, como cada día, cada semana o cada año.",
+  "modulo": "30-series-temporales",
+  "ingles": "seasonality"
+ },
+ {
+  "termino": "Pronóstico ingenuo",
+  "definicion": "Predecir que lo siguiente será igual que lo último, o que la última temporada. Es el rival mínimo de cualquier modelo de series.",
+  "modulo": "30-series-temporales",
+  "ingles": "naive forecast"
+ },
+ {
+  "termino": "Validación con origen móvil",
+  "definicion": "Examinar un modelo varias veces avanzando el corte en el tiempo, siempre entrenando solo con el pasado.",
+  "modulo": "30-series-temporales",
+  "ingles": "rolling forecasting origin"
+ },
+ {
+  "termino": "MASE",
+  "definicion": "El error de un pronóstico dividido entre el error medio del método ingenuo en los datos de entrenamiento. Por debajo de 1 es menor que esa referencia.",
+  "modulo": "30-series-temporales",
+  "ingles": "mean absolute scaled error"
+ },
+ {
+  "termino": "Modelo fundacional de series",
+  "definicion": "Modelo entrenado con muchísimas series distintas que puede predecir una nueva sin volver a entrenarse.",
+  "modulo": "30-series-temporales",
+  "ingles": "time series foundation model"
  }
 ]

@@ -14,7 +14,7 @@ python proyectos/lee-tu-letra/cifras.py --ver        # enseña sus peores errore
 python proyectos/lee-tu-letra/cifras.py --entrenar   # empieza de cero, unos 4 minutos
 ```
 
-La primera vez descarga MNIST, 70.000 cifras escritas a mano por empleados del censo y estudiantes de Estados Unidos (11 MB).
+La primera vez descarga MNIST, 70.000 cifras escritas a mano por empleados del censo y estudiantes de instituto de Estados Unidos (11 MB).
 
 ## Cómo funciona
 

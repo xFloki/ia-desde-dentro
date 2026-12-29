@@ -2,6 +2,8 @@
 
 Este proyecto junta cinco módulos en algo que puedas usar de verdad. Elige unos documentos tuyos: los apuntes de una asignatura, las normas de tu comunidad de vecinos, la documentación de un programa. Entre 10 y 100 páginas es un buen tamaño.
 
+Si quieres ver uno terminado, [Chat con tus documentos](../proyectos/chat-con-documentos/README.md) recorre estas mismas etapas con los documentos de ejemplo del curso. Úsalo de punto de partida o para comparar.
+
 El objetivo no es que quede bonito. Es que puedas decir **cuánto acierta** y **qué no debe hacer**.
 
 ## Etapa 1. Primero, el examen

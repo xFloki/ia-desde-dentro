@@ -9,6 +9,7 @@ De Hugging Face, descarga a dos carpetas el archivo .onnx y el tokenizer.json de
     python herramientas/calcular_embeddings.py carpeta/e5 carpeta/minilm
 """
 
+import csv
 import json
 import sys
 from pathlib import Path
@@ -62,6 +63,13 @@ def main():
     V = np.concatenate([e5(textos, "passage: "), e5(preguntas, "query: ")])
     np.savez_compressed(RAIZ / "datos" / "embeddings-e5.npz",
                         textos=np.array(textos + preguntas), vectores=V.astype(np.float16))
+
+    # los mensajes del proyecto clasificador: para clasificar, E5 pide siempre 'query: '
+    proyecto = RAIZ / "proyectos" / "clasificador-de-mensajes"
+    with open(proyecto / "mensajes.csv", encoding="utf-8", newline="") as f:
+        mensajes = [fila["texto"] for fila in csv.DictReader(f)]
+    np.savez_compressed(proyecto / "mensajes-e5.npz", textos=np.array(mensajes),
+                        vectores=e5(mensajes, "query: ").astype(np.float16))
 
     # un vector por token (módulo 14), reducidos a 64 dimensiones con PCA
     parrafos = [t.texto for t in pasajes["parrafo"]]

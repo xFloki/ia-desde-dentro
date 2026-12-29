@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistemas de recomendación | ia desde dentro</title>
+<meta name="description" content="¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella? Porque has dejado pistas, y porque hay gente que se parece a ti.">
+<meta property="og:title" content="Sistemas de recomendación | ia desde dentro"><meta property="og:description" content="¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella? Porque has dejado pistas, y porque hay gente que se parece a ti.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="28-recomendacion">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 28 de 30</p>
+  <h1>Sistemas de recomendación</h1>
+  <p class="pregunta">¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella? Porque has dejado pistas, y porque hay gente que se parece a ti.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a> y <a href="../modulos/12-busqueda-vectorial.html">Búsqueda vectorial</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Imagina una tabla con una fila por persona y una columna por película. En cada casilla, la nota que le puso. Casi todas están vacías: aquí se conoce el 8 %, y en un servicio real mucho menos del 1 %. Recomendar es adivinar los huecos y enseñar los mejores.</p>
+<p>El truco es que la tabla no es arbitraria. Si a ti y a otra persona os han gustado las mismas diez películas, la undécima que le gustó a ella es buena apuesta para ti. No hace falta saber de qué trata.</p>
+<fieldset class="pregunta-caja" data-correcta="a"><legend>Antes de seguir, apuesta. Le damos al sistema tres estrategias para elegir diez películas para cada persona. ¿Cuál acierta menos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Enseñar a todo el mundo las más vistas</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Enseñar a todo el mundo las que tienen mejor nota media</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Buscar películas parecidas a las que ya puntuó</span></label></div><div class="respuesta"><p>Las más vistas aciertan 1,1 de cada 10. Las de mejor nota, 3,8, y las parecidas, 3,0. Que algo sea popular dice que llegó a mucha gente, no que te vaya a gustar a ti.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="factorizar-la-tabla">Factorizar la tabla</h3>
+<p>Cada persona recibe un vector y cada película también. La nota que se espera es su producto, más dos correcciones, porque hay gente exigente y películas buenas para todos:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mrow><mi>r</mi></mrow><mo>&#x0005E;</mo></mover><mrow><mi>u</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mi>&#x003BC;</mi><mo>&#x0002B;</mo><msub><mi>b</mi><mi>u</mi></msub><mo>&#x0002B;</mo><msub><mi>b</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>p</mi><mi>u</mi></msub><mo>&#x000B7;</mo><msub><mi>q</mi><mi>i</mi></msub></mrow></math></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math> es la nota media, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>u</mi></msub></mrow></math> la manía de la persona, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>b</mi><mi>i</mi></msub></mrow></math> la fama de la película y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>u</mi></msub></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>i</mi></msub></mrow></math> sus vectores. Se empieza con vectores al azar. Cada nota conocida tira un poco de los dos hasta que su producto se parece a ella. Al terminar, el producto existe también donde no había nota.</p>
+<p>Nadie dice qué significa cada número. A veces se puede leer uno como «cuánta acción hay», y otras veces no.</p>
+<ia-animacion nombre="factorizacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/factorizacion.gif" alt="Una tabla de personas por películas con huecos. Cada persona y cada película tienen dos números, y su producto rellena los huecos. El error en las notas conocidas corrige los números hasta que se recomienda el hueco con la nota más alta."></noscript>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Puntúa unas películas y mira dónde te coloca.</p>
+<figure class="lamina" data-lab="recomendador"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h3 id="dos-torres-y-una-segunda-fase">Dos torres y una segunda fase</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Dos torres y una segunda fase"><img class="solo-claro" src="../diagramas/28-dos-torres-claro.svg" alt="La torre de la persona convierte su historial y la edad de su cuenta en un vector. La torre del artículo hace lo mismo con su texto y su categoría. El producto de los dos vectores elige unos cientos de candidatos entre todo el catálogo, y un modelo más preciso los ordena para mostrar diez." width="640" height="404" loading="lazy"><img class="solo-oscuro" src="../diagramas/28-dos-torres-oscuro.svg" alt="La torre de la persona convierte su historial y la edad de su cuenta en un vector. La torre del artículo hace lo mismo con su texto y su categoría. El producto de los dos vectores elige unos cientos de candidatos entre todo el catálogo, y un modelo más preciso los ordena para mostrar diez." width="640" height="404" loading="lazy"></div></figure>
+<p>Con millones de artículos no se puede puntuar todo en cada visita. Se hace en dos fases, igual que en el <a href="../modulos/14-rag-avanzado.html">RAG avanzado</a>: primero una búsqueda vectorial saca unos cientos de candidatos y después un modelo más caro los ordena.</p>
+<p>Los vectores ya no se guardan en una tabla. Los calcula una red a partir de lo que se sabe: tu historial por un lado, el texto y la categoría del artículo por otro. Así un artículo nuevo tiene vector desde el primer minuto.</p>
+<h3 id="de-estrellas-a-clics">De estrellas a clics</h3>
+<p>Casi nadie pone notas. Lo que hay son señales implícitas: qué has visto, cuánto rato, qué has comprado. Falta la otra mitad, porque <strong>que no hayas pulsado algo no significa que no te guste</strong>. Puede que no lo vieras. Por eso los sistemas actuales no adivinan notas: aprenden a poner lo que elegiste por encima de lo que no.</p>
+<h3 id="hacia-donde-va">Hacia dónde va</h3>
+<p>Un historial es una secuencia, y predecir lo siguiente es lo que hace un <a href="../modulos/07-transformer.html">GPT</a>. Los sistemas <strong>generativos</strong> dan a cada artículo un código de varias piezas y un transformer escribe el código del próximo. Ya funcionan en empresas grandes, casi siempre junto a las dos fases de siempre.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/28-recomendacion/recomendar.py</code></pre>
+<p>Una pasada de aprendizaje, en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/28-recomendacion/recomendar.py"><code>recomendar.py</code></a>:</p>
+<pre tabindex="0"><code>error = r[x] - (self.media + self.bu[a] + self.bi[b] + (p * q).sum(<span class="cod-n">1</span>))
+np.add.at(self.P, a, self.ritmo * (error[:, <span class="cod-k">None</span>] * q - self.freno * p))
+np.add.at(self.Q, b, self.ritmo * (error[:, <span class="cod-k">None</span>] * p - self.freno * q))</code></pre>
+<p>El mundo es inventado: 500 personas y 300 películas con gustos que conocemos. Eso permite medir algo que en la realidad no se puede, si lo recomendado está entre las 30 que más le gustarían a cada una.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
+<thead>
+<tr>
+<td></td>
+<th scope="col">Error en la nota</th>
+<th class="num" scope="col">Aciertos de 10</th>
+<th class="num" scope="col">Catálogo que se enseña</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Las más vistas</td>
+<td></td>
+<td class="num">1,1</td>
+<td class="num">8 %</td>
+</tr>
+<tr>
+<td>Las de mejor nota media</td>
+<td>0,89</td>
+<td class="num">3,8</td>
+<td class="num">5 %</td>
+</tr>
+<tr>
+<td>Películas parecidas</td>
+<td>0,87</td>
+<td class="num">3,0</td>
+<td class="num">99 %</td>
+</tr>
+<tr>
+<td>Factores, 2 números</td>
+<td>0,81</td>
+<td class="num">4,0</td>
+<td class="num">23 %</td>
+</tr>
+<tr>
+<td><strong>Factores, 8 números</strong></td>
+<td><strong>0,78</strong></td>
+<td class="num"><strong>4,4</strong></td>
+<td class="num">44 %</td>
+</tr>
+<tr>
+<td>Factores, 64 números y sin freno</td>
+<td>0,86</td>
+<td class="num">3,8</td>
+<td class="num">64 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mira la segunda y la tercera fila. «Películas parecidas» adivina mejor las notas y, sin embargo, su lista es peor. <strong>Acertar notas y ordenar bien no son lo mismo</strong>, y lo que la gente ve es la lista.</p>
+<p>La última fila es <a href="../modulos/01-aprender-de-datos.html">sobreajuste</a>: con 64 números por película se memorizan las notas en vez de los gustos.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Arranque en frío.</strong> Una película que nadie ha visto no tiene notas, así que tampoco vector. La salida es deducirlo de su ficha. Aquí, cinco películas nuevas elegidas al azar gustan 3,35 de 5, y elegidas por su ficha, 3,95. Con una persona nueva pasa lo mismo, y por eso te preguntan tus gustos al registrarte.</p>
+<p><strong>Se alimenta de sí mismo.</strong> El sistema aprende de lo que la gente ve, y la gente ve lo que el sistema enseña. Después de quince rondas así:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Dónde falla"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Parte elegida al azar</th>
+<th class="num" scope="col">Gusto medio</th>
+<th class="num" scope="col">Películas que casi nadie ha visto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">0 %</td>
+<td class="num">3,92</td>
+<td class="num">45 %</td>
+</tr>
+<tr>
+<td class="num">10 %</td>
+<td class="num">3,90</td>
+<td class="num">22 %</td>
+</tr>
+<tr>
+<td class="num">30 %</td>
+<td class="num">3,82</td>
+<td class="num">0 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sin explorar, casi la mitad del catálogo queda enterrada, y nunca se sabrá si era buena. Dedicar un 10 % al azar costó dos centésimas de gusto y redujo ese olvido a la mitad. Es el mismo dilema entre explorar y aprovechar del <a href="../modulos/19-refuerzo.html">refuerzo</a>.</p>
+<p><strong>Optimiza lo que mides.</strong> Si se premia el tiempo de pantalla, aprenderá a retener, que no es lo mismo que gustar. Elegir la medida es una decisión sobre personas, no solo técnica.</p>
+<p><strong>Lo complicado no siempre gana.</strong> De 18 recomendadores con redes publicados en congresos importantes, <a href="https://arxiv.org/abs/1907.06902">solo 7 se pudieron reproducir, y 6 perdían a menudo contra métodos sencillos</a>. Un producto entre vectores bien ajustado sigue siendo un rival serio.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Quita las dos correcciones, <code>bu</code> y <code>bi</code>. ¿Cuánto empeora la lista?</p>
+<details><summary>Pista</summary><p>Pon a cero su actualización. Los vectores tendrán que gastar sitio en aprender que hay gente exigente.</p></details>
+</li>
+<li>
+<p>Haz que la lista sea más variada: que cada película recomendada se parezca poco a las anteriores.</p>
+<details><summary>Pista</summary><p>Es la MMR del <a href="../modulos/14-rag-avanzado.html">módulo 14</a>. La semejanza entre dos películas es el coseno de sus filas en <code>Q</code>.</p></details>
+</li>
+<li>
+<p>Convierte las notas en clics: vale 1 lo visto y no hay más datos. Entrena para que lo visto quede por encima de algo no visto elegido al azar.</p>
+<details><summary>Pista</summary><p>Se llama BPR. Para cada par, el error es <code>1 - sigmoide(nota_vista - nota_no_vista)</code>, y tira de los tres vectores.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://gwern.net/doc/ai/tabular/2009-koren.pdf">Matrix Factorization Techniques for Recommender Systems</a> (Koren, Bell y Volinsky, 2009). La receta de este módulo, contada por quienes ganaron el premio de Netflix.</li>
+<li><a href="https://arxiv.org/abs/1205.2618">BPR: Bayesian Personalized Ranking from Implicit Feedback</a> (Rendle y otros, 2009). Aprender de clics.</li>
+<li><a href="https://arxiv.org/abs/1808.09781">Self-Attentive Sequential Recommendation</a> (Kang y McAuley, 2018). El historial como si fuera una frase.</li>
+<li><a href="https://arxiv.org/abs/2005.09683">Neural Collaborative Filtering vs. Matrix Factorization Revisited</a> (Rendle y otros, 2020). El producto de vectores gana a la red que iba a sustituirlo.</li>
+<li><a href="https://arxiv.org/abs/2305.05065">Recommender Systems with Generative Retrieval</a> (Rajput y otros, 2023). Escribir la recomendación pieza a pieza.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/28-recomendacion">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="27-redes-de-grafos.html"><span>Anterior</span><b>Redes de grafos</b></a><a href="29-deteccion-y-segmentacion.html"><span>Siguiente</span><b>Detección y segmentación</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/recomendador.js"></script>
+</body></html>

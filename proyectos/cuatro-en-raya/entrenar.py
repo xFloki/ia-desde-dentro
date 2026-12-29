@@ -1,6 +1,7 @@
 """Aprende a jugar al cuatro en raya jugando contra sí mismo, sin ver ninguna partida humana.
 
     python proyectos/cuatro-en-raya/entrenar.py --minutos 30
+    python proyectos/cuatro-en-raya/entrenar.py --minutos 30 --seguir   # mejora la red que ya hay
 """
 
 from __future__ import annotations
@@ -75,19 +76,22 @@ def main():
     ap.add_argument("--simulaciones", type=int, default=64)
     ap.add_argument("--procesos", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--partidas", type=int, default=128, help="por proceso y vuelta")
+    ap.add_argument("--seguir", action="store_true", help="parte de los pesos guardados, no de cero")
     a = ap.parse_args()
 
-    rng, red = np.random.default_rng(0), Red()
-    opt = Adam(red.parametros(), lr=2e-3, decaimiento=1e-2)
+    semilla = time.time_ns() % 2**32 if a.seguir else 0  # al seguir, que no repita las mismas partidas
+    rng, red = np.random.default_rng(semilla), Red.cargar() if a.seguir else Red()
+    ritmo = 1.2e-3 if a.seguir else 2e-3
+    opt = Adam(red.parametros(), lr=ritmo, decaimiento=1e-2)
     memoria, inicio, vuelta, jugadas = [], time.time(), 0, 0
     with ProcessPoolExecutor(a.procesos) as grupo:
         while (avance := (time.time() - inicio) / (60 * a.minutos)) < 1:
-            tareas = [grupo.submit(partidas, red, a.partidas, a.simulaciones, 1000 * vuelta + k)
+            tareas = [grupo.submit(partidas, red, a.partidas, a.simulaciones, semilla + 1000 * vuelta + k)
                       for k in range(a.procesos)]
             nuevas = [t.result() for t in tareas]
             jugadas += a.procesos * a.partidas
             memoria = (memoria + nuevas)[-20 * a.procesos:]  # lo muy viejo lo jugó alguien peor
-            opt.lr = 2e-3 * (1 - 0.9 * avance)
+            opt.lr = ritmo * (1 - 0.9 * avance)
             fj, fn = estudiar(red, opt, memoria, 60 * a.procesos, rng)
             if vuelta % 5 == 0:
                 g, e, p = torneo(red, 0, 2, 40)

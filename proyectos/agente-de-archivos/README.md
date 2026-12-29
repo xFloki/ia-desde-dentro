@@ -28,6 +28,7 @@ El bucle es el del [módulo 15](../../modulos/15-agentes/README.md), sin cambios
 |---|---|
 | **Valla.** Cada ruta se resuelve, enlaces incluidos, y tiene que quedar dentro | Leer o escribir fuera de la carpeta |
 | **Pocas herramientas.** Listar, leer, mover y crear | Borrar, ejecutar programas o usar la red |
+| **Sin enlaces.** No mueve un archivo a través de un acceso que apunta a otro | Mover otra cosa de la que se ve |
 | **Nunca pisa.** Si el destino existe, da error | Perder un archivo |
 | **Permiso.** Pregunta antes de cada cambio | Cambios que no querías |
 | **Diario.** Apunta cada acción antes de hacerla | No poder volver atrás |
@@ -48,7 +49,9 @@ Cuando algo falla o la persona dice que no, el modelo lo recibe como texto y pue
 
 **Dentro de la carpeta puede hacer un desastre.** La valla no evita que mezcle dos proyectos. El diario sí permite volver.
 
-**Lee lo que haya.** Si metes en la carpeta un archivo con contraseñas, el modelo puede leerlo. No tiene cómo mandarlo fuera, y esa es la defensa: [quitar una de las tres patas](../../modulos/22-seguridad/README.md).
+**Lee lo que haya.** Si metes en la carpeta un archivo con contraseñas, el modelo puede leerlo. Con `--claude`, eso llega al servicio del modelo. Lo que no tiene es una herramienta para mandarlo a otro sitio, y esa es la defensa: [quitar una de las tres patas](../../modulos/22-seguridad/README.md).
+
+**Deshacer lo deshace todo.** Vuelve al principio del diario, no a la última sesión. Y el diario es un archivo más: quien pueda escribir en la carpeta puede cambiarlo. Por eso, al deshacer, sus rutas pasan por la misma valla.
 
 **Solo entiende texto.** Las fotos y los PDF los ordena por el nombre.
 

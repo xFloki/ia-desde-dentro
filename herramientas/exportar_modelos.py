@@ -16,6 +16,7 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parents[1]
 for modulo in ("07-transformer", "04-tokenizacion"):
     sys.path.insert(0, str(RAIZ / "modulos" / modulo))
+sys.path.insert(0, str(RAIZ / "modulos" / "29-deteccion-y-segmentacion"))
 for proyecto in ("lee-tu-letra", "cuatro-en-raya"):
     sys.path.insert(0, str(RAIZ / "proyectos" / proyecto))
 
@@ -31,6 +32,7 @@ def empaquetar(parametros) -> tuple[bytes, list]:
     escalas, enteros, formas = [], [], []
     for p in parametros:
         W = np.atleast_2d(p.datos)
+        W = W.reshape(-1, W.shape[-1])
         escala = np.maximum(np.abs(W).max(1, keepdims=True), 1e-9) / 127
         Q = np.round(W / escala).astype(np.int8)
         p.datos = (Q * escala).reshape(p.datos.shape).astype(np.float32)
@@ -67,6 +69,28 @@ def exportar_raya():
     print(f"Cuatro en raya: {len(datos) / 1024:.0f} KB, contra el que mira 4 jugadas {antes} en 16 bits y {torneo(red, 0, 4)} en 8")
 
 
+def exportar_vision():
+    """Los dos detectores y la U-Net del módulo 29. Se entrenan aquí mismo: alrededor de un minuto."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    from vision import aprender, iou_por_clase, lote, puntuar, sin_repetir
+    nombres = ["aprenden todas las casillas del objeto", "aprende solo la del centro", "U-Net, con atajos"]
+    with ProcessPoolExecutor(3) as grupo:
+        redes = list(grupo.map(aprender, nombres, [600] * 3))
+    datos, formas = empaquetar([p for r in redes for p in r.parametros()])
+    x, mapa, cajas = lote(np.random.default_rng(99), 200)
+    for nombre, red in zip(nombres, redes[:2]):
+        p, c = puntuar([sin_repetir(d) for d in red.detectar(x)], cajas)
+        print(f"Detector ({nombre}): precisión {p:.0%} y cobertura {c:.0%} en 8 bits")
+    print(f"U-Net: IoU medio {iou_por_clase(redes[2](x).datos.argmax(-1), mapa)[1:].mean():.2f} en 8 bits, {len(datos) / 1024:.0f} KB en total")
+    (DESTINO / "vision.bin").write_bytes(datos)
+    # Una imagen con sus respuestas, para comprobar que el navegador calcula lo mismo.
+    muestra = dict(imagen=x[0].ravel().round(4).tolist(), centro=redes[1](x[:1]).datos.ravel()[:64].round(3).tolist(),
+                   pixeles=redes[2](x[:1]).datos[0].argmax(-1).ravel().tolist())
+    (DESTINO / "vision.json").write_text(json.dumps(dict(formas=formas)))
+    (RAIZ / "tests" / "vision-muestra.json").write_text(json.dumps(muestra))
+
+
 def exportar_gpt():
     modelo, vocab = GPT.cargar(RAIZ / "datos" / "gpt-quijote.npz")
     prueba = vocab.codificar(texto)[-20_000:]
@@ -86,6 +110,7 @@ def exportar_tokenizador():
 
 
 if __name__ == "__main__":
-    todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya)
+    todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
+                 vision=exportar_vision)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

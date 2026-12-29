@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 
 from minia.llm import Claude, Simulado, usar
@@ -27,6 +29,11 @@ TOPE_LECTURA = 4000
 
 class Rechazado(Exception):
     """La persona ha dicho que no. El modelo lo lee y busca otro camino."""
+
+
+def limpio(texto: str) -> str:
+    """Quita los caracteres de control: un nombre con ellos podría borrar la pregunta de la pantalla y poner otra."""
+    return "".join(c if unicodedata.category(c)[0] != "C" else "�" for c in texto)
 
 
 class Taller:
@@ -50,13 +57,20 @@ class Taller:
     def nombre(self, ruta: Path) -> str:
         return ruta.relative_to(self.carpeta).as_posix() or "."
 
+    def sin_enlaces(self, ruta: str) -> Path:
+        """Para mover no se siguen enlaces: se movería el archivo al que apuntan y quedarían rotos."""
+        final, tal_cual = self.dentro(ruta), Path(os.path.normpath(self.carpeta / ruta))
+        if final != tal_cual:
+            raise PermissionError(f"'{ruta}' pasa por un enlace y no se toca")
+        return final
+
     def apuntar(self, **accion):
         """Antes de tocar nada se escribe cómo deshacerlo."""
         with self.diario.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"hora": round(time.time(), 3), **accion}, ensure_ascii=False) + "\n")
 
     def permiso(self, frase: str):
-        if not self.confirmar(frase):
+        if not self.confirmar(limpio(frase)):
             raise Rechazado(f"La persona no ha permitido: {frase}")
 
     # --- lo que ve el modelo ------------------------------------------------------------
@@ -65,21 +79,30 @@ class Taller:
         def listar(carpeta: str = ".") -> str:
             """Lista archivos y subcarpetas con su tamaño. Empieza por aquí."""
             base = self.dentro(carpeta)
-            filas = [f"{self.nombre(r)}/" if r.is_dir() else f"{self.nombre(r)}  {r.stat().st_size} bytes"
+            filas = [f"{self.nombre(r)}  (enlace)" if r.is_symlink()
+                     else f"{self.nombre(r)}/" if r.is_dir()
+                     else f"{self.nombre(r)}  {r.stat().st_size} bytes"
                      for r in sorted(base.iterdir()) if not r.name.startswith(".")]
             return "\n".join(filas) or "(vacía)"
 
         @herramienta
         def leer(archivo: str) -> str:
             """Lee un archivo de texto. Si es largo, solo el principio."""
-            texto = self.dentro(archivo).read_text(encoding="utf-8")
+            crudo = self.dentro(archivo).read_bytes()
+            if b"\0" in crudo:
+                raise ValueError(f"'{archivo}' no es un archivo de texto")
+            try:
+                texto = crudo.decode("utf-8-sig")
+            except UnicodeDecodeError:  # muchos .txt de Windows
+                texto = crudo.decode("cp1252", errors="replace")
+            texto = texto.replace("</", "< /")  # que no pueda cerrar la etiqueta y hacerse pasar por instrucciones
             aviso = f"\n[… faltan {len(texto) - TOPE_LECTURA} caracteres]" if len(texto) > TOPE_LECTURA else ""
             return f"<archivo ruta=\"{archivo}\">\n{texto[:TOPE_LECTURA]}{aviso}\n</archivo>"
 
         @herramienta
         def mover(origen: str, destino: str) -> str:
             """Mueve o renombra un archivo. Crea las carpetas que falten y nunca pisa otro archivo."""
-            a, b = self.dentro(origen), self.dentro(destino)
+            a, b = self.sin_enlaces(origen), self.sin_enlaces(destino)
             if not a.is_file():
                 raise FileNotFoundError(f"no existe el archivo '{origen}'")
             if b.is_dir():
@@ -95,10 +118,10 @@ class Taller:
         @herramienta
         def escribir(archivo: str, contenido: str) -> str:
             """Crea un archivo de texto nuevo. No puede cambiar uno que ya existe."""
-            r = self.dentro(archivo)
+            r = self.sin_enlaces(archivo)
             if r.exists():
                 raise FileExistsError(f"ya existe '{archivo}'. Elige otro nombre")
-            self.permiso(f"crear {self.nombre(r)} ({len(contenido)} caracteres)")
+            self.permiso(f"crear {self.nombre(r)} ({len(contenido)} caracteres): {contenido[:200]}{'…' if len(contenido) > 200 else ''}")
             r.parent.mkdir(parents=True, exist_ok=True)
             self.apuntar(accion="crear", destino=self.nombre(r))
             r.write_text(contenido, encoding="utf-8")
@@ -108,13 +131,24 @@ class Taller:
 
     # --- marcha atrás ------------------------------------------------------------------------
     def deshacer(self) -> list[str]:
-        """Recorre el diario del final al principio."""
+        """Recorre el diario del final al principio. Deshace todo lo apuntado, no solo la última vez.
+
+        El diario es un archivo más: alguien pudo escribirlo. Sus rutas pasan por la misma valla.
+        """
         if not self.diario.exists():
             return ["No hay nada que deshacer."]
         hecho = []
         for linea in reversed(self.diario.read_text(encoding="utf-8").splitlines()):
-            a = json.loads(linea)
-            destino = self.carpeta / a["destino"]
+            try:
+                a = json.loads(linea)
+                destino = self.sin_enlaces(a["destino"])
+                origen = self.sin_enlaces(a["origen"]) if a["accion"] == "mover" else None
+            except (ValueError, KeyError, TypeError):
+                hecho.append("Hay una línea del diario que no se entiende: la salto")
+                continue
+            except PermissionError as e:
+                hecho.append(f"No lo toco: {limpio(str(e))}")
+                continue
             if not destino.exists():
                 hecho.append(f"{a['destino']} ya no está: lo dejo como está")
             elif a["accion"] == "crear":
@@ -122,11 +156,11 @@ class Taller:
                 papelera.mkdir(exist_ok=True)
                 destino.rename(papelera / f"{time.time_ns()}-{destino.name}")
                 hecho.append(f"retirado {a['destino']}")
-            elif (self.carpeta / a["origen"]).exists():
+            elif origen.exists():
                 hecho.append(f"{a['origen']} está ocupado: dejo {a['destino']} donde está")
             else:
-                (self.carpeta / a["origen"]).parent.mkdir(parents=True, exist_ok=True)
-                destino.rename(self.carpeta / a["origen"])
+                origen.parent.mkdir(parents=True, exist_ok=True)
+                destino.rename(origen)
                 hecho.append(f"{a['destino']} vuelve a {a['origen']}")
             for vacia in destino.parents:
                 if vacia == self.carpeta or any(vacia.iterdir()):

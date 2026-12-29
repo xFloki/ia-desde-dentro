@@ -104,4 +104,9 @@ def buscar(red, yo, rival, simulaciones: int, rng=None, explorar=1.5) -> np.ndar
             valor = np.where(activo, -valor, valor)
             visitas[g, n, j] += activo
             suma[g, n, j] += np.where(activo, valor, 0)
-    return visitas[:, 0]
+    salida = visitas[:, 0]
+    for c in range(7):  # si puede ganar ya, gana. Sin esta regla a veces lo deja para luego: total, también gana
+        ya = legales(yo, rival)[:, c] & gana(poner(yo, rival, np.full(G, c))[1])
+        salida[ya] = 0
+        salida[ya, c] = simulaciones
+    return salida

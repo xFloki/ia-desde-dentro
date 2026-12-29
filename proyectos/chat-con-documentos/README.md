@@ -28,7 +28,7 @@ El error E-417 significa que un pedido no tiene coordenadas válidas. Se resuelv
 2. **Completar la pregunta.** «¿Y en Londres?» no se puede buscar. Antes se junta con lo anterior.
 3. **Buscar** con BM25, el del [módulo 13](../../modulos/13-rag/README.md).
 4. **Responder con citas.** El modelo tiene que copiar la frase en la que se apoya.
-5. **Comprobar.** El programa busca cada cita, letra por letra, en el fragmento citado. Si no está, se lo dice al modelo y le da otra oportunidad. Si sigue mal, lo ves marcado con ✗.
+5. **Comprobar.** El programa busca cada cita en el fragmento citado, sin cambiar una palabra (solo perdona mayúsculas y espacios). También comprueba que cada número de la respuesta esté en alguna cita. Si no está, se lo dice al modelo y le da otra oportunidad. Si sigue mal, lo ves marcado con ✗.
 
 El paso 5 es el que marca la diferencia. No garantiza que la respuesta sea buena, pero una cita inventada no pasa:
 
@@ -57,6 +57,8 @@ Con un modelo real no hay cifras aquí, porque dependen de cuál uses. Pasa el e
 **Lo que no se encuentra no se responde.** El buscador es de palabras y trae el fragmento bueno en 16 de 18. Pierde las que dicen lo mismo de otra forma. Los embeddings lo mejorarían, a cambio de descargar un modelo.
 
 **Una cita verdadera puede no venir a cuento.** Se comprueba que la frase existe, no que responda.
+
+**Una cita correcta puede no venir a cuento.** Se comprueba que la frase existe y que los números coinciden, no que la frase responda a la pregunta.
 
 **Los documentos pueden traer órdenes.** Se le avisa al modelo de que son datos, y se impide que un texto cierre la etiqueta que lo encierra. Aun así, no le des herramientas peligrosas ([módulo 22](../../modulos/22-seguridad/README.md)).
 

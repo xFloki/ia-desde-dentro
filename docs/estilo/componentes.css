@@ -134,7 +134,8 @@ pre{background:var(--panel);border-radius:var(--radio);padding:1.1rem 1.25rem;ov
 pre code{font-size:1em}
 .cod-c{color:var(--tinta-suave)}.cod-k{color:var(--dato-2)}.cod-n{font-weight:600}
 .terminal{position:relative;background:#16213D;color:#EEF2FC;padding-right:6.5rem}
-.terminal .copiar{position:absolute;right:.5rem;top:.5rem;min-height:2.5rem;padding:.2rem .8rem;color:#EEF2FC;background:none;border-color:#7F8DB3}
+.cuerpo .terminal{padding-top:3.5rem}
+.terminal .copiar{position:absolute;right:.5rem;top:.5rem;min-height:2.5rem;padding:.2rem .8rem;color:#EEF2FC;background:inherit;border-color:#7F8DB3}
 :root[data-theme="dark"] .terminal{background:#0B1124}
 .tabla{overflow-x:auto;margin:1.8rem 0}
 table{border-collapse:collapse;width:100%;font-size:1.05rem;line-height:1.45}

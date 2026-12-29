@@ -11,13 +11,13 @@ const V = lienzo(A, { proporcion: 1, maximo: 340, etiqueta: "Zona para dibujar u
   if (!ejemplo && !trazos.length) { g.fillStyle = T.suave; g.font = "500 18px Gabarito, sans-serif"; g.textAlign = "center"; g.fillText("Dibuja aquí", W / 2, H / 2); }
 });
 function trazar(g, W, c) { g.strokeStyle = g.fillStyle = c; g.lineWidth = W * .075; g.lineCap = g.lineJoin = "round"; for (const t of trazos) { g.beginPath(); t.forEach(([x, y]) => g.lineTo(x * W, y * W)); if (t.length === 1) g.lineTo(t[0][0] * W + .1, t[0][1] * W); g.stroke(); } }
-B.append(el("p", { className: "rotulo", textContent: "Lo que recibe la red: 28 × 28 números" }));
-const V2 = lienzo(B, { proporcion: 1, maximo: 140, etiqueta: "La cifra reducida a 28 por 28 casillas" }, (g, W, H, T) => { const k = W / 28; for (let i = 0; i < 784; i++) { g.fillStyle = mezclar(T.fondo, T.tinta, imagen[i]); g.fillRect(i % 28 * k, Math.floor(i / 28) * k, k + .5, k + .5); } });
-B.append(ul);
-L.vista.append(el("p", { className: "rotulo", textContent: "Lo que responde cada filtro de la primera capa" }));
-const V3 = lienzo(L.vista, { proporcion: .17, maximo: 760, etiqueta: "Doce mapas de 14 por 14, uno por filtro" }, (g, W, H, T) => {
-  const l = (W - 11 * 6) / 12, k = l / 14, m = r ? Math.max(...r.mapas, .01) : 1;
-  for (let f = 0; f < 12; f++) for (let i = 0; i < 196; i++) { g.fillStyle = mezclar(T.fondo, T.d2, r ? limitar(r.mapas[i * 12 + f] / m * 1.4, 0, 1) : 0); g.fillRect(f * (l + 6) + i % 14 * k, Math.floor(i / 14) * k, k + .4, k + .4); }
+// Lo que lleva la clase detalle no sale en la versión corta de la portada (.mini).
+const detalle = titulo => el("div", { className: "detalle" }, el("p", { className: "rotulo", textContent: titulo })), D1 = detalle("Lo que recibe la red: 28 × 28 números"), D2 = detalle("Lo que responde cada filtro de la primera capa");
+const V2 = lienzo(D1, { proporcion: 1, maximo: 140, etiqueta: "La cifra reducida a 28 por 28 casillas" }, (g, W, H, T) => { const k = W / 28; for (let i = 0; i < 784; i++) { g.fillStyle = mezclar(T.fondo, T.tinta, imagen[i]); g.fillRect(i % 28 * k, Math.floor(i / 28) * k, k + .5, k + .5); } });
+B.append(D1, ul); L.vista.append(D2);
+const COL = innerWidth < 640 ? 6 : 12, V3 = lienzo(D2, { proporcion: COL === 6 ? .33 : .078, maximo: 760, etiqueta: "Doce mapas de 14 por 14, uno por filtro" }, (g, W, H, T) => {
+  const l = (W - (COL - 1) * 6) / COL, k = l / 14, m = r ? Math.max(...r.mapas, .01) : 1;
+  for (let f = 0; f < 12; f++) for (let i = 0; i < 196; i++) { g.fillStyle = mezclar(T.fondo, T.d2, r ? limitar(r.mapas[i * 12 + f] / m * 1.4, 0, 1) : 0); g.fillRect(f % COL * (l + 6) + i % 14 * k, Math.floor(f / COL) * (l + 6) + Math.floor(i / 14) * k, k + .4, k + .4); }
 });
 const ajuste = segmentos("Preparación", [["si", "Centrar y ajustar el tamaño"], ["no", "Tal como la dibujo"]], "si", () => leer());
 // MNIST se hizo así: la cifra encogida a 20 × 20 y colocada con su centro de masa en el centro.
@@ -45,5 +45,5 @@ V.c.addEventListener("pointerdown", e => { if (ejemplo) { ejemplo = null; trazos
 V.c.addEventListener("pointermove", e => { if (activo) { trazos.at(-1).push(V.punto(e)); leer(); } });
 for (const t of ["pointerup", "pointercancel"]) V.c.addEventListener(t, () => activo = false);
 let bien = 0, mal = 0; const poner = i => { trazos = []; ejemplo = ejemplos[i]; leer(); };
-L.controles.append(el("div", { className: "control ancho-total" }, "Preparación", ajuste.nodo), fila(boton("Borrar", () => { trazos = []; ejemplo = null; leer(); }, true), boton("Ver una cifra de otra persona", () => poner(bien++ % 10)), boton("Ver un error", () => poner(10 + mal++ % (ejemplos.length - 10)))));
+L.controles.append(el("div", { className: "control ancho-total detalle" }, "Preparación", ajuste.nodo), fila(boton("Borrar", () => { trazos = []; ejemplo = null; leer(); }, true), boton("Ver una cifra de otra persona", () => poner(bien++ % 10)), Object.assign(boton("Ver un error", () => poner(10 + mal++ % (ejemplos.length - 10))), { className: "boton detalle" })));
 leer();

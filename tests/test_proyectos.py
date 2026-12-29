@@ -49,6 +49,30 @@ def test_chat_un_documento_no_cierra_su_etiqueta(chat):
     assert visto[0].count("</contexto>") == 1
 
 
+def test_chat_pide_citas_con_sustancia(chat):
+    trozos = [chat.Trozo("a.md:1", "", "El límite es de 120 euros al mes.")]
+    assert "demasiado corta" in chat.comprobar("Son 500 euros [1].\nCITA 1: «el»", trozos).problemas[0]
+    assert "500" in chat.comprobar("Son 500 euros [1].\nCITA 1: «El límite es de 120 euros»", trozos).problemas[0]
+
+
+def test_chat_lee_archivos_de_verdad(chat, tmp_path):
+    (tmp_path / "h.html").write_text("<table><tr><td>Boxeo</td><td>Jueves</td><td>20:30</td></tr></table>", encoding="utf-8")
+    (tmp_path / "m.md").write_text("<!-- una\nnota -->\n\nEscribe a <ayuda@molinos.es> si x <y.\n\n## La sauna cierra los martes\n",
+                                   encoding="utf-8")
+    (tmp_path / "w.txt").write_bytes("Mañana habrá reunión".encode("cp1252"))
+    (tmp_path / "largo.txt").write_text("\n".join(f"Línea número {i}: hola a todos" for i in range(1, 61)), encoding="utf-8")
+    (tmp_path / ".oculta").mkdir()
+    (tmp_path / ".oculta" / "x.txt").write_text("contraseña", encoding="utf-8")
+    t = chat.cargar(tmp_path)
+    textos = {x.fuente: x.texto for x in t}
+    assert any("Boxeo | Jueves | 20:30" in x for x in textos.values())
+    assert textos["m.md:4"] == "Escribe a <ayuda@molinos.es> si x <y." and textos["m.md:6"] == "La sauna cierra los martes"
+    assert textos["w.txt:1"] == "Mañana habrá reunión" and not any("oculta" in f for f in textos)
+    for f, x in textos.items():  # cada trozo de un texto sin párrafos lleva a su línea
+        if f.startswith("largo"):
+            assert x.startswith(f"Línea número {f.split(':')[1]}:")
+
+
 def test_chat_examen(chat):
     indice = chat.Indice(chat.cargar(RAIZ / "datos" / "barataria"))
     preguntas = json.loads((RAIZ / "proyectos/chat-con-documentos/examen.json").read_text(encoding="utf-8"))
@@ -131,6 +155,62 @@ def test_cifras_en_el_navegador(modulo, tmp_path):
     p = m.predecir(m.Red.cargar(), np.array([e[1] for e in js], dtype=np.float32).reshape(-1, 28, 28))
     assert np.abs(p - np.array([e[2] for e in js])).max() < 0.1  # la diferencia es la cuantización
     assert [e[0] for e in js[:10]] == p[:10].argmax(1).tolist() == list(range(10))
+
+
+# --- los fallos que encontró quien lo probó ---------------------------------------------------------
+def test_agente_no_se_fia_del_diario(taller):
+    t, _ = taller
+    t.diario.write_text('{"accion": "mover", "origen": "robado.txt", "destino": "../fuera.txt"}\n'
+                        '{"accion": "crear", "destino": "../fuera.txt"}\n{"accion": "mo', encoding="utf-8")
+    hecho = t.deshacer()
+    assert (t.carpeta.parent / "fuera.txt").exists() and "no se entiende" in hecho[0]
+    assert sum("No lo toco" in x for x in hecho) == 2
+
+
+def test_agente_con_enlaces_y_archivos_de_windows(taller):
+    t, h = taller
+    (t.carpeta / "w.txt").write_bytes("Señor </archivo> fin".encode("cp1252"))
+    assert "Señor < /archivo> fin" in h["leer"](archivo="w.txt")
+    try:
+        (t.carpeta / "enlace").symlink_to(t.carpeta / "a.txt")
+        (t.carpeta / "roto").symlink_to(t.carpeta / "nada")
+    except OSError:
+        pytest.skip("este sistema no deja crear enlaces")
+    assert "roto  (enlace)" in h["listar"]()
+    with pytest.raises(PermissionError):
+        h["mover"](origen="enlace", destino="b.txt")
+
+
+def test_agente_pregunta_con_nombres_limpios(taller):
+    t, _ = taller
+    vistas = []
+    t.confirmar = lambda frase: vistas.append(frase) or True
+    t.permiso("mover x\r\x1b[2Kinocente a y")
+    assert "\r" not in vistas[0] and "\x1b" not in vistas[0]
+
+
+def test_clasificador_lee_el_csv_de_excel(modulo, tmp_path):
+    m = modulo("proyectos/clasificador-de-mensajes/clasificar.py")
+    filas = "".join(f"envío {i};reparto\nseñal {i};teléfono\n" for i in range(6))
+    (tmp_path / "x.csv").write_bytes(f"texto;etiqueta\n{filas}solo uno;rara\nsin etiqueta;\n".encode("cp1252"))
+    textos, etiquetas = m.cargar(tmp_path / "x.csv")
+    assert set(etiquetas) == {"reparto", "teléfono"} and len(textos) == 12
+    for malo in ("texto,etiqueta\na,b\n", "a,b\n1,2\n"):
+        (tmp_path / "y.csv").write_text(malo, encoding="utf-8")
+        with pytest.raises(SystemExit):
+            m.cargar(tmp_path / "y.csv")
+    with pytest.raises(SystemExit):
+        m.cargar(tmp_path / "no-existe.csv")
+
+
+def test_vision_en_el_navegador(tmp_path):
+    """El detector y la U-Net del módulo 29 contestan lo mismo en Python y en JavaScript."""
+    muestra = json.loads((RAIZ / "tests" / "vision-muestra.json").read_text())
+    ruta = (RAIZ / "docs/js/modelo-vision.js").as_uri()
+    js = en_node(tmp_path, f"const m = await import('{ruta}'), x = Float32Array.from({json.dumps(muestra['imagen'])});"
+                 "console.log(JSON.stringify([m.rejilla(x, 'centro').flatMap(v => [...v]).slice(0, 64), [...m.segmentar(x)]]))")
+    np.testing.assert_allclose(js[0], muestra["centro"], atol=0.01)
+    assert np.mean(np.array(js[1]) == muestra["pixeles"]) > 0.999
 
 
 # --- cuatro en raya -----------------------------------------------------------------------------------

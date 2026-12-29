@@ -1,6 +1,6 @@
 # IA desde dentro
 
-Un curso abierto y en español para entender la inteligencia artificial construyéndola. Son 26 módulos, desde ajustar una recta hasta un agente que usa herramientas, con el código escrito desde cero, resultados medidos y una web donde tocarlo todo.
+Un curso abierto y en español para entender la inteligencia artificial construyéndola. Son 30 módulos, desde ajustar una recta hasta un agente que usa herramientas, con el código escrito desde cero, resultados medidos y una web donde tocarlo todo.
 
 **[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
 
@@ -35,7 +35,7 @@ El último comando pone a escribir al GPT del Quijote. Para ver la web en tu ord
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/00-mapa-del-curso-oscuro.svg">
-  <img alt="Mapa de los 26 módulos en seis bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción y Fronteras." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
+  <img alt="Mapa de los 30 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción, Fronteras y Otros datos." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
 </picture>
 
 <!-- temario -->
@@ -108,6 +108,17 @@ Lo que más se está moviendo: razonar, mirar dentro, escuchar y crecer.
 | 25 | [Voz y audio](modulos/25-audio/README.md) | ¿Cómo pasa una voz a ser texto? |
 | 26 | [Preentrenamiento y escala](modulos/26-preentrenamiento-y-escala/README.md) | ¿De dónde sale un modelo grande? |
 
+### Otros datos
+
+Redes de amigos, catálogos, escenas y calendarios: lo que no es texto seguido.
+
+| | Módulo | Pregunta |
+|---|---|---|
+| 27 | [Redes de grafos](modulos/27-redes-de-grafos/README.md) | ¿Cómo aprende una red de algo que no es una fila ni una rejilla, como una red de amigos o una molécula? |
+| 28 | [Sistemas de recomendación](modulos/28-recomendacion/README.md) | ¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella? |
+| 29 | [Detección y segmentación](modulos/29-deteccion-y-segmentacion/README.md) | ¿Cómo pasa una red de decir «hay un gato» a señalar dónde está? |
+| 30 | [Series temporales](modulos/30-series-temporales/README.md) | ¿Cuánto pan hay que hornear el sábado que viene? |
+
 <!-- /temario -->
 
 ## Proyectos
@@ -136,7 +147,8 @@ Además, hay una guía de [impacto y regulación](guias/impacto-y-regulacion.md)
 | Entender cómo funciona un chat | 1, 2, 4, 5, 6, 7, 8, 9 |
 | Buscar en tus documentos | 5, 11, 12, 13, 14, 20 |
 | Construir agentes | 8, 11, 13, 15, 16, 20, 22 |
-| Generar imágenes | 1, 2, 3, 17, 18 |
+| Trabajar con imágenes | 1, 2, 3, 29, 17, 18 |
+| Predecir y recomendar en una empresa | 1, 2, 5, 20, 28, 30 |
 | Asomarte a la investigación | 7, 10, 19, 23, 24, 26 |
 
 Las rutas van a lo esencial. Si un módulo nombra algo que no conoces, al principio de cada uno pone cuáles conviene haber leído antes.

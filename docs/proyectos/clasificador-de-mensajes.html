@@ -28,17 +28,17 @@
 <pre class="terminal" tabindex="0"><code>python proyectos/clasificador-de-mensajes/clasificar.py                           # mide todo
 python proyectos/clasificador-de-mensajes/clasificar.py "no me llega el paquete"  # clasifica uno
 python proyectos/clasificador-de-mensajes/clasificar.py --datos mis_datos.csv     # con los tuyos</code></pre>
-<p>Tu archivo CSV necesita dos columnas, <code>texto</code> y <code>etiqueta</code>. Sirve para correos, reseñas, incidencias o apuntes.</p>
+<p>Tu archivo CSV necesita dos columnas, <code>texto</code> y <code>etiqueta</code>. Vale el que guarda Excel en español, con punto y coma. Hacen falta al menos cinco ejemplos de cada etiqueta. Sirve para correos, reseñas, incidencias o apuntes.</p>
 <pre tabindex="0"><code>reparto         59%  ██████████████████
 pagos           12%  ████
 aplicación      10%  ███
 
 Decisión: reparto</code></pre>
 <h2 id="como-funciona">Cómo funciona</h2>
-<p>Cada mensaje se convierte en una lista de rasgos: sus palabras, sus parejas de palabras y sus trozos de tres a cinco letras. Los trozos hacen que «devolver» y «devolución» tengan algo en común. Cada rasgo pesa más cuanto más raro es (TF-IDF), y una regresión logística aprende cuánto empuja hacia cada etiqueta. El gradiente cabe en dos líneas:</p>
+<p>Cada mensaje se convierte en una lista de rasgos: sus palabras, sus parejas de palabras y sus trozos de tres a cinco letras. Los trozos hacen que «devolver» y «devolución» tengan algo en común. Cada rasgo pesa más cuanto más sale en el mensaje y menos en los demás (TF-IDF). Los que solo aparecen en un mensaje se descartan. Después, una regresión logística aprende cuánto empuja hacia cada etiqueta. El gradiente cabe en dos líneas:</p>
 <pre tabindex="0"><code>error = softmax(X @ self.W + self.b) - Y
 self.W -= self.ritmo * (X.T @ error / len(X) + self.freno * self.W)</code></pre>
-<p>Todo es una suma, así que la explicación es exacta: se puede decir qué rasgos han decidido y cuánto. En una red profunda eso no sale gratis (<a href="../modulos/24-interpretabilidad.html">módulo 24</a>).</p>
+<p>La nota de cada etiqueta es una suma, así que la explicación es exacta: se puede decir qué rasgos han decidido y cuánto. En una red profunda eso no sale gratis (<a href="../modulos/24-interpretabilidad.html">módulo 24</a>).</p>
 <h2 id="que-tal-lo-hace">Qué tal lo hace</h2>
 <p>Cada mensaje lo clasifica un modelo que no lo ha visto. Al azar se acertaría el 20 %:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla: Qué tal lo hace"><table>
@@ -63,8 +63,8 @@ self.W -= self.ritmo * (X.T @ error / len(X) + self.freno * self.W)</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>El clasificador es el mismo en las tres filas y cambia lo que recibe. Con 180 mensajes no da tiempo a aprender que «cobrar» y «cargo» van juntos. E5 ya lo traía sabido de leer millones de textos (<a href="../modulos/05-embeddings.html">módulo 5</a>). Cuando tengas pocos ejemplos, empieza por ahí.</p>
-<p>Tampoco hace falta contestar siempre. Si por debajo de cierta confianza lo mira una persona:</p>
+<p>El clasificador es el mismo en las tres filas y cambia lo que recibe. Con 180 mensajes no da tiempo a aprender que «cobrar» y «cargo» van juntos. E5 ya lo traía sabido de leer millones de textos (<a href="../modulos/05-embeddings.html">módulo 5</a>). Los vectores se calcularon con el prefijo <code>query: </code>, el que pide ese modelo para clasificar. Cuando tengas pocos ejemplos, empieza por ahí.</p>
+<p>Tampoco hace falta contestar siempre. Si por debajo de cierta confianza lo mira una persona (con un solo reparto, y por eso empieza en 58 % y no en 61 %):</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla: Qué tal lo hace"><table>
 <thead>
 <tr>
@@ -92,7 +92,7 @@ self.W -= self.ritmo * (X.T @ error / len(X) + self.freno * self.W)</code></pre>
 </tbody>
 </table></div>
 <h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Lee palabras, no intenciones.</strong> «Han retenido 100 euros en mi cuenta» lo manda a <em>cuenta</em>, cuando es un problema de pagos.</p>
+<p><strong>Lee palabras, no intenciones.</strong> «Han retenido 100 euros en mi cuenta y no se ha hecho el pedido» lo mandó a <em>cuenta</em> cuando aún no lo había visto, y es un problema de pagos.</p>
 <p><strong>Los mensajes son inventados.</strong> Los escribió un modelo de lenguaje para este curso, y son más limpios y variados que los reales. Los tuyos darán otra cifra, seguramente mejor, porque la gente repite mucho las mismas frases.</p>
 <p><strong>Siempre elige una de las cinco.</strong> Un mensaje sobre otra cosa también recibe etiqueta. La confianza mínima ayuda, pero no lo resuelve.</p>
 <h2 id="para-seguir">Para seguir</h2>

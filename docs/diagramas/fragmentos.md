@@ -7,7 +7,7 @@ Pega cada bloque tal cual. Las rutas son relativas al README de cada módulo.
 ```html
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/00-mapa-del-curso-oscuro.svg">
-  <img alt="Mapa de los 26 módulos en seis bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción y Fronteras." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
+  <img alt="Mapa de los 30 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción, Fronteras y Otros datos." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
 </picture>
 ```
 
@@ -620,5 +620,50 @@ Pega cada bloque tal cual. Las rutas son relativas al README de cada módulo.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/26-paralelismo-oscuro.svg">
   <img alt="Paralelismo de datos: cada GPU tiene el modelo entero y ve datos distintos. De tubería: cada GPU tiene unas capas y pasa el resultado a la siguiente. De tensores: cada capa se parte entre las GPU." src="../../docs/diagramas/26-paralelismo-claro.svg" width="640">
+</picture>
+```
+
+## 27-redes-de-grafos · Paso de mensajes en un grafo
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/27-paso-de-mensajes-oscuro.svg">
+  <img alt="El nodo A tiene tres vecinos, B, C y D, con vectores 0,9 y 0,1; 0,6 y 0,4; 0,3 y 0,7. Su media es 0,6 y 0,4. Se mezcla a partes iguales con el vector de A, 0,2 y 0,8, y el nuevo vector de A es 0,4 y 0,6." src="../../docs/diagramas/27-paso-de-mensajes-claro.svg" width="640">
+</picture>
+```
+
+## 28-recomendacion · Dos torres y una segunda fase
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/28-dos-torres-oscuro.svg">
+  <img alt="La torre de la persona convierte su historial y la edad de su cuenta en un vector. La torre del artículo hace lo mismo con su texto y su categoría. El producto de los dos vectores elige unos cientos de candidatos entre todo el catálogo, y un modelo más preciso los ordena para mostrar diez." src="../../docs/diagramas/28-dos-torres-claro.svg" width="640">
+</picture>
+```
+
+## 29-deteccion-y-segmentacion · Cuatro preguntas sobre la misma foto
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/29-tareas-de-vision-oscuro.svg">
+  <img alt="La misma escena, dos gatos que se tapan un poco y un perro, en cuatro tareas. Clasificar: hay gato y perro. Detectar: una caja por animal. Segmentar por clases: los píxeles de los dos gatos tienen el mismo color. Segmentar por objetos: cada gato tiene el suyo." src="../../docs/diagramas/29-tareas-de-vision-claro.svg" width="640">
+</picture>
+```
+
+## 29-deteccion-y-segmentacion · U-Net: bajar, subir y no perder el detalle
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/29-u-net-oscuro.svg">
+  <img alt="La imagen de 64 por 64 baja a 32 por 32 y a 16 por 16 mientras los canales pasan de 16 a 32 y 64. Después sube otra vez hasta 64 por 64. Dos atajos copian los mapas de la bajada a la subida del mismo tamaño. La salida da una clase por píxel." src="../../docs/diagramas/29-u-net-claro.svg" width="640">
+</picture>
+```
+
+## 30-series-temporales · Validar sin mirar al futuro
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/30-validacion-temporal-oscuro.svg">
+  <img alt="Doce meses en tres cortes. En cada corte la ventana de entrenamiento crece: cinco, siete y nueve meses. Le sigue un mes de hueco y dos de prueba. Debajo, tachado, un reparto al azar que mezcla meses de prueba entre los de entrenamiento." src="../../docs/diagramas/30-validacion-temporal-claro.svg" width="640">
 </picture>
 ```

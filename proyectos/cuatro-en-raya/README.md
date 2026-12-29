@@ -18,15 +18,17 @@ python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero
 
 ## Cómo funciona
 
-Es la receta de [AlphaZero](https://arxiv.org/abs/1712.01815), el programa que aprendió ajedrez y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.
+Es la receta de [AlphaZero](https://arxiv.org/abs/1712.01815), el programa que aprendió ajedrez, shogi y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.
 
-**La intuición** es una red de 107.000 parámetros. Ve el tablero y contesta dos cosas: qué columnas le gustan y quién cree que va ganando. Antes de pensar, mira con los mismos filtros cada una de las 69 líneas de cuatro que caben en el tablero. Es la idea de la convolución, adaptada a lo que importa aquí.
+**La intuición** es una red de 107.000 parámetros. Ve el tablero y contesta dos cosas: qué columnas le gustan y quién cree que va ganando. Antes de pensar, mira con los mismos filtros cada una de las 69 líneas de cuatro que caben en el tablero. Es la idea de la convolución, adaptada a lo que importa aquí. También es una ayuda que le damos: sabe de entrada qué casillas forman línea, y la red de AlphaZero no tenía una pista así.
 
 **La búsqueda** comprueba esa intuición. Imagina jugadas, respuestas y respuestas a las respuestas, y dedica más tiempo a lo que promete. Cada simulación elige la jugada con mejor
 
 $$\text{media} + c \cdot \text{intuición} \cdot \frac{\sqrt{N}}{1 + n}$$
 
 La media es cómo ha ido hasta ahora por ese camino, $N$ las visitas a la posición, $n$ las visitas a esa jugada y $c$ cuánto se explora. Lo poco visitado recibe un empujón, y ese empujón se apaga al visitarlo.
+
+Hay una sola regla puesta a mano: si puede ganar en ese turno, gana. Sin ella a veces lo dejaba para más tarde, porque ganar luego le parecía igual de bueno.
 
 El aprendizaje es un círculo ([`entrenar.py`](entrenar.py)):
 
@@ -40,7 +42,7 @@ Nadie le dice que el centro es bueno o que hay que tapar tres en raya. Lo único
 
 **Sin buscar, se despista.** Elige «Nada: solo intuición» y prepárale una amenaza doble. La red ve patrones, no calcula.
 
-**No es perfecta.** El cuatro en raya está resuelto desde 1988: quien empieza gana si no falla nunca. Esta red falla, y un programa que calcule hasta el final le gana.
+**No es perfecta.** El cuatro en raya de 7×6 está resuelto desde 1988: quien empieza por el centro gana si no falla nunca. Esta red puede fallar, y un programa que calcule hasta el final le gana siempre que empiece él.
 
 **Solo sabe esto.** Cambia el tablero a 8×8 y no sirve de nada: hay que entrenarla otra vez.
 

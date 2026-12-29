@@ -28,5 +28,7 @@ export function buscar(t, simulaciones, explorar = 1.5) {
     }
     for (const [m, c] of camino.reverse()) { v = -v; m.N[c]++; m.W[c] += v; }
   }
+  const ya = raiz.ok.find(c => lineaDe(poner(t, c), -1)); // si puede ganar ya, gana
+  if (ya !== undefined) { raiz.N.fill(0); raiz.W.fill(0); raiz.N[ya] = raiz.W[ya] = simulaciones; }
   return { visitas: raiz.N, medias: raiz.W.map((w, i) => raiz.N[i] ? w / raiz.N[i] : null), P: raiz.P, nota: raiz.nota };
 }

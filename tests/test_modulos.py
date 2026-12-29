@@ -189,3 +189,60 @@ def test_26_minhash_estima_el_parecido(modulo):
     h = m.MinHash(512)
     estimado = float((h.firma(a) == h.firma(b)).mean())
     assert estimado == pytest.approx(m.jaccard(m.fragmentos(a), m.fragmentos(b)), abs=0.08)
+
+
+def test_27_los_vecinos_ayudan_y_los_anillos_enganan(modulo):
+    m = modulo("modulos/27-redes-de-grafos/grafos.py")
+    rng = np.random.default_rng(0)
+    A, X, tema = m.citas(rng)
+    np.testing.assert_allclose(m.normalizar(A).sum(1), 1, rtol=1e-5)
+    si, no = m.repartir(tema, rng)
+    assert (m.propagar(A, tema, si) == tema)[no].mean() > 0.85
+    red = m.entrenar(m.RedDeGrafos(X.shape[1], rng), X, A, tema, si)
+    assert (red(X, A).datos.argmax(1) == tema)[no].mean() > 0.85
+    red, unos = m.RedDeGrafos(4, rng, 3), np.ones((6, 4), np.float32)
+    np.testing.assert_allclose(red(unos, m.anillos(6)).datos, red(unos, m.anillos(3, 3)).datos, atol=1e-6)
+
+
+def test_28_factorizar_gana_a_lo_mas_visto(modulo):
+    m = modulo("modulos/28-recomendacion/recomendar.py")
+    rng = np.random.default_rng(0)
+    nota, fama, _ = m.mundo(rng)
+    visto, notas = m.historial(nota, fama, rng)
+    prueba = visto & (rng.random(visto.shape) < 0.2)
+    entreno = visto & ~prueba
+    f = m.medir(m.Factores(8, pasos=20).ajustar(notas, entreno, rng).predecir(), notas, prueba, visto, nota)
+    vistas = m.medir(entreno.sum(0) + 0.0 * notas, notas, prueba, visto, nota)
+    assert f[1] > 2 * vistas[1] and f[0] < 0.85
+
+
+def test_29_cajas_y_convolucion(modulo):
+    from minia import Tensor
+    m = modulo("modulos/29-deteccion-y-segmentacion/vision.py")
+    assert m.solape((0, 0, 2, 2), (1, 0, 3, 2)) == pytest.approx(1 / 3) and m.solape((0, 0, 1, 1), (2, 2, 3, 3)) == 0
+    quedan = m.sin_repetir([(0.9, 0, (0, 0, 10, 10)), (0.8, 0, (1, 0, 11, 10)), (0.7, 1, (20, 20, 30, 30))])
+    assert [c[0] for c in quedan] == [0.9, 0.7]
+    rng = np.random.default_rng(0)  # el gradiente escrito a mano, contra diferencias finitas
+    capa, x = m.Conv(2, 3, rng), rng.normal(size=(1, 4, 4, 2)).astype(np.float32)
+    capa.W.datos = capa.W.datos.astype(np.float64)
+    perdida = lambda: float((capa(Tensor(x)).datos ** 2).sum())  # noqa: E731
+    (capa(Tensor(x)) ** 2).sum().backward()
+    for i in ((0, 0, 0), (4, 1, 2), (8, 0, 1)):
+        antes, e = capa.W.datos[i], 1e-3
+        capa.W.datos[i] = antes + e
+        mas = perdida()
+        capa.W.datos[i] = antes - e
+        numerico = (mas - perdida()) / (2 * e)
+        capa.W.datos[i] = antes
+        assert capa.W.grad[i] == pytest.approx(numerico, rel=1e-2, abs=1e-2)
+
+
+def test_30_examinar_sin_ver_el_futuro(modulo):
+    m = modulo("modulos/30-series-temporales/series.py")
+    tiendas = [m.ventas(np.random.default_rng(s)) for s in range(4)]
+    assert np.mean([m.error_relativo(t, m.suavizado) for t in tiendas]) < 0.95
+    trampa = [m.examen_con_trampa(t) for t in tiendas]
+    assert np.mean([t["por fechas"] for t in trampa]) > 1.2 * np.mean([t["al azar"] for t in trampa])
+    vistos = []
+    m.error_relativo(tiendas[0], lambda p: vistos.append(len(p)) or m.como_ayer(p))
+    assert max(vistos) + m.HORIZONTE == len(tiendas[0])  # nadie recibe los días del examen

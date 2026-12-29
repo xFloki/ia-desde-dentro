@@ -29,6 +29,6 @@ Las reglas parten de una [guía basada en entrevistas con investigadores](https:
 
 ## Añadir un diagrama
 
-1. Escribe una función con `@diagrama("NN-nombre", "NN-modulo")` en `parte1.py`, `parte2.py` o `parte3.py`. El último texto de `Lienzo(...)` es el alternativo: tiene que contar lo mismo que el dibujo.
+1. Escribe una función con `@diagrama("NN-nombre", "NN-modulo")` en el último `parteN.py`. El último texto de `Lienzo(...)` es el alternativo: tiene que contar lo mismo que el dibujo.
 2. Los colores salen de `tokens.py`, que copia los de `docs/estilo/tokens.css`.
 3. Si usas letras nuevas, ejecuta `recortar_fuente.py`. La tipografía Gabarito va dentro de cada SVG porque GitHub no carga fuentes externas en las imágenes. Su licencia está en `LICENSE-gabarito.txt`.

@@ -15,9 +15,9 @@ def diagrama(ident, modulo):
 
 @diagrama("00-mapa-del-curso", "00")
 def mapa():
-    L = Lienzo("Mapa del curso", "Seis bloques y 26 módulos, en el orden recomendado.", 706,
-               "Mapa de los 26 módulos en seis bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, "
-               "Llevarlo a producción y Fronteras.")
+    L = Lienzo("Mapa del curso", "Siete bloques y 30 módulos, en el orden recomendado.", 706,
+               "Mapa de los 30 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, "
+               "Llevarlo a producción, Fronteras y Otros datos.")
     bloques = [
         ("Fundamentos", ["01 Aprender\nde datos", "02 Redes\nneuronales", "03 Arquitecturas\nclásicas"]),
         ("Lenguaje", ["04 Tokenización", "05 Embeddings", "06 Atención", "07 Transformer", "08 Generación",
@@ -27,12 +27,14 @@ def mapa():
         ("Más allá del texto", ["17 Difusión", "18 Multimodal", "19 Refuerzo"]),
         ("Llevarlo a producción", ["20 Evaluación", "21 Inferencia", "22 Seguridad"]),
         ("Fronteras", ["23 Razonamiento", "24 Interpretar", "25 Audio", "26 Preentrenar"]),
+        ("Otros datos", ["27 Redes\nde grafos", "28 Sistemas de\nrecomendación", "29 Detección y\nsegmentación",
+                         "30 Series\ntemporales"]),
     ]
     y, antes = 82, None
     for nombre, mods in bloques:
         cols = 4 if len(mods) in (4, 7) else 3
         filas = -(-len(mods) // cols)
-        hc = 40 if cols == 4 else 46
+        hc = 46 if cols == 3 or any("\n" in m for m in mods) else 40
         h = 36 + filas * (hc + 8) + 6
         g = L.grupo(28, y, 584, h, nombre)
         w = (584 - 28 - (cols - 1) * 8) / cols

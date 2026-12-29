@@ -82,5 +82,21 @@
   "raya": [
     "Cuatro en raya",
     "Juega contra una red que aprendió sola y mira lo que piensa."
+  ],
+  "grafo": [
+    "Contagio en un grafo",
+    "Etiqueta dos nodos y mira cómo se enteran los demás."
+  ],
+  "recomendador": [
+    "Recomendador de películas",
+    "Puntúa seis películas y mira en qué lugar del mapa te coloca."
+  ],
+  "deteccion": [
+    "Detector de figuras",
+    "Coloca figuras, mueve los límites y mira qué cajas propone la red."
+  ],
+  "series": [
+    "Pronóstico de ventas",
+    "Predice dos semanas, cambia el mundo a mitad y mira quién se entera antes."
   ]
 }
