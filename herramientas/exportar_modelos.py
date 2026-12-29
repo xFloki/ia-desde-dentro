@@ -44,6 +44,17 @@ def empaquetar(parametros) -> tuple[bytes, list]:
     return b"".join(escalas) + b"".join(enteros), formas
 
 
+def exportar_musica():
+    carpeta = RAIZ / "proyectos" / "compone-una-melodia"
+    modelo, vocab = GPT.cargar(carpeta / "pesos.npz")
+    datos, formas = empaquetar(modelo.parametros())
+    (DESTINO / "musica.bin").write_bytes(datos)
+    fichas = json.loads((carpeta / "fichas.json").read_text(encoding="utf-8"))
+    ficha = dict(letras=vocab.letras, fichas=fichas, formas=formas, **modelo.config)
+    (DESTINO / "musica.json").write_text(json.dumps(ficha, ensure_ascii=False), encoding="utf-8")
+    print(f"Música: {len(datos) / 1024:.0f} KB")
+
+
 def exportar_inventar():
     from inventar import Red
     red = Red.cargar()
@@ -163,6 +174,6 @@ def exportar_tokenizador():
 if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
                  textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
-                 vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar)
+                 vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

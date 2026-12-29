@@ -43,7 +43,9 @@ def leer(ruta: Path, minimo=20) -> str:
         texto = "".join(c for c in texto if c not in raras)
         print(f"Quito {len(raras)} caracteres que salen menos de {minimo} veces: {''.join(sorted(raras))[:60]!r}")
     if len(texto) < 20_000:
-        raise SystemExit(f"Con {len(texto):,} letras no hay de dónde aprender. Junta al menos 20.000; mejor, 200.000.")
+        raise SystemExit(f"Con {len(texto):,} letras no hay de dónde aprender. Junta al menos 20.000; mejor, 200.000.\n"
+                         "Para jugar con textos cortos, desde 3.000 letras, está la página: "
+                         "https://xfloki.github.io/ia-desde-dentro/proyectos/tu-propio-gpt.html")
     return texto
 
 

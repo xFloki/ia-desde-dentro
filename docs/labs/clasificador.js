@@ -36,7 +36,7 @@ function pintar() {
   marcado.replaceChildren(...texto.split(/(\s+)/).map(t => { const k = palabras(t).length; if (!k) return t; let v = 0; for (let j = 0; j < k; j++) v = Math.max(v, e[n++] ?? 0); const s = el("span", { textContent: t }); s.style.backgroundColor = `color-mix(in srgb, var(--marcador) ${Math.round(v / max > .5 ? 40 + 60 * v / max : Math.max(0, v / max) * 56)}%, transparent)`; if (v / max > .5) // salto a mitad: así el texto siempre se lee
     s.style.color = "var(--marcador-tinta)"; return s; }));
   if (!hay) return L.leer("Escribe un mensaje y dirá a qué equipo le toca.");
-  if (antes) { const k = modelo.clases.indexOf(antes.etiqueta), v = p[k]; return L.leer(`Aprendido. Para este mensaje, «${antes.etiqueta}» pasa del ${pct(antes.p)} al ${pct(v)}. Prueba ahora con otro parecido, a ver si lo generaliza. ${tuyos === 1 ? "Le has enseñado un mensaje." : `Le has enseñado ${tuyos} mensajes.`}`); }
+  if (antes) { const k = modelo.clases.indexOf(antes.etiqueta), v = p[k]; return L.leer(`Aprendido. Para este mensaje, «${antes.etiqueta}» pasa del ${pct(antes.p)} al ${pct(v)}. ${ejemplos.filter(e => e.etiqueta === antes.etiqueta).length < 5 ? "De esa etiqueta ha visto muy pocos: dale cuatro o cinco distintos antes de pedirle que reconozca otros." : "Prueba ahora con otro parecido, a ver si lo generaliza."} ${tuyos === 1 ? "Le has enseñado un mensaje." : `Le has enseñado ${tuyos} mensajes.`}`); }
   L.leer(p[i] < .4 ? `Diría «${modelo.clases[i]}», pero con un ${pct(p[i])} duda demasiado: esto debería mirarlo una persona.` : `Es de «${modelo.clases[i]}», con un ${pct(p[i])} de confianza. Si no es verdad, corrígele abajo.`);
 }
 pintar();

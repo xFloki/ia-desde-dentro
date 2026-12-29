@@ -65,6 +65,7 @@ Tampoco hace falta contestar siempre. Si por debajo de cierta confianza lo mira 
 
 ## Para seguir
 
+- **Sin programar.** En la página, crea una etiqueta nueva. ¿Con cuántos ejemplos empieza a reconocer frases que no le has enseñado?
 - Etiqueta 200 mensajes tuyos y mira la sección 2 del informe: dice si merece la pena etiquetar más.
 - Prueba a clasificar con un modelo de lenguaje y sin ejemplos ([módulo 11](../../modulos/11-prompting/README.md)). Compara acierto, precio y tiempo.
 - Revisa los errores más seguros. A veces quien se equivocó fue quien puso la etiqueta.

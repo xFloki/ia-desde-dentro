@@ -63,6 +63,7 @@ Cuando algo falla o la persona dice que no, el modelo lo recibe como texto y pue
 
 ## Para seguir
 
+- **Sin programar.** En la página, deja un archivo que lo engañe con la valla puesta. Pista: la valla vigila la carpeta, no lo que tú querías.
 - Agrupa los permisos: que proponga el plan completo y lo apruebes de una vez.
 - Añade una herramienta para buscar dentro de los archivos y mira si gasta menos llamadas.
 - Escribe diez encargos con su resultado esperado y conviértelos en un [examen](../../modulos/20-evaluacion/README.md).

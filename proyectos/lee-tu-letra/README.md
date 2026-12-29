@@ -54,6 +54,7 @@ Las dos últimas filas son la lección. Para una persona, una cifra en negativo 
 
 ## Para seguir
 
+- **Sin programar.** En la página, dibuja un 7 que ella lea como un 1. ¿Qué trazo lo decide?
 - Entrena sin `deformar` y compara el acierto con las cifras movidas.
 - Añade una clase «nada de esto» con garabatos hechos por ti.
 - Quita filtros hasta que baje del 98 %. ¿Cuántos parámetros hacen falta de verdad?

@@ -22,8 +22,10 @@ L.vista.append(leyenda([[1, "Azul"], [4, "Rojo"]]), el("p", { className: "ayuda-
 function ver() {
   const r = azar(3), b = tipo.valor === "40"; arboles = b ? Array.from({ length: 40 }, () => crecer(Array.from(puntos, () => puntos[Math.floor(r() * puntos.length)]), hondo.valor, 1, r)) : [crecer(puntos, hondo.valor, 1)];
   const bien = Q => Q.filter(p => +(media(p) > .5) === p[2]).length / Q.length, a = bien(puntos), e = bien(examen);
-  L.leer(`${b ? "El bosque" : `Un árbol con ${plural(hojas(arboles[0]), "hoja", "hojas")}`} acierta el ${pct(a)} de estos puntos y el ${pct(e)} de mil puntos nuevos. ${a - e > .12 ? b ? "Aun memorizando, la media aguanta mejor que un árbol solo." : "Está memorizando: mira los rectángulos hechos para un solo punto." : hondo.valor < 3 && !b ? "Con tan pocas preguntas no puede rodear la zona." : "Se parece bastante en los dos."}`); V.pintar();
+  L.leer(`${b ? "El bosque" : `Un árbol con ${plural(hojas(arboles[0]), "hoja", "hojas")}`} acierta el ${pct(a)} de estos puntos y el ${pct(e)} de mil puntos nuevos. ${a - e > .12 ? b ? comparar(e, bien) : "Está memorizando: mira los rectángulos hechos para un solo punto." : hondo.valor < 3 && !b ? "Con tan pocas preguntas no puede rodear la zona." : "Se parece bastante en los dos."}`); V.pintar();
 }
+// ¿Gana el bosque a un árbol solo con los mismos puntos? Se mide antes de decirlo.
+function comparar(e, bien) { const bosque = arboles; arboles = [crecer(puntos, hondo.valor, 1)]; const solo = bien(examen); arboles = bosque; return `Un árbol solo, con los mismos puntos, saca el ${pct(solo)}. ${e > solo + .01 ? "La media de muchos aguanta mejor." : e < solo - .01 ? "Esta vez el bosque no ayuda: pasa a veces con tan pocos puntos." : "Aquí empatan."}`; }
 const FLECHAS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 V.c.tabIndex = 0; V.c.setAttribute("role", "application"); V.c.setAttribute("aria-describedby", "ayuda-arbol"); for (const t of ["focus", "blur"]) V.c.addEventListener(t, () => V.pintar());
 const poner = p => { puntos.push([...p, +pone.valor]); ver(); };

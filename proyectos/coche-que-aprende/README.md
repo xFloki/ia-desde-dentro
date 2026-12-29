@@ -72,6 +72,7 @@ Son cinco campeones por fila. Un 3 y un 4 son lo mismo; un 0 y un 5, no.
 
 ## Para seguir
 
+- **Sin programar.** En la página, dibuja un circuito fácil y, cuando lo dominen, cámbialo por «Dientes de sierra». Hazlo después al revés.
 - Quita sensores en `RAYOS`. ¿Con cuántos deja de aprender?
 - Resta un poco de premio por cada volantazo y mira si conduce mejor o solo más despacio.
 - Añade cruce: que cada hijo tome la mitad de los números de un padre y la mitad de otro. ¿Aprende antes?

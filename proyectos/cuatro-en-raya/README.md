@@ -63,6 +63,7 @@ Con cien partidas por casilla, tres o cuatro arriba o abajo no significan nada. 
 
 ## Para seguir
 
+- **Sin programar.** En la página, gánale dos veces seguidas sin que piense. Después déjale pensar y repite las mismas jugadas.
 - Entrena con `--simulaciones 16` y con `256` durante el mismo tiempo. ¿Es mejor jugar más partidas o pensarlas más?
 - Quita el espejo de `estudiar`. ¿Cuánto tarda de más en aprender?
 - Cambia las reglas en `juego.py`: por ejemplo, que pierda quien haga cuatro. El resto del código no se toca.

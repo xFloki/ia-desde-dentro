@@ -351,8 +351,9 @@ def leer_proyectos() -> list[dict]:
     return proyectos
 
 
-def pagina_proyecto(q: dict) -> str:
+def pagina_proyecto(q: dict, proyectos: list[dict]) -> str:
     p = Pagina(f"proyectos/{q['slug']}")
+    sig = proyectos[(proyectos.index(q) + 1) % len(proyectos)]
     entradilla = p.convertir(q["entradilla"]).replace("<p>", '<p class="pregunta">', 1)
     cuerpo, indice = poner_ids(p.convertir(q["cuerpo"]))
     contenido = f"""<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>{q["titulo"]}</h1>
@@ -360,7 +361,8 @@ def pagina_proyecto(q: dict) -> str:
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este proyecto"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
 <article class="cuerpo">{cuerpo}
-<p class="fila cierre"><a href="{GITHUB}/tree/main/proyectos/{q["slug"]}">Ver el código de este proyecto</a></p></article></div>"""
+<p class="fila cierre"><a href="{GITHUB}/tree/main/proyectos/{q["slug"]}">Ver el código de este proyecto</a></p></article></div>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los {len(proyectos)} proyectos</b></a><a href="{sig["slug"]}.html"><span>Siguiente proyecto</span><b>{sig["titulo"]}</b></a></div></nav>"""
     return armazon(f"{q['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
                    estilos=["labs"] if p.labs else [], guiones=[f"labs/{x}.js" for x in p.labs])
 
@@ -448,7 +450,7 @@ def main():
     modulos, proyectos = leer_modulos(), leer_proyectos()
     paginas = {f"modulos/{m['slug']}.html": pagina_modulo(m, modulos) for m in modulos}
     paginas |= {f"guias/{g.stem}.html": pagina_guia(g) for g in sorted((RAIZ / "guias").glob("*.md"))}
-    paginas |= {f"proyectos/{q['slug']}.html": pagina_proyecto(q) for q in proyectos}
+    paginas |= {f"proyectos/{q['slug']}.html": pagina_proyecto(q, proyectos) for q in proyectos}
     paginas |= {"index.html": pagina_portada(modulos, proyectos), "glosario.html": pagina_glosario(modulos),
                 "laboratorios.html": pagina_laboratorios(modulos, proyectos), "js/temario.js": temario_js(modulos), ".nojekyll": ""}
     for nombre, texto in paginas.items():

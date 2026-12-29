@@ -117,3 +117,4 @@
 .tabla-gestos input{font:600 1rem Gabarito,sans-serif;background:var(--fondo);color:var(--tinta);border:1.5px solid var(--linea-fuerte);border-radius:3px}
 .gestos{margin-top:1.2rem;align-items:start}.gestos .detalle{margin-top:1.4rem}.gestos .juego-gestos{margin:0}
 @media(max-width:40rem){.jugando .ojo{max-width:11rem!important}}
+.piano{margin-top:.6rem;cursor:pointer;touch-action:manipulation;background:#3a4668}

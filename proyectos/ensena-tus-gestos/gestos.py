@@ -77,12 +77,17 @@ class Cabeza:
 
 
 # --- 3. fotos ---------------------------------------------------------------------------------
-def abrir(foto) -> np.ndarray:
-    """El cuadrado del centro, en gris y a 48×48."""
+def con_pillow():
     try:
         from PIL import Image, ImageOps
     except ImportError:
         raise SystemExit("Para abrir fotos hace falta Pillow: pip install pillow") from None
+    return Image, ImageOps
+
+
+def abrir(foto) -> np.ndarray:
+    """El cuadrado del centro, en gris y a 48×48."""
+    Image, ImageOps = con_pillow()
     imagen = ImageOps.exif_transpose(Image.open(foto)).convert("L")
     lado = min(imagen.size)
     return np.asarray(ImageOps.fit(imagen, (lado, lado)).resize((LADO, LADO), Image.BOX), np.float32) / 255
@@ -94,8 +99,11 @@ def carpeta(ruta: Path):
     for i, c in enumerate(clases):
         for f in sorted((ruta / c).iterdir()):
             if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".bmp"):
-                fotos.append(abrir(f))
-                y.append(i)
+                try:
+                    fotos.append(abrir(f))
+                    y.append(i)
+                except OSError:
+                    print(f"Aviso: no he podido abrir {f}")
     if len(set(y)) < 2:
         raise SystemExit(f"{ruta} necesita al menos dos subcarpetas con fotos, una por gesto")
     return np.array(fotos), np.array(y), clases
@@ -104,6 +112,7 @@ def carpeta(ruta: Path):
 # --- 4. ¿cuántas fotos hacen falta? ---------------------------------------------------------------
 def manos():
     """372 fotos de cuatro manos jugando a piedra, papel o tijera, de Laurence Moroney."""
+    con_pillow()
     zip_ = AQUI / "datos" / "manos.zip"
     if not zip_.exists():
         zip_.parent.mkdir(exist_ok=True)
@@ -162,7 +171,12 @@ def main():
     cabeza = Cabeza(rasgos(fotos), y, len(clases))
     print("He aprendido de " + ", ".join(f"{(y == i).sum()} de «{c}»" for i, c in enumerate(clases) if (y == i).any()))
     for f in a.fotos:
-        p = cabeza.probabilidades(rasgos(abrir(f)[None]))[0]
+        try:
+            foto = abrir(f)
+        except OSError:
+            print(f"{f}: no existe o no es una foto")
+            continue
+        p = cabeza.probabilidades(rasgos(foto[None]))[0]
         print(f"{f.name}: " + ", ".join(f"{clases[i]} {p[i]:.0%}" for i in np.argsort(-p)[:3]))
 
 

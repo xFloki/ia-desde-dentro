@@ -51,7 +51,7 @@ Es el error más caro de muchos proyectos: medir con los mismos con los que se a
 
 ## Para seguir
 
-- Enséñale tú y que juegue otra persona. Después, que le enseñéis los dos.
+- **Sin programar.** Enséñale tú y que juegue otra persona. Después, que le enseñéis los dos.
 - Haz que conteste «no lo sé» si ningún gesto pasa del 60 %.
 - Cambia `rasgos` por los vectores de una red ya entrenada y repite el examen.
 

@@ -56,6 +56,7 @@ De lo que escribe, el 86 % de las palabras existen en el original. El trozo más
 
 ## Para seguir
 
+- **Sin programar.** En la página, pégale un texto corto y repetido y mira cuándo empieza a copiar frases enteras.
 - Entrena con dos autores distintos y pídele a cada modelo que continúe la misma frase.
 - Da 30 minutos y compara. La pérdida sigue bajando, pero cada vez menos ([módulo 26](../../modulos/26-preentrenamiento-y-escala/README.md)).
 - Prueba `--temperatura 0.3` y `1.2` ([módulo 8](../../modulos/08-generacion/README.md)).

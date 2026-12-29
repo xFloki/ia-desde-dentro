@@ -19,7 +19,7 @@ const V = lienzo(A, { proporcion: 1, maximo: 360, etiqueta: "Lo que ve el modelo
 });
 V.c.classList.add("ojo"); V.c.tabIndex = 0;
 const mover = e => { if (fuente === "muneco") { mano = V.punto(e); V.pintar(); } };
-V.c.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) mover(e); }); V.c.addEventListener("pointerdown", e => { V.c.setPointerCapture(e.pointerId); mover(e); });
+V.c.addEventListener("pointermove", e => { if (e.buttons) mover(e); }); V.c.addEventListener("pointerdown", e => { V.c.setPointerCapture(e.pointerId); mover(e); });
 V.c.addEventListener("keydown", e => { const d = { ArrowLeft: [-.08, 0], ArrowRight: [.08, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08] }[e.key]; if (!d || fuente !== "muneco") return; e.preventDefault(); mano = mano.map((v, i) => limitar(v + d[i], 0, 1)); V.pintar(); });
 const D = el("div", { className: "detalle" }, el("p", { className: "rotulo", textContent: "Lo que le llega: hacia dónde van los bordes" }));
 const VB = lienzo(D, { proporcion: 1, maximo: 200, etiqueta: "Los bordes de cada zona, en ocho direcciones" }, (g, W, H, T) => {
@@ -41,7 +41,7 @@ const cuentas = () => gestos.forEach(q => { q.cuantos.textContent = q.x.length ?
 function ensenar(i) { if (fuente === "camara" && !flujo) return L.leer("Enciende antes la cámara."); acabaJuego(); ensenando = { i, n: 0, t: 0 }; L.leer(`Mirando «${gestos[i].nombre}»… Muévete un poco mientras tanto: así aprende el gesto y no una foto.`); }
 function aprender() { const e = gestos.flatMap((q, i) => q.x.map(v => [v, i])); cabeza = gestos.filter(q => q.x.length).length > 1 ? new Cabeza(e, gestos.length) : null; p = null; jugar.disabled = !gestos.slice(0, 3).every(q => q.x.length); }
 function estado() {
-  const faltan = gestos.filter(q => !q.x.length); if (faltan.length === gestos.length) return L.leer(fuente === "muneco" ? "Mueve el muñeco con el ratón o el dedo, ponlo en una postura y pulsa «Enseñar» en un gesto. Con doce ejemplos de cada uno le basta." : "Haz un gesto y pulsa «Enseñar» en su fila. Mira doce veces en segundo y medio.");
+  const faltan = gestos.filter(q => !q.x.length); if (faltan.length === gestos.length) return L.leer(fuente === "muneco" ? "Arrastra el muñeco con el ratón o el dedo hasta ponerlo en una postura, y pulsa «Enseñar» en un gesto. Con doce ejemplos de cada uno le basta." : "Haz un gesto y pulsa «Enseñar» en su fila. Mira doce veces en segundo y medio.");
   if (cabeza) { // ¿reconoce los ejemplos que acaba de ver? Si no, dos gestos son casi iguales
     const lio = gestos.findIndex((q, i) => q.x.length && q.x.reduce((s, v) => s + cabeza.probabilidades(v)[i], 0) / q.x.length < .6);
     if (lio >= 0) return L.leer(`«${gestos[lio].nombre}» se parece demasiado a otro gesto. Haz una postura más distinta y vuelve a enseñárselo, u olvídalo todo y empieza.`);
@@ -67,19 +67,19 @@ function tic(t) {
 new IntersectionObserver(e => { visto = e.at(-1).isIntersecting; }, { rootMargin: "50px" }).observe(L.figura);
 
 // --- el juego: el primer gesto lleva la cesta a la izquierda y el tercero, a la derecha ---
-const pista = el("div", { className: "juego-gestos", hidden: true }); B.append(pista); const DURA = 40;
+const pista = el("div", { className: "juego-gestos", hidden: true }); B.append(pista); const DURA = 40, META = 12; let record = 0;
 const VJ = lienzo(pista, { proporcion: .78, maximo: 520, etiqueta: "Juego: una cesta recoge lo que cae" }, (g, W, H, T) => {
   g.fillStyle = T.panel2; g.fillRect(0, 0, W, H); if (!juego) return; const l = Math.max(16, W * .04); for (const c of juego.caen) { g.save(); g.translate(c.x * W, c.y * H); g.rotate(c.y * 6 + c.x * 9); g.fillStyle = c.malo ? T.d4 : T.marcador; g.beginPath(); if (c.malo) for (let i = 0; i < 16; i++) { const r = i % 2 ? l * .45 : l * .85; g.lineTo(Math.cos(i * Math.PI / 8) * r, Math.sin(i * Math.PI / 8) * r); } else g.arc(0, 0, l * .7, 0, 7); g.closePath(); g.fill(); g.restore(); }
-  g.fillStyle = T.d1; g.beginPath(); g.roundRect((juego.x - .07) * W, H * .88, .14 * W, H * .08, [2, 2, 14, 14]); g.fill(); g.fillStyle = T.tinta; g.font = "700 20px Gabarito, sans-serif"; g.textAlign = "left"; g.fillText(plural(juego.puntos, "punto", "puntos"), 14, 28); g.textAlign = "right"; g.fillText(`${Math.max(0, Math.ceil(DURA - juego.t))} s`, W - 14, 28);
+  g.fillStyle = T.d1; g.beginPath(); g.roundRect((juego.x - .07) * W, H * .88, .14 * W, H * .08, [2, 2, 14, 14]); g.fill(); g.fillStyle = T.tinta; g.font = "700 20px Gabarito, sans-serif"; g.textAlign = "left"; g.fillText(`${juego.puntos} de ${META}`, 14, 28); g.textAlign = "right"; g.fillText(`${Math.max(0, Math.ceil(DURA - juego.t))} s`, W - 14, 28);
 });
 const jugar = boton("Jugar", () => juego ? acabaJuego(true) : empieza()); jugar.disabled = true;
-function empieza() { const R = azar(Date.now() % 1e6); juego = { x: .5, v: 0, t: 0, antes: 0, sale: 0, caen: [], puntos: 0, R }; pista.hidden = false; tabla.hidden = D.hidden = true; zona.classList.add("jugando"); jugar.textContent = "Dejar de jugar"; zona.scrollIntoView({ block: "nearest", behavior: quieto() ? "auto" : "smooth" }); L.leer(`«${gestos[0].nombre}» y «${gestos[2].nombre}» mueven la cesta. Recoge los círculos amarillos y esquiva los erizos rojos.`); }
+function empieza() { const R = azar(Date.now() % 1e6); juego = { x: .5, v: 0, t: 0, antes: 0, sale: 0, caen: [], puntos: 0, R }; pista.hidden = false; tabla.hidden = D.hidden = true; zona.classList.add("jugando"); jugar.textContent = "Dejar de jugar"; zona.scrollIntoView({ block: "nearest", behavior: quieto() ? "auto" : "smooth" }); L.leer(`«${gestos[0].nombre}» y «${gestos[2].nombre}» mueven la cesta. Recoge ${META} círculos amarillos en ${DURA} segundos y esquiva los erizos rojos.`); }
 function partida(t) {
   const j = juego, dt = Math.min(.05, (t - (j.antes || t)) / 1000); j.antes = t; j.t += dt; const va = p ? (p[2] > .5 ? 1 : p[0] > .5 ? -1 : 0) : 0; j.v += (va * .75 - j.v) * Math.min(1, dt * 9); j.x = limitar(j.x + j.v * dt, .07, .93);
   if ((j.sale -= dt) < 0) { j.sale = 1.15 - j.t * .012; j.caen.push({ x: .08 + .84 * j.R(), y: -.05, malo: j.R() < .25 }); }
   for (const c of j.caen) { c.y += dt * (.3 + j.t * .004); if (!c.ya && c.y > .87 && c.y < .97 && Math.abs(c.x - j.x) < .085) { c.ya = true; j.puntos = Math.max(0, j.puntos + (c.malo ? -2 : 1)); } } j.caen = j.caen.filter(c => !c.ya && c.y < 1.1); if (j.t >= DURA) acabaJuego(true); VJ.pintar();
 }
-function acabaJuego(cuenta) { if (!juego) return; const n = juego.puntos; juego = null; jugar.textContent = "Jugar"; pista.hidden = true; tabla.hidden = D.hidden = false; zona.classList.remove("jugando"); if (cuenta) L.leer(`${plural(n, "punto", "puntos")}. Si la cesta no te hacía caso, enséñale más ejemplos del gesto que confunde y repite.`); }
+function acabaJuego(cuenta) { if (!juego) return; const n = juego.puntos, antes = record; record = Math.max(record, n); juego = null; jugar.textContent = "Jugar"; pista.hidden = true; tabla.hidden = D.hidden = false; zona.classList.remove("jugando"); if (cuenta) L.leer(`${plural(n, "punto", "puntos")}. ${n >= META ? "¡Conseguido! Te entiende bien." : `La meta son ${META}. Si la cesta no te hacía caso, enséñale más ejemplos del gesto que confunde.`}${antes && n > antes ? " Es tu mejor partida." : antes ? ` Tu mejor partida: ${antes}.` : ""}`); }
 
 // --- cámara ---
 const nota = el("p", { className: "rotulo", textContent: "La imagen no sale de tu navegador ni se guarda." });
