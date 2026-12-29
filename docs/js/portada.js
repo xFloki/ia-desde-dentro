@@ -19,7 +19,7 @@ function elegir(clave) {
   $("ruta-lectura").textContent = clave ? `${nums.length} módulos: ${nums.slice(0, -1).join(", ")} y ${nums.at(-1)}. Los tienes marcados en la lista.` : "";
 }
 
-// Los seis proyectos: pestañas con un marcador que viaja y un laboratorio que se descarga al elegirlo.
+// Los proyectos: pestañas con un marcador que viaja y un laboratorio que se descarga al elegirlo.
 const quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const tablado = $("tablado"), actos = [...tablado.querySelectorAll(".acto")];
 const lista = el("div", { className: "pestanas" }), marca = el("span", { className: "resalte" }); let actual = -1;

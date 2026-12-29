@@ -249,6 +249,23 @@ def test_documentos_en_el_navegador(chat, tmp_path):
             assert suya[1] and " ".join(suya[0].split()) == mia.citas[0][1], pregunta
 
 
+def test_coches_iguales_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/coche-que-aprende/coche.py")
+    genes = np.random.default_rng(3).normal(size=(40, m.GENES))
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/coches.js').as_uri()}'), g = {json.dumps(genes.tolist())};"
+                 "console.log(JSON.stringify(Object.entries(m.PUNTOS).map(([n, p]) => { const c = new m.Circuito(p);"
+                 "return [n, g.map(x => m.correr(x, c))]; })))")
+    assert [n for n, _ in js] == list(m.PUNTOS)
+    for nombre, vueltas in js:
+        np.testing.assert_allclose(vueltas, m.correr(genes, m.Circuito(m.PUNTOS[nombre])), atol=1e-9)
+
+
+def test_los_coches_mejoran(modulo):
+    m = modulo("proyectos/coche-que-aprende/coche.py")
+    _, historia = m.evolucionar([m.Circuito(m.PUNTOS["ovalo"])], generaciones=6, coches=40)
+    assert historia[-1] >= historia[0] and historia[-1] > 1  # la élite pasa tal cual: nunca empeora
+
+
 @pytest.mark.parametrize("ruta, pasa", [("a/b.txt", True), ("a/../b.txt", True), ("../b.txt", False), ("a/../../b.txt", False),
                                         ("/etc/b.txt", False), ("C:\\b.txt", False), (".oculto", False), ("..\\b.txt", False)])
 def test_la_valla_del_navegador(tmp_path, ruta, pasa):

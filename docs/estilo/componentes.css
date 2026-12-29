@@ -208,14 +208,14 @@ q{quotes:"«" "»" "“" "”"}
 @media (max-width:40rem){.barra .ancho{gap:.2rem .9rem}.barra:has(.solo-ancho) .ancho{flex-wrap:wrap}.barra:has(.solo-ancho) .marca{width:calc(100% - 4rem)}.barra:has(.solo-ancho) .tema{order:-1}.barra:has(.solo-ancho) .marca{order:-2}.barra:has(.solo-ancho){position:static}}
 .labs{list-style:none;padding:0;margin-block:3.5rem 6rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:3.2rem 2.2rem}
 .labs li{margin:0}
-.labs a{display:block;text-decoration:none}
-.labs svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:var(--radio)}
-.labs a:hover svg{background:var(--panel-2)}
-.labs b{display:block;margin-top:.9rem;font:700 1.4rem/1.2 var(--fuente-titulo);letter-spacing:-.01em}
-.labs a:hover b{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:5px;text-underline-offset:.2em}
-.labs p{margin:.35rem 0 0;line-height:1.5}
-.labs .de{color:var(--tinta-suave);font-size:1.02rem}
-.labs text{font:600 17px var(--fuente-codigo);fill:var(--tinta);text-anchor:middle}
+.labs>li>a{display:block;text-decoration:none}
+.labs>li>a>svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:var(--radio)}
+.labs>li>a:hover svg{background:var(--panel-2)}
+.labs>li>a>b{display:block;margin-top:.9rem;font:700 1.4rem/1.2 var(--fuente-titulo);letter-spacing:-.01em}
+.labs>li>a:hover b{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:5px;text-underline-offset:.2em}
+.labs>li>p{margin:.35rem 0 0;line-height:1.5}
+.labs>li>.de{color:var(--tinta-suave);font-size:1.02rem}
+.labs>li>a text{font:600 17px var(--fuente-codigo);fill:var(--tinta);text-anchor:middle}
 .f1{fill:var(--dato-1)}.f2{fill:var(--dato-2)}.f3{fill:var(--dato-3)}.f4{fill:var(--dato-4)}.f5{fill:var(--dato-5)}.ft{fill:var(--tinta)}
 .zona{fill:none;stroke:var(--panel-2);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}.labs a:hover .zona{stroke:var(--linea)}
 .g{fill:var(--panel-2)}.labs a:hover .g{fill:var(--linea)}.gg{fill:var(--linea-fuerte)}

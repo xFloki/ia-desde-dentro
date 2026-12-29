@@ -100,3 +100,6 @@
 .pasos-agente{list-style:none;margin:0;padding:0;height:13.6rem;overflow:auto;font-size:1.02rem;line-height:1.4}.pasos-agente li{display:grid;grid-template-columns:1.4rem minmax(0,1fr);padding:.2rem 0;overflow-wrap:anywhere}.pasos-agente .si b{color:var(--dato-3)}.pasos-agente .no b,.pasos-agente .ojo b{color:var(--dato-4)}.pasos-agente .no span,.pasos-agente .ojo span{font-weight:600}
 .permiso{min-height:7rem;padding-top:.7rem}.permiso p{margin:0 0 .6rem;font:500 1.05rem/1.35 var(--fuente-titulo);overflow-wrap:anywhere}
 @media (max-width:40rem){.papel-gpt{height:9.7em}.taller-agente{grid-template-columns:minmax(0,1fr)}.arbol-doc{height:15rem}.pasos-agente{height:8.5rem}}
+.circuito.dibuja{cursor:crosshair;touch-action:none;outline:3px dashed var(--marcador);outline-offset:-6px}
+.pmarcador{--c:var(--marcador)}
+.generaciones{display:flex;align-items:end;gap:3px;height:4.6rem;border-bottom:2px solid var(--linea-fuerte)}.generaciones i{flex:1 1 0;max-width:1.4rem;background:var(--dato-1);border-radius:2px 2px 0 0}.generaciones .ultima{background:var(--marcador)}

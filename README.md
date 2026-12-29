@@ -1,12 +1,12 @@
 # IA desde dentro
 
-Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, seis proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
+Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, siete proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
 
 **[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Proyectos](#proyectos) · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
 
 ## Proyectos
 
-Seis programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
+Siete programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
 
 <img alt="Los proyectos en la web: un GPT pasa de letras al azar a palabras mientras se entrena, un agente ordena una carpeta pidiendo permiso, un buscador marca la frase que responde y un clasificador aprende al corregirle." src="docs/proyectos.gif" width="800">
 
@@ -14,6 +14,7 @@ Seis programas completos que juntan varios módulos. Se prueban [en la web](http
 
 | Proyecto | Qué hace |
 |---|---|
+| [Coches que aprenden a conducir](proyectos/coche-que-aprende/README.md) | Ochenta coches que empiezan estrellándose y en unas pocas generaciones dan la vuelta solos, sin que nadie les explique nada. |
 | [Lee tu letra](proyectos/lee-tu-letra/README.md) | Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso. |
 | [Cuatro en raya](proyectos/cuatro-en-raya/README.md) | Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella. |
 | [Chat con tus documentos](proyectos/chat-con-documentos/README.md) | Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa. |
@@ -183,7 +184,7 @@ export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_
 | Carpeta | Contenido |
 |---|---|
 | [`modulos/`](modulos) | Un directorio por módulo, con su explicación y sus programas |
-| [`proyectos/`](proyectos) | Seis programas completos para usar con tus datos |
+| [`proyectos/`](proyectos) | Siete programas completos para usar con tus datos |
 | [`minia/`](minia) | El motor: tensores con gradiente, capas, optimizador y acceso a modelos |
 | [`datos/`](datos) | El Quijote, los documentos de una empresa inventada, vectores y pesos |
 | [`guias/`](guias) | Textos que cruzan varios módulos |

@@ -396,18 +396,21 @@ def pagina_glosario(modulos: list[dict]) -> str:
 def pagina_laboratorios(modulos: list[dict], proyectos: list[dict]) -> str:
     textos = json.loads((PLANTILLAS / "laboratorios.json").read_text(encoding="utf-8"))
     miniaturas = PLANTILLAS / "miniaturas"
-    filas = []
+    filas, temas = [], {}
     for m in modulos + proyectos:
         if m["lab"]:
+            tema = next(b[0] for b in TEMARIO["bloques"] if b[2] <= m["n"] <= b[3]) if "n" in m else "Proyectos"
+            temas[tema] = temas.get(tema, 0) + 1
             tipo, de = ("modulos", f'Del módulo {m["n"]}, {m["titulo"]}') if "n" in m else ("proyectos", f'Del proyecto {m["titulo"]}')
             titulo, frase = textos[m["lab"]]
             dibujo = (miniaturas / f'{m["lab"]}.svg').read_text(encoding="utf-8").strip()
-            filas.append(f'<li><a href="{tipo}/{m["slug"]}.html#laboratorio">{dibujo}<b>{titulo}</b></a><p>{frase}</p>'
+            filas.append(f'<li data-lab-ficha="{m["lab"]}" data-tema="{tema}"><a href="{tipo}/{m["slug"]}.html#laboratorio">{dibujo}<b>{titulo}</b></a><p>{frase}</p>'
                          f'<p class="de">{de}</p></li>')
     contenido = f"""<header class="cabecera"><div class="ancho"><h1>Laboratorios</h1><p class="pregunta">{len(filas)} sitios donde tocar un control y ver qué cambia. Todo se calcula en tu navegador.</p></div></header>
-<ul class="ancho labs">{"".join(filas)}</ul>"""
+<section class="ancho mesa" aria-label="Laboratorios"><div class="filtros" id="filtros" data-temas='{json.dumps(temas, ensure_ascii=False)}' hidden></div>
+<ul class="labs" id="labs">{"".join(filas)}</ul></section>"""
     return armazon("Laboratorios | ia desde dentro", f"{len(filas)} laboratorios interactivos de inteligencia artificial que funcionan en el navegador.",
-                   contenido, actual="laboratorios.html")
+                   contenido, actual="laboratorios.html", estilos=["labs", "laboratorios"], guiones=["js/laboratorios.js"])
 
 
 def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
