@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prompting y salidas estructuradas | ia desde dentro</title>
-<meta name="description" content="¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.">
-<meta property="og:title" content="Prompting y salidas estructuradas | ia desde dentro"><meta property="og:description" content="¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.">
+<title>Prompting and structured outputs | ia desde dentro</title>
+<meta name="description" content="How do you get an answer that a program can read? You ask clearly, you check with code and, if need be, you stop the model from writing anything invalid.">
+<meta property="og:title" content="Prompting and structured outputs | ia desde dentro"><meta property="og:description" content="How do you get an answer that a program can read? You ask clearly, you check with code and, if need be, you stop the model from writing anything invalid.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/11-prompting.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/11-prompting.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/11-prompting.html">
@@ -22,110 +22,110 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 11 of 33</p><h1>Prompting y salidas estructuradas</h1>
-<p class="pregunta">¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/08-generacion.html">Generación de texto</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="36" y="54" width="28" height="32" rx="3" class="g"/><path d="M40,58 l20,24" class="l4"/><rect x="70" y="54" width="28" height="32" rx="3" class="f5"/><rect x="104" y="54" width="28" height="32" rx="3" class="g"/><path d="M108,58 l20,24" class="l4"/><rect x="138" y="54" width="28" height="32" rx="3" class="f5"/><rect x="172" y="54" width="28" height="32" rx="3" class="g"/><path d="M176,58 l20,24" class="l4"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 11 of 33</p><h1>Prompting and structured outputs</h1>
+<p class="pregunta">How do you get an answer that a program can read? You ask clearly, you check with code and, if need be, you stop the model from writing anything invalid.</p><p class="ficha">It helps to have read <a href="../modulos/08-generacion.html">Text generation</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="36" y="54" width="28" height="32" rx="3" class="g"/><path d="M40,58 l20,24" class="l4"/><rect x="70" y="54" width="28" height="32" rx="3" class="f5"/><rect x="104" y="54" width="28" height="32" rx="3" class="g"/><path d="M108,58 l20,24" class="l4"/><rect x="138" y="54" width="28" height="32" rx="3" class="f5"/><rect x="172" y="54" width="28" height="32" rx="3" class="g"/><path d="M176,58 l20,24" class="l4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>Tienes miles de reseñas y quieres una tabla con producto, sentimiento y puntuación. Le pides JSON al modelo y contesta:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>You have thousands of reviews and want a table with product, sentiment and score. You ask the model for JSON and it answers:</p>
 <blockquote>
-<p>Claro, aquí tienes: {"producto": "auriculares", "sentimiento": "malo", "puntuacion": 9}</p>
+<p>Sure, here you go: {"producto": "auriculares", "sentimiento": "malo", "puntuacion": 9}</p>
 </blockquote>
-<p>Es amable y no sirve. Tu programa no espera el «Claro, aquí tienes», el sentimiento «malo» no está en la lista y la puntuación máxima era 5. Una persona lo entendería. Un programa se rompe, o peor, lo guarda.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. Se obliga al modelo a elegir entre «Sancho», «Rocinante» y «Figura», sin poder escribir nada más. ¿Qué garantiza eso?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Que la respuesta es correcta</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Que la respuesta es una de las tres</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Que el modelo entiende la pregunta</span></label></div><div class="respuesta"><p>Solo garantiza la forma. En el programa de este módulo, a «Subió sobre » responde «Sancho». Es una opción válida, y está mal.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<h3 id="un-prompt-es-una-especificacion">Un prompt es una especificación</h3>
-<p>Lo que mejor funciona se parece a un buen encargo a alguien listo que acaba de llegar:</p>
+<p>(The course's program works in Spanish: product "headphones", sentiment "bad", score 9.) It is polite and useless. Your program is not expecting "Sure, here you go", the sentiment "malo" is not on the list, and the maximum score was 5. A person would understand it. A program breaks or, worse, saves it.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. The model is forced to choose between "Sancho", "Rocinante" and "Figura", and cannot write anything else. What does that guarantee?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>That the answer is correct</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>That the answer is one of the three</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>That the model understands the question</span></label></div><div class="respuesta"><p>It only guarantees the form. In this module's program, it completes "Subió sobre " ("He climbed onto ") with "Sancho", the squire, instead of "Rocinante", the horse. It is a valid option, and it is wrong.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="a-prompt-is-a-specification">A prompt is a specification</h3>
+<p>What works best looks like a good briefing to someone clever who has just arrived:</p>
 <ol>
-<li><strong>Qué quieres y para qué.</strong> «Extraes datos de reseñas para un panel de calidad».</li>
-<li><strong>El formato exacto</strong>, con el esquema delante.</li>
-<li><strong>Uno o varios ejemplos</strong>, que incluyan algún caso dudoso.</li>
-<li><strong>Los datos, separados de las instrucciones</strong>, por ejemplo entre etiquetas <code>&lt;resena&gt;</code>.</li>
+<li><strong>What you want and what for.</strong> "You extract data from reviews for a quality dashboard".</li>
+<li><strong>The exact format</strong>, with the schema up front.</li>
+<li><strong>One or more examples</strong>, including a borderline case.</li>
+<li><strong>The data, kept apart from the instructions</strong>, for example between <code>&lt;resena&gt;</code> (review) tags.</li>
 </ol>
-<p>Lo estable va primero y lo que cambia al final. Es más claro y además más barato, porque muchos proveedores cobran menos por un principio repetido (lo verás en <a href="../modulos/21-inferencia.html">Inferencia</a>).</p>
-<h3 id="validar-y-reintentar">Validar y reintentar</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Validar y reintentar"><img class="solo-claro" src="../../diagramas/11-validar-y-reintentar-claro.svg" alt="La plantilla con los datos va al LLM. Un validador comprueba la respuesta con un esquema. Si es válida, sale el JSON; si no, el mensaje de error vuelve al LLM; tras varios intentos se usa un plan B." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../../diagramas/11-validar-y-reintentar-oscuro.svg" alt="La plantilla con los datos va al LLM. Un validador comprueba la respuesta con un esquema. Si es válida, sale el JSON; si no, el mensaje de error vuelve al LLM; tras varios intentos se usa un plan B." width="640" height="346" loading="lazy"></div></figure>
-<p>El modelo propone y el código decide. Si la respuesta no cumple el esquema, se le devuelve el error concreto. «El sentimiento debe ser positivo, neutro o negativo» se corrige a la primera. «Está mal» no.</p>
-<h3 id="decodificacion-restringida">Decodificación restringida</h3>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Decodificación restringida"><img class="solo-claro" src="../../diagramas/11-decodificacion-restringida-claro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../../diagramas/11-decodificacion-restringida-oscuro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"></div></figure>
-<p>Se puede ir más lejos. En cada paso, el programa sabe qué letras mantendrían un JSON válido. Se pone a cero la probabilidad de las demás y se sortea entre las que quedan. El formato no se puede romper, salvo que la respuesta se corte por llegar al límite de longitud. Es lo que hacen por dentro las salidas estructuradas que ofrecen muchos proveedores.</p>
-<ia-animacion nombre="salida-estructurada" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/salida-estructurada.gif" alt="Antes de cada elección del modelo, un esquema tacha los tokens que romperían el formato. El modelo elige entre los que quedan y el JSON se completa token a token."></noscript>
+<p>What stays the same goes first, and what changes goes at the end. It is clearer and also cheaper, because many providers charge less for a repeated beginning (you will see this in <a href="../modulos/21-inferencia.html">Inference</a>).</p>
+<h3 id="validate-and-retry">Validate and retry</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Validate and retry"><img class="solo-claro" src="../../diagramas/11-validar-y-reintentar-claro.svg" alt="The template with the data goes to the LLM. A validator checks the answer against a schema. If it is valid, the JSON comes out; if not, the error message goes back to the LLM; after several attempts a plan B is used." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../../diagramas/11-validar-y-reintentar-oscuro.svg" alt="The template with the data goes to the LLM. A validator checks the answer against a schema. If it is valid, the JSON comes out; if not, the error message goes back to the LLM; after several attempts a plan B is used." width="640" height="346" loading="lazy"></div></figure>
+<p>The model proposes and the code decides. If the answer does not match the schema, the specific error is sent back. "The sentiment must be positive, neutral or negative" gets fixed first time. "That is wrong" does not.</p>
+<h3 id="constrained-decoding">Constrained decoding</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Constrained decoding"><img class="solo-claro" src="../../diagramas/11-decodificacion-restringida-claro.svg" alt="After writing the key for age in a JSON, the model proposes the word thirty, 30, a quotation mark and 3. The grammar only allows numbers: the other options drop to zero and the probability is shared between 30 and 3." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../../diagramas/11-decodificacion-restringida-oscuro.svg" alt="After writing the key for age in a JSON, the model proposes the word thirty, 30, a quotation mark and 3. The grammar only allows numbers: the other options drop to zero and the probability is shared between 30 and 3." width="640" height="374" loading="lazy"></div></figure>
+<p>You can go further. At each step, the program knows which letters would keep the JSON valid. The probability of the others is set to zero and the draw is made among those that remain. The format cannot be broken, unless the answer is cut short by the length limit. This is what goes on inside the structured outputs that many providers offer.</p>
+<ia-animacion nombre="salida-estructurada" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/salida-estructurada.gif" alt="Before each choice the model makes, a schema crosses out the tokens that would break the format. The model picks from those that remain and the JSON is completed token by token."></noscript>
 <h3 id="laboratorio">Lab</h3>
-<p>Obliga al GPT del Quijote a elegir entre tus opciones.</p>
+<p>Force the <em>Don Quixote</em> GPT to choose from your options.</p>
 <figure class="lamina" data-lab="restringida"><p>This lab needs JavaScript.</p></figure>
-<h3 id="pensar-antes-de-responder">Pensar antes de responder</h3>
-<p>Para tareas con varios pasos ayuda pedir el razonamiento antes del resultado, y no después: el modelo escribe de izquierda a derecha, y lo ya escrito le sirve de apoyo. Muchos modelos actuales lo hacen solos. El <a href="../modulos/23-razonamiento.html">módulo 23</a> mide por qué funciona.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<h3 id="thinking-before-answering">Thinking before answering</h3>
+<p>For tasks with several steps it helps to ask for the reasoning before the result, not after: the model writes from left to right, and what is already written supports what comes next. Many current models do this on their own. <a href="../modulos/23-razonamiento.html">Module 23</a> measures why it works.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/11-prompting/prompting.py            # modelo simulado, sin red
 python modulos/11-prompting/prompting.py --claude   # con un modelo real</code></pre>
-<p>El modelo simulado se equivoca a propósito la primera vez, para enseñar el ciclo (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/11-prompting/prompting.py"><code>prompting.py</code></a>):</p>
+<p>The simulated model gets it wrong on purpose the first time, to show the cycle (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/11-prompting/prompting.py"><code>prompting.py</code></a>). The messages are in Spanish: the first attempt has a sentiment that is not on the list and a score out of range, and the second is valid.</p>
 <pre tabindex="0"><code>intento 1: Claro, aquí tienes: {"producto": "auriculares", "sentimiento": "malo", "puntuacion": 9}
    -&gt; 'sentimiento' debe ser uno de ['positivo', 'neutro', 'negativo']; 'puntuacion' fuera de rango
 intento 2: {"producto": "auriculares", "sentimiento": "negativo", "puntuacion": 2}
    -&gt; válido</code></pre>
-<p>La restricción de letras es una suma. Lo prohibido recibe <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mo>&#x0221E;</mo></mrow></math>:</p>
+<p>Restricting the letters is an addition. Whatever is forbidden gets <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mo>&#x0221E;</mo></mrow></math>:</p>
 <pre tabindex="0"><code>mascara = np.full(len(logits), -np.inf)
 <span class="cod-k">for</span> c <span class="cod-k">in</span> permitidos:
     mascara[vocab.a_id[c]] = <span class="cod-n">0</span>
 escrito += vocab.letras[int(np.argmax(logits + mascara))]</code></pre>
-<p>Aplicada al GPT del Quijote, eligiendo entre tres palabras:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>Applied to the <em>Don Quixote</em> GPT, choosing from three words:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Comienzo</th>
-<th scope="col">Elige</th>
-<th scope="col">¿Tiene sentido?</th>
+<th scope="col">Opening</th>
+<th scope="col">It chooses</th>
+<th scope="col">Does it make sense?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>—Señor —respondió</td>
+<td>—Señor —respondió ("Sir," replied)</td>
 <td>Sancho</td>
-<td>Sí</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td>el Caballero de la Triste</td>
-<td>Figura</td>
-<td>Sí</td>
+<td>el Caballero de la Triste (the Knight of the Sorrowful)</td>
+<td>Figura (Face)</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td>Subió sobre</td>
+<td>Subió sobre (He climbed onto)</td>
 <td>Sancho</td>
-<td>No: tocaba Rocinante</td>
+<td>No: it should be Rocinante</td>
 </tr>
 </tbody>
 </table></div>
-<p>En producción, usa las salidas estructuradas de tu proveedor o una biblioteca como Outlines, y Pydantic para validar. Consulta cómo conectar un modelo real en el <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/README.md#con-un-modelo-de-verdad">README principal</a>.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Un JSON válido puede ser mentira.</strong> El esquema comprueba tipos, no hechos. Hay que evaluar aparte si el contenido es correcto.</p>
-<p><strong>Forzar el formato puede empeorar la respuesta.</strong> Si el primer campo es <code>resultado</code>, el modelo tiene que decidir antes de pensar. Pon el razonamiento delante.</p>
-<p><strong>Los prompts se rompen solos.</strong> Al cambiar de modelo, lo que funcionaba deja de hacerlo. Guarda el prompt en el repositorio, con su versión y sus casos de prueba.</p>
-<p><strong>Delimitar no es blindar.</strong> Las etiquetas ayudan al modelo a distinguir datos de órdenes, pero un texto malicioso puede engañarlo igual. Está en <a href="../modulos/22-seguridad.html">Seguridad</a>.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>In production, use your provider's structured outputs or a library such as Outlines, and Pydantic to validate. The <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/README.md#con-un-modelo-de-verdad">main README</a> explains how to connect a real model.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>Valid JSON can be a lie.</strong> The schema checks types, not facts. You have to evaluate separately whether the content is correct.</p>
+<p><strong>Forcing the format can make the answer worse.</strong> If the first field is <code>resultado</code> (result), the model has to decide before it thinks. Put the reasoning first.</p>
+<p><strong>Prompts break on their own.</strong> When you change models, what used to work stops working. Keep the prompt in the repository, with its version and its test cases.</p>
+<p><strong>Marking the edges is not armour.</strong> Tags help the model tell data from orders, but a malicious text can fool it all the same. See <a href="../modulos/22-seguridad.html">Security</a>.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Añade al esquema un campo <code>cita</code> y valida que ese texto aparece tal cual en la reseña. ¿Qué tipo de invención detecta?</p>
-<details><summary>Pista</summary><p>Es una comprobación de una línea, <code>dato["cita"] in resena</code>, y caza buena parte de lo inventado.</p></details>
+<p>Add a <code>cita</code> (quote) field to the schema and validate that the text appears word for word in the review. What kind of invention does it catch?</p>
+<details><summary>Hint</summary><p>It is a one-line check, <code>dato["cita"] in resena</code>, and it catches a good part of what is made up.</p></details>
 </li>
 <li>
-<p>Haz que <code>elegir_opcion</code> devuelva también la probabilidad de cada opción. ¿Cuánto dudaba con «Subió sobre»?</p>
-<details><summary>Pista</summary><p>La probabilidad de una palabra es el producto de las de sus letras. Al comparar palabras de distinta longitud, piensa si quieres la suma o la media de los logaritmos.</p></details>
+<p>Make <code>elegir_opcion</code> also return the probability of each option. How much was it hesitating with "Subió sobre"?</p>
+<details><summary>Hint</summary><p>The probability of a word is the product of those of its letters. When you compare words of different lengths, think about whether you want the sum or the average of the logarithms.</p></details>
 </li>
 <li>
-<p>Escribe diez reseñas difíciles (irónicas, mixtas, sin producto) y mide cuántas acierta un modelo real con cero, dos y cinco ejemplos en el prompt.</p>
-<details><summary>Pista</summary><p>Diez casos dan una idea, no una conclusión. El <a href="../modulos/20-evaluacion.html">módulo 20</a> enseña cuánto te puedes fiar.</p></details>
+<p>Write ten difficult reviews (ironic, mixed, with no product) and measure how many a real model gets right with zero, two and five examples in the prompt.</p>
+<details><summary>Hint</summary><p>Ten cases give you an idea, not a conclusion. <a href="../modulos/20-evaluacion.html">Module 20</a> shows how far you can trust it.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting</a> (Wei y otros, 2022). Pedir los pasos intermedios.</li>
-<li><a href="https://arxiv.org/abs/2307.09702">Efficient Guided Generation for Large Language Models</a> (Willard y Louf, 2023). Cómo restringir la salida sin perder velocidad.</li>
-<li><a href="https://arxiv.org/abs/2507.19457">GEPA</a> (Agrawal y otros, 2025). Prompts que se mejoran de forma automática contra una evaluación.</li>
+<li><a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting</a> (Wei et al., 2022). Asking for the intermediate steps.</li>
+<li><a href="https://arxiv.org/abs/2307.09702">Efficient Guided Generation for Large Language Models</a> (Willard and Louf, 2023). How to constrain the output without losing speed.</li>
+<li><a href="https://arxiv.org/abs/2507.19457">GEPA</a> (Agrawal et al., 2025). Prompts that improve automatically against an evaluation.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/11-prompting">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="10-arquitecturas-modernas.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="16" y="44" width="208" height="52" fill="none" stroke-width="3" style="stroke:var(--linea-fuerte)"/><rect x="18" y="46" width="70" height="48" style="fill:var(--tinta)"/><rect x="92" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="114" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="136" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="158" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="180" y="46" width="18" height="48" style="fill:var(--marcador)"/></svg><span>Previous</span><b>Arquitecturas modernas</b></a><a href="12-busqueda-vectorial.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M20,90 L95,60 L130,10 M95,60 L125,130 M95,60 L225,75" class="lt"/><circle cx="85" cy="52" r="3.5" class="gg"/><circle cx="51" cy="106" r="3.5" class="gg"/><circle cx="126" cy="75" r="3.5" class="gg"/><circle cx="64" cy="25" r="3.5" class="gg"/><circle cx="42" cy="16" r="3.5" class="gg"/><circle cx="127" cy="84" r="3.5" class="gg"/><circle cx="99" cy="116" r="3.5" class="gg"/><circle cx="40" cy="42" r="3.5" class="gg"/><circle cx="158" cy="82" r="3.5" class="gg"/><circle cx="117" cy="49" r="3.5" class="f3"/><circle cx="69" cy="119" r="3.5" class="gg"/><circle cx="52" cy="47" r="3.5" class="gg"/><circle cx="79" cy="17" r="3.5" class="gg"/><circle cx="189" cy="117" r="3.5" class="gg"/><circle cx="91" cy="116" r="3.5" class="gg"/><circle cx="94" cy="38" r="3.5" class="gg"/><circle cx="67" cy="53" r="3.5" class="gg"/><circle cx="99" cy="94" r="3.5" class="gg"/><circle cx="212" cy="123" r="3.5" class="gg"/><circle cx="120" cy="25" r="3.5" class="f3"/><circle cx="180" cy="57" r="3.5" class="f3"/><circle cx="196" cy="63" r="3.5" class="f3"/><circle cx="154" cy="45" r="3.5" class="f3"/><circle cx="70" cy="45" r="3.5" class="gg"/><circle cx="146" cy="49" r="3.5" class="f3"/><circle cx="47" cy="118" r="3.5" class="gg"/><circle cx="165" cy="121" r="3.5" class="gg"/><circle cx="101" cy="14" r="3.5" class="gg"/><circle cx="99" cy="87" r="3.5" class="gg"/><circle cx="205" cy="126" r="3.5" class="gg"/><circle cx="104" cy="122" r="3.5" class="gg"/><circle cx="155" cy="38" r="3.5" class="f3"/><circle cx="130" cy="68" r="3.5" class="gg"/><circle cx="178" cy="50" r="3.5" class="f3"/><circle cx="135" cy="71" r="3.5" class="gg"/><circle cx="66" cy="43" r="3.5" class="gg"/><circle cx="103" cy="47" r="3.5" class="gg"/><circle cx="36" cy="24" r="3.5" class="gg"/><circle cx="36" cy="73" r="3.5" class="gg"/><circle cx="185" cy="49" r="3.5" class="f3"/><circle cx="157" cy="82" r="3.5" class="gg"/><circle cx="190" cy="74" r="3.5" class="gg"/><circle cx="204" cy="57" r="3.5" class="f3"/><circle cx="62" cy="100" r="3.5" class="gg"/><circle cx="75" cy="22" r="3.5" class="gg"/><circle cx="130" cy="39" r="3.5" class="f3"/><circle cx="165" cy="42" r="8" class="fm"/></svg><span>Next</span><b>Búsqueda vectorial</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="10-arquitecturas-modernas.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="16" y="44" width="208" height="52" fill="none" stroke-width="3" style="stroke:var(--linea-fuerte)"/><rect x="18" y="46" width="70" height="48" style="fill:var(--tinta)"/><rect x="92" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="114" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="136" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="158" y="46" width="18" height="48" style="fill:var(--marcador)"/><rect x="180" y="46" width="18" height="48" style="fill:var(--marcador)"/></svg><span>Previous</span><b>Modern architectures</b></a><a href="12-busqueda-vectorial.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M20,90 L95,60 L130,10 M95,60 L125,130 M95,60 L225,75" class="lt"/><circle cx="85" cy="52" r="3.5" class="gg"/><circle cx="51" cy="106" r="3.5" class="gg"/><circle cx="126" cy="75" r="3.5" class="gg"/><circle cx="64" cy="25" r="3.5" class="gg"/><circle cx="42" cy="16" r="3.5" class="gg"/><circle cx="127" cy="84" r="3.5" class="gg"/><circle cx="99" cy="116" r="3.5" class="gg"/><circle cx="40" cy="42" r="3.5" class="gg"/><circle cx="158" cy="82" r="3.5" class="gg"/><circle cx="117" cy="49" r="3.5" class="f3"/><circle cx="69" cy="119" r="3.5" class="gg"/><circle cx="52" cy="47" r="3.5" class="gg"/><circle cx="79" cy="17" r="3.5" class="gg"/><circle cx="189" cy="117" r="3.5" class="gg"/><circle cx="91" cy="116" r="3.5" class="gg"/><circle cx="94" cy="38" r="3.5" class="gg"/><circle cx="67" cy="53" r="3.5" class="gg"/><circle cx="99" cy="94" r="3.5" class="gg"/><circle cx="212" cy="123" r="3.5" class="gg"/><circle cx="120" cy="25" r="3.5" class="f3"/><circle cx="180" cy="57" r="3.5" class="f3"/><circle cx="196" cy="63" r="3.5" class="f3"/><circle cx="154" cy="45" r="3.5" class="f3"/><circle cx="70" cy="45" r="3.5" class="gg"/><circle cx="146" cy="49" r="3.5" class="f3"/><circle cx="47" cy="118" r="3.5" class="gg"/><circle cx="165" cy="121" r="3.5" class="gg"/><circle cx="101" cy="14" r="3.5" class="gg"/><circle cx="99" cy="87" r="3.5" class="gg"/><circle cx="205" cy="126" r="3.5" class="gg"/><circle cx="104" cy="122" r="3.5" class="gg"/><circle cx="155" cy="38" r="3.5" class="f3"/><circle cx="130" cy="68" r="3.5" class="gg"/><circle cx="178" cy="50" r="3.5" class="f3"/><circle cx="135" cy="71" r="3.5" class="gg"/><circle cx="66" cy="43" r="3.5" class="gg"/><circle cx="103" cy="47" r="3.5" class="gg"/><circle cx="36" cy="24" r="3.5" class="gg"/><circle cx="36" cy="73" r="3.5" class="gg"/><circle cx="185" cy="49" r="3.5" class="f3"/><circle cx="157" cy="82" r="3.5" class="gg"/><circle cx="190" cy="74" r="3.5" class="gg"/><circle cx="204" cy="57" r="3.5" class="f3"/><circle cx="62" cy="100" r="3.5" class="gg"/><circle cx="75" cy="22" r="3.5" class="gg"/><circle cx="130" cy="39" r="3.5" class="f3"/><circle cx="165" cy="42" r="8" class="fm"/></svg><span>Next</span><b>Vector search</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

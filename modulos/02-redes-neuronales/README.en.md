@@ -100,7 +100,7 @@ The program finishes by drawing the boundary the network has learned in the term
 
 ## Where it fails
 
-**The gradient vanishes or explodes.** When you multiply many derivatives in a row, the result tends towards zero or infinity. That is why deep networks use ReLU, initial weights of a controlled size, normalisation and residual connections. You will see them all together in [module 07](../07-transformer/README.md).
+**The gradient vanishes or explodes.** When you multiply many derivatives in a row, the result tends towards zero or infinity. That is why deep networks use ReLU, initial weights of a controlled size, normalisation and residual connections. You will see them all together in [module 07](../07-transformer/README.en.md).
 
 **The starting point matters.** If all the weights start out equal, all the neurons in a layer receive the same gradient and never become different. You have to start with random numbers.
 

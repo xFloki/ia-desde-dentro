@@ -16,8 +16,8 @@ export const BLOQUES = [
    ],
    [
     "03-arquitecturas-clasicas",
-    "Arquitecturas clásicas",
-    "¿Por qué una imagen y una frase piden redes distintas?"
+    "Classic architectures",
+    "Why do an image and a sentence call for different networks?"
    ]
   ]
  ],
@@ -27,38 +27,38 @@ export const BLOQUES = [
   [
    [
     "04-tokenizacion",
-    "Tokenización",
-    "¿En qué trozos lee un modelo de lenguaje, y por qué el español suele costarle más?"
+    "Tokenization",
+    "What pieces does a language model read in, and why do some languages cost it more than others?"
    ],
    [
     "05-embeddings",
     "Embeddings",
-    "¿Cómo se convierte el significado en coordenadas?"
+    "How does meaning become coordinates?"
    ],
    [
     "06-atencion",
-    "Atención",
-    "¿Cómo decide una palabra a cuáles de las demás mirar?"
+    "Attention",
+    "How does a word decide which of the others to look at?"
    ],
    [
     "07-transformer",
     "Transformer",
-    "¿Qué hace falta para que un GPT funcione de principio a fin?"
+    "What does it take for a GPT to work from start to finish?"
    ],
    [
     "08-generacion",
-    "Generación de texto",
-    "¿Cómo se pasa de probabilidades a una frase?"
+    "Text generation",
+    "How do you get from probabilities to a sentence?"
    ],
    [
     "09-ajuste-fino",
-    "Ajuste fino",
-    "¿Cómo se especializa un modelo sin entrenarlo desde cero?"
+    "Fine-tuning",
+    "How do you specialise a model without training it from scratch?"
    ],
    [
     "10-arquitecturas-modernas",
-    "Arquitecturas modernas",
-    "¿Qué ha cambiado desde el primer transformer?"
+    "Modern architectures",
+    "What has changed since the first transformer?"
    ]
   ]
  ],
@@ -68,13 +68,13 @@ export const BLOQUES = [
   [
    [
     "11-prompting",
-    "Prompting y salidas estructuradas",
-    "¿Cómo se consigue una respuesta que un programa pueda leer?"
+    "Prompting and structured outputs",
+    "How do you get an answer that a program can read?"
    ],
    [
     "12-busqueda-vectorial",
-    "Búsqueda vectorial",
-    "¿Cómo se encuentra lo parecido entre millones sin mirarlo todo?"
+    "Vector search",
+    "How do you find similar things among millions without looking at everything?"
    ],
    [
     "13-rag",

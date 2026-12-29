@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atención | ia desde dentro</title>
-<meta name="description" content="¿Cómo decide una palabra a cuáles de las demás mirar? Hace una pregunta, compara con lo que ofrece cada una y mezcla las respuestas en proporción al parecido.">
-<meta property="og:title" content="Atención | ia desde dentro"><meta property="og:description" content="¿Cómo decide una palabra a cuáles de las demás mirar? Hace una pregunta, compara con lo que ofrece cada una y mezcla las respuestas en proporción al parecido.">
+<title>Attention | ia desde dentro</title>
+<meta name="description" content="How does a word decide which of the others to look at? It asks a question, compares it with what each one offers, and mixes the answers in proportion to how well they match.">
+<meta property="og:title" content="Attention | ia desde dentro"><meta property="og:description" content="How does a word decide which of the others to look at? It asks a question, compares it with what each one offers, and mixes the answers in proportion to how well they match.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/06-atencion.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/06-atencion.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/06-atencion.html">
@@ -22,124 +22,124 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 6 of 33</p><h1>Atención</h1>
-<p class="pregunta">¿Cómo decide una palabra a cuáles de las demás mirar? Hace una pregunta, compara con lo que ofrece cada una y mezcla las respuestas en proporción al parecido.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,75 V22 M120,75 L74,101 M120,75 L166,101" class="lt"/><circle cx="120" cy="20" r="9" class="f1"/><circle cx="72" cy="102" r="7" class="f3"/><circle cx="168" cy="102" r="7" class="f5"/><path d="M120,75 L142,34" class="l4"/><circle cx="143" cy="32" r="9" class="fm"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 6 of 33</p><h1>Attention</h1>
+<p class="pregunta">How does a word decide which of the others to look at? It asks a question, compares it with what each one offers, and mixes the answers in proportion to how well they match.</p><p class="ficha">It helps to have read <a href="../modulos/05-embeddings.html">Embeddings</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,75 V22 M120,75 L74,101 M120,75 L166,101" class="lt"/><circle cx="120" cy="20" r="9" class="f1"/><circle cx="72" cy="102" r="7" class="f3"/><circle cx="168" cy="102" r="7" class="f5"/><path d="M120,75 L142,34" class="l4"/><circle cx="143" cy="32" r="9" class="fm"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>«El caballero dejó la lanza junto al árbol porque <strong>pesaba</strong> mucho.» ¿Qué pesaba? Para entender «pesaba» hay que mirar atrás, a «lanza». No a la palabra de al lado, ni a todas por igual: a esa.</p>
-<p>La <strong>atención</strong> es un buscador dentro de la red. Cada palabra lanza una consulta, cada palabra ofrece una clave, y donde consulta y clave se parecen, se recoge el valor. Es como un diccionario de Python, con una diferencia: si la clave no coincide del todo, devuelve una mezcla de las que más se acercan.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. Tarea: lees «c4 a7 f1 b2 e0» y te preguntan por la «a». Un modelo sin atención, que solo puede hacer la media de lo que ha leído, ¿cuánto acierta? Al azar sería un 12,5 %.</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Lo mismo que al azar</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Un 36 %</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Casi siempre</span></label></div><div class="respuesta"><p>Con la media sabe qué números han salido, y eso ya descarta varios, pero no sabe cuál iba con la «a». Al añadir una sola capa de atención pasa al 100 %.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/06-atencion-qkv-claro.svg" alt="Los tokens X se proyectan en consultas Q, claves K y valores V. Q por K traspuesta se divide entre la raíz de d, se aplica la máscara causal y softmax para obtener los pesos, que multiplican a V y dan la salida." width="640" height="536" loading="lazy"><img class="solo-oscuro" src="../../diagramas/06-atencion-qkv-oscuro.svg" alt="Los tokens X se proyectan en consultas Q, claves K y valores V. Q por K traspuesta se divide entre la raíz de d, se aplica la máscara causal y softmax para obtener los pesos, que multiplican a V y dan la salida." width="640" height="536" loading="lazy"></div></figure>
-<p>A partir de cada vector se calculan otros tres, con tres matrices que se aprenden:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>"The knight left the lance by the tree because it was too <strong>heavy</strong>." What was heavy? To understand "heavy" you have to look back, to "lance". Not at the word next door, and not at all of them equally: at that one.</p>
+<p><strong>Attention</strong> is a search engine inside the network. Each word sends out a query, each word offers a key, and where query and key match, the value is collected. It is like a Python dictionary, with one difference: if the key does not match exactly, it returns a blend of the closest ones.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. The task: you read "c4 a7 f1 b2 e0" and are asked about "a". How often is a model without attention right, if all it can do is average what it has read? Chance would be 12.5%.</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>The same as chance</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>36%</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Almost always</span></label></div><div class="respuesta"><p>From the average it knows which numbers have come up, and that already rules out several, but it does not know which one went with "a". Adding a single attention layer takes it to 100%.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: How it works"><img class="solo-claro" src="../../diagramas/06-atencion-qkv-claro.svg" alt="The tokens X are projected into queries Q, keys K and values V. Q times K transposed is divided by the square root of d, then the causal mask and softmax are applied to get the weights, which multiply V and give the output." width="640" height="536" loading="lazy"><img class="solo-oscuro" src="../../diagramas/06-atencion-qkv-oscuro.svg" alt="The tokens X are projected into queries Q, keys K and values V. Q times K transposed is divided by the square root of d, then the causal mask and softmax are applied to get the weights, which multiply V and give the output." width="640" height="536" loading="lazy"></div></figure>
+<p>From each vector, three others are computed using three matrices that are learned:</p>
 <ul>
-<li>La <strong>consulta</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math>: lo que esta posición está buscando.</li>
-<li>La <strong>clave</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math>: cómo se anuncia cada posición.</li>
-<li>El <strong>valor</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math>: lo que entrega si la eligen.</li>
+<li>The <strong>query</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi></mrow></math>: what this position is looking for.</li>
+<li>The <strong>key</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi></mrow></math>: how each position advertises itself.</li>
+<li>The <strong>value</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math>: what it hands over if it is chosen.</li>
 </ul>
-<p>Y todo junto cabe en una línea:</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Atención</mtext><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mtext>softmax</mtext><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><mspace width="0.167em" /><msup><mi>K</mi><mo>&#x022A4;</mo></msup></mrow><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi></mrow></math></div>
-<p>De dentro hacia fuera: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><msup><mi>K</mi><mo>&#x022A4;</mo></msup></mrow></math> mide el parecido de cada consulta con cada clave. Se divide entre <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></math>, donde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> es el tamaño de las claves. El <strong>softmax</strong> convierte cada fila en porcentajes que suman 1. Y con ellos se hace una media ponderada de los valores.</p>
-<ia-animacion nombre="atencion" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/atencion.gif" alt="La consulta de una palabra se compara con la clave de las anteriores, las puntuaciones se convierten en porcentajes y con ellos se mezclan los valores. Al final se ve la matriz de atención completa."></noscript>
+<p>And the whole thing fits on one line:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Attention</mtext><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mtext>softmax</mtext><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><mspace width="0.167em" /><msup><mi>K</mi><mo>&#x022A4;</mo></msup></mrow><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi></mrow></math></div>
+<p>From the inside out: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><msup><mi>K</mi><mo>&#x022A4;</mo></msup></mrow></math> measures how well each query matches each key. It is divided by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> is the size of the keys. The <strong>softmax</strong> turns each row into percentages that add up to 1. And those are used to take a weighted average of the values.</p>
+<ia-animacion nombre="atencion" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/atencion.gif" alt="A word's query is compared with the keys of the earlier words, the scores become percentages, and those are used to mix the values. At the end you see the full attention matrix."></noscript>
 <h3 id="laboratorio">Lab</h3>
-<p>Arrastra la consulta y mira cómo cambian los pesos.</p>
+<p>Drag the query and watch the weights change.</p>
 <figure class="lamina" data-lab="atencion"><p>This lab needs JavaScript.</p></figure>
-<h3 id="por-que-se-divide-entre-d">Por qué se divide entre √d</h3>
-<p>Al multiplicar vectores largos salen números grandes, y un softmax con números grandes pone casi todo el peso en una sola opción. Entonces el gradiente desaparece y deja de aprender. Con la división, el peso máximo apenas depende del tamaño. Con vectores al azar:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: Por qué se divide entre √d"><table>
+<h3 id="why-divide-by-d">Why divide by √d</h3>
+<p>Multiplying long vectors gives large numbers, and a softmax over large numbers puts almost all the weight on a single option. Then the gradient disappears and learning stops. With the division, the largest weight hardly depends on the size. With random vectors:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Why divide by √d"><table>
 <thead>
 <tr>
-<th class="num" scope="col">Dimensión</th>
-<th class="num" scope="col">Peso máximo sin dividir</th>
-<th class="num" scope="col">Dividiendo</th>
+<th class="num" scope="col">Dimension</th>
+<th class="num" scope="col">Largest weight, not dividing</th>
+<th class="num" scope="col">Dividing</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="num">4</td>
-<td class="num">0,49</td>
-<td class="num">0,31</td>
+<td class="num">0.49</td>
+<td class="num">0.31</td>
 </tr>
 <tr>
 <td class="num">64</td>
-<td class="num">0,86</td>
-<td class="num">0,32</td>
+<td class="num">0.86</td>
+<td class="num">0.32</td>
 </tr>
 <tr>
-<td class="num">1.024</td>
-<td class="num">0,96</td>
-<td class="num">0,32</td>
+<td class="num">1,024</td>
+<td class="num">0.96</td>
+<td class="num">0.32</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="no-mirar-al-futuro">No mirar al futuro</h3>
-<p>Un modelo que aprende a predecir la palabra siguiente no puede verla. La <strong>máscara causal</strong> tapa todo lo que queda a la derecha poniendo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mo>&#x0221E;</mo></mrow></math> antes del softmax.</p>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: No mirar al futuro"><img class="solo-claro" src="../../diagramas/06-mascara-causal-claro.svg" alt="Matriz de pesos de atención para el gato negro duerme. Las celdas por encima de la diagonal están tapadas. Cada fila suma uno. Los pesos son un ejemplo." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../../diagramas/06-mascara-causal-oscuro.svg" alt="Matriz de pesos de atención para el gato negro duerme. Las celdas por encima de la diagonal están tapadas. Cada fila suma uno. Los pesos son un ejemplo." width="640" height="380" loading="lazy"></div></figure>
-<h3 id="varias-cabezas">Varias cabezas</h3>
-<p>En lugar de una atención grande se hacen varias pequeñas en paralelo. Cada <strong>cabeza</strong> puede fijarse en algo distinto: una en la letra anterior, otra en el sujeto, otra en la última coma. En el <a href="../modulos/24-interpretabilidad.html">módulo 24</a> se apagan una a una para ver qué hacía cada cual.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<h3 id="no-peeking-at-the-future">No peeking at the future</h3>
+<p>A model that is learning to predict the next word cannot be allowed to see it. The <strong>causal mask</strong> covers everything to the right by putting in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mo>&#x0221E;</mo></mrow></math> before the softmax.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: No peeking at the future"><img class="solo-claro" src="../../diagramas/06-mascara-causal-claro.svg" alt="Matrix of attention weights for the black cat sleeps. The cells above the diagonal are covered. Each row adds up to one. The weights are an example." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../../diagramas/06-mascara-causal-oscuro.svg" alt="Matrix of attention weights for the black cat sleeps. The cells above the diagonal are covered. Each row adds up to one. The weights are an example." width="640" height="380" loading="lazy"></div></figure>
+<h3 id="several-heads">Several heads</h3>
+<p>Instead of one large attention, several small ones run in parallel. Each <strong>head</strong> can focus on something different: one on the previous letter, another on the subject, another on the last comma. In <a href="../modulos/24-interpretabilidad.html">module 24</a> they are switched off one by one to see what each was doing.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/06-atencion/atencion.py</code></pre>
-<p>La función completa, sin entrenamiento, son seis líneas de NumPy (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/06-atencion/atencion.py"><code>atencion.py</code></a>):</p>
+<p>The complete function, without training, is six lines of NumPy (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/06-atencion/atencion.py"><code>atencion.py</code></a>):</p>
 <pre tabindex="0"><code><span class="cod-k">def</span> atencion(Q, K, V, mascara=<span class="cod-k">None</span>):
     afinidad = Q @ K.swapaxes(-<span class="cod-n">1</span>, -<span class="cod-n">2</span>) / np.sqrt(Q.shape[-<span class="cod-n">1</span>])
     <span class="cod-k">if</span> mascara <span class="cod-k">is</span> <span class="cod-k">not</span> <span class="cod-k">None</span>:
         afinidad = np.where(mascara, afinidad, -np.inf)
     pesos = softmax(afinidad)
     <span class="cod-k">return</span> pesos @ V, pesos</code></pre>
-<p>El diccionario blando se ve en un ejemplo. Las claves son animal (10), comida (20) y lugar (30). Al consultar «animal» devuelve 10. Al consultar «mitad comida, mitad lugar» devuelve 25.</p>
-<p>Después el programa entrena un modelo para la tarea de los pares:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>An example shows the soft dictionary at work. The keys are animal (10), food (20) and place (30). Looking up "animal" returns 10. Looking up "half food, half place" returns 25.</p>
+<p>The program then trains a model on the pairs task:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Modelo</th>
-<th class="num" scope="col">Acierto</th>
-<th scope="col">Mira la posición correcta</th>
+<th scope="col">Model</th>
+<th class="num" scope="col">Accuracy</th>
+<th scope="col">Looks at the right position</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Media simple</td>
-<td class="num">36 %</td>
-<td>no puede elegir</td>
+<td>Plain average</td>
+<td class="num">36%</td>
+<td>cannot choose</td>
 </tr>
 <tr>
-<td>Una capa de atención</td>
-<td class="num">100 %</td>
-<td>100 %</td>
+<td>One attention layer</td>
+<td class="num">100%</td>
+<td>100%</td>
 </tr>
 </tbody>
 </table></div>
-<p>Nadie le dijo dónde mirar. Lo descubrió porque era la única forma de bajar la pérdida.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>El coste crece con el cuadrado.</strong> Cada palabra se compara con todas: el doble de texto, cuatro veces más comparaciones. En <a href="../modulos/10-arquitecturas-modernas.html">Arquitecturas modernas</a> y en <a href="../modulos/21-inferencia.html">Inferencia</a> se ven los trucos para llevarlo mejor.</p>
-<p><strong>No sabe de orden.</strong> Si barajas las palabras, la atención sin máscara da las mismas salidas, barajadas. Hay que añadir la posición aparte.</p>
-<p><strong>Los pesos no son una explicación.</strong> Que una palabra reciba mucho peso no prueba que haya causado la respuesta. Para eso hay que intervenir: quitarla y ver qué cambia.</p>
-<p><strong>Siempre elige algo.</strong> El softmax reparte el 100 % aunque ninguna clave encaje. No existe el «no he encontrado nada», salvo que el modelo aprenda a mandar el peso sobrante a una posición que no aporta nada. Muchos modelos lo hacen con el primer token.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>Nobody told it where to look. It found out because that was the only way to bring the loss down.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>The cost grows with the square.</strong> Every word is compared with all the others: twice the text, four times the comparisons. <a href="../modulos/10-arquitecturas-modernas.html">Modern architectures</a> and <a href="../modulos/21-inferencia.html">Inference</a> show the tricks that make this more bearable.</p>
+<p><strong>It knows nothing about order.</strong> If you shuffle the words, attention without a mask gives the same outputs, shuffled. Position has to be added separately.</p>
+<p><strong>The weights are not an explanation.</strong> A word receiving a lot of weight does not prove that it caused the answer. For that you have to intervene: remove it and see what changes.</p>
+<p><strong>It always picks something.</strong> The softmax hands out 100% even if no key fits. There is no "I found nothing", unless the model learns to send the leftover weight to a position that contributes nothing. Many models do this with the first token.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Haz que la tarea de los pares tenga letras repetidas y que la respuesta correcta sea la última aparición. ¿Le basta con una capa?</p>
-<details><summary>Pista</summary><p>Las claves no llevan ninguna información de posición. Suma un vector de posición a cada una y vuelve a probar.</p></details>
+<p>Give the pairs task repeated letters, and make the last appearance the correct answer. Is one layer enough?</p>
+<details><summary>Hint</summary><p>The keys carry no information about position. Add a position vector to each one and try again.</p></details>
 </li>
 <li>
-<p>Quita la división entre √d en <code>Buscador</code> y sube <code>d</code> a 256. Compara cuántos pasos tarda en aprender.</p>
-<details><summary>Pista</summary><p>Es la línea <code>* d**-0.5</code>. Imprime la pérdida cada 50 pasos: el efecto se nota sobre todo al principio.</p></details>
+<p>Remove the division by √d in <code>Buscador</code> and raise <code>d</code> to 256. Compare how many steps it takes to learn.</p>
+<details><summary>Hint</summary><p>It is the line <code>* d**-0.5</code>. Print the loss every 50 steps: the effect shows mostly at the beginning.</p></details>
 </li>
 <li>
-<p>Convierte la función <code>atencion</code> en una de varias cabezas sin usar bucles.</p>
-<details><summary>Pista</summary><p>Cambia la forma de <code>(T, d)</code> a <code>(T, h, d/h)</code>, lleva el eje de las cabezas delante y la multiplicación de matrices hará las <code>h</code> atenciones a la vez. Así lo hace el <a href="../modulos/07-transformer.html">módulo 07</a>.</p></details>
+<p>Turn the <code>atencion</code> function into one with several heads, without using loops.</p>
+<details><summary>Hint</summary><p>Change the shape from <code>(T, d)</code> to <code>(T, h, d/h)</code>, move the head axis to the front, and matrix multiplication will do the <code>h</code> attentions at once. That is how <a href="../modulos/07-transformer.html">module 07</a> does it.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/1409.0473">Neural Machine Translation by Jointly Learning to Align and Translate</a> (Bahdanau y otros, 2014). La atención nació para traducir.</li>
-<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> (Vaswani y otros, 2017). La versión de este módulo, y el transformer entero.</li>
-<li><a href="https://arxiv.org/abs/1902.10186">Attention is not Explanation</a> (Jain y Wallace, 2019). Por qué hay que tener cuidado con los mapas de atención.</li>
+<li><a href="https://arxiv.org/abs/1409.0473">Neural Machine Translation by Jointly Learning to Align and Translate</a> (Bahdanau et al., 2014). Attention was born for translation.</li>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> (Vaswani et al., 2017). The version in this module, and the whole transformer.</li>
+<li><a href="https://arxiv.org/abs/1902.10186">Attention is not Explanation</a> (Jain and Wallace, 2019). Why you need to be careful with attention maps.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/06-atencion">See the code for this module</a></p>
-</div></article></div>
+</article></div>
 <nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="05-embeddings.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M66,50 L172,38" class="lh"/><circle cx="60" cy="40" r="6" class="f1"/><circle cx="72" cy="52" r="6" class="f1"/><circle cx="52" cy="58" r="6" class="f1"/><circle cx="165" cy="35" r="6" class="f3"/><circle cx="180" cy="48" r="6" class="f3"/><circle cx="192" cy="30" r="6" class="f3"/><circle cx="150" cy="100" r="6" class="f2"/><circle cx="168" cy="108" r="6" class="f2"/><circle cx="80" cy="108" r="6" class="f2"/><circle cx="62" cy="50" r="27" class="lm"/></svg><span>Previous</span><b>Embeddings</b></a><a href="07-transformer.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="65" y="16" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="16" width="16" height="16" rx="2" class="g"/><rect x="101" y="16" width="16" height="16" rx="2" class="g"/><rect x="119" y="16" width="16" height="16" rx="2" class="g"/><rect x="137" y="16" width="16" height="16" rx="2" class="g"/><rect x="155" y="16" width="16" height="16" rx="2" class="g"/><rect x="65" y="34" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="34" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="34" width="16" height="16" rx="2" class="g"/><rect x="119" y="34" width="16" height="16" rx="2" class="g"/><rect x="137" y="34" width="16" height="16" rx="2" class="g"/><rect x="155" y="34" width="16" height="16" rx="2" class="g"/><rect x="65" y="52" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="52" width="16" height="16" rx="2" class="g"/><rect x="137" y="52" width="16" height="16" rx="2" class="g"/><rect x="155" y="52" width="16" height="16" rx="2" class="g"/><rect x="65" y="70" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="70" width="16" height="16" rx="2" class="f2 o1"/><rect x="101" y="70" width="16" height="16" rx="2" class="f2 o2"/><rect x="119" y="70" width="16" height="16" rx="2" class="f2 o4"/><rect x="137" y="70" width="16" height="16" rx="2" class="g"/><rect x="155" y="70" width="16" height="16" rx="2" class="g"/><rect x="65" y="88" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="88" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="88" width="16" height="16" rx="2" class="f2 o1"/><rect x="119" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="137" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="155" y="88" width="16" height="16" rx="2" class="g"/><rect x="65" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="137" y="106" width="16" height="16" rx="2" class="f2 o2"/><rect x="155" y="106" width="16" height="16" rx="2" class="f2 o4"/></svg><span>Next</span><b>Transformer</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>

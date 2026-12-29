@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Generación de texto | ia desde dentro</title>
-<meta name="description" content="¿Cómo se pasa de probabilidades a una frase? Sorteando una letra tras otra, con un sorteo que se puede trucar.">
-<meta property="og:title" content="Generación de texto | ia desde dentro"><meta property="og:description" content="¿Cómo se pasa de probabilidades a una frase? Sorteando una letra tras otra, con un sorteo que se puede trucar.">
+<title>Text generation | ia desde dentro</title>
+<meta name="description" content="How do you get from probabilities to a sentence? By drawing one letter after another, in a lottery you can rig.">
+<meta property="og:title" content="Text generation | ia desde dentro"><meta property="og:description" content="How do you get from probabilities to a sentence? By drawing one letter after another, in a lottery you can rig.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/08-generacion.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/08-generacion.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/08-generacion.html">
@@ -22,110 +22,110 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 8 of 33</p><h1>Generación de texto</h1>
-<p class="pregunta">¿Cómo se pasa de probabilidades a una frase? Sorteando una letra tras otra, con un sorteo que se puede trucar.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="20" width="130" height="14" rx="3" class="f2"/><circle cx="38" cy="27" r="5" class="g"/><rect x="56" y="41" width="84" height="14" rx="3" class="f2"/><circle cx="38" cy="48" r="5" class="fm"/><rect x="56" y="62" width="56" height="14" rx="3" class="f2"/><circle cx="38" cy="69" r="5" class="g"/><rect x="56" y="83" width="34" height="14" rx="3" class="g"/><circle cx="38" cy="90" r="5" class="g"/><rect x="56" y="104" width="20" height="14" rx="3" class="g"/><circle cx="38" cy="111" r="5" class="g"/><path d="M30,83 H210" class="lh"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 8 of 33</p><h1>Text generation</h1>
+<p class="pregunta">How do you get from probabilities to a sentence? By drawing one letter after another, in a lottery you can rig.</p><p class="ficha">It helps to have read <a href="../modulos/07-transformer.html">Transformer</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="20" width="130" height="14" rx="3" class="f2"/><circle cx="38" cy="27" r="5" class="g"/><rect x="56" y="41" width="84" height="14" rx="3" class="f2"/><circle cx="38" cy="48" r="5" class="fm"/><rect x="56" y="62" width="56" height="14" rx="3" class="f2"/><circle cx="38" cy="69" r="5" class="g"/><rect x="56" y="83" width="34" height="14" rx="3" class="g"/><circle cx="38" cy="90" r="5" class="g"/><rect x="56" y="104" width="20" height="14" rx="3" class="g"/><circle cx="38" cy="111" r="5" class="g"/><path d="M30,83 H210" class="lh"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#compruebalo">Compruébalo</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>El modelo no escribe. Lo único que hace es mirar un texto y repartir probabilidades entre las letras que podrían venir. Después de «don Quijot» no tiene dudas: «e», al 100 %. Después de «don » apuesta un 92 % a la «Q», pero deja algo para la «F» y la «B», porque también hay otros dones en el libro.</p>
-<p>El texto lo escribe quien elige a partir de esas probabilidades. Con el mismo modelo, una forma de elegir da bucles, otra da prosa y otra da ruido.</p>
-<p>Esas probabilidades también sirven para lo contrario: juzgar si un texto suena a español. El proyecto <a href="../proyectos/descifra-el-mensaje.html">Descifra el mensaje</a> rompe un cifrado así, con un modelo que solo sabe qué letra suele ir detrás de cuál.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. Si eligiéramos siempre la letra más probable, ¿qué saldría?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El mejor texto posible</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Un texto que se queda dando vueltas</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>El Quijote, copiado letra a letra</span></label></div><div class="respuesta"><p>Sale «…de la mano a la cabeza de la mano a la mano a la cabeza de la mano…». Lo más probable en cada paso lleva una y otra vez al mismo sitio, y de ahí no se sale sin azar.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/08-bucle-autorregresivo-claro.svg" alt="El contexto entra en el modelo, que da probabilidades. Se elige un token, se añade al contexto y se repite hasta que sale el token de fin o se alcanza el límite." width="640" height="306" loading="lazy"><img class="solo-oscuro" src="../../diagramas/08-bucle-autorregresivo-oscuro.svg" alt="El contexto entra en el modelo, que da probabilidades. Se elige un token, se añade al contexto y se repite hasta que sale el token de fin o se alcanza el límite." width="640" height="306" loading="lazy"></div></figure>
-<p>Generar es un bucle: dar el texto al modelo, elegir un token, añadirlo al final y volver a empezar.</p>
-<ia-animacion nombre="generacion" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/generacion.gif" alt="Un modelo puntúa siete continuaciones para una frase. Las puntuaciones pasan a probabilidades según la temperatura, se descarta la cola, un sorteo elige una palabra y el proceso se repite."></noscript>
-<h3 id="la-temperatura">La temperatura</h3>
-<p>El modelo da a cada opción una puntuación sin límites, su <strong>logit</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow></math>. Para volverla probabilidad se divide entre la temperatura <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> y se aplica softmax:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>The model does not write. All it does is look at a text and share out probability among the letters that could come next. After "don Quijot" (the Spanish spelling) it has no doubts: "e", at 100%. After "don " it bets 92% on "Q", but leaves something for "F" and "B", because there are other dons in the book too.</p>
+<p>The text is written by whoever picks from those probabilities. With the same model, one way of picking gives loops, another gives prose and another gives noise.</p>
+<p>Those probabilities also work the other way round: to judge whether a text sounds like Spanish. The project <a href="../proyectos/descifra-el-mensaje.html">Crack the message</a> breaks a cipher like that, with a model that only knows which letter tends to follow which.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. If we always chose the most likely letter, what would come out?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>The best possible text</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A text that goes round in circles</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span><em>Don Quixote</em>, copied letter by letter</span></label></div><div class="respuesta"><p>You get "…de la mano a la cabeza de la mano a la mano a la cabeza de la mano…" ("from the hand to the head from the hand to the hand…"). The most likely choice at each step leads back to the same place again and again, and without chance there is no way out.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: How it works"><img class="solo-claro" src="../../diagramas/08-bucle-autorregresivo-claro.svg" alt="The context goes into the model, which gives probabilities. A token is chosen, added to the context, and the process repeats until the end token comes out or the limit is reached." width="640" height="306" loading="lazy"><img class="solo-oscuro" src="../../diagramas/08-bucle-autorregresivo-oscuro.svg" alt="The context goes into the model, which gives probabilities. A token is chosen, added to the context, and the process repeats until the end token comes out or the limit is reached." width="640" height="306" loading="lazy"></div></figure>
+<p>Generating is a loop: give the text to the model, choose a token, add it to the end and start again.</p>
+<ia-animacion nombre="generacion" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/generacion.gif" alt="A model scores seven continuations for a sentence. The scores become probabilities according to the temperature, the tail is discarded, a draw picks a word and the process repeats."></noscript>
+<h3 id="temperature">Temperature</h3>
+<p>The model gives each option a score with no limits, its <strong>logit</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow></math>. To turn it into a probability, it is divided by the temperature <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> and softmax is applied:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow></mfrac></mrow></math></div>
-<p>Con <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> menor que 1, las diferencias se agrandan y gana casi siempre la favorita. Con <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> mayor que 1 se encogen, y las opciones raras empiezan a salir. El orden no cambia nunca.</p>
-<h3 id="recortar-la-cola">Recortar la cola</h3>
-<p>Hay muchas letras muy improbables, y sumadas pesan. De vez en cuando sale una, y a partir de ahí el texto descarrila. Para evitarlo se quitan opciones antes del sorteo:</p>
+<p>With <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> below 1, the differences get larger and the favourite almost always wins. With <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> above 1 they shrink, and unusual options start to come out. The order never changes.</p>
+<h3 id="cutting-off-the-tail">Cutting off the tail</h3>
+<p>There are many very unlikely letters, and together they add up. Every so often one comes out, and from there the text goes off the rails. To prevent that, options are removed before the draw:</p>
 <ul>
-<li><strong>Top-k</strong> conserva las <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> más probables, siempre el mismo número.</li>
-<li><strong>Top-p</strong> conserva las primeras que juntas suman <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>. Si el modelo está seguro deja una o dos; si duda, deja muchas.</li>
-<li><strong>Min-p</strong> conserva las que llegan al menos a una fracción de la favorita.</li>
+<li><strong>Top-k</strong> keeps the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> most likely ones, always the same number.</li>
+<li><strong>Top-p</strong> keeps the first ones that together add up to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>. If the model is sure, it leaves one or two; if it hesitates, it leaves many.</li>
+<li><strong>Min-p</strong> keeps the ones that reach at least a given fraction of the favourite.</li>
 </ul>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Recortar la cola"><img class="solo-claro" src="../../diagramas/08-muestreo-claro.svg" alt="Tres pasos: las probabilidades del modelo; con temperatura 0,7 se concentran en las opciones altas; con top-k igual a 3 se descartan las demás y se reparte de nuevo la probabilidad. Al final se sortea una palabra." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../../diagramas/08-muestreo-oscuro.svg" alt="Tres pasos: las probabilidades del modelo; con temperatura 0,7 se concentran en las opciones altas; con top-k igual a 3 se descartan las demás y se reparte de nuevo la probabilidad. Al final se sortea una palabra." width="640" height="440" loading="lazy"></div></figure>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cutting off the tail"><img class="solo-claro" src="../../diagramas/08-muestreo-claro.svg" alt="Three steps: the model's probabilities; with temperature 0.7 they concentrate on the top options; with top-k equal to 3 the rest are discarded and the probability is shared out again. Finally a word is drawn." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../../diagramas/08-muestreo-oscuro.svg" alt="Three steps: the model's probabilities; with temperature 0.7 they concentrate on the top options; with top-k equal to 3 the rest are discarded and the probability is shared out again. Finally a word is drawn." width="640" height="440" loading="lazy"></div></figure>
 <h3 id="laboratorio">Lab</h3>
-<p>Cambia la temperatura y los recortes.</p>
+<p>Change the temperature and the cut-offs.</p>
 <figure class="lamina" data-lab="generacion"><p>This lab needs JavaScript.</p></figure>
-<h2 id="en-el-codigo">En el código</h2>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/08-generacion/muestreo.py</code></pre>
-<p>Todos los ajustes caben en la función <code>filtrar</code> de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/08-generacion/muestreo.py"><code>muestreo.py</code></a>. El recorte por top-p son dos líneas:</p>
+<p>All the settings fit in the <code>filtrar</code> function of <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/08-generacion/muestreo.py"><code>muestreo.py</code></a>. The top-p cut-off is two lines:</p>
 <pre tabindex="0"><code>antes = np.cumsum(p[orden]) - p[orden]
 vale[orden[antes &gt;= top_p]] = <span class="cod-k">False</span></code></pre>
-<p>La misma semilla, el mismo comienzo («Respondió Sancho») y distintos ajustes:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>The same seed, the same opening ("Respondió Sancho", "Sancho replied") and different settings:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Ajuste</th>
-<th class="num" scope="col">Trozos repetidos</th>
-<th scope="col">Lo que escribe</th>
+<th scope="col">Setting</th>
+<th class="num" scope="col">Repeated pieces</th>
+<th scope="col">What it writes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>T = 0</td>
-<td class="num">45 %</td>
+<td class="num">45%</td>
 <td>…de la mano a la cabeza de la mano a la mano a la cabeza…</td>
 </tr>
 <tr>
-<td>T = 0,7</td>
-<td class="num">2 %</td>
+<td>T = 0.7</td>
+<td class="num">2%</td>
 <td>…que se lo haré de ser otra mucho que había de hacer estado…</td>
 </tr>
 <tr>
 <td>T = 1</td>
-<td class="num">0 %</td>
+<td class="num">0%</td>
 <td>…tan nos de contañía pienso y escogido aguardamente canar…</td>
 </tr>
 <tr>
-<td>T = 1,6</td>
-<td class="num">0 %</td>
+<td>T = 1.6</td>
+<td class="num">0%</td>
 <td>…Muyos yo tan signacio. —, si así nombre, hubiese —dijo…</td>
 </tr>
 <tr>
-<td>T = 1,6 y top-p 0,8</td>
-<td class="num">1 %</td>
+<td>T = 1.6 and top-p 0.8</td>
+<td class="num">1%</td>
 <td>…tan nos en coronísimo con más lanza? / — Yo también pago…</td>
 </tr>
 </tbody>
 </table></div>
-<p>El recorte rescata en parte a la temperatura alta: vuelven a salir palabras reales.</p>
-<p>Ojo al usarlo con modelos comerciales: algunos ya no aceptan estos ajustes y gestionan el muestreo por su cuenta. Mira la documentación del tuyo.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Temperatura 0 no garantiza la misma respuesta.</strong> En un servidor real, el orden en que se agrupan las peticiones cambia los redondeos y, de vez en cuando, la letra ganadora.</p>
-<p><strong>La temperatura baja no vuelve veraz al modelo.</strong> Lo vuelve más repetible. Si lo más probable es falso, lo dirá casi siempre.</p>
-<p><strong>Un paso no se puede deshacer.</strong> Si sale una letra desafortunada, el modelo tiene que seguir desde ahí. No hay borrador.</p>
-<p><strong>Lo improbable no es lo creativo.</strong> Subir la temperatura da sorpresa, y la mayoría de las sorpresas son ruido.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>At T = 0 the words are real but go in circles; at T = 1.6 many are made up. The cut-off partly rescues the high temperature: real words come back.</p>
+<p>Take care when using this with commercial models: some no longer accept these settings and manage the sampling themselves. Check the documentation of yours.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>Temperature 0 does not guarantee the same answer.</strong> On a real server, the order in which requests are batched changes the rounding and, every so often, the winning letter.</p>
+<p><strong>A low temperature does not make the model truthful.</strong> It makes it more repeatable. If the most likely thing is false, it will say it almost every time.</p>
+<p><strong>A step cannot be undone.</strong> If an unfortunate letter comes out, the model has to carry on from there. There is no draft.</p>
+<p><strong>Unlikely is not the same as creative.</strong> Raising the temperature gives surprise, and most surprises are noise.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Añade una penalización por repetición: resta algo al logit de las letras que ya han salido en las últimas 20. ¿Desaparecen los bucles con T = 0?</p>
-<details><summary>Pista</summary><p>Con letras sueltas penalizas también las vocales, que tienen que repetirse. Prueba a penalizar secuencias de cinco letras en vez de letras.</p></details>
+<p>Add a repetition penalty: subtract something from the logit of the letters that have appeared in the last 20. Do the loops disappear with T = 0?</p>
+<details><summary>Hint</summary><p>With single letters you also penalise the vowels, which have to repeat. Try penalising sequences of five letters instead.</p></details>
 </li>
 <li>
-<p>Dibuja la entropía de cada paso al generar, es decir, cuánto duda en bits: 0 si está seguro, 1 si duda entre dos opciones iguales y 2 si duda entre cuatro. ¿En qué puntos duda más el modelo?</p>
-<details><summary>Pista</summary><p>La función <code>entropia</code> ya está escrita. Mira lo que pasa al principio de cada palabra y compáralo con el final.</p></details>
+<p>Plot the entropy at each step of the generation, that is, how much it hesitates, in bits: 0 if it is sure, 1 if it hesitates between two equal options and 2 if between four. Where does the model hesitate most?</p>
+<details><summary>Hint</summary><p>The <code>entropia</code> function is already written. Look at what happens at the start of each word and compare it with the end.</p></details>
 </li>
 <li>
-<p>Escribe una búsqueda en haz: conserva los cuatro textos con mayor probabilidad total en cada paso. ¿Es mejor el resultado?</p>
-<details><summary>Pista</summary><p>Suma logaritmos en vez de multiplicar probabilidades. Verás que encuentra textos más probables y también más repetitivos.</p></details>
+<p>Write a beam search: keep the four texts with the highest total probability at each step. Is the result better?</p>
+<details><summary>Hint</summary><p>Add logarithms instead of multiplying probabilities. You will see that it finds texts that are more likely and also more repetitive.</p></details>
 </li>
 </ol>
-<h2 id="compruebalo">Compruébalo</h2>
-<fieldset class="pregunta-caja" data-correcta="c" data-revela="al-acertar"><legend>Con top-p = 0,8, ¿cuántas letras quedan en juego?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p2" value="a"><span>Siempre el 80 % del vocabulario</span></label><label class="opcion"><input type="radio" name="p2" value="b"><span>Siempre 8</span></label><label class="opcion"><input type="radio" name="p2" value="c"><span>Depende de lo seguro que esté el modelo</span></label></div><div class="respuesta"><p>Se conservan las más probables hasta sumar 0,8. Después de «don Quijot» queda una. Al empezar una palabra pueden quedar diez.</p></div></fieldset>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="check-yourself">Check yourself</h2>
+<fieldset class="pregunta-caja" data-correcta="c" data-revela="al-acertar"><legend>With top-p = 0.8, how many letters stay in play?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p2" value="a"><span>Always 80% of the vocabulary</span></label><label class="opcion"><input type="radio" name="p2" value="b"><span>Always 8</span></label><label class="opcion"><input type="radio" name="p2" value="c"><span>It depends on how sure the model is</span></label></div><div class="respuesta"><p>The most likely ones are kept until they add up to 0.8. After "don Quijot" one is left. At the start of a word there may be ten.</p></div></fieldset>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/1904.09751">The Curious Case of Neural Text Degeneration</a> (Holtzman y otros, 2019). Presenta top-p y explica por qué lo más probable aburre.</li>
-<li><a href="https://arxiv.org/abs/2407.01082">Turning Up the Heat: Min-p Sampling</a> (Nguyen y otros, 2024). Un recorte pensado para temperaturas altas.</li>
-<li><a href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a> (Kalai y otros, 2025). Por qué un modelo prefiere inventar a decir que no lo sabe.</li>
+<li><a href="https://arxiv.org/abs/1904.09751">The Curious Case of Neural Text Degeneration</a> (Holtzman et al., 2019). Introduces top-p and explains why the most likely text is boring.</li>
+<li><a href="https://arxiv.org/abs/2407.01082">Turning Up the Heat: Min-p Sampling</a> (Nguyen et al., 2024). A cut-off designed for high temperatures.</li>
+<li><a href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a> (Kalai et al., 2025). Why a model would rather make something up than say it does not know.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/08-generacion">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="07-transformer.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="65" y="16" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="16" width="16" height="16" rx="2" class="g"/><rect x="101" y="16" width="16" height="16" rx="2" class="g"/><rect x="119" y="16" width="16" height="16" rx="2" class="g"/><rect x="137" y="16" width="16" height="16" rx="2" class="g"/><rect x="155" y="16" width="16" height="16" rx="2" class="g"/><rect x="65" y="34" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="34" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="34" width="16" height="16" rx="2" class="g"/><rect x="119" y="34" width="16" height="16" rx="2" class="g"/><rect x="137" y="34" width="16" height="16" rx="2" class="g"/><rect x="155" y="34" width="16" height="16" rx="2" class="g"/><rect x="65" y="52" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="52" width="16" height="16" rx="2" class="g"/><rect x="137" y="52" width="16" height="16" rx="2" class="g"/><rect x="155" y="52" width="16" height="16" rx="2" class="g"/><rect x="65" y="70" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="70" width="16" height="16" rx="2" class="f2 o1"/><rect x="101" y="70" width="16" height="16" rx="2" class="f2 o2"/><rect x="119" y="70" width="16" height="16" rx="2" class="f2 o4"/><rect x="137" y="70" width="16" height="16" rx="2" class="g"/><rect x="155" y="70" width="16" height="16" rx="2" class="g"/><rect x="65" y="88" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="88" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="88" width="16" height="16" rx="2" class="f2 o1"/><rect x="119" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="137" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="155" y="88" width="16" height="16" rx="2" class="g"/><rect x="65" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="137" y="106" width="16" height="16" rx="2" class="f2 o2"/><rect x="155" y="106" width="16" height="16" rx="2" class="f2 o4"/></svg><span>Previous</span><b>Transformer</b></a><a href="09-ajuste-fino.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="96" height="96" style="fill:var(--linea-fuerte)"/><text x="130" y="76" font-size="30" style="fill:var(--tinta)">+</text><rect x="156" y="20" width="12" height="96" style="fill:var(--marcador)"/><rect x="178" y="20" width="44" height="12" style="fill:var(--marcador)"/><text x="186" y="80" font-size="22" style="fill:var(--tinta)">×</text></svg><span>Next</span><b>Ajuste fino</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="07-transformer.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="65" y="16" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="16" width="16" height="16" rx="2" class="g"/><rect x="101" y="16" width="16" height="16" rx="2" class="g"/><rect x="119" y="16" width="16" height="16" rx="2" class="g"/><rect x="137" y="16" width="16" height="16" rx="2" class="g"/><rect x="155" y="16" width="16" height="16" rx="2" class="g"/><rect x="65" y="34" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="34" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="34" width="16" height="16" rx="2" class="g"/><rect x="119" y="34" width="16" height="16" rx="2" class="g"/><rect x="137" y="34" width="16" height="16" rx="2" class="g"/><rect x="155" y="34" width="16" height="16" rx="2" class="g"/><rect x="65" y="52" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="52" width="16" height="16" rx="2" class="g"/><rect x="137" y="52" width="16" height="16" rx="2" class="g"/><rect x="155" y="52" width="16" height="16" rx="2" class="g"/><rect x="65" y="70" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="70" width="16" height="16" rx="2" class="f2 o1"/><rect x="101" y="70" width="16" height="16" rx="2" class="f2 o2"/><rect x="119" y="70" width="16" height="16" rx="2" class="f2 o4"/><rect x="137" y="70" width="16" height="16" rx="2" class="g"/><rect x="155" y="70" width="16" height="16" rx="2" class="g"/><rect x="65" y="88" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="88" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="88" width="16" height="16" rx="2" class="f2 o1"/><rect x="119" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="137" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="155" y="88" width="16" height="16" rx="2" class="g"/><rect x="65" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="137" y="106" width="16" height="16" rx="2" class="f2 o2"/><rect x="155" y="106" width="16" height="16" rx="2" class="f2 o4"/></svg><span>Previous</span><b>Transformer</b></a><a href="09-ajuste-fino.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="20" width="96" height="96" style="fill:var(--linea-fuerte)"/><text x="130" y="76" font-size="30" style="fill:var(--tinta)">+</text><rect x="156" y="20" width="12" height="96" style="fill:var(--marcador)"/><rect x="178" y="20" width="44" height="12" style="fill:var(--marcador)"/><text x="186" y="80" font-size="22" style="fill:var(--tinta)">×</text></svg><span>Next</span><b>Fine-tuning</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

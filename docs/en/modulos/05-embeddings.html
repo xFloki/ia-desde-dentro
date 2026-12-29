@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Embeddings | ia desde dentro</title>
-<meta name="description" content="¿Cómo se convierte el significado en coordenadas? Mirando con quién se junta cada palabra. Si dos palabras aparecen en frases parecidas, acaban en sitios cercanos.">
-<meta property="og:title" content="Embeddings | ia desde dentro"><meta property="og:description" content="¿Cómo se convierte el significado en coordenadas? Mirando con quién se junta cada palabra. Si dos palabras aparecen en frases parecidas, acaban en sitios cercanos.">
+<meta name="description" content="How does meaning become coordinates? By looking at the company each word keeps. If two words appear in similar sentences, they end up in nearby places.">
+<meta property="og:title" content="Embeddings | ia desde dentro"><meta property="og:description" content="How does meaning become coordinates? By looking at the company each word keeps. If two words appear in similar sentences, they end up in nearby places.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/05-embeddings.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/05-embeddings.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/05-embeddings.html">
@@ -23,101 +23,102 @@
 </div></header>
 <main id="contenido">
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 5 of 33</p><h1>Embeddings</h1>
-<p class="pregunta">¿Cómo se convierte el significado en coordenadas? Mirando con quién se junta cada palabra. Si dos palabras aparecen en frases parecidas, acaban en sitios cercanos.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/04-tokenizacion.html">Tokenización</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M66,50 L172,38" class="lh"/><circle cx="60" cy="40" r="6" class="f1"/><circle cx="72" cy="52" r="6" class="f1"/><circle cx="52" cy="58" r="6" class="f1"/><circle cx="165" cy="35" r="6" class="f3"/><circle cx="180" cy="48" r="6" class="f3"/><circle cx="192" cy="30" r="6" class="f3"/><circle cx="150" cy="100" r="6" class="f2"/><circle cx="168" cy="108" r="6" class="f2"/><circle cx="80" cy="108" r="6" class="f2"/><circle cx="62" cy="50" r="27" class="lm"/></svg></div></div></header>
+<p class="pregunta">How does meaning become coordinates? By looking at the company each word keeps. If two words appear in similar sentences, they end up in nearby places.</p><p class="ficha">It helps to have read <a href="../modulos/04-tokenizacion.html">Tokenization</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M66,50 L172,38" class="lh"/><circle cx="60" cy="40" r="6" class="f1"/><circle cx="72" cy="52" r="6" class="f1"/><circle cx="52" cy="58" r="6" class="f1"/><circle cx="165" cy="35" r="6" class="f3"/><circle cx="180" cy="48" r="6" class="f3"/><circle cx="192" cy="30" r="6" class="f3"/><circle cx="150" cy="100" r="6" class="f2"/><circle cx="168" cy="108" r="6" class="f2"/><circle cx="80" cy="108" r="6" class="f2"/><circle cx="62" cy="50" r="27" class="lm"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es">
-<h2 id="la-idea">La idea</h2>
-<p>Lee esta frase: «subió sobre su ___ y salió al camino». No sabes qué palabra falta, pero sabes de qué tipo es: caballo, mula, asno, Rocinante. Todas encajan en el mismo hueco, así que algo tienen en común.</p>
-<p>Un <strong>embedding</strong> aprovecha justo eso. Es una lista de números que sitúa cada palabra en un espacio donde estar cerca significa usarse de forma parecida. A partir de ahí, comparar significados es medir distancias.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. Un programa cuenta qué palabras van juntas en el Quijote, sin diccionario ni reglas. ¿Qué pondrá más cerca de «lanza»?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>«lanzar», porque se escriben casi igual</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>«adarga», el escudo de don Quijote</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>«guerra», porque es el tema</span></label></div><div class="respuesta"><p>«Adarga» sale con una similitud de 0,79 y «espada» con 0,64. El programa no mira cómo se escriben las palabras, solo con quién se juntan. Y lanza y adarga van juntas desde la primera página.</p></div></fieldset>
-<h2 id="como-funciona">Cómo funciona</h2>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Cómo funciona"><img class="solo-claro" src="../../diagramas/05-de-texto-a-vectores-claro.svg" alt="Un corpus se convierte en una tabla de coocurrencias, se pondera con PPMI, se comprime con SVD y se obtiene un vector por palabra que se compara con la similitud coseno." width="640" height="344" loading="lazy"><img class="solo-oscuro" src="../../diagramas/05-de-texto-a-vectores-oscuro.svg" alt="Un corpus se convierte en una tabla de coocurrencias, se pondera con PPMI, se comprime con SVD y se obtiene un vector por palabra que se compara con la similitud coseno." width="640" height="344" loading="lazy"></div></figure>
-<p>Aquí se hacen contando, que es la versión más transparente:</p>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="the-idea">The idea</h2>
+<p>Read this sentence: "he climbed onto his ___ and set off down the road". You do not know which word is missing, but you know what kind of word it is: horse, mule, donkey, Rocinante. They all fit in the same gap, so they must have something in common.</p>
+<p>An <strong>embedding</strong> makes use of exactly that. It is a list of numbers that places each word in a space where being close means being used in a similar way. From there on, comparing meanings is measuring distances.</p>
+<p>The examples in this module come from <em>Don Quixote</em> in Spanish, so the words appear in Spanish with their translation.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. A program counts which words go together in &lt;em&gt;Don Quixote&lt;/em&gt;, with no dictionary and no rules. What will it place closest to "lanza" (lance)?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>"lanzar" (to throw), because they are spelled almost the same</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>"adarga", Don Quixote's shield</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>"guerra" (war), because that is the topic</span></label></div><div class="respuesta"><p>"Adarga" comes out with a similarity of 0.79 and "espada" (sword) with 0.64. The program does not look at how words are spelled, only at the company they keep. And lance and shield go together from the very first page.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: How it works"><img class="solo-claro" src="../../diagramas/05-de-texto-a-vectores-claro.svg" alt="A corpus becomes a table of co-occurrences, which is weighted with PPMI and compressed with SVD, giving one vector per word that is compared using cosine similarity." width="640" height="344" loading="lazy"><img class="solo-oscuro" src="../../diagramas/05-de-texto-a-vectores-oscuro.svg" alt="A corpus becomes a table of co-occurrences, which is weighted with PPMI and compressed with SVD, giving one vector per word that is compared using cosine similarity." width="640" height="344" loading="lazy"></div></figure>
+<p>Here they are made by counting, which is the most transparent version:</p>
 <ol>
-<li><strong>Coocurrencias.</strong> Una tabla con cuántas veces aparece cada palabra a cuatro posiciones o menos de cada otra. Las más próximas cuentan más.</li>
-<li><strong>PPMI.</strong> «De» va con todo, así que ir con «de» no dice nada. Se compara lo observado con lo que tocaría por azar y se descarta lo negativo:</li>
+<li><strong>Co-occurrences.</strong> A table of how many times each word appears within four positions of each other word. The nearest ones count more.</li>
+<li><strong>PPMI.</strong> "De" (of) goes with everything, so going with "de" tells you nothing. You compare what is observed with what chance would give, and discard the negatives:</li>
 </ol>
 <div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>PPMI</mtext><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mi>log</mi><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
 <ol start="3">
-<li><strong>SVD.</strong> La tabla tiene 1.500 columnas. La descomposición en valores singulares la resume en 60: busca las direcciones en las que más se diferencian las palabras y tira el resto, como quien fotografía un objeto desde el ángulo en que mejor se reconoce.</li>
+<li><strong>SVD.</strong> The table has 1,500 columns. Singular value decomposition sums it up in 60: it looks for the directions in which words differ most and throws the rest away, like photographing an object from the angle where it is easiest to recognise.</li>
 </ol>
-<p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math> es la frecuencia con la que las dos palabras van juntas, y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math> la de cada una por su lado.</p>
-<p>El célebre <strong>word2vec</strong> llega a un resultado muy parecido por otro camino: entrena una red pequeña para adivinar las palabras vecinas y se queda con sus pesos.</p>
-<h3 id="medir-el-parecido">Medir el parecido</h3>
-<p>La medida habitual es el <strong>coseno</strong> del ángulo entre los dos vectores. Vale 1 si apuntan en la misma dirección, 0 si son perpendiculares y −1 si apuntan en sentidos opuestos. No depende de la longitud, que suele reflejar solo lo frecuente que es la palabra.</p>
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math> is how often the two words go together, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math> how often each one appears on its own account.</p>
+<p>The famous <strong>word2vec</strong> reaches a very similar result by another route: it trains a small network to guess the neighbouring words and keeps its weights.</p>
+<h3 id="measuring-similarity">Measuring similarity</h3>
+<p>The usual measure is the <strong>cosine</strong> of the angle between the two vectors. It is 1 if they point in the same direction, 0 if they are perpendicular and −1 if they point in opposite directions. It does not depend on their length, which tends to reflect only how frequent the word is.</p>
 <div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>a</mi><mo>&#x000B7;</mo><mi>b</mi></mrow><mrow><mo>&#x02016;</mo><mi>a</mi><mo>&#x02016;</mo><mspace width="0.167em" /><mo>&#x02016;</mo><mi>b</mi><mo>&#x02016;</mo></mrow></mfrac></mrow></math></div>
-<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Medir el parecido"><img class="solo-claro" src="../../diagramas/05-similitud-coseno-claro.svg" alt="Vectores en dos dimensiones. Gato y perro forman un ángulo pequeño y su coseno es alto; gato y tren forman un ángulo grande y su coseno es bajo. Es un ejemplo ilustrativo." width="640" height="336" loading="lazy"><img class="solo-oscuro" src="../../diagramas/05-similitud-coseno-oscuro.svg" alt="Vectores en dos dimensiones. Gato y perro forman un ángulo pequeño y su coseno es alto; gato y tren forman un ángulo grande y su coseno es bajo. Es un ejemplo ilustrativo." width="640" height="336" loading="lazy"></div></figure>
-<ia-animacion nombre="embeddings" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/embeddings.gif" alt="Nueve palabras empiezan en puntos al azar de un plano. Al entrenar, las que aparecen en las mismas frases acaban juntas, y el ángulo entre dos vectores mide cuánto se parecen."></noscript>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Measuring similarity"><img class="solo-claro" src="../../diagramas/05-similitud-coseno-claro.svg" alt="Vectors in two dimensions. Cat and dog form a small angle and their cosine is high; cat and train form a large angle and their cosine is low. This is an illustrative example." width="640" height="336" loading="lazy"><img class="solo-oscuro" src="../../diagramas/05-similitud-coseno-oscuro.svg" alt="Vectors in two dimensions. Cat and dog form a small angle and their cosine is high; cat and train form a large angle and their cosine is low. This is an illustrative example." width="640" height="336" loading="lazy"></div></figure>
+<ia-animacion nombre="embeddings" id="animacion"></ia-animacion><noscript><img src="../../animaciones/gif/embeddings.gif" alt="Nine words start at random points on a plane. With training, the ones that appear in the same sentences end up together, and the angle between two vectors measures how similar they are."></noscript>
 <h3 id="laboratorio">Lab</h3>
-<p>Explora el mapa de palabras.</p>
+<p>Explore the word map.</p>
 <figure class="lamina" data-lab="embeddings"><p>This lab needs JavaScript.</p></figure>
-<h3 id="de-palabras-a-frases">De palabras a frases</h3>
-<p>En estos embeddings cada palabra tiene un único vector, así que «banco» de sentarse y «banco» de dinero comparten sitio. Los modelos actuales son <strong>transformers</strong> que leen la frase entera y dan un vector que depende del contexto. Se entrenan con parejas: una pregunta y su respuesta deben quedar cerca, y lejos de las respuestas a otras preguntas. Son los que usan los módulos <a href="../modulos/12-busqueda-vectorial.html">12</a>, <a href="../modulos/13-rag.html">13</a> y <a href="../modulos/14-rag-avanzado.html">14</a>.</p>
-<h2 id="en-el-codigo">En el código</h2>
+<h3 id="from-words-to-sentences">From words to sentences</h3>
+<p>In these embeddings each word has a single vector, so the "bank" of a river and the "bank" that holds your money share the same spot. Today's models are <strong>transformers</strong> that read the whole sentence and give a vector that depends on the context. They are trained on pairs: a question and its answer should end up close together, and far from the answers to other questions. These are the ones used in modules <a href="../modulos/12-busqueda-vectorial.html">12</a>, <a href="../modulos/13-rag.html">13</a> and <a href="../modulos/14-rag-avanzado.html">14</a>.</p>
+<h2 id="in-the-code">In the code</h2>
 <pre class="terminal" tabindex="0"><code>python modulos/05-embeddings/embeddings.py</code></pre>
-<p>Toda la receta está en el constructor de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/05-embeddings/embeddings.py"><code>embeddings.py</code></a>. Estos son los vecinos que encuentra con 600 KB de texto:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: En el código"><table>
+<p>The whole recipe is in the constructor of <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/05-embeddings/embeddings.py"><code>embeddings.py</code></a>. These are the neighbours it finds with 600 KB of text:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
 <thead>
 <tr>
-<th scope="col">Palabra</th>
-<th scope="col">Vecinos más cercanos</th>
+<th scope="col">Word</th>
+<th scope="col">Nearest neighbours</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>rocinante</td>
-<td>subió 0,72 · caballo 0,71 · sobre 0,71 · asno 0,67</td>
+<td>rocinante (the horse)</td>
+<td>subió (climbed) 0.72 · caballo (horse) 0.71 · sobre (onto) 0.71 · asno (donkey) 0.67</td>
 </tr>
 <tr>
-<td>lanza</td>
-<td>adarga 0,79 · puesta 0,71 · mano 0,66 · espada 0,64</td>
+<td>lanza (lance)</td>
+<td>adarga (shield) 0.79 · puesta (placed) 0.71 · mano (hand) 0.66 · espada (sword) 0.64</td>
 </tr>
 <tr>
-<td>ojos</td>
-<td>deseos 0,63 · pensamientos 0,62 · lágrimas 0,62</td>
+<td>ojos (eyes)</td>
+<td>deseos (desires) 0.63 · pensamientos (thoughts) 0.62 · lágrimas (tears) 0.62</td>
 </tr>
 <tr>
-<td>dos</td>
-<td>tres 0,68 · los 0,65 · estos 0,59 · cuatro 0,57</td>
+<td>dos (two)</td>
+<td>tres (three) 0.68 · los (the) 0.65 · estos (these) 0.59 · cuatro (four) 0.57</td>
 </tr>
 <tr>
-<td>castillo</td>
-<td>gigante 0,56 · moro 0,53 · encantado 0,53</td>
+<td>castillo (castle)</td>
+<td>gigante (giant) 0.56 · moro (Moor) 0.53 · encantado (enchanted) 0.53</td>
 </tr>
 </tbody>
 </table></div>
-<p>Y tres parejas: lanza y espada, 0,64. Padre y madre, 0,38. Lanza y madre, 0,08.</p>
-<p>En la práctica se usa un modelo ya entrenado. El laboratorio de arriba funciona con MiniLM multilingüe, y los módulos de búsqueda con E5 pequeño multilingüe. Los dos son abiertos y se ejecutan en un portátil.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Cercano no es sinónimo.</strong> «Subió» es la vecina más próxima de «Rocinante» porque van en la misma frase, no porque signifiquen lo mismo. Los antónimos también salen cerca: se usan en los mismos contextos.</p>
-<p><strong>Hereda los prejuicios del texto.</strong> Las vecinas de «padre» son «esposa», «amo» y «criado». Es lo que cuenta un libro de 1605. Un corpus de internet trae los suyos.</p>
-<p><strong>Las negaciones se pierden.</strong> «El hotel tiene piscina» y «el hotel no tiene piscina» suelen quedar muy cerca, y para un buscador es un problema serio.</p>
-<p><strong>No se pueden mezclar modelos.</strong> Los vectores de dos modelos distintos viven en espacios distintos. Si cambias de modelo, hay que recalcularlo todo.</p>
-<h2 id="ejercicios">Ejercicios</h2>
+<p>And three pairs: lance and sword, 0.64. Father and mother, 0.38. Lance and mother, 0.08.</p>
+<p>In practice you use a model that is already trained. The lab above runs on multilingual MiniLM, and the search modules on small multilingual E5. Both are open and run on a laptop.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>Close does not mean synonymous.</strong> "Subió" (climbed) is the nearest neighbour of "Rocinante" because they go in the same sentence, not because they mean the same. Antonyms also come out close: they are used in the same contexts.</p>
+<p><strong>It inherits the prejudices of the text.</strong> The neighbours of "padre" (father) are "esposa" (wife), "amo" (master) and "criado" (servant). That is what a book from 1605 has to say. A corpus taken from the internet brings its own.</p>
+<p><strong>Negations get lost.</strong> "The hotel has a pool" and "the hotel does not have a pool" usually end up very close together, and for a search engine that is a serious problem.</p>
+<p><strong>Models cannot be mixed.</strong> The vectors of two different models live in different spaces. If you change models, everything has to be recomputed.</p>
+<h2 id="exercises">Exercises</h2>
 <ol>
 <li>
-<p>Prueba con ventanas de 1 y de 10 palabras en lugar de 4. ¿Cómo cambian los vecinos?</p>
-<details><summary>Pista</summary><p>La ventana corta capta qué palabras se pueden sustituir entre sí. La larga capta el tema del que se habla.</p></details>
+<p>Try windows of 1 and 10 words instead of 4. How do the neighbours change?</p>
+<details><summary>Hint</summary><p>The short window captures which words can replace one another. The long one captures the topic being discussed.</p></details>
 </li>
 <li>
-<p>Reduce la dimensión de 60 a 10 y a 2. ¿Cuándo dejan de tener sentido los vecinos?</p>
-<details><summary>Pista</summary><p>La SVD ordena las dimensiones de más a menos importante, así que puedes truncar los vectores ya calculados y volver a normalizarlos. Los modelos «Matryoshka» se entrenan para permitir justo eso.</p></details>
+<p>Reduce the dimension from 60 to 10 and to 2. When do the neighbours stop making sense?</p>
+<details><summary>Hint</summary><p>SVD sorts the dimensions from most to least important, so you can truncate the vectors you already have and normalise them again. "Matryoshka" models are trained to allow exactly that.</p></details>
 </li>
 <li>
-<p>Prueba la famosa analogía: el vector de «rey» menos «hombre» más «mujer». ¿Sale «reina»?</p>
-<details><summary>Pista</summary><p>Con un corpus tan pequeño es fácil que no. Excluye de los resultados las tres palabras de la pregunta: si no lo haces, casi siempre gana una de ellas, y muchas demostraciones no lo cuentan.</p></details>
+<p>Try the famous analogy: the vector of "rey" (king) minus "hombre" (man) plus "mujer" (woman). Do you get "reina" (queen)?</p>
+<details><summary>Hint</summary><p>With such a small corpus, you may well not. Exclude the three words in the question from the results: if you do not, one of them almost always wins, and many demos do not mention it.</p></details>
 </li>
 </ol>
-<h2 id="para-saber-mas">Para saber más</h2>
+<h2 id="further-reading">Further reading</h2>
 <ul>
-<li><a href="https://arxiv.org/abs/1301.3781">Efficient Estimation of Word Representations in Vector Space</a> (Mikolov y otros, 2013). El artículo de word2vec.</li>
-<li><a href="https://aclanthology.org/Q15-1016/">Improving Distributional Similarity with Lessons Learned from Word Embeddings</a> (Levy, Goldberg y Dagan, 2015). Por qué contar bien, con los ajustes adecuados, puede igualar a las redes. La receta de este módulo sigue sus consejos.</li>
-<li><a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> (Reimers y Gurevych, 2019). El paso de palabras a frases enteras.</li>
+<li><a href="https://arxiv.org/abs/1301.3781">Efficient Estimation of Word Representations in Vector Space</a> (Mikolov et al., 2013). The word2vec paper.</li>
+<li><a href="https://aclanthology.org/Q15-1016/">Improving Distributional Similarity with Lessons Learned from Word Embeddings</a> (Levy, Goldberg and Dagan, 2015). Why counting well, with the right settings, can match neural networks. The recipe in this module follows its advice.</li>
+<li><a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> (Reimers and Gurevych, 2019). The step from words to whole sentences.</li>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/05-embeddings">See the code for this module</a></p>
-</div></article></div>
-<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="04-tokenizacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="28" y="48" width="44" height="34" rx="4" class="g"/><rect x="28" y="78" width="44" height="4" class="f1"/><text x="50.0" y="69">des</text><rect x="78" y="48" width="44" height="34" rx="4" class="g"/><rect x="78" y="78" width="44" height="4" class="f1"/><text x="100.0" y="69">apa</text><rect x="128" y="48" width="42" height="34" rx="4" class="g"/><rect x="128" y="78" width="42" height="4" class="f1"/><text x="149.0" y="69">rec</text><rect x="176" y="48" width="30" height="34" rx="4" class="g"/><rect x="176" y="78" width="30" height="4" class="f1"/><text x="191.0" y="69">ió</text><path d="M28,98 v8 h178 v-8" class="lt"/></svg><span>Previous</span><b>Tokenización</b></a><a href="06-atencion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,75 V22 M120,75 L74,101 M120,75 L166,101" class="lt"/><circle cx="120" cy="20" r="9" class="f1"/><circle cx="72" cy="102" r="7" class="f3"/><circle cx="168" cy="102" r="7" class="f5"/><path d="M120,75 L142,34" class="l4"/><circle cx="143" cy="32" r="9" class="fm"/></svg><span>Next</span><b>Atención</b></a></div></nav>
+</article></div>
+<nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="04-tokenizacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="28" y="48" width="44" height="34" rx="4" class="g"/><rect x="28" y="78" width="44" height="4" class="f1"/><text x="50.0" y="69">des</text><rect x="78" y="48" width="44" height="34" rx="4" class="g"/><rect x="78" y="78" width="44" height="4" class="f1"/><text x="100.0" y="69">apa</text><rect x="128" y="48" width="42" height="34" rx="4" class="g"/><rect x="128" y="78" width="42" height="4" class="f1"/><text x="149.0" y="69">rec</text><rect x="176" y="48" width="30" height="34" rx="4" class="g"/><rect x="176" y="78" width="30" height="4" class="f1"/><text x="191.0" y="69">ió</text><path d="M28,98 v8 h178 v-8" class="lt"/></svg><span>Previous</span><b>Tokenization</b></a><a href="06-atencion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,75 V22 M120,75 L74,101 M120,75 L166,101" class="lt"/><circle cx="120" cy="20" r="9" class="f1"/><circle cx="72" cy="102" r="7" class="f3"/><circle cx="168" cy="102" r="7" class="f5"/><path d="M120,75 L142,34" class="l4"/><circle cx="143" cy="32" r="9" class="fm"/></svg><span>Next</span><b>Attention</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
