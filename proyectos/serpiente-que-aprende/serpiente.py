@@ -157,7 +157,7 @@ def ver(partidas):
     tablero[j.cuerpo[0][1]][j.cuerpo[0][0]] = "@"
     print("\n".join(" ".join(f) for f in tablero))
     como = {"pared": "contra la pared", "cuerpo": "contra sí misma", "hambre": "de hambre"}.get(j.muerte, j.muerte)
-    print(f"\nHa comido {j.comidas} {"vez" if j.comidas == 1 else "veces"} en {j.pasos} pasos y ha muerto {como}.")
+    print(f"\nHa comido {j.comidas} {'vez' if j.comidas == 1 else 'veces'} en {j.pasos} pasos y ha muerto {como}.")
 
 
 def main():
