@@ -80,7 +80,7 @@ class Adivino:
         self.p = [x / total for x in self.p]
 
     def ranking(self, n=5):
-        return sorted(zip(self.nombres, self.p), key=lambda x: -x[1])[:n]
+        return sorted(zip(self.nombres, self.p), key=lambda x: -round(x[1], 12))[:n]   # redondeo: los empates, igual que en la web
 
 
 def jugar_solo(adivino: Adivino, respuestas, azar=None, error=0.0):

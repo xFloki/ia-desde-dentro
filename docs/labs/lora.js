@@ -23,7 +23,7 @@ function escribir() {
 }
 function acabar(b) {
   const cocina = (b.match(/\b(sal|aceite|agua|huevos?|fuego|tomates?|patatas?|ajo|cebolla|horno|minutos|mezcla|masa|cuece|tritura|añade|hierve|sartén|harina|leche|azúcar)\b/gi) ?? []).length;
-  L.leer(!fuerza.valor ? "Con fuerza 0 las dos son el mismo modelo: escriben exactamente lo mismo." : `El de la derecha ha escrito ${cocina} ${cocina === 1 ? "palabra" : "palabras"} de cocina. Aprendió con nueve recetas cortas. El precio: el Quijote lo escribe mucho peor que antes, y en el texto se ve lo que memorizó a medias.${fuerza.valor > 1.4 ? " Con tanta fuerza empieza a romperse." : ""}`);
+  L.leer(!fuerza.valor ? "Con fuerza 0 las dos son el mismo modelo: escriben exactamente lo mismo." : `El que lleva el adaptador ha escrito ${cocina} ${cocina === 1 ? "palabra" : "palabras"} de cocina. Aprendió con nueve recetas cortas. El precio: el Quijote lo escribe mucho peor que antes, y en el texto se ve lo que memorizó a medias.${fuerza.valor > 1.4 ? " Con tanta fuerza empieza a romperse." : ""}`);
 }
 inicio.addEventListener("change", escribir);
 escribir();

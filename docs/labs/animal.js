@@ -109,7 +109,7 @@ function dibujar(g, W, H, T) {
   });
   // Por qué esta pregunta: las que quedan, con los bits que promete cada una.
   const ox = vertical ? 0 : ancho1 + hueco, oy = vertical ? alto1 + arriba + 14 : 0, ancho2 = vertical ? W : W - ox, alto2 = (vertical ? H - oy : H) - arriba;
-  const cand = estado === "pregunta" ? juego.candidatas().slice(0, 5) : [];
+  const cand = estado === "pregunta" ? juego.candidatas().slice(0, vertical ? 3 : 5) : [];
   g.fillStyle = T.suave; g.textAlign = "left";
   g.fillText(cand.length ? "Lo que promete cada pregunta" : "Lo que me has contestado", ox, oy + 9);
   if (!cand.length) { // fuera de las preguntas, ese hueco enseña las respuestas: por eso cree lo que cree
@@ -118,7 +118,7 @@ function dibujar(g, W, H, T) {
     hechas.forEach(([pq, r], k) => { const y = oy + arriba + k * 22, dice = r === 1 ? "sí" : r === 0 ? "no" : "no sé"; g.fillStyle = T.tinta; g.fillText(dice, ox, y); g.fillStyle = T.suave; g.fillText(recorta(g, textos[pq], ancho2 - 46), ox + 42, y); });
     g.textBaseline = "middle"; return;
   }
-  const fila2 = alto2 / 5, maxb = Math.max(.01, ...cand.map(([, b]) => b));
+  const fila2 = alto2 / (vertical ? 3 : 5), maxb = Math.max(.01, ...cand.map(([, b]) => b));
   g.font = "500 13px Gabarito, sans-serif";
   cand.forEach(([pq, b], k) => {
     const y = oy + arriba + k * fila2;

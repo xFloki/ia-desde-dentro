@@ -36,7 +36,7 @@ export class Adivino {
     this.p = this.p.map(x => x / total);
   }
   noSe(q) { this.hechas.push([q, 0.5]); }
-  ranking(n = 5) { return this.nombres.map((x, i) => [x, this.p[i]]).sort((a, b) => b[1] - a[1]).slice(0, n); }
+  ranking(n = 5) { return this.nombres.map((x, i) => [x, this.p[i]]).sort((a, b) => redondo(b[1]) - redondo(a[1])).slice(0, n); }
 }
 
 // «un león», «una cebra», «un águila». Basta para los animales de la tabla y casi todos los que enseñes.
