@@ -19,7 +19,7 @@ Pero si una red convierte imágenes en vectores, otra convierte frases en vector
 
 <details><summary>Respuesta</summary>
 
-**B.** Con las combinaciones que sí vio acierta el 99 %. Con las nuevas depende de la suerte: al entrenarlo seis veces, cambiando solo el azar inicial, acierta entre el 45 % y el 95 %. Reconoce bien por separado el color y la forma, y aun así no siempre los junta en algo nuevo.
+**B.** Con las combinaciones que sí vio acierta el 99 %. Con las nuevas depende de la suerte: al entrenarlo seis veces, cambiando solo el azar inicial, acierta desde menos del 50 % hasta más del 85 %. Reconoce bien por separado el color y la forma, y aun así no siempre los junta en algo nuevo.
 
 </details>
 <!-- /pregunta -->
@@ -85,7 +85,7 @@ Con dibujos de 10×10 píxeles, eligiendo entre 16 descripciones (al azar, un 6 
 |---|---|
 | Combinaciones vistas al entrenar | 99 % |
 | Combinaciones nuevas | 45 % |
-| Combinaciones nuevas, media de seis entrenamientos | 70 % (entre 45 % y 95 %) |
+| Combinaciones nuevas, media de seis entrenamientos | alrededor del 70 % (de menos del 50 % a más del 85 %) |
 | Solo el color | 96 % |
 | Solo la forma | 97 % |
 

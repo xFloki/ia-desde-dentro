@@ -112,11 +112,11 @@ La última fila es la más útil: con el mismo modelo, fiarse del plan entero re
 
 ## Ejercicios
 
-1. Cambia el péndulo a mitad de partida: que pese el doble. ¿Cuántas partidas tarda en adaptarse?
+1. Cambia el péndulo a mitad de partida: que el motor empuje al revés. ¿Cuántas partidas tarda en adaptarse?
 
    <details><summary>Pista</summary>
 
-   Baja a la mitad el 3 de `mover`, que es lo que consigue el motor. El 15 viene de la gravedad y no cambia con el peso. Los recuerdos viejos ahora mienten: prueba a entrenar solo con los últimos.
+   Cambia el 3 de `mover` por -3. El modelo viejo ya no acierta nada, y si entrenas con todo lo que recuerda tampoco mejora en varias partidas: los recuerdos viejos ahora mienten. Prueba a entrenar solo con los últimos: en unas cuatro partidas vuelve a ir bien.
 
    </details>
 

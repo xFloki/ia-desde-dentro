@@ -28,7 +28,7 @@
 <h2 id="la-idea">La idea</h2>
 <p>Tienes diez mil fotos sin etiquetar y quieres las que muestran «un triángulo amarillo». Un clasificador normal no sirve: solo conoce las categorías con las que lo entrenaron.</p>
 <p>Pero si una red convierte imágenes en vectores, otra convierte frases en vectores, y las dos se entrenan para que cada foto quede cerca de su descripción, buscar es medir distancias. Y clasificar también: escribes las categorías como frases y miras cuál queda más cerca. Aunque te las acabes de inventar.</p>
-<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El modelo ha visto cruces verdes y círculos rojos, pero ninguna cruz roja. ¿La reconoce?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, porque ya conoce el rojo y las cruces</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Nunca</span></label></div><div class="respuesta"><p>Con las combinaciones que sí vio acierta el 99 %. Con las nuevas depende de la suerte: al entrenarlo seis veces, cambiando solo el azar inicial, acierta entre el 45 % y el 95 %. Reconoce bien por separado el color y la forma, y aun así no siempre los junta en algo nuevo.</p></div></fieldset>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El modelo ha visto cruces verdes y círculos rojos, pero ninguna cruz roja. ¿La reconoce?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, porque ya conoce el rojo y las cruces</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Nunca</span></label></div><div class="respuesta"><p>Con las combinaciones que sí vio acierta el 99 %. Con las nuevas depende de la suerte: al entrenarlo seis veces, cambiando solo el azar inicial, acierta desde menos del 50 % hasta más del 85 %. Reconoce bien por separado el color y la forma, y aun así no siempre los junta en algo nuevo.</p></div></fieldset>
 <h2 id="como-funciona">Cómo funciona</h2>
 <h3 id="clip-el-mismo-mapa-para-imagenes-y-textos">CLIP: el mismo mapa para imágenes y textos</h3>
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: CLIP: el mismo mapa para imágenes y textos"><img class="solo-claro" src="../diagramas/18-clip-claro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-clip-oscuro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"></div></figure>
@@ -72,7 +72,7 @@ y = np.arange(len(frases))
 </tr>
 <tr>
 <td>Combinaciones nuevas, media de seis entrenamientos</td>
-<td>70 % (entre 45 % y 95 %)</td>
+<td>alrededor del 70 % (de menos del 50 % a más del 85 %)</td>
 </tr>
 <tr>
 <td>Solo el color</td>

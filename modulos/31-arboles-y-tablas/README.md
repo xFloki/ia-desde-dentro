@@ -154,11 +154,11 @@ En una [comparación de 2026 con 142 conjuntos de datos](https://arxiv.org/abs/2
 
    </details>
 
-3. Cambia el objetivo: predice cuántas visitas hará en vez de si sigue. ¿Qué hay que tocar en la potenciación?
+3. Cambia el objetivo: predice cuántas visitas hará en vez de si sigue, usando «sigue» como una columna más. ¿Qué hay que tocar en la potenciación?
 
    <details><summary>Pista</summary>
 
-   El árbol ya sabe hacer medias. Sobra la sigmoide, y el gradiente pasa a ser `y - F`.
+   El árbol ya sabe hacer medias. Sobra la sigmoide, y el gradiente pasa a ser `y - F`. Sin «sigue» como columna no hay nada que aprender: en `gimnasio` las visitas se sortean sin relación con las demás columnas, y el modelo falla más que decir siempre la media.
 
    </details>
 

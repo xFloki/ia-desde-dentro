@@ -36,7 +36,7 @@
 <p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math> es el dato limpio, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math> ruido al azar y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>&#x003B1;</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>t</mi></msub></mrow></math> dice cuánta señal queda: casi 1 al principio, casi 0 al final.</p>
 <p><strong>Entrenar</strong> es pedir a la red que adivine ese ruido. La pérdida que se usa en la práctica es esta:</p>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mo>&#x02016;</mo><mi>&#x003B5;</mi><mo>&#x02212;</mo><mtext>red</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0002C;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><msup><mo>&#x02016;</mo><mn>2</mn></msup></mrow></math></div>
-<p><strong>Generar</strong> es empezar en ruido puro y repetir: predecir el ruido, quitar una parte y reponer un poco de azar para no acabar siempre en el mismo sitio.</p>
+<p><strong>Generar</strong> es empezar en ruido puro y repetir: predecir el ruido, quitar una parte y reponer un poco de azar. Sin ese azar, cada paso iría hacia la media de lo que podría ser y todo acabaría encogido en el centro.</p>
 <ia-animacion nombre="difusion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/difusion.gif" alt="Una nube de puntos con forma se deshace en ruido. Después, puntos nuevos que parten del ruido se ordenan poco a poco hasta recuperar la forma."></noscript>
 <h3 id="laboratorio">Laboratorio</h3>
 <p>Saca formas del ruido.</p>
@@ -144,7 +144,7 @@ python modulos/17-difusion/flujo.py</code></pre>
 <ol>
 <li>
 <p>En <code>generar</code> de <code>difusion.py</code>, no repongas el ruido (<code>if t &gt; 0</code>). ¿Qué les pasa a las muestras?</p>
-<details><summary>Pista</summary><p>Los puntos se encogen hacia el centro y acaban en una mancha entre las dos lunas: la distancia sube de 0,059 a 0,292. Cada paso va hacia la media de lo que podría ser, y sin ruido nada los devuelve a un sitio concreto.</p></details>
+<details><summary>Pista</summary><p>Los puntos se encogen hacia el centro y acaban en una mancha entre las dos lunas: la distancia sube de unos 0,05 a unos 0,3 (cambia un poco de una máquina a otra). Cada paso va hacia la media de lo que podría ser, y sin ruido nada los devuelve a un sitio concreto.</p></details>
 </li>
 <li>
 <p>Cambia las lunas por otra forma, por ejemplo un anillo o tu inicial.</p>

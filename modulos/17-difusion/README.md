@@ -41,7 +41,7 @@ Aquí $x_0$ es el dato limpio, $\varepsilon$ ruido al azar y $\bar\alpha_t$ dice
 
 $$L = \lVert \varepsilon - \text{red}(x_t, t) \rVert^2$$
 
-**Generar** es empezar en ruido puro y repetir: predecir el ruido, quitar una parte y reponer un poco de azar para no acabar siempre en el mismo sitio.
+**Generar** es empezar en ruido puro y repetir: predecir el ruido, quitar una parte y reponer un poco de azar. Sin ese azar, cada paso iría hacia la media de lo que podría ser y todo acabaría encogido en el centro.
 
 <!-- animacion: difusion -->
 <img alt="Una nube de puntos con forma se deshace en ruido. Después, puntos nuevos que parten del ruido se ordenan poco a poco hasta recuperar la forma." src="../../docs/animaciones/gif/difusion.gif" width="640">
@@ -145,7 +145,7 @@ Para imágenes de verdad, la biblioteca habitual es `diffusers`, de Hugging Face
 
    <details><summary>Pista</summary>
 
-   Los puntos se encogen hacia el centro y acaban en una mancha entre las dos lunas: la distancia sube de 0,059 a 0,292. Cada paso va hacia la media de lo que podría ser, y sin ruido nada los devuelve a un sitio concreto.
+   Los puntos se encogen hacia el centro y acaban en una mancha entre las dos lunas: la distancia sube de unos 0,05 a unos 0,3 (cambia un poco de una máquina a otra). Cada paso va hacia la media de lo que podría ser, y sin ruido nada los devuelve a un sitio concreto.
 
    </details>
 

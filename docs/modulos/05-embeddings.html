@@ -33,7 +33,7 @@
 <figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Cómo funciona"><img class="solo-claro" src="../diagramas/05-de-texto-a-vectores-claro.svg" alt="Un corpus se convierte en una tabla de coocurrencias, se pondera con PPMI, se comprime con SVD y se obtiene un vector por palabra que se compara con la similitud coseno." width="640" height="344" loading="lazy"><img class="solo-oscuro" src="../diagramas/05-de-texto-a-vectores-oscuro.svg" alt="Un corpus se convierte en una tabla de coocurrencias, se pondera con PPMI, se comprime con SVD y se obtiene un vector por palabra que se compara con la similitud coseno." width="640" height="344" loading="lazy"></div></figure>
 <p>Aquí se hacen contando, que es la versión más transparente:</p>
 <ol>
-<li><strong>Coocurrencias.</strong> Una tabla con cuántas veces aparece cada palabra a menos de cuatro posiciones de cada otra. Las más próximas cuentan más.</li>
+<li><strong>Coocurrencias.</strong> Una tabla con cuántas veces aparece cada palabra a cuatro posiciones o menos de cada otra. Las más próximas cuentan más.</li>
 <li><strong>PPMI.</strong> «De» va con todo, así que ir con «de» no dice nada. Se compara lo observado con lo que tocaría por azar y se descarta lo negativo:</li>
 </ol>
 <div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>PPMI</mtext><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo>max</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mspace width="0.278em" /><mi>log</mi><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math></div>
@@ -89,7 +89,7 @@
 <p>En la práctica se usa un modelo ya entrenado. El laboratorio de arriba funciona con MiniLM multilingüe, y los módulos de búsqueda con E5 pequeño multilingüe. Los dos son abiertos y se ejecutan en un portátil.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Cercano no es sinónimo.</strong> «Subió» es la vecina más próxima de «Rocinante» porque van en la misma frase, no porque signifiquen lo mismo. Los antónimos también salen cerca: se usan en los mismos contextos.</p>
-<p><strong>Hereda los prejuicios del texto.</strong> «Padre» queda junto a «amo» y «criado». Es lo que cuenta un libro de 1605. Un corpus de internet trae los suyos.</p>
+<p><strong>Hereda los prejuicios del texto.</strong> Las vecinas de «padre» son «esposa», «amo» y «criado». Es lo que cuenta un libro de 1605. Un corpus de internet trae los suyos.</p>
 <p><strong>Las negaciones se pierden.</strong> «El hotel tiene piscina» y «el hotel no tiene piscina» suelen quedar muy cerca, y para un buscador es un problema serio.</p>
 <p><strong>No se pueden mezclar modelos.</strong> Los vectores de dos modelos distintos viven en espacios distintos. Si cambias de modelo, hay que recalcularlo todo.</p>
 <h2 id="ejercicios">Ejercicios</h2>

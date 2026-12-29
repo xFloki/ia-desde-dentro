@@ -164,8 +164,8 @@ F += <span class="cod-n">4</span> * self.ritmo * a.predecir(X)</code></pre>
 <details><summary>Pista</summary><p>Prueba a mandar los huecos a la izquierda y luego a la derecha en cada corte, y quédate con lo que más gane. Es lo que hace XGBoost.</p></details>
 </li>
 <li>
-<p>Cambia el objetivo: predice cuántas visitas hará en vez de si sigue. ¿Qué hay que tocar en la potenciación?</p>
-<details><summary>Pista</summary><p>El árbol ya sabe hacer medias. Sobra la sigmoide, y el gradiente pasa a ser <code>y - F</code>.</p></details>
+<p>Cambia el objetivo: predice cuántas visitas hará en vez de si sigue, usando «sigue» como una columna más. ¿Qué hay que tocar en la potenciación?</p>
+<details><summary>Pista</summary><p>El árbol ya sabe hacer medias. Sobra la sigmoide, y el gradiente pasa a ser <code>y - F</code>. Sin «sigue» como columna no hay nada que aprender: en <code>gimnasio</code> las visitas se sortean sin relación con las demás columnas, y el modelo falla más que decir siempre la media.</p></details>
 </li>
 </ol>
 <h2 id="para-saber-mas">Para saber más</h2>

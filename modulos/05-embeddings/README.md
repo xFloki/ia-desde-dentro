@@ -33,7 +33,7 @@ Un **embedding** aprovecha justo eso. Es una lista de números que sitúa cada p
 
 Aquí se hacen contando, que es la versión más transparente:
 
-1. **Coocurrencias.** Una tabla con cuántas veces aparece cada palabra a menos de cuatro posiciones de cada otra. Las más próximas cuentan más.
+1. **Coocurrencias.** Una tabla con cuántas veces aparece cada palabra a cuatro posiciones o menos de cada otra. Las más próximas cuentan más.
 2. **PPMI.** «De» va con todo, así que ir con «de» no dice nada. Se compara lo observado con lo que tocaría por azar y se descarta lo negativo:
 
 $$\text{PPMI}(a, b) = \max\left(0,\; \log \frac{P(a, b)}{P(a)\,P(b)}\right)$$
@@ -93,7 +93,7 @@ En la práctica se usa un modelo ya entrenado. El laboratorio de arriba funciona
 
 **Cercano no es sinónimo.** «Subió» es la vecina más próxima de «Rocinante» porque van en la misma frase, no porque signifiquen lo mismo. Los antónimos también salen cerca: se usan en los mismos contextos.
 
-**Hereda los prejuicios del texto.** «Padre» queda junto a «amo» y «criado». Es lo que cuenta un libro de 1605. Un corpus de internet trae los suyos.
+**Hereda los prejuicios del texto.** Las vecinas de «padre» son «esposa», «amo» y «criado». Es lo que cuenta un libro de 1605. Un corpus de internet trae los suyos.
 
 **Las negaciones se pierden.** «El hotel tiene piscina» y «el hotel no tiene piscina» suelen quedar muy cerca, y para un buscador es un problema serio.
 
