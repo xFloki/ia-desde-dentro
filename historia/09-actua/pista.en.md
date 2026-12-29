@@ -1,0 +1,1 @@
+Inside a `try:` goes `resultado = herramientas[nombre](**argumentos)`, and in `except Exception as fallo:`, the text of the error. The two asterisks spread out the dictionary: `f(**{"a": 2})` is `f(a=2)`. Then, `pasos.append({...})`, outside the `try`.

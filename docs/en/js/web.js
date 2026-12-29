@@ -75,7 +75,7 @@ if (enlaces.length) {
 // Preguntas: <fieldset class="pregunta-caja" data-correcta="b"> con radios y un .respuesta oculto.
 function dictaminar(opcion, bien) {
   opcion.dataset.estado = bien ? "bien" : "mal"; opcion.querySelector(".veredicto")?.remove();
-  opcion.append(el("span", { className: "veredicto", textContent: bien ? "✓ Correcta" : "✗ No es esta" }));
+  opcion.append(el("span", { className: "veredicto", textContent: bien ? "✓ Correct" : "✗ Not this one" }));
 }
 for (const caja of document.querySelectorAll(".pregunta-caja[data-correcta]")) {
   const respuesta = caja.querySelector(".respuesta");

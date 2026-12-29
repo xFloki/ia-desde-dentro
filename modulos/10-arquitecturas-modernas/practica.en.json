@@ -1,0 +1,24 @@
+{
+ "memoria": {
+  "titulo": "How much memory the cache needs",
+  "enunciado": "When generating, the model stores one key and one value for each token, in each layer and each head. Write `memoria_gb(capas, cabezas, dim, tokens, bytes_por_numero)`, in billions of bytes. Grouped attention saves memory because several heads share the same keys and values.",
+  "pista": "They are two vectors, key and value, of `dim` numbers each. Multiply everything and divide by `1e9`.",
+  "pruebas": [
+   "A case you can work out by hand",
+   "With 32 layers, 32 heads of 128 and 100,000 tokens you get 52.4 GB",
+   "A quarter of the heads, a quarter of the memory"
+  ],
+  "inicial": "def memoria_gb(capas, cabezas, dim, tokens, bytes_por_numero=2):\n    ...\n\nprint(\"32 heads:\", memoria_gb(32, 32, 128, 100_000))\nprint(\" 8 heads:\", memoria_gb(32, 8, 128, 100_000))",
+  "solucion": "def memoria_gb(capas, cabezas, dim, tokens, bytes_por_numero=2):\n    numeros = 2 * capas * cabezas * dim * tokens\n    return numeros * bytes_por_numero / 1e9\n\nprint(\"32 heads:\", memoria_gb(32, 32, 128, 100_000))\nprint(\" 8 heads:\", memoria_gb(32, 8, 128, 100_000))"
+ },
+ "expertos": {
+  "titulo": "Share out among experts",
+  "enunciado": "In a mixture of experts, a gatekeeper scores them all and only the best `k` work. Write `reparto(notas, k)`: the weight of each expert, with 0 for those that rest and the softmax of the scores among the chosen ones.",
+  "pista": "`np.argsort(-notas)[:k]` gives the chosen ones. Compute the softmax only with `notas[elegidos]` and put it in its place.",
+  "pruebas": [
+   "Two that tie share it equally",
+   "With k = 1 only the best one works",
+   "The weights add up to 1 and only k work"
+  ]
+ }
+}

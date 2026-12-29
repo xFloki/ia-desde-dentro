@@ -24,7 +24,7 @@ function pintar() {
     li.querySelectorAll(".marca,.estado").forEach(x => x.remove());
     const capitulo = ruta === "historia" ? historia.findIndex(([, ns]) => ns.includes(n)) + 1 : 0;
     if (si || capitulo) { const m = el("span", { className: "marca", textContent: capitulo || "✓" }); m.setAttribute("aria-hidden", "true"); m.classList.toggle("contado", capitulo > 0 && capitulosHechos.has(historia[capitulo - 1][0])); li.querySelector(".foto").append(m); }
-    if (si || ahora) li.querySelector("a").append(el("span", { className: "oculto estado", textContent: si ? "Hecho" : "Te toca" }));
+    if (si || ahora) li.querySelector("a").append(el("span", { className: "oculto estado", textContent: si ? "Done" : "You are here" }));
   }
   for (const p of caminos) p.classList.toggle("viva", hecho(de(+p.dataset.de)));
 }
@@ -33,18 +33,18 @@ function pintar() {
 function mirar(li, pedido = true) {
   elegido = pedido; mirado = li; nodos.forEach(x => x.classList.toggle("mirado", x === li));
   const { slug } = li.dataset, { bloque, titulo, pregunta } = info.get(slug), si = hecho(li), cuantos = nodos.filter(hecho).length;
-  const barra = el("progress", { max: nodos.length, value: cuantos }); barra.setAttribute("aria-label", "Módulos hechos");
+  const barra = el("progress", { max: nodos.length, value: cuantos }); barra.setAttribute("aria-label", "Modules done");
   const faltan = antes(li).map(de).filter(x => !hecho(x)).map(x => info.get(x.dataset.slug).titulo);
-  const pide = si ? "" : !antes(li).length ? "Se puede empezar por aquí." : !faltan.length ? "Ya sabes lo que pide." : `Antes conviene leer: ${faltan.join(", ")}.`;
+  const pide = si ? "" : !antes(li).length ? "You can start here." : !faltan.length ? "You already know what it needs." : `It is best to read first: ${faltan.join(", ")}.`;
   const despues = nodos.filter(x => antes(x).includes(+li.dataset.n)).map(x => info.get(x.dataset.slug).titulo);
-  const marcar = el("button", { type: "button", className: "boton", textContent: si ? "✓ Hecho" : "Ya me lo sé" });
+  const marcar = el("button", { type: "button", className: "boton", textContent: si ? "✓ Done" : "I already know this" });
   marcar.setAttribute("aria-pressed", si); marcar.addEventListener("click", () => alternar(li));
   const practica = temario.PRACTICA?.[slug] ?? [], resueltos = practica.filter(x => leerObjeto("iadd-practica")[x]).length;
-  panel.replaceChildren(el("p", { className: "llevas", textContent: cuantos ? `Llevas ${cuantos} de ${nodos.length} módulos` : `${nodos.length} módulos por encender` }), barra,
-    el("p", { className: "donde", textContent: !pedido && cuantos < nodos.length ? "Te toca" : bloque }), el("h3", { textContent: titulo }), el("p", { className: "pregunta", textContent: pregunta }),
-    el("p", { className: "pide", textContent: practica.length ? `${pide} Ejercicios resueltos: ${resueltos} de ${practica.length}.` : pide }),
-    ...(despues.length ? [el("p", { className: "pide", textContent: `Después podrás con: ${despues.join(", ")}.` })] : []),
-    el("div", { className: "fila" }, el("a", { className: "boton boton-principal", href: li.querySelector("a").getAttribute("href"), textContent: "Abrir la lección" }), marcar));
+  panel.replaceChildren(el("p", { className: "llevas", textContent: cuantos ? `You have done ${cuantos} of ${nodos.length} modules` : `${nodos.length} modules to light up` }), barra,
+    el("p", { className: "donde", textContent: !pedido && cuantos < nodos.length ? "You are here" : bloque }), el("h3", { textContent: titulo }), el("p", { className: "pregunta", textContent: pregunta }),
+    el("p", { className: "pide", textContent: practica.length ? `${pide} Exercises solved: ${resueltos} of ${practica.length}.` : pide }),
+    ...(despues.length ? [el("p", { className: "pide", textContent: `Next you will be ready for: ${despues.join(", ")}.` })] : []),
+    el("div", { className: "fila" }, el("a", { className: "boton boton-principal", href: li.querySelector("a").getAttribute("href"), textContent: "Open the lesson" }), marcar));
   panel.hidden = false;
 }
 function leerObjeto(clave) { try { return JSON.parse(localStorage.getItem(clave)) ?? {}; } catch { return {}; } }
@@ -66,7 +66,7 @@ for (const li of nodos) {
 }
 
 // --- rutas ---
-const claves = [["", "Todo el mapa"], ...Object.entries(RUTAS).map(([clave, [nombre]]) => [clave, nombre]), ...(historia.length ? [["historia", "Modo historia"]] : [])];
+const claves = [["", "The whole map"], ...Object.entries(RUTAS).map(([clave, [nombre]]) => [clave, nombre]), ...(historia.length ? [["historia", "Story mode"]] : [])];
 const botones = claves.map(([clave, nombre]) => {
   const b = el("button", { type: "button", className: "boton", textContent: nombre }); b.dataset.clave = clave;
   b.addEventListener("click", () => elegir(clave)); return b;
@@ -75,12 +75,12 @@ $("rutas").append(...botones);
 function elegir(clave) {
   ruta = clave; botones.forEach(b => b.setAttribute("aria-pressed", b.dataset.clave === clave));
   const nums = deRuta(clave);
-  $("ruta-lectura").textContent = !clave ? "" : clave === "historia" ? `La historia tiene ${historia.length} capítulos. El número de cada módulo es el del capítulo que lo usa.`
-    : `${nums.length} módulos, en este orden: ${nums.join(", ")}.`;
+  $("ruta-lectura").textContent = !clave ? "" : clave === "historia" ? `The story has ${historia.length} chapters. The number on each module is the chapter that uses it.`
+    : `${nums.length} modules, in this order: ${nums.join(", ")}.`;
   pintar(); mirar(propuesta(), false);
 }
 const ver = $("ver-historia");
-if (ver) { if (contados().size) $("ir-historia").textContent = "Seguir la historia"; ver.hidden = false; ver.addEventListener("click", () => { elegir("historia"); $("rutas").scrollIntoView({ block: "center" }); }); }
+if (ver) { if (contados().size) $("ir-historia").textContent = "Follow the story"; ver.hidden = false; ver.addEventListener("click", () => { elegir("historia"); $("rutas").scrollIntoView({ block: "center" }); }); }
 elegir("");
 // Al volver de una lección, o si la marcas en otra pestaña, el mapa se pone al día.
 if (location.hash === "#mapa-historia" && historia.length) { elegir("historia"); $("temario").scrollIntoView(); }

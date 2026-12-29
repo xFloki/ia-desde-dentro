@@ -1,0 +1,24 @@
+{
+ "semana": {
+  "titulo": "Beat the silliest method",
+  "enunciado": "Before training anything, measure the simplest thing: predicting that each day will sell the same as that day last week. Write `como_la_semana_pasada(pasado, dias)`, which predicts the next `dias` days, and `error(real, dicho)`, the mean of the differences in absolute value. It must also work for more than seven days.",
+  "pista": "Day `i` of the future repeats `pasado[-7 + i % 7]`.",
+  "pruebas": [
+   "It repeats the last week",
+   "Beyond seven days, it starts again",
+   "Going over and falling short count the same"
+  ]
+ },
+ "cortes": {
+  "titulo": "Test without cheating",
+  "enunciado": "Shuffling the days and testing on some of them is cheating: the model sees the future. The honest way is to cut at a day, train on what came before and test on what came after, several times. Write `cortes(n, cuantos, dias)`: for a series of `n` days, it returns the last `cuantos` tests, from the oldest to the most recent. Each one is `(end_of_training, end_of_test)`, lasts `dias` days and does not overlap the others.",
+  "pista": "The last test ends at `n`. The one before, at `n - dias`. Go through `range(cuantos, 0, -1)` so that they come out in order.",
+  "pruebas": [
+   "The last test reaches the end",
+   "They are in order and do not overlap",
+   "It respects the days of each test"
+  ],
+  "inicial": "def cortes(n, cuantos=3, dias=7):\n    ...\n\nfor entreno, examen in cortes(100) or []:\n    print(f\"train on days 0 to {entreno - 1} and test on days {entreno} a {examen - 1}\")",
+  "solucion": "def cortes(n, cuantos=3, dias=7):\n    return [(n - k * dias, n - (k - 1) * dias) for k in range(cuantos, 0, -1)]\n\nfor entreno, examen in cortes(100) or []:\n    print(f\"train on days 0 to {entreno - 1} and test on days {entreno} a {examen - 1}\")"
+ }
+}

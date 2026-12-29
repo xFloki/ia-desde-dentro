@@ -1,0 +1,1 @@
+In the first one, `total += rareza(p) * VECTORES[p]`. In the second, `float(a @ b / largo)`: the dot product grows when the arrows point the same way, and dividing by the lengths takes away the advantage of long arrows.

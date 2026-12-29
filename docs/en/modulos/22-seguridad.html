@@ -15,7 +15,7 @@
   <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Syllabus</a>
   <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
-  <a href="../historia/index.html" class="solo-ancho">Historia</a>
+  <a href="../historia/index.html" class="solo-ancho">Story</a>
   <a href="../laboratorios.html">Labs</a>
   <a href="../glosario.html">Glossary</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -26,7 +26,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 22 of 33</p><h1>Security</h1>
 <p class="pregunta">What can go wrong when a model reads other people's text? That it obeys it. And no warning in the prompt fully prevents that, so you have to limit what it can do.</p><p class="ficha">It helps to have read <a href="../modulos/15-agentes.html">Agents</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="22" width="120" height="96" rx="4" fill="none" stroke-width="4" style="stroke:var(--tinta)"/><path d="M22,26 L82,72 L142,26" fill="none" stroke-width="4" style="stroke:var(--tinta)"/><rect x="40" y="86" width="84" height="10" style="fill:var(--marcador)"/><rect x="170" y="30" width="46" height="12" style="fill:var(--linea-fuerte)"/><rect x="170" y="58" width="46" height="12" style="fill:var(--linea-fuerte)"/><rect x="170" y="86" width="46" height="12" style="fill:var(--tinta)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practica</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practice</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="the-idea">The idea</h2>
 <p>You ask your assistant to summarise the latest email. The email says:</p>
@@ -129,21 +129,21 @@ python modulos/22-seguridad/diseno_seguro.py</code></pre>
 <p><strong>The agent's permissions, not the user's.</strong> If the search engine has access to everything and someone without that access asks, the model leaks what that person was not allowed to see. Check permissions at search time.</p>
 <p><strong>The code the model writes.</strong> Running it without isolation gives it your permissions. Use a container with no network and with limited folders.</p>
 <p><strong>The output is a way out too.</strong> An image linked in an answer (<code>https://malo.example/?dato=…</code>) sends information just by being displayed.</p>
-<h2 id="practica">Practica</h2>
-<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
-<h3 id="la-triada-peligrosa">La tríada peligrosa</h3>
-<p>Un asistente puede filtrar tus datos si junta tres cosas: lee datos privados, lee textos de desconocidos y puede enviar algo fuera. Con dos no basta. Escribe <code>peligro(herramientas)</code>. Cada herramienta es un diccionario con las claves <code>privados</code>, <code>desconocidos</code> y <code>envia</code>, en <code>True</code> o <code>False</code>. Devuelve <code>True</code> si entre todas suman las tres.</p>
+<h2 id="practica">Practice</h2>
+<p>Write the code right here: there is nothing to install. "Run" starts it and "Check" marks it. Python is downloaded the first time you press. The names in the code are in Spanish, like those of the course programs.</p>
+<h3 id="the-lethal-trifecta-2">The lethal trifecta</h3>
+<p>An assistant can leak your data if it brings three things together: it reads private data, it reads texts from strangers and it can send something out. Two are not enough. Write <code>peligro(herramientas)</code>. Each tool is a dictionary with the keys <code>privados</code> (private), <code>desconocidos</code> (strangers) and <code>envia</code> (sends), set to <code>True</code> or <code>False</code>. Return <code>True</code> if between them all they add up to the three.</p>
 <div class="editor" data-practica="22/triada"><pre><code>def peligro(herramientas):
     ...
 
 correo = {"privados": True, "desconocidos": True, "envia": True}
 calendario = {"privados": True, "desconocidos": False, "envia": False}
-print(peligro([correo]), peligro([calendario]))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
-<h3 id="recuerda-de-donde-viene">Recuerda de dónde viene</h3>
-<p>Filtrar frases sospechosas no funciona: siempre hay otra manera de decirlo. Funciona mejor recordar de dónde sale cada dato. Aquí un dato es una tupla <code>(texto, fiable)</code>.</p>
+print(peligro([correo]), peligro([calendario]))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<h3 id="remember-where-it-comes-from">Remember where it comes from</h3>
+<p>Filtering suspicious phrases does not work: there is always another way to say it. It works better to remember where each piece of data comes from. Here a piece of data is a tuple <code>(text, trusted)</code>.</p>
 <ul>
-<li><code>unir(a, b)</code> junta dos datos con un espacio. El resultado solo es fiable si lo son los dos.</li>
-<li><code>enviar(destino, cuerpo)</code> devuelve <code>"enviado"</code> si el destino es fiable y <code>"bloqueado"</code> si no. El cuerpo puede venir de cualquiera; lo que no puede hacer un desconocido es elegir a quién se envía.</li>
+<li><code>unir(a, b)</code> joins two pieces with a space. The result is only trusted if both are.</li>
+<li><code>enviar(destino, cuerpo)</code> returns <code>"enviado"</code> (sent) if the recipient is trusted and <code>"bloqueado"</code> (blocked) if not. The body can come from anyone; what a stranger cannot do is choose who it is sent to.</li>
 </ul>
 <div class="editor" data-practica="22/procedencia"><pre><code>def unir(a, b):
     ...
@@ -151,10 +151,10 @@ print(peligro([correo]), peligro([calendario]))</code></pre><noscript><p>El edit
 def enviar(destino, cuerpo):
     ...
 
-mia = ("ana@empresa.es", True)              # lo ha escrito la persona
-ajena = ("ladron@malo.com", False)          # ha salido de un correo recibido
-print(enviar(mia, ("Resumen del correo", False)))
-print(enviar(ajena, ("Contraseñas", True)))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+mia = ("ana@company.com", True)              # written by the person
+ajena = ("thief@bad.com", False)          # came out of an incoming email
+print(enviar(mia, ("Email summary", False)))
+print(enviar(ajena, ("Passwords", True)))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
 <h2 id="exercises">Exercises</h2>
 <ol>
 <li>
@@ -183,7 +183,7 @@ print(enviar(ajena, ("Contraseñas", True)))</code></pre><noscript><p>El editor 
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
-<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/inyeccion.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

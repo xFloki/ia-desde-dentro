@@ -44,6 +44,14 @@ def fuente(ruta: Path) -> Path:
     return otra if actual != "es" and otra.exists() else ruta
 
 
+def traducir_codigo(codigo: str) -> str:
+    """Los comentarios y los nombres de las comprobaciones del modo historia (herramientas/web/en/historia.json)."""
+    if actual != "es":
+        for original, traducido in leer("historia.json").items():
+            codigo = codigo.replace(original, traducido)
+    return codigo
+
+
 # ---------------------------------------------------------------- diccionarios
 
 def llano(texto: str) -> str:

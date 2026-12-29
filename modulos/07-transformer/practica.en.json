@@ -1,0 +1,24 @@
+{
+ "ejemplos": {
+  "titulo": "Make the examples for a GPT",
+  "enunciado": "A GPT learns to guess the next letter. The examples come straight out of a text: the input is a piece and the answer is the same piece shifted by one position. Write `ejemplo(ids, inicio, contexto)`, which returns the input and the answer.",
+  "pista": "The answer is `ids[inicio + 1 : inicio + 1 + contexto]`. Both are the same length.",
+  "pruebas": [
+   "The answer is one position ahead",
+   "It can start anywhere",
+   "It works with text"
+  ],
+  "inicial": "def ejemplo(ids, inicio, contexto):\n    ...\n\nentrada, respuesta = ejemplo(\"once upon a time\", 0, 5) or (\"\", \"\")\nfor i in range(len(entrada)):\n    print(repr(entrada[:i + 1]), \"→\", repr(respuesta[i]))",
+  "solucion": "def ejemplo(ids, inicio, contexto):\n    entrada = ids[inicio:inicio + contexto]\n    respuesta = ids[inicio + 1:inicio + 1 + contexto]\n    return entrada, respuesta\n\nentrada, respuesta = ejemplo(\"once upon a time\", 0, 5) or (\"\", \"\")\nfor i in range(len(entrada)):\n    print(repr(entrada[:i + 1]), \"→\", repr(respuesta[i]))"
+ },
+ "perdida": {
+  "titulo": "How surprised the model is",
+  "enunciado": "The loss of a language model is its surprise: minus the logarithm of the probability it gave to the letter that really came next. Write `perdida(P, reales)`, the mean of that surprise. `P` has one row of probabilities per position and `reales` says which column was the right one.",
+  "pista": "`P[np.arange(len(reales)), reales]` picks the probability of the correct letter from each row, without a loop.",
+  "pruebas": [
+   "If it is sure and right, there is no surprise",
+   "If it hesitates equally between 50 letters, you get log(50)",
+   "It is the mean over all the positions"
+  ]
+ }
+}

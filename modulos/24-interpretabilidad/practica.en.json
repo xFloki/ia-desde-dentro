@@ -1,0 +1,27 @@
+{
+ "apagar": {
+  "titulo": "Which part matters?",
+  "enunciado": "To find out what a part of a network does, switch it off and see how much worse it gets. Write `importancia(medir, piezas)`. `medir(encendidas)` receives the list of parts switched on and returns the accuracy. Return a dictionary with how much the accuracy drops when each one is switched off, leaving the others as they were.",
+  "pista": "First measure with all of them. Then, for each part, measure with `[p for p in piezas if p != pieza]` and subtract.",
+  "pruebas": [
+   "It measures how much it drops when each one is switched off",
+   "It switches them off one at a time",
+   "If two do the same, neither seems important"
+  ],
+  "inicial": "def importancia(medir, piezas):\n    ...\n\n# A pretend network: head 2 does almost all the work.\naporta = {\"head 1\": 0.05, \"head 2\": 0.60, \"head 3\": 0.0}\n\ndef medir(encendidas):\n    return 0.3 + sum(aporta[p] for p in encendidas)\n\nprint(importancia(medir, list(aporta)))",
+  "solucion": "def importancia(medir, piezas):\n    entera = medir(piezas)\n    return {pieza: entera - medir([p for p in piezas if p != pieza]) for pieza in piezas}\n\n# A pretend network: head 2 does almost all the work.\naporta = {\"head 1\": 0.05, \"head 2\": 0.60, \"head 3\": 0.0}\n\ndef medir(encendidas):\n    return 0.3 + sum(aporta[p] for p in encendidas)\n\nprint(importancia(medir, list(aporta)))"
+ },
+ "induccion": {
+  "titulo": "Copy what you have already seen",
+  "enunciado": "Induction heads do a simple trick: they look for the last time the current letter appeared and copy the one that came next. Write `inducir(texto)`, which predicts the next letter that way. If the last letter had not appeared before, return `None`.",
+  "pista": "The current letter is `texto[-1]`. `texto[:-1].rfind(letra)` looks for its last appearance without counting the current one, and returns −1 if there is none.",
+  "pruebas": [
+   "It copies what came next",
+   "It uses the most recent appearance",
+   "If it has not seen it, it does not make it up",
+   "Two the same in a row"
+  ],
+  "inicial": "def inducir(texto):\n    ...\n\nprint(inducir(\"The cat eats. The c\"))",
+  "solucion": "def inducir(texto):\n    antes = texto[:-1].rfind(texto[-1])\n    return None if antes < 0 else texto[antes + 1]\n\nprint(inducir(\"The cat eats. The c\"))"
+ }
+}

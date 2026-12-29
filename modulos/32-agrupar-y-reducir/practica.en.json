@@ -1,0 +1,25 @@
+{
+ "k-medias": {
+  "titulo": "Group without labels",
+  "enunciado": "k-means repeats two steps: each point goes with the nearest centre, and each centre moves to the mean of its points. Write `vuelta(X, centros)`, which does the two steps once and returns the group of each point and the new centres. If a centre is left without points, it does not move.",
+  "pista": "`X[:, None] - centros` gives the difference between each point and each centre. Square it, add up along the last axis and use `argmin(axis=1)`.",
+  "pruebas": [
+   "Each point goes with its nearest centre",
+   "The centres move to the mean",
+   "A centre without points does not move"
+  ]
+ },
+ "pca": {
+  "titulo": "Flatten without losing much",
+  "enunciado": "PCA finds the direction in which the data stretches most and throws away the others. Write `aplastar(X, k)`: subtract the mean of each column, compute the directions with the SVD, and return the data projected onto the first `k` and what share of the variation they keep, between 0 and 1.",
+  "pista": "With `U, S, Vt = np.linalg.svd(centrados, full_matrices=False)`, the directions are the rows of `Vt` and how much each one varies is `S ** 2`.",
+  "pruebas": [
+   "It returns k columns",
+   "If the data is on a line, one direction is enough",
+   "With all the directions nothing is lost",
+   "It subtracts the mean before starting"
+  ],
+  "inicial": "import numpy as np\n\ndef aplastar(X, k):\n    ...\n\nrng = np.random.default_rng(0)\nt = rng.normal(size=200)\nX = np.stack([t, 2 * t, -t], axis=1) + rng.normal(scale=0.1, size=(200, 3))\nprint(\"keeps:\", (aplastar(X, 1) or (None, None))[1])",
+  "solucion": "import numpy as np\n\ndef aplastar(X, k):\n    centrados = X - X.mean(axis=0)\n    U, S, Vt = np.linalg.svd(centrados, full_matrices=False)\n    return centrados @ Vt[:k].T, (S[:k] ** 2).sum() / (S ** 2).sum()\n\nrng = np.random.default_rng(0)\nt = rng.normal(size=200)\nX = np.stack([t, 2 * t, -t], axis=1) + rng.normal(scale=0.1, size=(200, 3))\nprint(\"keeps:\", (aplastar(X, 1) or (None, None))[1])"
+ }
+}

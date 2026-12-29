@@ -15,7 +15,7 @@
   <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Syllabus</a>
   <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
-  <a href="../historia/index.html" class="solo-ancho">Historia</a>
+  <a href="../historia/index.html" class="solo-ancho">Story</a>
   <a href="../laboratorios.html">Labs</a>
   <a href="../glosario.html">Glossary</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -26,7 +26,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 28 of 33</p><h1>Recommender systems</h1>
 <p class="pregunta">How does a website know which film you will like, if you have never spoken to it? Because you have left clues, and because there are people like you.</p><p class="ficha">It helps to have read <a href="../modulos/05-embeddings.html">Embeddings</a> and <a href="../modulos/12-busqueda-vectorial.html">Vector search</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="52" y="18" width="24" height="22" class="f3"/><rect x="82" y="18" width="24" height="22" class="g"/><rect x="112" y="18" width="24" height="22" class="f4"/><rect x="142" y="18" width="24" height="22" class="g"/><rect x="172" y="18" width="24" height="22" class="f3"/><rect x="52" y="46" width="24" height="22" class="f3"/><rect x="82" y="46" width="24" height="22" class="g"/><rect x="112" y="46" width="24" height="22" class="g"/><rect x="142" y="46" width="24" height="22" class="f4"/><rect x="172" y="46" width="24" height="22" class="f3"/><rect x="52" y="74" width="24" height="22" class="g"/><rect x="82" y="74" width="24" height="22" class="f4"/><rect x="112" y="74" width="24" height="22" class="f3"/><rect x="142" y="74" width="24" height="22" class="g"/><rect x="172" y="74" width="24" height="22" class="g"/><rect x="52" y="102" width="24" height="22" class="f3"/><rect x="82" y="102" width="24" height="22" class="g"/><rect x="112" y="102" width="24" height="22" class="f4"/><rect x="142" y="102" width="24" height="22" class="fm"/><rect x="172" y="102" width="24" height="22" class="g"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practica</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practice</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="the-idea">The idea</h2>
 <p>Imagine a table with one row per person and one column per film. In each cell, the rating that person gave it. Nearly all of them are empty: here 8% are known, and in a large service it is usually less than 1%. Recommending means guessing the gaps and showing the best ones.</p>
@@ -151,13 +151,13 @@ np.add.at(self.Q, b, self.ritmo * (error[:, <span class="cod-k">None</span>] * p
 <p>"Hardly anyone" means fewer than 20 people out of 500. Without exploring, half the catalogue stays buried, and nobody will ever know whether it was any good. Setting aside 10% for chance cost nothing in liking, and buried a third fewer. At 30% you start to notice the price. It is the same dilemma between exploring and exploiting as in <a href="../modulos/19-refuerzo.html">reinforcement learning</a>.</p>
 <p><strong>It optimises what you measure.</strong> If screen time is rewarded, it will learn to hold people's attention, which is not the same as pleasing them. Choosing the measure is a decision about people, not just a technical one.</p>
 <p><strong>Complicated does not always win.</strong> Of 18 neural recommenders published at major conferences, <a href="https://arxiv.org/abs/1907.06902">only 7 could be reproduced, and 6 of them often lost to simple methods</a>. A well-tuned product of vectors is still a serious rival.</p>
-<h2 id="practica">Practica</h2>
-<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
-<h3 id="adivina-la-nota">Adivina la nota</h3>
-<p>La factorización da a cada persona y a cada película unos pocos números. La nota prevista es la media general, más la manía de la persona, más la fama de la película, más el producto escalar de sus números. Escribe <code>paso(nota, media, bu, bi, p, q, lr)</code>: calcula el fallo, <code>nota - prevista</code>, y devuelve los nuevos <code>bu, bi, p, q</code>.</p>
+<h2 id="practica">Practice</h2>
+<p>Write the code right here: there is nothing to install. "Run" starts it and "Check" marks it. Python is downloaded the first time you press. The names in the code are in Spanish, like those of the course programs.</p>
+<h3 id="guess-the-rating">Guess the rating</h3>
+<p>Factorisation gives each person and each film a few numbers. The predicted rating is the overall mean, plus the person's quirk, plus the film's fame, plus the dot product of their numbers. Write <code>paso(nota, media, bu, bi, p, q, lr)</code>: it computes the miss, <code>nota - prevista</code> (actual minus predicted), and returns the new <code>bu, bi, p, q</code>.</p>
 <ul>
-<li><code>bu</code> y <code>bi</code> suben <code>lr * fallo</code>.</li>
-<li><code>p</code> sube <code>lr * fallo * q</code>, y <code>q</code> sube <code>lr * fallo * p</code>.</li>
+<li><code>bu</code> and <code>bi</code> go up by <code>lr * fallo</code>.</li>
+<li><code>p</code> goes up by <code>lr * fallo * q</code>, and <code>q</code> by <code>lr * fallo * p</code>.</li>
 </ul>
 <div class="editor" data-practica="28/factores"><pre><code>import numpy as np
 
@@ -168,15 +168,15 @@ def paso(nota, media, bu, bi, p, q, lr=0.1):
 bu, bi, p, q = 0.0, 0.0, np.array([0.1, 0.2]), np.array([0.3, 0.1])
 for _ in range(30):
     bu, bi, p, q = paso(5, 3, bu, bi, p, q)
-print("nota prevista:", 3 + bu + bi + p @ q)</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
-<h3 id="una-lista-con-variedad">Una lista con variedad</h3>
-<p>Un recomendador que solo repite lo que ya te gusta acaba aburriendo. Escribe <code>lista(notas, genero, k, por_genero)</code>: las <code>k</code> películas con más nota, de más a menos, sin poner más de <code>por_genero</code> de un mismo género. <code>notas</code> y <code>genero</code> son diccionarios con el título como clave.</p>
+print("predicted rating:", 3 + bu + bi + p @ q)</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<h3 id="a-list-with-variety">A list with variety</h3>
+<p>A recommender that only repeats what you already like ends up being boring. Write <code>lista(notas, genero, k, por_genero)</code>: the <code>k</code> films with the highest rating, from most to least, without including more than <code>por_genero</code> of the same genre. <code>notas</code> and <code>genero</code> are dictionaries with the title as the key.</p>
 <div class="editor" data-practica="28/variada"><pre><code>def lista(notas, genero, k=3, por_genero=1):
     ...
 
 notas = {"Alien": 9.5, "Aliens": 9.3, "Predator": 9.0, "Amelie": 8.1, "Up": 7.9}
-genero = {"Alien": "terror", "Aliens": "terror", "Predator": "terror", "Amelie": "romance", "Up": "animación"}
-print(lista(notas, genero))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+genero = {"Alien": "horror", "Aliens": "horror", "Predator": "horror", "Amelie": "romance", "Up": "animation"}
+print(lista(notas, genero))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
 <h2 id="exercises">Exercises</h2>
 <ol>
 <li>
@@ -206,7 +206,7 @@ print(lista(notas, genero))</code></pre><noscript><p>El editor necesita JavaScri
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
-<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/recomendador.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

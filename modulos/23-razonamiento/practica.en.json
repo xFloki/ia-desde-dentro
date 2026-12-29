@@ -1,0 +1,29 @@
+{
+ "pasos": {
+  "titulo": "Add in one go or step by step",
+  "enunciado": "Adding two long numbers in one go is hard; digit by digit, carrying one, it is always the same. Write `suma(a, b)` for two texts of the same length. It returns the result as text and the list of steps, from right to left. Each step is a tuple: digit of `a`, digit of `b`, what you were carrying, the digit you write and what you carry on.",
+  "pista": "Go through the digits with `zip(reversed(a), reversed(b))`. `divmod(total, 10)` gives in one go what you carry and what you write. If there is a carry left at the end, it goes in front.",
+  "pruebas": [
+   "Adds without carrying",
+   "Passes the carries along",
+   "The last carry goes in front",
+   "The steps show what it has done",
+   "With 30 digits it works just the same"
+  ],
+  "inicial": "def suma(a, b):\n    llevo, cifras, pasos = 0, \"\", []\n    ...\n    return cifras, pasos\n\nresultado, pasos = suma(\"478\", \"356\")\nfor x, y, antes, cifra, llevo in pasos:\n    print(f\"{x} + {y} + {antes} → write {cifra}, carry {llevo}\")\nprint(resultado)",
+  "solucion": "def suma(a, b):\n    llevo, cifras, pasos = 0, \"\", []\n    for x, y in zip(reversed(a), reversed(b)):\n        antes = llevo\n        llevo, cifra = divmod(int(x) + int(y) + antes, 10)\n        cifras = str(cifra) + cifras\n        pasos.append((int(x), int(y), antes, cifra, llevo))\n    if llevo:\n        cifras = str(llevo) + cifras\n    return cifras, pasos\n\nresultado, pasos = suma(\"478\", \"356\")\nfor x, y, antes, cifra, llevo in pasos:\n    print(f\"{x} + {y} + {antes} → write {cifra}, carry {llevo}\")\nprint(resultado)"
+ },
+ "votar": {
+  "titulo": "Ask several times",
+  "enunciado": "A model that is right 60% of the time gets better if you ask it several times and keep the most repeated answer. Write `votar(respuestas)`, the most repeated one, and `acierto(p, n, rng, veces)`, which simulates `veces` votes: in each one there are `n` answers, which are `\"bien\"` (right) with probability `p` and `\"mal\"` (wrong) otherwise. It returns the share of votes won by `\"bien\"`.",
+  "pista": "`Counter(respuestas).most_common(1)[0][0]` gives the most repeated one. For one answer: `\"bien\" if rng.random() < p else \"mal\"`.",
+  "pruebas": [
+   "The most repeated one wins",
+   "With a single answer, it is right as often as the model",
+   "With 25 it goes above 80%",
+   "If the model is wrong more than right, voting makes it worse"
+  ],
+  "inicial": "from collections import Counter\n\nimport numpy as np\n\ndef votar(respuestas):\n    ...\n\ndef acierto(p, n, rng, veces=2000):\n    ...\n\nrng = np.random.default_rng(0)\nfor n in (1, 5, 25):\n    print(n, \"answers:\", acierto(0.6, n, rng))",
+  "solucion": "from collections import Counter\n\nimport numpy as np\n\ndef votar(respuestas):\n    return Counter(respuestas).most_common(1)[0][0]\n\ndef acierto(p, n, rng, veces=2000):\n    ganadas = 0\n    for _ in range(veces):\n        respuestas = [\"bien\" if rng.random() < p else \"mal\" for _ in range(n)]\n        ganadas += votar(respuestas) == \"bien\"\n    return ganadas / veces\n\nrng = np.random.default_rng(0)\nfor n in (1, 5, 25):\n    print(n, \"answers:\", acierto(0.6, n, rng))"
+ }
+}

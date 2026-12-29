@@ -1,0 +1,27 @@
+{
+ "servidor": {
+  "titulo": "A minimal MCP server",
+  "enunciado": "MCP speaks JSON-RPC: a line of text comes in with `id`, `method` and `params`, and another goes out with the same `id`. Write `responder(linea, herramientas)`, which returns the answer as JSON text. It handles two methods:\n\n- `tools/list`: `result` is `{\"tools\": [names]}`.\n- `tools/call`: it runs `params[\"name\"]` with the `params[\"arguments\"]`. `result` is `{\"content\": whatever it returns}`.\n\nWith any other method, instead of `result` there is `\"error\": {\"code\": -32601, \"message\": \"Unknown method\"}`.",
+  "pista": "`json.loads` reads the line and `json.dumps` writes the answer. The arguments are a dictionary, so the call is `funcion(**argumentos)`.",
+  "pruebas": [
+   "It shows the tools there are",
+   "It calls the tool with its arguments",
+   "It answers with the same id",
+   "An unknown method gives an error and no result"
+  ],
+  "solucion": "import json\n\ndef responder(linea, herramientas):\n    peticion = json.loads(linea)\n    respuesta = {\"jsonrpc\": \"2.0\", \"id\": peticion[\"id\"]}\n    metodo, params = peticion[\"method\"], peticion.get(\"params\", {})\n    if metodo == \"tools/list\":\n        respuesta[\"result\"] = {\"tools\": list(herramientas)}\n    elif metodo == \"tools/call\":\n        funcion = herramientas[params[\"name\"]]\n        respuesta[\"result\"] = {\"content\": funcion(**params[\"arguments\"])}\n    else:\n        respuesta[\"error\"] = {\"code\": -32601, \"message\": \"Unknown method\"}\n    return json.dumps(respuesta)\n\nherramientas = {\"sumar\": lambda a, b: a + b}\nprint(responder('{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}', herramientas))"
+ },
+ "orquestador": {
+  "titulo": "Hand out and gather",
+  "enunciado": "An orchestrator gives one document to each worker and gathers what they find. Write `orquestar(trabajador, documentos)`. `documentos` goes from name to text, and `trabajador(texto)` returns a time limit in days, or `None` if it does not find one.\n\nReturn two things: a dictionary with the time limits found, and `True` if they contradict each other, that is, if there is more than one distinct limit.",
+  "pista": "Compare with `is not None`: a limit of 0 days is a limit too. For the contradiction, see how many distinct values there are with `set(...)`.",
+  "pruebas": [
+   "It gathers what each one finds",
+   "It leaves out whoever finds nothing",
+   "It warns if they contradict each other",
+   "A limit of 0 days counts"
+  ],
+  "inicial": "def orquestar(trabajador, documentos):\n    ...\n\ndef trabajador(texto):\n    numeros = [int(p) for p in texto.split() if p.isdigit()]\n    return numeros[0] if numeros else None\n\nprint(orquestar(trabajador, {\n    \"web\": \"You have 30 days to return it\",\n    \"contract\": \"The limit is 14 days\",\n    \"greeting\": \"Thank you for your order\",\n}))",
+  "solucion": "def orquestar(trabajador, documentos):\n    plazos = {}\n    for nombre, texto in documentos.items():\n        plazo = trabajador(texto)\n        if plazo is not None:\n            plazos[nombre] = plazo\n    return plazos, len(set(plazos.values())) > 1\n\ndef trabajador(texto):\n    numeros = [int(p) for p in texto.split() if p.isdigit()]\n    return numeros[0] if numeros else None\n\nprint(orquestar(trabajador, {\n    \"web\": \"You have 30 days to return it\",\n    \"contract\": \"The limit is 14 days\",\n    \"greeting\": \"Thank you for your order\",\n}))"
+ }
+}

@@ -1,0 +1,1 @@
+`destino.endswith("@barataria.example")` and `destino in pregunta`, joined with `and`. Notice what does not appear anywhere: the text of the order. That is why it does not matter how convincing it is.

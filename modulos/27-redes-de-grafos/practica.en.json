@@ -1,0 +1,26 @@
+{
+ "mensajes": {
+  "titulo": "Ask the neighbours",
+  "enunciado": "In a graph network, each node mixes its data with that of its neighbours. Write `mezclar(A, X)`: the new value of each node is the mean of its own and its neighbours'. `A[i, j]` is 1 if `i` and `j` are joined, and `X` has one row per node.",
+  "pista": "Add the identity so that each node counts itself: `M = A + np.eye(len(A))`. Divide each row by its sum and multiply by `X`.",
+  "pruebas": [
+   "In the row of three, the value reaches the neighbour",
+   "A node on its own stays as it is",
+   "If they all say the same, nothing changes"
+  ],
+  "inicial": "import numpy as np\n\ndef mezclar(A, X):\n    ...\n\n# Three nodes in a row: 0 — 1 — 2\nA = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])\nX = np.array([[9.0], [0.0], [0.0]])\nprint(mezclar(A, X))",
+  "solucion": "import numpy as np\n\ndef mezclar(A, X):\n    M = A + np.eye(len(A))\n    return M @ X / M.sum(axis=1, keepdims=True)\n\n# Three nodes in a row: 0 — 1 — 2\nA = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])\nX = np.array([[9.0], [0.0], [0.0]])\nprint(mezclar(A, X))"
+ },
+ "contagio": {
+  "titulo": "Labels that spread",
+  "enunciado": "You know the topic of a few articles and want to guess the rest from their citations. Write `contagiar(A, conocidas, temas, vueltas)`. `conocidas` (the known ones) goes from node to topic. Start with a table of zeros, nodes × topics, with a 1 where you already know. In each of the `vueltas` rounds, each node takes the mean of its neighbours and then the known ones are put back. Return the most voted topic for each node.",
+  "pista": "The mean of the neighbours is `A @ F / A.sum(axis=1, keepdims=True)`. To put a known one back, set its row to 0 and its topic to 1.",
+  "pruebas": [
+   "Each half of the row takes the topic of its end",
+   "The known ones do not change even if surrounded",
+   "It works with three topics"
+  ],
+  "inicial": "import numpy as np\n\ndef contagiar(A, conocidas, temas, vueltas=20):\n    F = np.zeros((len(A), temas))\n    ...\n    return F.argmax(axis=1)\n\n# Six nodes in a row. Only the topic of the two ends is known.\nA = np.zeros((6, 6))\nfor i in range(5):\n    A[i, i + 1] = A[i + 1, i] = 1\nprint(contagiar(A, {0: 0, 5: 1}, 2))",
+  "solucion": "import numpy as np\n\ndef contagiar(A, conocidas, temas, vueltas=20):\n    F = np.zeros((len(A), temas))\n    for vuelta in range(vueltas + 1):\n        if vuelta:\n            F = A @ F / A.sum(axis=1, keepdims=True)\n        for nodo, tema in conocidas.items():\n            F[nodo] = 0\n            F[nodo, tema] = 1\n    return F.argmax(axis=1)\n\n# Six nodes in a row. Only the topic of the two ends is known.\nA = np.zeros((6, 6))\nfor i in range(5):\n    A[i, i + 1] = A[i + 1, i] = 1\nprint(contagiar(A, {0: 0, 5: 1}, 2))"
+ }
+}

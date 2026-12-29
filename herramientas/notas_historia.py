@@ -22,24 +22,33 @@ def textos():
     """{ruta: texto} con las notas de ahora."""
     ficha = json.loads((RAIZ / "herramientas" / "web" / "historia.json").read_text(encoding="utf-8"))["capitulos"]
     modulos = {r.parent.name: re.match(r"# (\d+) · (.+)", r.read_text(encoding="utf-8")) for r in (RAIZ / "modulos").glob("*/README.md")}
+    web = json.loads((RAIZ / "herramientas" / "web" / "en" / "web.json").read_text(encoding="utf-8"))
+    en_ingles = {r.parent.name: r.read_text(encoding="utf-8").split("\n", 1)[0].split(" · ")[1] for r in (RAIZ / "modulos").glob("*/README.en.md")}
     examen, base = notas(), montar(2)
     total = len(base["EXAMEN"])
     completo = montar()
     inspeccion = sum(bien for *_, bien in completo["corregir_examen"](completo["INSPECCION"]))
     valores = {str(i): f"{n} de {total}" for i, n in enumerate(examen, 1)} | {"inspeccion": str(inspeccion)}
 
-    filas = []
+    filas, filas_en = [], []
     for i, (c, n) in enumerate(zip(ficha, examen), 1):
         carpeta = c["url"].removeprefix("historia/").removesuffix(".html")
         enlaces = ", ".join(f"[{modulos[m][2]}](../modulos/{m}/README.md)" for m in c["modulos"])
         filas.append(f"| {i} | [{c['titulo']}]({carpeta}/README.md) | {c['pieza']} | {enlaces} | {n} de {total} |")
+        titulo, *_ = (RAIZ / "historia" / carpeta / "README.en.md").read_text(encoding="utf-8").split("\n", 1)
+        enlaces = ", ".join(f"[{en_ingles[m]}](../modulos/{m}/README.en.md)" for m in c["modulos"])
+        filas_en.append(f"| {i} | [{titulo.split(' · ')[1]}]({carpeta}/README.en.md) | {web[c['pieza']]} | {enlaces} | {n} out of {total} |")
     tabla = "| | Capítulo | Pieza | Módulos | Examen |\n|---|---|---|---|---|\n" + "\n".join(filas)
+    tabla_en = "| | Chapter | Part | Modules | Exam |\n|---|---|---|---|---|\n" + "\n".join(filas_en)
 
     salida = {}
     for ruta in sorted((RAIZ / "historia").glob("**/README.md")):
         t = MARCA.sub(lambda m: m[1] + valores[m[2]] + m[3], ruta.read_text(encoding="utf-8"))
         t = re.sub(r"(<!-- capitulos -->\n).*?(<!-- /capitulos -->)", lambda m: f"{m[1]}\n{tabla}\n\n{m[2]}", t, flags=re.S)
         salida[ruta] = t
+    for ruta in sorted((RAIZ / "historia").glob("**/README.en.md")):
+        t = MARCA.sub(lambda m: m[1] + valores[m[2]].replace(" de ", " out of ") + m[3], ruta.read_text(encoding="utf-8"))
+        salida[ruta] = re.sub(r"(<!-- capitulos -->\n).*?(<!-- /capitulos -->)", lambda m: f"{m[1]}\n{tabla_en}\n\n{m[2]}", t, flags=re.S)
     return salida
 
 

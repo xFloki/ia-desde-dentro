@@ -15,7 +15,7 @@
   <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Syllabus</a>
   <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
-  <a href="../historia/index.html" class="solo-ancho">Historia</a>
+  <a href="../historia/index.html" class="solo-ancho">Story</a>
   <a href="../laboratorios.html">Labs</a>
   <a href="../glosario.html">Glossary</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -26,7 +26,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 14 of 33</p><h1>Advanced RAG</h1>
 <p class="pregunta">What do you do when the answer is spread over several places, or when the search engine brings back the wrong thing? You add pieces, one at a time, and keep only the ones that improve the measurement.</p><p class="ficha">It helps to have read <a href="../modulos/13-rag.html">RAG</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"><circle cx="62" cy="58" r="26"/><path d="M81,77 L104,100"/></g><rect x="128" y="30" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="34" width="62" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="62" width="22" height="18" style="fill:none;stroke:var(--linea-fuerte);stroke-width:3"/><rect x="158" y="66" width="48" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="94" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="98" width="56" height="10" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#first-of-all-do-you-need-it">First of all: do you need it?</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practica</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#first-of-all-do-you-need-it">First of all: do you need it?</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practice</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="the-idea">The idea</h2>
 <p>"Who leads the team that maintains Clavileño?" One document says that Clavileño is maintained by the Rocinante team. Another, that the Rocinante team is led by Sansón Carrasco. Neither answers on its own, and the second does not even mention Clavileño, so the search engine may easily miss it, or nobody may realise that it is the one needed.</p>
@@ -100,12 +100,12 @@ python modulos/14-rag-avanzado/reordenar.py</code></pre>
 <p><strong>A badly extracted graph invents paths.</strong> If "Rocinante" is at once a team, a horse and a meeting room, the hop can lead anywhere.</p>
 <p><strong>Vectors have a ceiling.</strong> With a fixed dimension there are combinations of documents that no query vector can return together. A better model alone does not fix it: you need more dimensions, or another kind of search.</p>
 <p><strong>Optimising for 14 questions.</strong> With so few, a single answer moves the score by seven points. Before adopting anything from this module, gather at least a hundred real questions.</p>
-<h2 id="practica">Practica</h2>
-<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
-<h3 id="resultados-que-no-se-repiten">Resultados que no se repiten</h3>
-<p>Si los tres mejores trozos dicen lo mismo, estás gastando sitio. MMR elige uno a uno el que más puntos tiene:</p>
-<p><code>equilibrio * relevancia - (1 - equilibrio) * parecido con el más parecido de los ya elegidos</code></p>
-<p>Escribe <code>mmr(relevancia, V, k, equilibrio)</code>, que devuelve las posiciones elegidas, en orden. <code>V</code> tiene un vector de longitud 1 por trozo.</p>
+<h2 id="practica">Practice</h2>
+<p>Write the code right here: there is nothing to install. "Run" starts it and "Check" marks it. Python is downloaded the first time you press. The names in the code are in Spanish, like those of the course programs.</p>
+<h3 id="results-that-do-not-repeat">Results that do not repeat</h3>
+<p>If the best three chunks say the same thing, you are wasting space. MMR chooses, one by one, whichever has most points:</p>
+<p><code>equilibrio * relevance - (1 - equilibrio) * similarity to the closest of those already chosen</code></p>
+<p>Write <code>mmr(relevancia, V, k, equilibrio)</code>, which returns the chosen positions, in order. <code>V</code> has one vector of length 1 per chunk.</p>
 <div class="editor" data-practica="14/mmr"><pre><code>import numpy as np
 
 def mmr(relevancia, V, k, equilibrio=0.5):
@@ -116,10 +116,10 @@ def mmr(relevancia, V, k, equilibrio=0.5):
     return elegidos
 
 relevancia = np.array([0.9, 0.89, 0.7])
-V = np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])  # los dos primeros son iguales
-print(mmr(relevancia, V, 2))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
-<h3 id="compara-palabra-por-palabra">Compara palabra por palabra</h3>
-<p>Un solo vector por texto resume demasiado. ColBERT guarda uno por palabra: cada palabra de la pregunta busca su mejor pareja en el documento, y se suman esos máximos. Escribe <code>maxsim(Q, D)</code>, con una fila por palabra.</p>
+V = np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])  # the first two are the same
+print(mmr(relevancia, V, 2))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<h3 id="compare-word-by-word">Compare word by word</h3>
+<p>A single vector per text summarises too much. ColBERT stores one per word: each word of the question looks for its best match in the document, and those maximums are added up. Write <code>maxsim(Q, D)</code>, with one row per word.</p>
 <div class="editor" data-practica="14/maxsim"><pre><code>import numpy as np
 
 def maxsim(Q, D):
@@ -128,7 +128,7 @@ def maxsim(Q, D):
 pregunta = np.array([[1.0, 0.0], [0.0, 1.0]])
 completo = np.array([[1.0, 0.0], [0.0, 1.0], [0.6, 0.8]])
 a_medias = np.array([[1.0, 0.0], [1.0, 0.0]])
-print(maxsim(pregunta, completo), maxsim(pregunta, a_medias))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+print(maxsim(pregunta, completo), maxsim(pregunta, a_medias))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
 <h2 id="exercises">Exercises</h2>
 <ol>
 <li>
@@ -157,7 +157,7 @@ print(maxsim(pregunta, completo), maxsim(pregunta, a_medias))</code></pre><noscr
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
-<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/buscador.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

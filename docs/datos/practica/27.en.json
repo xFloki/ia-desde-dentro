@@ -1,40 +1,40 @@
 {
  "27/mensajes": {
-  "titulo": "Pregunta a los vecinos",
-  "pista": "Suma la identidad para que cada nodo se cuente a sí mismo: <code>M = A + np.eye(len(A))</code>. Divide cada fila entre su suma y multiplica por <code>X</code>.",
-  "inicial": "import numpy as np\n\ndef mezclar(A, X):\n    ...\n\n# Tres nodos en fila: 0 — 1 — 2\nA = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])\nX = np.array([[9.0], [0.0], [0.0]])\nprint(mezclar(A, X))",
-  "solucion": "import numpy as np\n\ndef mezclar(A, X):\n    M = A + np.eye(len(A))\n    return M @ X / M.sum(axis=1, keepdims=True)\n\n# Tres nodos en fila: 0 — 1 — 2\nA = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])\nX = np.array([[9.0], [0.0], [0.0]])\nprint(mezclar(A, X))",
+  "titulo": "Ask the neighbours",
+  "pista": "Add the identity so that each node counts itself: <code>M = A + np.eye(len(A))</code>. Divide each row by its sum and multiply by <code>X</code>.",
+  "inicial": "import numpy as np\n\ndef mezclar(A, X):\n    ...\n\n# Three nodes in a row: 0 — 1 — 2\nA = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])\nX = np.array([[9.0], [0.0], [0.0]])\nprint(mezclar(A, X))",
+  "solucion": "import numpy as np\n\ndef mezclar(A, X):\n    M = A + np.eye(len(A))\n    return M @ X / M.sum(axis=1, keepdims=True)\n\n# Three nodes in a row: 0 — 1 — 2\nA = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])\nX = np.array([[9.0], [0.0], [0.0]])\nprint(mezclar(A, X))",
   "pruebas": [
    [
-    "En la fila de tres, el dato llega al vecino",
+    "In the row of three, the value reaches the neighbour",
     "igual(mezclar(np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]]), np.array([[9.], [0.], [0.]])), np.array([[4.5], [3.], [0.]]))"
    ],
    [
-    "Un nodo suelto se queda como está",
+    "A node on its own stays as it is",
     "igual(mezclar(np.zeros((2, 2)), np.array([[1., 2.], [3., 4.]])), np.array([[1., 2.], [3., 4.]]))"
    ],
    [
-    "Si todos dicen lo mismo, nada cambia",
+    "If they all say the same, nothing changes",
     "igual(mezclar(np.ones((4, 4)) - np.eye(4), np.full((4, 2), 7.)), np.full((4, 2), 7.))"
    ]
   ]
  },
  "27/contagio": {
-  "titulo": "Etiquetas que se contagian",
-  "pista": "La media de los vecinos es <code>A @ F / A.sum(axis=1, keepdims=True)</code>. Para reponer una conocida, pon su fila a 0 y su tema a 1.",
-  "inicial": "import numpy as np\n\ndef contagiar(A, conocidas, temas, vueltas=20):\n    F = np.zeros((len(A), temas))\n    ...\n    return F.argmax(axis=1)\n\n# Seis nodos en fila. Solo se sabe el tema de los dos extremos.\nA = np.zeros((6, 6))\nfor i in range(5):\n    A[i, i + 1] = A[i + 1, i] = 1\nprint(contagiar(A, {0: 0, 5: 1}, 2))",
-  "solucion": "import numpy as np\n\ndef contagiar(A, conocidas, temas, vueltas=20):\n    F = np.zeros((len(A), temas))\n    for vuelta in range(vueltas + 1):\n        if vuelta:\n            F = A @ F / A.sum(axis=1, keepdims=True)\n        for nodo, tema in conocidas.items():\n            F[nodo] = 0\n            F[nodo, tema] = 1\n    return F.argmax(axis=1)\n\n# Seis nodos en fila. Solo se sabe el tema de los dos extremos.\nA = np.zeros((6, 6))\nfor i in range(5):\n    A[i, i + 1] = A[i + 1, i] = 1\nprint(contagiar(A, {0: 0, 5: 1}, 2))",
+  "titulo": "Labels that spread",
+  "pista": "The mean of the neighbours is <code>A @ F / A.sum(axis=1, keepdims=True)</code>. To put a known one back, set its row to 0 and its topic to 1.",
+  "inicial": "import numpy as np\n\ndef contagiar(A, conocidas, temas, vueltas=20):\n    F = np.zeros((len(A), temas))\n    ...\n    return F.argmax(axis=1)\n\n# Six nodes in a row. Only the topic of the two ends is known.\nA = np.zeros((6, 6))\nfor i in range(5):\n    A[i, i + 1] = A[i + 1, i] = 1\nprint(contagiar(A, {0: 0, 5: 1}, 2))",
+  "solucion": "import numpy as np\n\ndef contagiar(A, conocidas, temas, vueltas=20):\n    F = np.zeros((len(A), temas))\n    for vuelta in range(vueltas + 1):\n        if vuelta:\n            F = A @ F / A.sum(axis=1, keepdims=True)\n        for nodo, tema in conocidas.items():\n            F[nodo] = 0\n            F[nodo, tema] = 1\n    return F.argmax(axis=1)\n\n# Six nodes in a row. Only the topic of the two ends is known.\nA = np.zeros((6, 6))\nfor i in range(5):\n    A[i, i + 1] = A[i + 1, i] = 1\nprint(contagiar(A, {0: 0, 5: 1}, 2))",
   "pruebas": [
    [
-    "Cada mitad de la fila se queda con el tema de su extremo",
+    "Each half of the row takes the topic of its end",
     "A = np.eye(6, k=1) + np.eye(6, k=-1); igual(np.asarray(contagiar(A, {0: 0, 5: 1}, 2)), np.array([0, 0, 0, 1, 1, 1]))"
    ],
    [
-    "Las conocidas no cambian aunque estén rodeadas",
+    "The known ones do not change even if surrounded",
     "A = np.ones((5, 5)) - np.eye(5); igual(np.asarray(contagiar(A, {0: 1, 1: 0, 2: 0, 3: 0}, 2))[0], 1)"
    ],
    [
-    "Funciona con tres temas",
+    "It works with three topics",
     "A = np.eye(6, k=3) + np.eye(6, k=-3); igual(np.asarray(contagiar(A, {0: 2, 1: 1, 2: 0}, 3)), np.array([2, 1, 0, 2, 1, 0]))"
    ]
   ]

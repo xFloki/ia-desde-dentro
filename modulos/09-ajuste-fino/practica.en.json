@@ -1,0 +1,28 @@
+{
+ "lora": {
+  "titulo": "A fine-tune that takes up almost nothing",
+  "enunciado": "LoRA leaves the large matrix `W` alone and trains two small ones, `A` and `B`. The result is the usual one plus a correction: `x @ W + (x @ A @ B) * escala`. Write two functions:\n\n- `con_lora(x, W, A, B, escala)`: the corrected output.\n- `parametros(entrada, salida, rango)`: how many numbers are trained, for a given input size, output size and rank.",
+  "pista": "`A` measures input × rank and `B` measures rank × output. The parameters are the total number of cells in the two.",
+  "pruebas": [
+   "With B at zero, nothing changes",
+   "It adds the correction with its scale",
+   "With rank 8, a 4096 × 4096 matrix comes down to 65,536 numbers",
+   "It works if the matrix is not square"
+  ],
+  "inicial": "import numpy as np\n\ndef con_lora(x, W, A, B, escala=1.0):\n    ...\n\ndef parametros(entrada, salida, rango):\n    ...\n\nprint(\"whole matrix:\", 4096 * 4096)\nprint(\"rank 8 LoRA:\", parametros(4096, 4096, 8))",
+  "solucion": "import numpy as np\n\ndef con_lora(x, W, A, B, escala=1.0):\n    return x @ W + (x @ A @ B) * escala\n\ndef parametros(entrada, salida, rango):\n    return entrada * rango + rango * salida\n\nprint(\"whole matrix:\", 4096 * 4096)\nprint(\"rank 8 LoRA:\", parametros(4096, 4096, 8))"
+ },
+ "dpo": {
+  "titulo": "Learn from a comparison",
+  "enunciado": "DPO learns from pairs: people liked one answer more than another. It measures how much the model has raised the good one compared with the original, and how much the bad one. The loss is\n\n$$-\\log \\sigma\\big(\\beta\\,(\\text{rise of the good one} - \\text{rise of the bad one})\\big)$$\n\nwhere $\\sigma(z) = 1 / (1 + e^{-z})$. You receive logarithms of probabilities, so a rise is a subtraction.",
+  "pista": "The rise of the good one is `buena - buena_ref`. Put the two together in `z`, multiply by `beta` and apply the sigmoid.",
+  "pruebas": [
+   "With no changes, the loss is log(2)",
+   "Raising the good one reduces it",
+   "Only the change from the original matters",
+   "Beta multiplies the difference"
+  ],
+  "inicial": "import numpy as np\n\ndef perdida_dpo(buena, mala, buena_ref, mala_ref, beta=1.0):\n    ...\n\nprint(\"no changes:        \", perdida_dpo(-2.0, -2.0, -2.0, -2.0))\nprint(\"good one goes up:  \", perdida_dpo(-1.0, -3.0, -2.0, -2.0))\nprint(\"wrong one goes up: \", perdida_dpo(-3.0, -1.0, -2.0, -2.0))",
+  "solucion": "import numpy as np\n\ndef perdida_dpo(buena, mala, buena_ref, mala_ref, beta=1.0):\n    z = beta * ((buena - buena_ref) - (mala - mala_ref))\n    return -np.log(1 / (1 + np.exp(-z)))\n\nprint(\"no changes:        \", perdida_dpo(-2.0, -2.0, -2.0, -2.0))\nprint(\"good one goes up:  \", perdida_dpo(-1.0, -3.0, -2.0, -2.0))\nprint(\"wrong one goes up: \", perdida_dpo(-3.0, -1.0, -2.0, -2.0))"
+ }
+}

@@ -1,40 +1,40 @@
 {
  "05/coseno": {
-  "titulo": "Mide el parecido",
-  "pista": "<code>a @ b</code> es el producto escalar y <code>np.linalg.norm(a)</code> es la longitud de <code>a</code>.",
+  "titulo": "Measure the similarity",
+  "pista": "<code>a @ b</code> is the dot product and <code>np.linalg.norm(a)</code> is the length of <code>a</code>.",
   "inicial": "import numpy as np\n\ndef coseno(a, b):\n    ...\n\nprint(coseno(np.array([1.0, 2.0]), np.array([10.0, 20.0])))",
   "solucion": "import numpy as np\n\ndef coseno(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\nprint(coseno(np.array([1.0, 2.0]), np.array([10.0, 20.0])))",
   "pruebas": [
    [
-    "Un vector diez veces más largo da 1",
+    "A vector ten times longer gives 1",
     "igual(coseno(np.array([1., 2.]), np.array([10., 20.])), 1)"
    ],
    [
-    "Dos vectores en ángulo recto dan 0",
+    "Two vectors at a right angle give 0",
     "igual(coseno(np.array([1., 0.]), np.array([0., 3.])), 0)"
    ],
    [
-    "Dos opuestos dan −1",
+    "Two opposites give −1",
     "igual(coseno(np.array([1., 1.]), np.array([-2., -2.])), -1)"
    ]
   ]
  },
  "05/vecinos": {
-  "titulo": "Busca las palabras vecinas",
-  "pista": "<code>sorted(lista, key=..., reverse=True)</code> ordena de mayor a menor. La <code>key</code> puede ser <code>lambda p: coseno(vectores[palabra], vectores[p])</code>.",
-  "inicial": "import numpy as np\n\ndef coseno(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\ndef vecinos(palabra, vectores, k=2):\n    ...\n\n# Tres números por palabra: cuánto tiene de animal, de casa y de comida.\nvectores = {\n    \"gato\": np.array([0.9, 0.4, 0.0]),\n    \"perro\": np.array([0.9, 0.5, 0.1]),\n    \"lobo\": np.array([1.0, 0.0, 0.1]),\n    \"mesa\": np.array([0.0, 0.9, 0.3]),\n    \"pan\": np.array([0.1, 0.2, 0.9]),\n}\nprint(vecinos(\"gato\", vectores))",
-  "solucion": "import numpy as np\n\ndef coseno(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\ndef vecinos(palabra, vectores, k=2):\n    otras = [p for p in vectores if p != palabra]\n    otras.sort(key=lambda p: coseno(vectores[palabra], vectores[p]), reverse=True)\n    return otras[:k]\n\n# Tres números por palabra: cuánto tiene de animal, de casa y de comida.\nvectores = {\n    \"gato\": np.array([0.9, 0.4, 0.0]),\n    \"perro\": np.array([0.9, 0.5, 0.1]),\n    \"lobo\": np.array([1.0, 0.0, 0.1]),\n    \"mesa\": np.array([0.0, 0.9, 0.3]),\n    \"pan\": np.array([0.1, 0.2, 0.9]),\n}\nprint(vecinos(\"gato\", vectores))",
+  "titulo": "Find the neighbouring words",
+  "pista": "<code>sorted(lista, key=..., reverse=True)</code> sorts from largest to smallest. The <code>key</code> can be <code>lambda p: coseno(vectores[palabra], vectores[p])</code>.",
+  "inicial": "import numpy as np\n\ndef coseno(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\ndef vecinos(palabra, vectores, k=2):\n    ...\n\n# Three numbers per word: how much it has of animal, of home and of food.\nvectores = {\n    \"cat\": np.array([0.9, 0.4, 0.0]),\n    \"dog\": np.array([0.9, 0.5, 0.1]),\n    \"wolf\": np.array([1.0, 0.0, 0.1]),\n    \"table\": np.array([0.0, 0.9, 0.3]),\n    \"bread\": np.array([0.1, 0.2, 0.9]),\n}\nprint(vecinos(\"cat\", vectores))",
+  "solucion": "import numpy as np\n\ndef coseno(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\ndef vecinos(palabra, vectores, k=2):\n    otras = [p for p in vectores if p != palabra]\n    otras.sort(key=lambda p: coseno(vectores[palabra], vectores[p]), reverse=True)\n    return otras[:k]\n\n# Three numbers per word: how much it has of animal, of home and of food.\nvectores = {\n    \"cat\": np.array([0.9, 0.4, 0.0]),\n    \"dog\": np.array([0.9, 0.5, 0.1]),\n    \"wolf\": np.array([1.0, 0.0, 0.1]),\n    \"table\": np.array([0.0, 0.9, 0.3]),\n    \"bread\": np.array([0.1, 0.2, 0.9]),\n}\nprint(vecinos(\"cat\", vectores))",
   "pruebas": [
    [
-    "Los vecinos salen de más a menos parecido",
+    "The neighbours come out from most to least similar",
     "v = {\"a\": np.array([1., 0.]), \"b\": np.array([0., 1.]), \"c\": np.array([1., .1]), \"d\": np.array([1., 1.])}; igual(vecinos(\"a\", v, 3), [\"c\", \"d\", \"b\"])"
    ],
    [
-    "Devuelve solo k",
+    "It returns only k",
     "v = {\"a\": np.array([1., 0.]), \"b\": np.array([0., 1.]), \"c\": np.array([1., .1])}; igual(vecinos(\"a\", v, 1), [\"c\"])"
    ],
    [
-    "La propia palabra no cuenta",
+    "The word itself does not count",
     "v = {\"a\": np.array([1., 0.]), \"b\": np.array([2., 0.])}; igual(vecinos(\"a\", v, 5), [\"b\"])"
    ]
   ]

@@ -15,7 +15,7 @@
   <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Syllabus</a>
   <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
-  <a href="../historia/index.html" class="solo-ancho">Historia</a>
+  <a href="../historia/index.html" class="solo-ancho">Story</a>
   <a href="../laboratorios.html">Labs</a>
   <a href="../glosario.html">Glossary</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -26,7 +26,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 20 of 33</p><h1>Evaluation</h1>
 <p class="pregunta">How do you know whether a change has improved anything? By measuring with fixed cases, working out how much the measurement wobbles, and being suspicious of whoever gives the marks.</p><p class="ficha">It helps to have read <a href="../modulos/01-aprender-de-datos.html">Learning from data</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="108" width="15" height="8" class="f4"/><rect x="53" y="96" width="15" height="20" class="f4"/><rect x="72" y="74" width="15" height="42" class="f4"/><rect x="91" y="46" width="15" height="70" class="f5"/><rect x="110" y="28" width="15" height="88" class="f5"/><rect x="129" y="42" width="15" height="74" class="f5"/><rect x="148" y="70" width="15" height="46" class="f5"/><rect x="167" y="94" width="15" height="22" class="f5"/><rect x="186" y="107" width="15" height="9" class="f5"/><path d="M88,18 V118" class="lt"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practica</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practice</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="the-idea">The idea</h2>
 <p>You change your assistant's prompt, try three questions, they come out better, and you publish it. The next day there are complaints: it got better at those three and worse at forty others you did not look at.</p>
@@ -141,18 +141,18 @@ cola = (<span class="cod-n">1</span> - confianza) / <span class="cod-n">2</span>
 <p><strong>What gets measured gets optimised.</strong> If you reward short answers, they will be short. Always carry some measure that pulls the other way.</p>
 <p><strong>The average hides things.</strong> An overall 90% can be 98% in Spanish and 40% in Catalan. Break the results down by group.</p>
 <p><strong>For an agent, getting it right once is not enough.</strong> If it solves the task in three out of four attempts, the probability of doing it eight times in a row is 10%.</p>
-<h2 id="practica">Practica</h2>
-<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
-<h3 id="precision-y-cobertura">Precisión y cobertura</h3>
-<p>Un detector de spam puede fallar de dos maneras. La <strong>precisión</strong> dice cuántos de los que marcó eran spam. La <strong>cobertura</strong> (<em>recall</em>), cuántos de los que eran spam marcó. Escribe <code>metricas(real, dicho)</code>, dos listas de <code>True</code> y <code>False</code>, que devuelve las dos. Si no marcó ninguno, la precisión es 0; si no había ninguno, la cobertura es 0.</p>
+<h2 id="practica">Practice</h2>
+<p>Write the code right here: there is nothing to install. "Run" starts it and "Check" marks it. Python is downloaded the first time you press. The names in the code are in Spanish, like those of the course programs.</p>
+<h3 id="precision-and-recall">Precision and recall</h3>
+<p>A spam detector can fail in two ways. <strong>Precision</strong> says how many of those it marked were spam. <strong>Recall</strong>, how many of those that were spam it marked. Write <code>metricas(real, dicho)</code>, given two lists of <code>True</code> and <code>False</code> (what it was and what the detector said), which returns the two. If it marked none, precision is 0; if there were none, recall is 0.</p>
 <div class="editor" data-practica="20/metricas"><pre><code>def metricas(real, dicho):
     ...
 
 real = [True, True, True, True, False, False]
 dicho = [True, False, False, False, False, False]
-print(metricas(real, dicho))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
-<h3 id="es-mejor-o-es-suerte">¿Es mejor, o es suerte?</h3>
-<p>Un 80 % en 50 preguntas no es lo mismo que en 5.000. Para saber cuánto bailaría la nota, repite el examen sin repetirlo: sortea tus propios resultados con reposición muchas veces y mira entre qué valores cae la media. Escribe <code>intervalo(notas, rng, veces)</code>, que devuelve los percentiles 2,5 y 97,5 de esas medias.</p>
+print(metricas(real, dicho))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<h3 id="is-it-better-or-is-it-luck">Is it better, or is it luck?</h3>
+<p>80% on 50 questions is not the same as on 5,000. To know how much the score might wobble, repeat the exam without repeating it: draw from your own results with replacement many times and see between which values the mean falls. Write <code>intervalo(notas, rng, veces)</code>, which returns the 2.5 and 97.5 percentiles of those means.</p>
 <div class="editor" data-practica="20/intervalo"><pre><code>import numpy as np
 
 def intervalo(notas, rng, veces=2000):
@@ -160,8 +160,8 @@ def intervalo(notas, rng, veces=2000):
 
 rng = np.random.default_rng(0)
 for n in (50, 5000):
-    notas = np.arange(n) % 5 != 0  # acierta 4 de cada 5
-    print(n, intervalo(notas, rng))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+    notas = np.arange(n) % 5 != 0  # right 4 times out of 5
+    print(n, intervalo(notas, rng))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
 <h2 id="exercises">Exercises</h2>
 <ol>
 <li>
@@ -190,7 +190,7 @@ for n in (50, 5000):
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
-<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/evaluacion.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

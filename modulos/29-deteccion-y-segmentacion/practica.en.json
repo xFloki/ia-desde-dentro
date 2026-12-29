@@ -1,0 +1,23 @@
+{
+ "iou": {
+  "titulo": "How much do two boxes overlap?",
+  "enunciado": "To know whether a detector was right, its box is compared with the correct one: the area they share divided by the area they cover between them. Write `iou(a, b)`. A box is `(x0, y0, x1, y1)`.",
+  "pista": "The shared zone starts at the larger of the starts and finishes at the smaller of the ends. If a side comes out negative, they do not touch: use `max(0, …)`. The union is the sum of the areas minus the shared part.",
+  "pruebas": [
+   "The same box gives 1",
+   "Half and half gives a third",
+   "If they do not touch, 0",
+   "One inside the other"
+  ]
+ },
+ "sin-repetir": {
+  "titulo": "One box per object",
+  "enunciado": "A detector often points at the same object several times. Write `sin_repetir(cajas, puntos, tope)`: look at the boxes from most to fewest points and keep one only if it does not overlap any of those kept by more than `tope`. Return the kept positions, in that order. The `iou` function is already written.",
+  "pista": "`sorted(range(len(cajas)), key=lambda i: -puntos[i])` gives the positions from most to fewest points.",
+  "pruebas": [
+   "Out of two almost the same, it keeps the one with more points",
+   "With a high limit it keeps them all",
+   "If they do not touch, it removes none"
+  ]
+ }
+}

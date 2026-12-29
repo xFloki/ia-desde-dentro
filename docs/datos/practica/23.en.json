@@ -1,52 +1,52 @@
 {
  "23/pasos": {
-  "titulo": "Sumar de golpe o paso a paso",
-  "pista": "Recorre las cifras con <code>zip(reversed(a), reversed(b))</code>. <code>divmod(total, 10)</code> da de una vez la que te llevas y la que escribes. Si al final queda una llevada, va delante.",
-  "inicial": "def suma(a, b):\n    llevo, cifras, pasos = 0, \"\", []\n    ...\n    return cifras, pasos\n\nresultado, pasos = suma(\"478\", \"356\")\nfor x, y, antes, cifra, llevo in pasos:\n    print(f\"{x} + {y} + {antes} → escribo {cifra}, me llevo {llevo}\")\nprint(resultado)",
-  "solucion": "def suma(a, b):\n    llevo, cifras, pasos = 0, \"\", []\n    for x, y in zip(reversed(a), reversed(b)):\n        antes = llevo\n        llevo, cifra = divmod(int(x) + int(y) + antes, 10)\n        cifras = str(cifra) + cifras\n        pasos.append((int(x), int(y), antes, cifra, llevo))\n    if llevo:\n        cifras = str(llevo) + cifras\n    return cifras, pasos\n\nresultado, pasos = suma(\"478\", \"356\")\nfor x, y, antes, cifra, llevo in pasos:\n    print(f\"{x} + {y} + {antes} → escribo {cifra}, me llevo {llevo}\")\nprint(resultado)",
+  "titulo": "Add in one go or step by step",
+  "pista": "Go through the digits with <code>zip(reversed(a), reversed(b))</code>. <code>divmod(total, 10)</code> gives in one go what you carry and what you write. If there is a carry left at the end, it goes in front.",
+  "inicial": "def suma(a, b):\n    llevo, cifras, pasos = 0, \"\", []\n    ...\n    return cifras, pasos\n\nresultado, pasos = suma(\"478\", \"356\")\nfor x, y, antes, cifra, llevo in pasos:\n    print(f\"{x} + {y} + {antes} → write {cifra}, carry {llevo}\")\nprint(resultado)",
+  "solucion": "def suma(a, b):\n    llevo, cifras, pasos = 0, \"\", []\n    for x, y in zip(reversed(a), reversed(b)):\n        antes = llevo\n        llevo, cifra = divmod(int(x) + int(y) + antes, 10)\n        cifras = str(cifra) + cifras\n        pasos.append((int(x), int(y), antes, cifra, llevo))\n    if llevo:\n        cifras = str(llevo) + cifras\n    return cifras, pasos\n\nresultado, pasos = suma(\"478\", \"356\")\nfor x, y, antes, cifra, llevo in pasos:\n    print(f\"{x} + {y} + {antes} → write {cifra}, carry {llevo}\")\nprint(resultado)",
   "pruebas": [
    [
-    "Suma sin llevadas",
+    "Adds without carrying",
     "igual(suma(\"12\", \"34\")[0], \"46\")"
    ],
    [
-    "Arrastra las llevadas",
+    "Passes the carries along",
     "igual(suma(\"478\", \"356\")[0], \"834\")"
    ],
    [
-    "La última llevada va delante",
+    "The last carry goes in front",
     "igual(suma(\"99\", \"01\")[0], \"100\")"
    ],
    [
-    "Los pasos cuentan lo que ha hecho",
+    "The steps show what it has done",
     "igual(suma(\"478\", \"356\")[1], [(8, 6, 0, 4, 1), (7, 5, 1, 3, 1), (4, 3, 1, 8, 0)])"
    ],
    [
-    "Con 30 cifras funciona igual",
+    "With 30 digits it works just the same",
     "igual(suma(\"9\" * 30, \"0\" * 29 + \"1\")[0], \"1\" + \"0\" * 30)"
    ]
   ]
  },
  "23/votar": {
-  "titulo": "Pregunta varias veces",
-  "pista": "<code>Counter(respuestas).most_common(1)[0][0]</code> da la más repetida. Para una respuesta: <code>\"bien\" if rng.random() &lt; p else \"mal\"</code>.",
-  "inicial": "from collections import Counter\n\nimport numpy as np\n\ndef votar(respuestas):\n    ...\n\ndef acierto(p, n, rng, veces=2000):\n    ...\n\nrng = np.random.default_rng(0)\nfor n in (1, 5, 25):\n    print(n, \"respuestas:\", acierto(0.6, n, rng))",
-  "solucion": "from collections import Counter\n\nimport numpy as np\n\ndef votar(respuestas):\n    return Counter(respuestas).most_common(1)[0][0]\n\ndef acierto(p, n, rng, veces=2000):\n    ganadas = 0\n    for _ in range(veces):\n        respuestas = [\"bien\" if rng.random() < p else \"mal\" for _ in range(n)]\n        ganadas += votar(respuestas) == \"bien\"\n    return ganadas / veces\n\nrng = np.random.default_rng(0)\nfor n in (1, 5, 25):\n    print(n, \"respuestas:\", acierto(0.6, n, rng))",
+  "titulo": "Ask several times",
+  "pista": "<code>Counter(respuestas).most_common(1)[0][0]</code> gives the most repeated one. For one answer: <code>\"bien\" if rng.random() &lt; p else \"mal\"</code>.",
+  "inicial": "from collections import Counter\n\nimport numpy as np\n\ndef votar(respuestas):\n    ...\n\ndef acierto(p, n, rng, veces=2000):\n    ...\n\nrng = np.random.default_rng(0)\nfor n in (1, 5, 25):\n    print(n, \"answers:\", acierto(0.6, n, rng))",
+  "solucion": "from collections import Counter\n\nimport numpy as np\n\ndef votar(respuestas):\n    return Counter(respuestas).most_common(1)[0][0]\n\ndef acierto(p, n, rng, veces=2000):\n    ganadas = 0\n    for _ in range(veces):\n        respuestas = [\"bien\" if rng.random() < p else \"mal\" for _ in range(n)]\n        ganadas += votar(respuestas) == \"bien\"\n    return ganadas / veces\n\nrng = np.random.default_rng(0)\nfor n in (1, 5, 25):\n    print(n, \"answers:\", acierto(0.6, n, rng))",
   "pruebas": [
    [
-    "Gana la más repetida",
+    "The most repeated one wins",
     "igual(votar([\"a\", \"b\", \"b\", \"c\"]), \"b\")"
    ],
    [
-    "Con una sola respuesta, acierta lo que acierta el modelo",
+    "With a single answer, it is right as often as the model",
     "assert abs(acierto(.6, 1, np.random.default_rng(1), 4000) - .6) < .04"
    ],
    [
-    "Con 25 pasa del 80 %",
+    "With 25 it goes above 80%",
     "assert acierto(.6, 25, np.random.default_rng(1), 1500) > .8"
    ],
    [
-    "Si el modelo falla más que acierta, votar lo empeora",
+    "If the model is wrong more than right, voting makes it worse",
     "assert acierto(.4, 25, np.random.default_rng(1), 1500) < .2"
    ]
   ]

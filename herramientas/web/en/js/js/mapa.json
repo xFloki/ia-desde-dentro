@@ -1,0 +1,20 @@
+{
+ "Hecho": "Done",
+ "Te toca": "You are here",
+ "Módulos hechos": "Modules done",
+ "Se puede empezar por aquí.": "You can start here.",
+ "Ya sabes lo que pide.": "You already know what it needs.",
+ "Antes conviene leer: ${faltan.join(\", \")}.": "It is best to read first: ${faltan.join(\", \")}.",
+ "✓ Hecho": "✓ Done",
+ "Ya me lo sé": "I already know this",
+ "Llevas ${cuantos} de ${nodos.length} módulos": "You have done ${cuantos} of ${nodos.length} modules",
+ "${nodos.length} módulos por encender": "${nodos.length} modules to light up",
+ "${pide} Ejercicios resueltos: ${resueltos} de ${practica.length}.": "${pide} Exercises solved: ${resueltos} of ${practica.length}.",
+ "Después podrás con: ${despues.join(\", \")}.": "Next you will be ready for: ${despues.join(\", \")}.",
+ "Abrir la lección": "Open the lesson",
+ "Todo el mapa": "The whole map",
+ "Modo historia": "Story mode",
+ "La historia tiene ${historia.length} capítulos. El número de cada módulo es el del capítulo que lo usa.": "The story has ${historia.length} chapters. The number on each module is the chapter that uses it.",
+ "${nums.length} módulos, en este orden: ${nums.join(\", \")}.": "${nums.length} modules, in this order: ${nums.join(\", \")}.",
+ "Seguir la historia": "Follow the story"
+}

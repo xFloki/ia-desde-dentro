@@ -1,0 +1,25 @@
+{
+ "metricas": {
+  "titulo": "Precision and recall",
+  "enunciado": "A spam detector can fail in two ways. **Precision** says how many of those it marked were spam. **Recall**, how many of those that were spam it marked. Write `metricas(real, dicho)`, given two lists of `True` and `False` (what it was and what the detector said), which returns the two. If it marked none, precision is 0; if there were none, recall is 0.",
+  "pista": "Count the hits: `sum(r and d for r, d in zip(real, dicho))`. Precision divides by those marked and recall by the real ones.",
+  "pruebas": [
+   "Marking just one and getting it right: perfect precision and poor recall",
+   "Marking everything: perfect recall and worse precision",
+   "If it marks nothing, it does not divide by zero",
+   "If there was no spam, neither"
+  ]
+ },
+ "intervalo": {
+  "titulo": "Is it better, or is it luck?",
+  "enunciado": "80% on 50 questions is not the same as on 5,000. To know how much the score might wobble, repeat the exam without repeating it: draw from your own results with replacement many times and see between which values the mean falls. Write `intervalo(notas, rng, veces)`, which returns the 2.5 and 97.5 percentiles of those means.",
+  "pista": "`rng.choice(notas, len(notas))` draws with replacement. `np.percentile(medias, [2.5, 97.5])` gives the two ends.",
+  "pruebas": [
+   "With 50 questions, 80% goes from about 68 to 90%",
+   "With more questions it narrows",
+   "If it gets everything right, there is no doubt"
+  ],
+  "inicial": "import numpy as np\n\ndef intervalo(notas, rng, veces=2000):\n    ...\n\nrng = np.random.default_rng(0)\nfor n in (50, 5000):\n    notas = np.arange(n) % 5 != 0  # right 4 times out of 5\n    print(n, intervalo(notas, rng))",
+  "solucion": "import numpy as np\n\ndef intervalo(notas, rng, veces=2000):\n    medias = [rng.choice(notas, len(notas)).mean() for _ in range(veces)]\n    return np.percentile(medias, [2.5, 97.5])\n\nrng = np.random.default_rng(0)\nfor n in (50, 5000):\n    notas = np.arange(n) % 5 != 0  # right 4 times out of 5\n    print(n, intervalo(notas, rng))"
+ }
+}

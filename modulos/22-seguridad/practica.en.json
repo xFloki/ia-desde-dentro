@@ -1,0 +1,26 @@
+{
+ "triada": {
+  "titulo": "The lethal trifecta",
+  "enunciado": "An assistant can leak your data if it brings three things together: it reads private data, it reads texts from strangers and it can send something out. Two are not enough. Write `peligro(herramientas)`. Each tool is a dictionary with the keys `privados` (private), `desconocidos` (strangers) and `envia` (sends), set to `True` or `False`. Return `True` if between them all they add up to the three.",
+  "pista": "`any(h[\"envia\"] for h in herramientas)` says whether any of them can send. Each leg may come from a different tool.",
+  "pruebas": [
+   "A tool with all three legs is dangerous",
+   "The legs add up across tools",
+   "Two are not enough",
+   "With no tools there is no danger"
+  ]
+ },
+ "procedencia": {
+  "titulo": "Remember where it comes from",
+  "enunciado": "Filtering suspicious phrases does not work: there is always another way to say it. It works better to remember where each piece of data comes from. Here a piece of data is a tuple `(text, trusted)`.\n\n- `unir(a, b)` joins two pieces with a space. The result is only trusted if both are.\n- `enviar(destino, cuerpo)` returns `\"enviado\"` (sent) if the recipient is trusted and `\"bloqueado\"` (blocked) if not. The body can come from anyone; what a stranger cannot do is choose who it is sent to.",
+  "pista": "Never look at the text. Decide only with the second part of the tuple.",
+  "pruebas": [
+   "Joining two trusted ones gives a trusted one",
+   "Outside data is contagious",
+   "A stranger does not choose the recipient",
+   "The body may carry outside text"
+  ],
+  "inicial": "def unir(a, b):\n    ...\n\ndef enviar(destino, cuerpo):\n    ...\n\nmia = (\"ana@company.com\", True)              # written by the person\najena = (\"thief@bad.com\", False)          # came out of an incoming email\nprint(enviar(mia, (\"Email summary\", False)))\nprint(enviar(ajena, (\"Passwords\", True)))",
+  "solucion": "def unir(a, b):\n    return a[0] + \" \" + b[0], a[1] and b[1]\n\ndef enviar(destino, cuerpo):\n    return \"enviado\" if destino[1] else \"bloqueado\"\n\nmia = (\"ana@company.com\", True)              # written by the person\najena = (\"thief@bad.com\", False)          # came out of an incoming email\nprint(enviar(mia, (\"Email summary\", False)))\nprint(enviar(ajena, (\"Passwords\", True)))"
+ }
+}

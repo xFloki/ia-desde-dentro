@@ -1,44 +1,44 @@
 {
  "14/mmr": {
-  "titulo": "Resultados que no se repiten",
-  "pista": "<code>V @ V[elegidos].T</code> da el parecido de cada trozo con cada elegido, y <code>.max(axis=1)</code> se queda con el mayor. Para el primero no hay elegidos: ese parecido es 0.",
-  "inicial": "import numpy as np\n\ndef mmr(relevancia, V, k, equilibrio=0.5):\n    elegidos = []\n    while len(elegidos) < k:\n        ...\n        break\n    return elegidos\n\nrelevancia = np.array([0.9, 0.89, 0.7])\nV = np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])  # los dos primeros son iguales\nprint(mmr(relevancia, V, 2))",
-  "solucion": "import numpy as np\n\ndef mmr(relevancia, V, k, equilibrio=0.5):\n    elegidos = []\n    while len(elegidos) < k:\n        repetido = (V @ V[elegidos].T).max(axis=1) if elegidos else np.zeros(len(V))\n        puntos = equilibrio * relevancia - (1 - equilibrio) * repetido\n        puntos[elegidos] = -np.inf\n        elegidos.append(int(np.argmax(puntos)))\n    return elegidos\n\nrelevancia = np.array([0.9, 0.89, 0.7])\nV = np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])  # los dos primeros son iguales\nprint(mmr(relevancia, V, 2))",
+  "titulo": "Results that do not repeat",
+  "pista": "<code>V @ V[elegidos].T</code> gives the similarity of each chunk to each chosen one, and <code>.max(axis=1)</code> keeps the largest. For the first there are none chosen yet: that similarity is 0.",
+  "inicial": "import numpy as np\n\ndef mmr(relevancia, V, k, equilibrio=0.5):\n    elegidos = []\n    while len(elegidos) < k:\n        ...\n        break\n    return elegidos\n\nrelevancia = np.array([0.9, 0.89, 0.7])\nV = np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])  # the first two are the same\nprint(mmr(relevancia, V, 2))",
+  "solucion": "import numpy as np\n\ndef mmr(relevancia, V, k, equilibrio=0.5):\n    elegidos = []\n    while len(elegidos) < k:\n        repetido = (V @ V[elegidos].T).max(axis=1) if elegidos else np.zeros(len(V))\n        puntos = equilibrio * relevancia - (1 - equilibrio) * repetido\n        puntos[elegidos] = -np.inf\n        elegidos.append(int(np.argmax(puntos)))\n    return elegidos\n\nrelevancia = np.array([0.9, 0.89, 0.7])\nV = np.array([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])  # the first two are the same\nprint(mmr(relevancia, V, 2))",
   "pruebas": [
    [
-    "Empieza por el más relevante",
+    "It starts with the most relevant",
     "igual(mmr(np.array([.2, .9, .3]), np.eye(3), 1), [1])"
    ],
    [
-    "Se salta un trozo repetido",
+    "It skips a repeated chunk",
     "igual(mmr(np.array([.9, .89, .7]), np.array([[1., 0.], [1., 0.], [0., 1.]]), 2), [0, 2])"
    ],
    [
-    "Con equilibrio 1 solo cuenta la relevancia",
+    "With balance 1 only relevance counts",
     "igual(mmr(np.array([.9, .89, .7]), np.array([[1., 0.], [1., 0.], [0., 1.]]), 2, 1.), [0, 1])"
    ],
    [
-    "No elige dos veces el mismo",
+    "It does not choose the same one twice",
     "igual(sorted(mmr(np.array([.9, .1, .1]), np.eye(3), 3)), [0, 1, 2])"
    ]
   ]
  },
  "14/maxsim": {
-  "titulo": "Compara palabra por palabra",
-  "pista": "<code>Q @ D.T</code> da una tabla con una fila por palabra de la pregunta. Quédate con el máximo de cada fila y suma.",
+  "titulo": "Compare word by word",
+  "pista": "<code>Q @ D.T</code> gives a table with one row per word of the question. Keep the maximum of each row and add up.",
   "inicial": "import numpy as np\n\ndef maxsim(Q, D):\n    ...\n\npregunta = np.array([[1.0, 0.0], [0.0, 1.0]])\ncompleto = np.array([[1.0, 0.0], [0.0, 1.0], [0.6, 0.8]])\na_medias = np.array([[1.0, 0.0], [1.0, 0.0]])\nprint(maxsim(pregunta, completo), maxsim(pregunta, a_medias))",
   "solucion": "import numpy as np\n\ndef maxsim(Q, D):\n    return (Q @ D.T).max(axis=1).sum()\n\npregunta = np.array([[1.0, 0.0], [0.0, 1.0]])\ncompleto = np.array([[1.0, 0.0], [0.0, 1.0], [0.6, 0.8]])\na_medias = np.array([[1.0, 0.0], [1.0, 0.0]])\nprint(maxsim(pregunta, completo), maxsim(pregunta, a_medias))",
   "pruebas": [
    [
-    "Si cada palabra tiene su pareja exacta, suma 1 por palabra",
+    "If each word has its exact match, it adds 1 per word",
     "igual(maxsim(np.eye(2), np.array([[1., 0.], [0., 1.], [.6, .8]])), 2)"
    ],
    [
-    "Si falta una, se nota",
+    "If one is missing, it shows",
     "igual(maxsim(np.eye(2), np.array([[1., 0.], [1., 0.]])), 1)"
    ],
    [
-    "Manda la pregunta, no el documento",
+    "The question is in charge, not the document",
     "igual(maxsim(np.array([[1., 0.]]), np.array([[.5, 0.], [.2, 0.], [.9, 0.]])), .9)"
    ]
   ]

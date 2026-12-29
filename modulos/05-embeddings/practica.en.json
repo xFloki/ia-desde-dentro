@@ -1,0 +1,24 @@
+{
+ "coseno": {
+  "titulo": "Measure the similarity",
+  "enunciado": "Two vectors are alike if they point the same way, however long they are. That is cosine similarity: the dot product divided by the two lengths. Write `coseno(a, b)`.",
+  "pista": "`a @ b` is the dot product and `np.linalg.norm(a)` is the length of `a`.",
+  "pruebas": [
+   "A vector ten times longer gives 1",
+   "Two vectors at a right angle give 0",
+   "Two opposites give −1"
+  ]
+ },
+ "vecinos": {
+  "titulo": "Find the neighbouring words",
+  "enunciado": "With similarity you can already search. Write `vecinos(palabra, vectores, k)`, which returns the `k` most similar words, from most to least, without counting the word itself. `vectores` is a dictionary: each word has its vector.",
+  "pista": "`sorted(lista, key=..., reverse=True)` sorts from largest to smallest. The `key` can be `lambda p: coseno(vectores[palabra], vectores[p])`.",
+  "pruebas": [
+   "The neighbours come out from most to least similar",
+   "It returns only k",
+   "The word itself does not count"
+  ],
+  "inicial": "import numpy as np\n\ndef coseno(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\ndef vecinos(palabra, vectores, k=2):\n    ...\n\n# Three numbers per word: how much it has of animal, of home and of food.\nvectores = {\n    \"cat\": np.array([0.9, 0.4, 0.0]),\n    \"dog\": np.array([0.9, 0.5, 0.1]),\n    \"wolf\": np.array([1.0, 0.0, 0.1]),\n    \"table\": np.array([0.0, 0.9, 0.3]),\n    \"bread\": np.array([0.1, 0.2, 0.9]),\n}\nprint(vecinos(\"cat\", vectores))",
+  "solucion": "import numpy as np\n\ndef coseno(a, b):\n    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n\ndef vecinos(palabra, vectores, k=2):\n    otras = [p for p in vectores if p != palabra]\n    otras.sort(key=lambda p: coseno(vectores[palabra], vectores[p]), reverse=True)\n    return otras[:k]\n\n# Three numbers per word: how much it has of animal, of home and of food.\nvectores = {\n    \"cat\": np.array([0.9, 0.4, 0.0]),\n    \"dog\": np.array([0.9, 0.5, 0.1]),\n    \"wolf\": np.array([1.0, 0.0, 0.1]),\n    \"table\": np.array([0.0, 0.9, 0.3]),\n    \"bread\": np.array([0.1, 0.2, 0.9]),\n}\nprint(vecinos(\"cat\", vectores))"
+ }
+}

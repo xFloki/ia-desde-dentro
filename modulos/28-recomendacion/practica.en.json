@@ -1,0 +1,27 @@
+{
+ "factores": {
+  "titulo": "Guess the rating",
+  "enunciado": "Factorisation gives each person and each film a few numbers. The predicted rating is the overall mean, plus the person's quirk, plus the film's fame, plus the dot product of their numbers. Write `paso(nota, media, bu, bi, p, q, lr)`: it computes the miss, `nota - prevista` (actual minus predicted), and returns the new `bu, bi, p, q`.\n\n- `bu` and `bi` go up by `lr * fallo`.\n- `p` goes up by `lr * fallo * q`, and `q` by `lr * fallo * p`.",
+  "pista": "Use the old values in all four sums: if you store the new `p` first, `q` comes out wrong. Returning everything on a single line avoids that.",
+  "pruebas": [
+   "If it is right, nothing changes",
+   "The quirks go up with the miss",
+   "It uses the old values for p and for q",
+   "After 60 steps it gets the rating right"
+  ],
+  "inicial": "import numpy as np\n\ndef paso(nota, media, bu, bi, p, q, lr=0.1):\n    ...\n    return bu, bi, p, q\n\nbu, bi, p, q = 0.0, 0.0, np.array([0.1, 0.2]), np.array([0.3, 0.1])\nfor _ in range(30):\n    bu, bi, p, q = paso(5, 3, bu, bi, p, q)\nprint(\"predicted rating:\", 3 + bu + bi + p @ q)",
+  "solucion": "import numpy as np\n\ndef paso(nota, media, bu, bi, p, q, lr=0.1):\n    fallo = nota - (media + bu + bi + p @ q)\n    return bu + lr * fallo, bi + lr * fallo, p + lr * fallo * q, q + lr * fallo * p\n\nbu, bi, p, q = 0.0, 0.0, np.array([0.1, 0.2]), np.array([0.3, 0.1])\nfor _ in range(30):\n    bu, bi, p, q = paso(5, 3, bu, bi, p, q)\nprint(\"predicted rating:\", 3 + bu + bi + p @ q)"
+ },
+ "variada": {
+  "titulo": "A list with variety",
+  "enunciado": "A recommender that only repeats what you already like ends up being boring. Write `lista(notas, genero, k, por_genero)`: the `k` films with the highest rating, from most to least, without including more than `por_genero` of the same genre. `notas` and `genero` are dictionaries with the title as the key.",
+  "pista": "Go through the titles sorted by rating and keep count of how many you have included from each genre.",
+  "pruebas": [
+   "One per genre",
+   "With two per genre, two get in",
+   "It does not go over k"
+  ],
+  "inicial": "def lista(notas, genero, k=3, por_genero=1):\n    ...\n\nnotas = {\"Alien\": 9.5, \"Aliens\": 9.3, \"Predator\": 9.0, \"Amelie\": 8.1, \"Up\": 7.9}\ngenero = {\"Alien\": \"horror\", \"Aliens\": \"horror\", \"Predator\": \"horror\", \"Amelie\": \"romance\", \"Up\": \"animation\"}\nprint(lista(notas, genero))",
+  "solucion": "def lista(notas, genero, k=3, por_genero=1):\n    elegidas, cuantas = [], {}\n    for titulo in sorted(notas, key=notas.get, reverse=True):\n        g = genero[titulo]\n        if len(elegidas) < k and cuantas.get(g, 0) < por_genero:\n            elegidas.append(titulo)\n            cuantas[g] = cuantas.get(g, 0) + 1\n    return elegidas\n\nnotas = {\"Alien\": 9.5, \"Aliens\": 9.3, \"Predator\": 9.0, \"Amelie\": 8.1, \"Up\": 7.9}\ngenero = {\"Alien\": \"horror\", \"Aliens\": \"horror\", \"Predator\": \"horror\", \"Amelie\": \"romance\", \"Up\": \"animation\"}\nprint(lista(notas, genero))"
+ }
+}

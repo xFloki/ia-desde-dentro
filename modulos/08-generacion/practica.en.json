@@ -1,0 +1,22 @@
+{
+ "temperatura": {
+  "titulo": "Temperature",
+  "enunciado": "Temperature divides the model's scores before the softmax. When it is low, the model plays safe; when it is high, it dares to try odd things. Write `probabilidades(notas, temperatura)`.",
+  "pista": "First `z = notas / temperatura`. Then the usual softmax, subtracting the maximum.",
+  "pruebas": [
+   "With temperature 1 it is the normal softmax",
+   "With temperature 0.5 the differences double",
+   "It always adds up to 1"
+  ]
+ },
+ "top-p": {
+  "titulo": "Keep what is likely",
+  "enunciado": "With *top-p* the draw is only among the most likely options: just enough for their probabilities to add up to at least `p`. The others are set to 0 and what is left is shared out so that it adds up to 1 again. Write `top_p(probs, p)`.",
+  "pista": "`orden = np.argsort(-probs)` gives the positions from most to least likely. An option gets in if the running total **before** it had not yet reached `p`.",
+  "pruebas": [
+   "With 0.7 the first two get in",
+   "At least one always stays",
+   "With p = 1 they all get in"
+  ]
+ }
+}

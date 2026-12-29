@@ -1,48 +1,48 @@
 {
  "25/colapsar": {
-  "titulo": "De sonidos a letras",
-  "pista": "Recorre las letras recordando la anterior. Añade una letra si es distinta de la anterior y no es un hueco.",
+  "titulo": "From sounds to letters",
+  "pista": "Go through the letters remembering the previous one. Add a letter if it is different from the previous one and is not a blank.",
   "inicial": "def colapsar(camino):\n    ...\n\nprint(colapsar(\"hhoo_llla\"))\nprint(colapsar(\"cal_le\"))",
   "solucion": "def colapsar(camino):\n    salida, anterior = \"\", \"\"\n    for letra in camino:\n        if letra != anterior and letra != \"_\":\n            salida += letra\n        anterior = letra\n    return salida\n\nprint(colapsar(\"hhoo_llla\"))\nprint(colapsar(\"cal_le\"))",
   "pruebas": [
    [
-    "Junta las repetidas",
+    "It joins the repeats",
     "igual(colapsar(\"hhoo_llla\"), \"hola\")"
    ],
    [
-    "Un hueco en medio permite letras dobles",
+    "A blank in between allows double letters",
     "igual(colapsar(\"cal_le\"), \"calle\")"
    ],
    [
-    "Sin hueco, la doble se pierde",
+    "Without a blank, the double is lost",
     "igual(colapsar(\"calle\"), \"cale\")"
    ],
    [
-    "Solo huecos es silencio",
+    "Only blanks is silence",
     "igual(colapsar(\"____\"), \"\")"
    ]
   ]
  },
  "25/frecuencia": {
-  "titulo": "¿Qué nota suena?",
-  "pista": "<code>np.abs(np.fft.rfft(onda))</code> da la fuerza de cada frecuencia y <code>np.fft.rfftfreq(len(onda), 1 / muestras_por_segundo)</code>, cuál es cada una.",
-  "inicial": "import numpy as np\n\ndef nota(onda, muestras_por_segundo):\n    ...\n\nt = np.arange(8000) / 8000  # un segundo de sonido\nla = np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)\nprint(nota(la, 8000))",
-  "solucion": "import numpy as np\n\ndef nota(onda, muestras_por_segundo):\n    fuerza = np.abs(np.fft.rfft(onda))\n    frecuencias = np.fft.rfftfreq(len(onda), 1 / muestras_por_segundo)\n    return frecuencias[np.argmax(fuerza)]\n\nt = np.arange(8000) / 8000  # un segundo de sonido\nla = np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)\nprint(nota(la, 8000))",
+  "titulo": "Which note is playing?",
+  "pista": "<code>np.abs(np.fft.rfft(onda))</code> gives the strength of each frequency and <code>np.fft.rfftfreq(len(onda), 1 / muestras_por_segundo)</code> says which one each is.",
+  "inicial": "import numpy as np\n\ndef nota(onda, muestras_por_segundo):\n    ...\n\nt = np.arange(8000) / 8000  # one second of sound\nla = np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)\nprint(nota(la, 8000))",
+  "solucion": "import numpy as np\n\ndef nota(onda, muestras_por_segundo):\n    fuerza = np.abs(np.fft.rfft(onda))\n    frecuencias = np.fft.rfftfreq(len(onda), 1 / muestras_por_segundo)\n    return frecuencias[np.argmax(fuerza)]\n\nt = np.arange(8000) / 8000  # one second of sound\nla = np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)\nprint(nota(la, 8000))",
   "pruebas": [
    [
-    "Reconoce un la de 440 Hz",
+    "It recognises an A at 440 Hz",
     "igual(nota(np.sin(2 * np.pi * 440 * np.arange(8000) / 8000), 8000), 440)"
    ],
    [
-    "Se queda con el sonido más fuerte",
+    "It keeps the loudest sound",
     "t = np.arange(8000) / 8000; igual(nota(.2 * np.sin(2 * np.pi * 300 * t) + np.sin(2 * np.pi * 700 * t), 8000), 700)"
    ],
    [
-    "Funciona con medio segundo",
+    "It works with half a second",
     "igual(nota(np.sin(2 * np.pi * 440 * np.arange(4000) / 8000), 8000), 440)"
    ],
    [
-    "Aguanta el ruido",
+    "It copes with noise",
     "r = np.random.default_rng(0); igual(nota(np.sin(2 * np.pi * 440 * np.arange(8000) / 8000) + r.normal(0, 1, 8000), 8000), 440)"
    ]
   ]

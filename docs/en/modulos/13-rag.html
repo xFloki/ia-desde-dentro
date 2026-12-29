@@ -15,7 +15,7 @@
   <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Syllabus</a>
   <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
-  <a href="../historia/index.html" class="solo-ancho">Historia</a>
+  <a href="../historia/index.html" class="solo-ancho">Story</a>
   <a href="../laboratorios.html">Labs</a>
   <a href="../glosario.html">Glossary</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -26,7 +26,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 13 of 33</p><h1>RAG</h1>
 <p class="pregunta">How does a model answer using documents it has never seen? It looks them up just before answering, and reads them with the question in front of it.</p><p class="ficha">It helps to have read <a href="../modulos/05-embeddings.html">Embeddings</a> and <a href="../modulos/11-prompting.html">Prompting</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="20" width="64" height="14" rx="2" class="g"/><rect x="26" y="40" width="64" height="14" rx="2" class="f3"/><rect x="26" y="60" width="64" height="14" rx="2" class="g"/><rect x="26" y="80" width="64" height="14" rx="2" class="f3"/><rect x="26" y="100" width="64" height="14" rx="2" class="g"/><path d="M96,47 C120,47 120,66 140,68 M96,87 C120,87 120,74 140,72" class="l3"/><rect x="146" y="42" width="68" height="56" rx="4" class="g"/><rect x="154" y="51" width="52" height="5" rx="2" class="f5"/><rect x="154" y="62" width="40" height="5" rx="2" class="f3"/><rect x="154" y="73" width="48" height="5" rx="2" class="f3"/><rect x="154" y="84" width="28" height="5" rx="2" class="f5"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practica</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practice</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="the-idea">The idea</h2>
 <p>You work at Ínsula Barataria, a made-up delivery company, and you ask: "does the company pay my electricity bill?". A language model cannot know. If it answers, it is making it up.</p>
@@ -130,25 +130,25 @@ python modulos/13-rag/rag.py --claude "¿La empresa me paga la factura de la luz
 <p><strong>Contradictory documents.</strong> If the 2023 policy and the 2025 one live side by side, the model will cite either of them. You need dates, and you need to delete what has expired.</p>
 <p><strong>Citing is not proving.</strong> The model can put [1] next to something that passage 1 does not say. Check at least that the citation exists, which is what <code>responder</code> does.</p>
 <p><strong>What it reads can give orders.</strong> A document with hidden instructions is a way to attack it. See <a href="../modulos/22-seguridad.html">Security</a>.</p>
-<h2 id="practica">Practica</h2>
-<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
-<h3 id="parte-el-documento-en-trozos">Parte el documento en trozos</h3>
-<p>Antes de buscar hay que partir los documentos. Escribe <code>trocear(texto, tamano, solape)</code>, que devuelve trozos de <code>tamano</code> palabras. Cada trozo repite las últimas <code>solape</code> palabras del anterior, para no cortar una idea por la mitad. Para en cuanto un trozo llegue al final del texto.</p>
+<h2 id="practica">Practice</h2>
+<p>Write the code right here: there is nothing to install. "Run" starts it and "Check" marks it. Python is downloaded the first time you press. The names in the code are in Spanish, like those of the course programs.</p>
+<h3 id="split-the-document-into-chunks">Split the document into chunks</h3>
+<p>Before searching you have to split the documents. Write <code>trocear(texto, tamano, solape)</code>, which returns chunks of <code>tamano</code> words. Each chunk repeats the last <code>solape</code> words of the one before it, so as not to cut an idea in half. Stop as soon as a chunk reaches the end of the text.</p>
 <div class="editor" data-practica="13/trocear"><pre><code>def trocear(texto, tamano=5, solape=2):
     palabras = texto.split()
     ...
 
-texto = "el plazo para devolver un pedido es de treinta días desde la entrega"
+texto = "you can return an order up to thirty days after it is delivered"
 for trozo in trocear(texto) or []:
-    print("-", trozo)</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
-<h3 id="une-dos-buscadores">Une dos buscadores</h3>
-<p>Un buscador por palabras y otro por significado dan listas distintas. La fusión RRF las une mirando solo el puesto: cada documento suma <code>1 / (k + puesto)</code> por cada lista en la que sale, contando desde 1. Escribe <code>fusion(listas, k)</code>, que devuelve los documentos de más a menos puntos.</p>
+    print("-", trozo)</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<h3 id="join-two-search-engines">Join two search engines</h3>
+<p>A search engine by words and another by meaning give different lists. RRF joins them looking only at the position: each document adds <code>1 / (k + position)</code> for each list it appears in, counting from 1. Write <code>fusion(listas, k)</code>, which returns the documents from most to fewest points.</p>
 <div class="editor" data-practica="13/fusion"><pre><code>def fusion(listas, k=60):
     ...
 
-por_palabras = ["envíos", "devoluciones", "pagos"]
-por_significado = ["devoluciones", "garantía", "envíos"]
-print(fusion([por_palabras, por_significado]))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+por_palabras = ["delivery", "returns", "payments"]
+por_significado = ["returns", "warranty", "delivery"]
+print(fusion([por_palabras, por_significado]))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
 <h2 id="exercises">Exercises</h2>
 <ol>
 <li>
@@ -176,7 +176,7 @@ print(fusion([por_palabras, por_significado]))</code></pre><noscript><p>El edito
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
-<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/rag.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

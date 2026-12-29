@@ -43,6 +43,8 @@ Eighteen complete programs that bring several modules together. You can try them
 
 - **It works on any computer.** No GPU, no keys and nothing to pay. Almost everything depends only on NumPy, and nearly all the programs finish in under a minute.
 - **There are no black boxes.** The engine that trains the networks is in [`minia/`](minia), in fewer than 400 lines. It is used to train a GPT that has read *Don Quixote*, and that same model reappears in five other modules and on the website.
+- **You program on the page.** Each module has two Python exercises that are checked automatically in the browser, with nothing to install.
+- **It has a story mode.** In [eleven chapters](historia/README.en.md) you program your own assistant, part by part. In each one you talk to it and give it the same exam again.
 - **The numbers are real.** The tables come from running the programs, even when the result is awkward. In the RAG module, for example, hybrid search loses.
 - **You can touch it.** Each module has its step-by-step animation, and there are labs where you can move the controls.
 - **Each module says where it fails.** It is the part that tutorials usually leave out.
@@ -202,6 +204,7 @@ export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_
 |---|---|
 | [`modulos/`](modulos) | One directory per module, with its explanation and its programs |
 | [`proyectos/`](proyectos) | Eighteen complete programs to use with your own data |
+| [`historia/`](historia) | Story mode: eleven chapters, with their exercises and solutions |
 | [`minia/`](minia) | The engine: tensors with gradients, layers, optimiser and access to models |
 | [`datos/`](datos) | *Don Quixote*, the documents of a made-up company, vectors and weights |
 | [`guias/`](guias) | Texts that cut across several modules |

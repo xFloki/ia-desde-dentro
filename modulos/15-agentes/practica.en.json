@@ -1,0 +1,24 @@
+{
+ "bucle": {
+  "titulo": "The loop of an agent",
+  "enunciado": "An agent is a loop: the model asks for a tool, you run it and give back the result, until it answers. Write `agente(modelo, objetivo, herramientas, max_pasos)`.\n\n`modelo` receives the list of messages and returns `(\"usar\", name, argument)` to use a tool or `(\"responder\", text)` to answer. Add each result to the messages. Return the final text, or `None` if the steps run out.",
+  "pista": "`herramientas` is a dictionary of functions: `herramientas[nombre](argumento)` runs the right one.",
+  "pruebas": [
+   "If it needs nothing, it answers directly",
+   "The model sees the result of the tool",
+   "It stops when it reaches the maximum number of steps"
+  ],
+  "inicial": "def agente(modelo, objetivo, herramientas, max_pasos=5):\n    mensajes = [objetivo]\n    ...\n\n# A pretend model: first it asks for the sum, then it answers with it.\ndef modelo(mensajes):\n    if len(mensajes) == 1:\n        return (\"usar\", \"doble\", 21)\n    return (\"responder\", f\"The double is {mensajes[-1]}\")\n\nprint(agente(modelo, \"What is double 21?\", {\"doble\": lambda x: x * 2}))",
+  "solucion": "def agente(modelo, objetivo, herramientas, max_pasos=5):\n    mensajes = [objetivo]\n    for _ in range(max_pasos):\n        accion = modelo(mensajes)\n        if accion[0] == \"responder\":\n            return accion[1]\n        _, nombre, argumento = accion\n        mensajes.append(herramientas[nombre](argumento))\n    return None\n\n# A pretend model: first it asks for the sum, then it answers with it.\ndef modelo(mensajes):\n    if len(mensajes) == 1:\n        return (\"usar\", \"doble\", 21)\n    return (\"responder\", f\"The double is {mensajes[-1]}\")\n\nprint(agente(modelo, \"What is double 21?\", {\"doble\": lambda x: x * 2}))"
+ },
+ "errores": {
+  "titulo": "A tool that fails",
+  "enunciado": "Tools fail: the file does not exist, the division is by zero. If the program crashes, that is the end of the agent. If you tell the model about the error, it can try something else. Write `ejecutar(herramientas, nombre, argumento)`, which always returns two things: the result and whether it went well.\n\n- If it goes well: `(result, True)`.\n- If the tool fails: `(\"Error: \" + the message, False)`.\n- If it does not exist: `(\"No existe: \" + nombre, False)`. Those words mean \"does not exist\", and the checks look for them as they are.",
+  "pista": "Use `try` and `except Exception as e`. The message is `str(e)`.",
+  "pruebas": [
+   "If it goes well, it returns the result and True",
+   "If it fails, it does not crash and reports the error",
+   "If the tool does not exist, it says so"
+  ]
+ }
+}

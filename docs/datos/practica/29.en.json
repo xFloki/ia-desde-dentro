@@ -1,44 +1,44 @@
 {
  "29/iou": {
-  "titulo": "¿Cuánto se pisan dos cajas?",
-  "pista": "La zona común empieza en el mayor de los principios y acaba en el menor de los finales. Si sale un lado negativo, no se tocan: usa <code>max(0, …)</code>. La unión es la suma de las áreas menos lo común.",
+  "titulo": "How much do two boxes overlap?",
+  "pista": "The shared zone starts at the larger of the starts and finishes at the smaller of the ends. If a side comes out negative, they do not touch: use <code>max(0, …)</code>. The union is the sum of the areas minus the shared part.",
   "inicial": "def iou(a, b):\n    ...\n\nprint(iou((0, 0, 10, 10), (5, 0, 15, 10)))",
   "solucion": "def iou(a, b):\n    ancho = max(0, min(a[2], b[2]) - max(a[0], b[0]))\n    alto = max(0, min(a[3], b[3]) - max(a[1], b[1]))\n    comun = ancho * alto\n    area = lambda c: (c[2] - c[0]) * (c[3] - c[1])\n    return comun / (area(a) + area(b) - comun)\n\nprint(iou((0, 0, 10, 10), (5, 0, 15, 10)))",
   "pruebas": [
    [
-    "La misma caja da 1",
+    "The same box gives 1",
     "igual(iou((1, 2, 5, 9), (1, 2, 5, 9)), 1)"
    ],
    [
-    "A medias da un tercio",
+    "Half and half gives a third",
     "igual(iou((0, 0, 10, 10), (5, 0, 15, 10)), 1 / 3)"
    ],
    [
-    "Si no se tocan, 0",
+    "If they do not touch, 0",
     "igual(iou((0, 0, 1, 1), (5, 5, 6, 6)), 0)"
    ],
    [
-    "Una dentro de otra",
+    "One inside the other",
     "igual(iou((0, 0, 10, 10), (0, 0, 5, 5)), .25)"
    ]
   ]
  },
  "29/sin-repetir": {
-  "titulo": "Una caja por objeto",
-  "pista": "<code>sorted(range(len(cajas)), key=lambda i: -puntos[i])</code> da las posiciones de más a menos puntos.",
+  "titulo": "One box per object",
+  "pista": "<code>sorted(range(len(cajas)), key=lambda i: -puntos[i])</code> gives the positions from most to fewest points.",
   "inicial": "def iou(a, b):\n    ancho = max(0, min(a[2], b[2]) - max(a[0], b[0]))\n    alto = max(0, min(a[3], b[3]) - max(a[1], b[1]))\n    comun = ancho * alto\n    return comun / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - comun)\n\ndef sin_repetir(cajas, puntos, tope=0.5):\n    ...\n\ncajas = [(0, 0, 10, 10), (1, 0, 11, 10), (30, 30, 40, 40)]\nprint(sin_repetir(cajas, [0.8, 0.9, 0.7]))",
   "solucion": "def iou(a, b):\n    ancho = max(0, min(a[2], b[2]) - max(a[0], b[0]))\n    alto = max(0, min(a[3], b[3]) - max(a[1], b[1]))\n    comun = ancho * alto\n    return comun / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - comun)\n\ndef sin_repetir(cajas, puntos, tope=0.5):\n    guardadas = []\n    for i in sorted(range(len(cajas)), key=lambda i: -puntos[i]):\n        if all(iou(cajas[i], cajas[j]) <= tope for j in guardadas):\n            guardadas.append(i)\n    return guardadas\n\ncajas = [(0, 0, 10, 10), (1, 0, 11, 10), (30, 30, 40, 40)]\nprint(sin_repetir(cajas, [0.8, 0.9, 0.7]))",
   "pruebas": [
    [
-    "De dos casi iguales se queda la de más puntos",
+    "Out of two almost the same, it keeps the one with more points",
     "igual(sin_repetir([(0, 0, 10, 10), (1, 0, 11, 10), (30, 30, 40, 40)], [.8, .9, .7]), [1, 2])"
    ],
    [
-    "Con un tope alto las deja todas",
+    "With a high limit it keeps them all",
     "igual(sin_repetir([(0, 0, 10, 10), (1, 0, 11, 10)], [.8, .9], .95), [1, 0])"
    ],
    [
-    "Si no se tocan, no quita ninguna",
+    "If they do not touch, it removes none",
     "igual(sorted(sin_repetir([(0, 0, 1, 1), (5, 5, 6, 6)], [.1, .2])), [0, 1])"
    ]
   ]

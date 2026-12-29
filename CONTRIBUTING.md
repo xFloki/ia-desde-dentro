@@ -47,6 +47,8 @@ El original es el español: escribe ahí y no te preocupes del resto. `construir
 
 - **README y guías.** La traducción va al lado: `README.en.md`, `guias/nombre.en.md`. Las marcas se dejan como están; `**Laboratorio.**` pasa a `**Lab.**`.
 - **Textos de la web y de JavaScript.** Diccionarios «texto en español: texto en inglés» en `herramientas/web/en/`. El código no se toca.
+- **Ejercicios e historia.** Cada ejercicio se traduce en su `practica.en.json`. En la historia, `README.en.md` y `pista.en.md` van al lado, y los comentarios del código, en `herramientas/web/en/historia.json`.
+- **Diagramas.** Sus textos en inglés están en `herramientas/diagramas/en.json`, y salen al ejecutar `generar.py`.
 - **Qué falta.** `python herramientas/construir_web.py --faltan`.
 
 Para que se pueda traducir, escribe frases enteras (con sus huecos `${}`), no trozos sumados, y no compares en el código con un texto que se ve.

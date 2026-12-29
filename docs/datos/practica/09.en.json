@@ -1,48 +1,48 @@
 {
  "09/lora": {
-  "titulo": "Un ajuste que cabe en nada",
-  "pista": "<code>A</code> mide entrada × rango y <code>B</code> mide rango × salida. Los parámetros son la suma de las casillas de las dos.",
-  "inicial": "import numpy as np\n\ndef con_lora(x, W, A, B, escala=1.0):\n    ...\n\ndef parametros(entrada, salida, rango):\n    ...\n\nprint(\"matriz entera:\", 4096 * 4096)\nprint(\"LoRA de rango 8:\", parametros(4096, 4096, 8))",
-  "solucion": "import numpy as np\n\ndef con_lora(x, W, A, B, escala=1.0):\n    return x @ W + (x @ A @ B) * escala\n\ndef parametros(entrada, salida, rango):\n    return entrada * rango + rango * salida\n\nprint(\"matriz entera:\", 4096 * 4096)\nprint(\"LoRA de rango 8:\", parametros(4096, 4096, 8))",
+  "titulo": "A fine-tune that takes up almost nothing",
+  "pista": "<code>A</code> measures input × rank and <code>B</code> measures rank × output. The parameters are the total number of cells in the two.",
+  "inicial": "import numpy as np\n\ndef con_lora(x, W, A, B, escala=1.0):\n    ...\n\ndef parametros(entrada, salida, rango):\n    ...\n\nprint(\"whole matrix:\", 4096 * 4096)\nprint(\"rank 8 LoRA:\", parametros(4096, 4096, 8))",
+  "solucion": "import numpy as np\n\ndef con_lora(x, W, A, B, escala=1.0):\n    return x @ W + (x @ A @ B) * escala\n\ndef parametros(entrada, salida, rango):\n    return entrada * rango + rango * salida\n\nprint(\"whole matrix:\", 4096 * 4096)\nprint(\"rank 8 LoRA:\", parametros(4096, 4096, 8))",
   "pruebas": [
    [
-    "Con B a ceros, nada cambia",
+    "With B at zero, nothing changes",
     "x = np.array([[1., 2.]]); W = np.array([[1., 0.], [0., 3.]]); igual(con_lora(x, W, np.ones((2, 1)), np.zeros((1, 2))), x @ W)"
    ],
    [
-    "Suma la corrección con su escala",
+    "It adds the correction with its scale",
     "igual(con_lora(np.array([[1., 2.]]), np.zeros((2, 1)), np.array([[1.], [1.]]), np.array([[10.]]), 0.5), np.array([[15.]]))"
    ],
    [
-    "Con rango 8, una matriz de 4096 × 4096 se queda en 65.536 números",
+    "With rank 8, a 4096 × 4096 matrix comes down to 65,536 numbers",
     "igual(parametros(4096, 4096, 8), 65536)"
    ],
    [
-    "Funciona si la matriz no es cuadrada",
+    "It works if the matrix is not square",
     "igual(parametros(100, 10, 2), 220)"
    ]
   ]
  },
  "09/dpo": {
-  "titulo": "Aprende de una comparación",
-  "pista": "La subida de la buena es <code>buena - buena_ref</code>. Junta las dos en <code>z</code>, multiplica por <code>beta</code> y aplica la sigmoide.",
-  "inicial": "import numpy as np\n\ndef perdida_dpo(buena, mala, buena_ref, mala_ref, beta=1.0):\n    ...\n\nprint(\"sin cambios:       \", perdida_dpo(-2.0, -2.0, -2.0, -2.0))\nprint(\"sube la buena:     \", perdida_dpo(-1.0, -3.0, -2.0, -2.0))\nprint(\"sube la que no era:\", perdida_dpo(-3.0, -1.0, -2.0, -2.0))",
-  "solucion": "import numpy as np\n\ndef perdida_dpo(buena, mala, buena_ref, mala_ref, beta=1.0):\n    z = beta * ((buena - buena_ref) - (mala - mala_ref))\n    return -np.log(1 / (1 + np.exp(-z)))\n\nprint(\"sin cambios:       \", perdida_dpo(-2.0, -2.0, -2.0, -2.0))\nprint(\"sube la buena:     \", perdida_dpo(-1.0, -3.0, -2.0, -2.0))\nprint(\"sube la que no era:\", perdida_dpo(-3.0, -1.0, -2.0, -2.0))",
+  "titulo": "Learn from a comparison",
+  "pista": "The rise of the good one is <code>buena - buena_ref</code>. Put the two together in <code>z</code>, multiply by <code>beta</code> and apply the sigmoid.",
+  "inicial": "import numpy as np\n\ndef perdida_dpo(buena, mala, buena_ref, mala_ref, beta=1.0):\n    ...\n\nprint(\"no changes:        \", perdida_dpo(-2.0, -2.0, -2.0, -2.0))\nprint(\"good one goes up:  \", perdida_dpo(-1.0, -3.0, -2.0, -2.0))\nprint(\"wrong one goes up: \", perdida_dpo(-3.0, -1.0, -2.0, -2.0))",
+  "solucion": "import numpy as np\n\ndef perdida_dpo(buena, mala, buena_ref, mala_ref, beta=1.0):\n    z = beta * ((buena - buena_ref) - (mala - mala_ref))\n    return -np.log(1 / (1 + np.exp(-z)))\n\nprint(\"no changes:        \", perdida_dpo(-2.0, -2.0, -2.0, -2.0))\nprint(\"good one goes up:  \", perdida_dpo(-1.0, -3.0, -2.0, -2.0))\nprint(\"wrong one goes up: \", perdida_dpo(-3.0, -1.0, -2.0, -2.0))",
   "pruebas": [
    [
-    "Sin cambios, la pérdida es log(2)",
+    "With no changes, the loss is log(2)",
     "igual(perdida_dpo(-2., -5., -2., -5.), np.log(2))"
    ],
    [
-    "Subir la buena la reduce",
+    "Raising the good one reduces it",
     "igual(perdida_dpo(-1., -3., -2., -2.), np.log(1 + np.exp(-2)))"
    ],
    [
-    "Solo importa el cambio respecto al original",
+    "Only the change from the original matters",
     "igual(perdida_dpo(-1., -9., -1., -9.), np.log(2))"
    ],
    [
-    "Beta multiplica la diferencia",
+    "Beta multiplies the difference",
     "igual(perdida_dpo(-1., -3., -2., -2., beta=.5), np.log(1 + np.exp(-1)))"
    ]
   ]

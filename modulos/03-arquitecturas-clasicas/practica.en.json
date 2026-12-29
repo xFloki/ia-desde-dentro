@@ -1,0 +1,26 @@
+{
+ "convolucion": {
+  "titulo": "Pass a filter over an image",
+  "enunciado": "A convolution places a small filter at every spot of the image, multiplies cell by cell and adds up. Write `convolucion(imagen, filtro)` without padding the edges: a 5 × 5 image and a 3 × 3 filter give 3 × 3 numbers.",
+  "pista": "The patch for row `i` and column `j` is `imagen[i:i + alto, j:j + ancho]`. Multiply it by the filter with `*`, not with `@`, and add up.",
+  "pruebas": [
+   "It finds a vertical edge",
+   "A 1 × 1 filter holding a 2 doubles the image",
+   "It works with filters that are not square"
+  ],
+  "inicial": "import numpy as np\n\ndef convolucion(imagen, filtro):\n    alto, ancho = filtro.shape\n    filas, columnas = imagen.shape\n    salida = np.zeros((filas - alto + 1, columnas - ancho + 1))\n    ...\n    return salida\n\n# Half the image dark and half light: the filter finds the edge.\nimagen = np.zeros((5, 6))\nimagen[:, 3:] = 1\nborde = np.array([[-1, 0, 1]] * 3)\nprint(convolucion(imagen, borde))",
+  "solucion": "import numpy as np\n\ndef convolucion(imagen, filtro):\n    alto, ancho = filtro.shape\n    filas, columnas = imagen.shape\n    salida = np.zeros((filas - alto + 1, columnas - ancho + 1))\n    for i in range(salida.shape[0]):\n        for j in range(salida.shape[1]):\n            salida[i, j] = np.sum(imagen[i:i + alto, j:j + ancho] * filtro)\n    return salida\n\n# Half the image dark and half light: the filter finds the edge.\nimagen = np.zeros((5, 6))\nimagen[:, 3:] = 1\nborde = np.array([[-1, 0, 1]] * 3)\nprint(convolucion(imagen, borde))"
+ },
+ "recurrente": {
+  "titulo": "A network with memory",
+  "enunciado": "A recurrent network reads the sequence step by step and keeps a summary, the state `h`. At each step it mixes it with the new input:\n\n$$h = \\tanh(x_t W + h U)$$\n\nWrite `leer(X, W, U)`, which starts with `h` at zero and returns the final state.",
+  "pista": "`X` has one row per step, so `for x in X` gives you the inputs in order. The size of the state is the number of rows of `U`.",
+  "pruebas": [
+   "With a single step, it is the tanh of the input times the weights",
+   "The state passes from one step to the next",
+   "Order matters"
+  ],
+  "inicial": "import numpy as np\n\ndef leer(X, W, U):\n    h = np.zeros(U.shape[0])\n    ...\n    return h\n\nW, U = np.array([[1.0]]), np.array([[0.9]])\nprint(\"the 1 at the start:\", leer(np.array([[1.0], [0.0], [0.0]]), W, U))\nprint(\"the 1 at the end:  \", leer(np.array([[0.0], [0.0], [1.0]]), W, U))",
+  "solucion": "import numpy as np\n\ndef leer(X, W, U):\n    h = np.zeros(U.shape[0])\n    for x in X:\n        h = np.tanh(x @ W + h @ U)\n    return h\n\nW, U = np.array([[1.0]]), np.array([[0.9]])\nprint(\"the 1 at the start:\", leer(np.array([[1.0], [0.0], [0.0]]), W, U))\nprint(\"the 1 at the end:  \", leer(np.array([[0.0], [0.0], [1.0]]), W, U))"
+ }
+}

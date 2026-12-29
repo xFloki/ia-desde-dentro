@@ -1,0 +1,26 @@
+{
+ "colapsar": {
+  "titulo": "From sounds to letters",
+  "enunciado": "A speech model gives one letter for each little piece of sound, so they come out repeated: `hhoo_llla`. The CTC rule brings them together: first consecutive repeats are removed and then the blanks, `_`. Write `colapsar(camino)`.",
+  "pista": "Go through the letters remembering the previous one. Add a letter if it is different from the previous one and is not a blank.",
+  "pruebas": [
+   "It joins the repeats",
+   "A blank in between allows double letters",
+   "Without a blank, the double is lost",
+   "Only blanks is silence"
+  ]
+ },
+ "frecuencia": {
+  "titulo": "Which note is playing?",
+  "enunciado": "The Fourier transform says how much there is of each frequency in a sound. Write `nota(onda, muestras_por_segundo)`, which returns the strongest frequency, in hertz. It receives the wave and the samples per second.",
+  "pista": "`np.abs(np.fft.rfft(onda))` gives the strength of each frequency and `np.fft.rfftfreq(len(onda), 1 / muestras_por_segundo)` says which one each is.",
+  "pruebas": [
+   "It recognises an A at 440 Hz",
+   "It keeps the loudest sound",
+   "It works with half a second",
+   "It copes with noise"
+  ],
+  "inicial": "import numpy as np\n\ndef nota(onda, muestras_por_segundo):\n    ...\n\nt = np.arange(8000) / 8000  # one second of sound\nla = np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)\nprint(nota(la, 8000))",
+  "solucion": "import numpy as np\n\ndef nota(onda, muestras_por_segundo):\n    fuerza = np.abs(np.fft.rfft(onda))\n    frecuencias = np.fft.rfftfreq(len(onda), 1 / muestras_por_segundo)\n    return frecuencias[np.argmax(fuerza)]\n\nt = np.arange(8000) / 8000  # one second of sound\nla = np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)\nprint(nota(la, 8000))"
+ }
+}

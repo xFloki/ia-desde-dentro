@@ -1,40 +1,40 @@
 {
  "31/corte": {
-  "titulo": "La mejor pregunta",
-  "pista": "Los cortes posibles son <code>np.unique(x)[:-1]</code>: con el mayor no quedaría nadie al otro lado. Si <code>izq = x &lt;= corte</code>, entonces <code>y[izq]</code> y <code>y[~izq]</code> son los dos lados.",
+  "titulo": "The best question",
+  "pista": "The possible cuts are <code>np.unique(x)[:-1]</code>: with the largest there would be nobody on the other side. If <code>izq = x &lt;= corte</code>, then <code>y[izq]</code> and <code>y[~izq]</code> are the two sides.",
   "inicial": "import numpy as np\n\ndef mezcla(y):\n    p = np.mean(y)\n    return 2 * p * (1 - p)\n\ndef mejor_corte(x, y):\n    ...\n\nvisitas = np.array([1, 2, 3, 8, 9, 12])\nsigue = np.array([0, 0, 0, 1, 1, 1])\nprint(mejor_corte(visitas, sigue))",
   "solucion": "import numpy as np\n\ndef mezcla(y):\n    p = np.mean(y)\n    return 2 * p * (1 - p)\n\ndef mejor_corte(x, y):\n    def nota(corte):\n        izq = x <= corte\n        return np.mean(izq) * mezcla(y[izq]) + np.mean(~izq) * mezcla(y[~izq])\n    return min(np.unique(x)[:-1], key=nota)\n\nvisitas = np.array([1, 2, 3, 8, 9, 12])\nsigue = np.array([0, 0, 0, 1, 1, 1])\nprint(mejor_corte(visitas, sigue))",
   "pruebas": [
    [
-    "Encuentra el corte que separa del todo",
+    "It finds the cut that separates completely",
     "igual(int(mejor_corte(np.array([1, 2, 3, 8, 9, 12]), np.array([0, 0, 0, 1, 1, 1]))), 3)"
    ],
    [
-    "Los datos pueden venir desordenados",
+    "The data may come unsorted",
     "igual(int(mejor_corte(np.array([9, 1, 8, 2]), np.array([1, 0, 1, 0]))), 2)"
    ],
    [
-    "Pesa cada lado por su tamaño",
+    "It weighs each side by its size",
     "igual(int(mejor_corte(np.arange(10), np.array([1, 0, 0, 0, 0, 1, 1, 1, 1, 1]))), 4)"
    ]
   ]
  },
  "31/permutar": {
-  "titulo": "¿Qué columna importa?",
-  "pista": "Trabaja sobre <code>X.copy()</code> y baraja con <code>rng.permutation(X[:, j])</code>. El acierto es <code>np.mean(predecir(X) == y)</code>.",
-  "inicial": "import numpy as np\n\ndef importancia(predecir, X, y, rng):\n    ...\n\nrng = np.random.default_rng(0)\nX = rng.normal(size=(500, 3))\ny = X[:, 1] > 0  # solo importa la columna del medio\nprint(importancia(lambda X: X[:, 1] > 0, X, y, rng))",
-  "solucion": "import numpy as np\n\ndef importancia(predecir, X, y, rng):\n    entero = np.mean(predecir(X) == y)\n    bajadas = []\n    for j in range(X.shape[1]):\n        barajada = X.copy()\n        barajada[:, j] = rng.permutation(X[:, j])\n        bajadas.append(entero - np.mean(predecir(barajada) == y))\n    return np.array(bajadas)\n\nrng = np.random.default_rng(0)\nX = rng.normal(size=(500, 3))\ny = X[:, 1] > 0  # solo importa la columna del medio\nprint(importancia(lambda X: X[:, 1] > 0, X, y, rng))",
+  "titulo": "Which column matters?",
+  "pista": "Work on <code>X.copy()</code> and shuffle with <code>rng.permutation(X[:, j])</code>. The accuracy is <code>np.mean(predecir(X) == y)</code>.",
+  "inicial": "import numpy as np\n\ndef importancia(predecir, X, y, rng):\n    ...\n\nrng = np.random.default_rng(0)\nX = rng.normal(size=(500, 3))\ny = X[:, 1] > 0  # only the middle column matters\nprint(importancia(lambda X: X[:, 1] > 0, X, y, rng))",
+  "solucion": "import numpy as np\n\ndef importancia(predecir, X, y, rng):\n    entero = np.mean(predecir(X) == y)\n    bajadas = []\n    for j in range(X.shape[1]):\n        barajada = X.copy()\n        barajada[:, j] = rng.permutation(X[:, j])\n        bajadas.append(entero - np.mean(predecir(barajada) == y))\n    return np.array(bajadas)\n\nrng = np.random.default_rng(0)\nX = rng.normal(size=(500, 3))\ny = X[:, 1] > 0  # only the middle column matters\nprint(importancia(lambda X: X[:, 1] > 0, X, y, rng))",
   "pruebas": [
    [
-    "Una columna que el modelo no mira vale 0",
+    "A column the model does not look at is worth 0",
     "r = np.random.default_rng(1); X = r.normal(size=(400, 3)); d = importancia(lambda X: X[:, 1] > 0, X, X[:, 1] > 0, r); igual((d[0], d[2]), (0., 0.))"
    ],
    [
-    "La que usa baja el acierto a la mitad",
+    "The one it uses halves the accuracy",
     "r = np.random.default_rng(1); X = r.normal(size=(2000, 2)); d = importancia(lambda X: X[:, 1] > 0, X, X[:, 1] > 0, r); assert .42 < d[1] < .58"
    ],
    [
-    "No estropea los datos",
+    "It does not spoil the data",
     "r = np.random.default_rng(1); X = r.normal(size=(50, 2)); antes = X.copy(); importancia(lambda X: X[:, 0] > 0, X, X[:, 0] > 0, r); igual(X, antes)"
    ]
   ]

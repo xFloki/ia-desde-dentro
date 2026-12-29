@@ -1,0 +1,23 @@
+{
+ "error": {
+  "titulo": "The error of a line",
+  "enunciado": "A line predicts with `w * x + b`. Write `error(w, b, x, y)`: the mean of the squared differences between what it predicts and the real value `y`.",
+  "pista": "Subtract whole arrays, without a loop: `(w * x + b - y)`. Then square it with `** 2` and use `np.mean`.",
+  "pruebas": [
+   "A line that gets everything right has error 0",
+   "Missing by 1, 2 and 3 gives 14/3",
+   "It takes b into account"
+  ]
+ },
+ "entrenar": {
+  "titulo": "Going down the gradient",
+  "enunciado": "Now make the line learn. At each step, move `w` and `b` a little against their gradient, with learning rate `lr`:\n\n- gradient of `w`: the mean of `2 * fallo * x`\n- gradient of `b`: the mean of `2 * fallo`\n\nwhere `fallo` (the miss) is the prediction minus the real value. Return `w` and `b`.",
+  "pista": "Compute both gradients before changing anything. If you change `w` and then use the new `w` for the gradient of `b`, it is no longer the same step.",
+  "pruebas": [
+   "A single step goes in the right direction and is the right size",
+   "It finds the line 3x + 2",
+   "Also with a negative slope"
+  ],
+  "inicial": "import numpy as np\n\ndef entrenar(x, y, lr=0.1, pasos=500):\n    w, b = 0.0, 0.0\n    for _ in range(pasos):\n        fallo = w * x + b - y\n        # Compute both gradients and take the step.\n        ...\n    return w, b\n\nx = np.linspace(-1, 1, 20)\ny = 3 * x + 2\nprint(entrenar(x, y))"
+ }
+}

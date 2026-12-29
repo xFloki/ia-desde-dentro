@@ -1,0 +1,28 @@
+{
+ "validar": {
+  "titulo": "Do not trust the answer",
+  "enunciado": "You have asked a model for a JSON with `producto` (the product), `nota` (a score, a whole number from 1 to 5) and `recomienda` (whether it is recommended, true or false). Write `errores(texto)`, which returns the list of fields that are wrong. If the text is not JSON, return `[\"json\"]`.",
+  "pista": "`json.loads` raises `json.JSONDecodeError` if the text is no good. Careful: in Python, `True` is also an `int`, so for the score check `type(x) is int`.",
+  "pruebas": [
+   "A correct answer has no errors",
+   "It detects a text that is not JSON",
+   "It detects a score out of range",
+   "It detects missing fields",
+   "\"true\" is not a score"
+  ],
+  "inicial": "import json\n\ndef errores(texto):\n    ...\n\nprint(errores('{\"producto\": \"Lamp\", \"nota\": 9, \"recomienda\": true}'))\nprint(errores(\"Sure, here is the JSON:\"))",
+  "solucion": "import json\n\ndef errores(texto):\n    try:\n        dato = json.loads(texto)\n    except json.JSONDecodeError:\n        return [\"json\"]\n    mal = []\n    if not isinstance(dato.get(\"producto\"), str):\n        mal.append(\"producto\")\n    nota = dato.get(\"nota\")\n    if type(nota) is not int or not 1 <= nota <= 5:\n        mal.append(\"nota\")\n    if not isinstance(dato.get(\"recomienda\"), bool):\n        mal.append(\"recomienda\")\n    return mal\n\nprint(errores('{\"producto\": \"Lamp\", \"nota\": 9, \"recomienda\": true}'))\nprint(errores(\"Sure, here is the JSON:\"))"
+ },
+ "reintentar": {
+  "titulo": "Ask it to fix it",
+  "enunciado": "If the answer is wrong, you send it back to the model with the error and give it another chance. Write `extraer(modelo, peticion, revisar, intentos)`. `modelo` receives the list of messages and returns a text; `revisar` receives that text and returns a list of errors. Return the first text without errors, or `None` if the attempts run out.",
+  "pista": "After a failure, add two things to `mensajes`: what the model answered and the errors. That way the next attempt knows what to fix.",
+  "pruebas": [
+   "If it is right first time, it does not ask again",
+   "The model sees its error on the next attempt",
+   "It gives up when the attempts run out"
+  ],
+  "inicial": "def extraer(modelo, peticion, revisar, intentos=3):\n    mensajes = [peticion]\n    ...\n\n# A pretend model that is only right once it sees its error.\ndef modelo(mensajes):\n    return \"4\" if \"it is not a number\" in mensajes[-1] else \"four\"\n\ndef revisar(texto):\n    return [] if texto.isdigit() else [\"it is not a number\"]\n\nprint(extraer(modelo, \"How many stars?\", revisar))",
+  "solucion": "def extraer(modelo, peticion, revisar, intentos=3):\n    mensajes = [peticion]\n    for _ in range(intentos):\n        texto = modelo(mensajes)\n        errores = revisar(texto)\n        if not errores:\n            return texto\n        mensajes += [texto, \"Fix this: \" + \", \".join(errores)]\n    return None\n\n# A pretend model that is only right once it sees its error.\ndef modelo(mensajes):\n    return \"4\" if \"it is not a number\" in mensajes[-1] else \"four\"\n\ndef revisar(texto):\n    return [] if texto.isdigit() else [\"it is not a number\"]\n\nprint(extraer(modelo, \"How many stars?\", revisar))"
+ }
+}

@@ -1,40 +1,40 @@
 {
  "01/error": {
-  "titulo": "El error de una recta",
-  "pista": "Resta con las matrices enteras, sin bucle: <code>(w * x + b - y)</code>. Luego eleva al cuadrado con <code>** 2</code> y usa <code>np.mean</code>.",
+  "titulo": "The error of a line",
+  "pista": "Subtract whole arrays, without a loop: <code>(w * x + b - y)</code>. Then square it with <code>** 2</code> and use <code>np.mean</code>.",
   "inicial": "import numpy as np\n\ndef error(w, b, x, y):\n    ...\n\nx = np.array([1.0, 2.0, 3.0])\ny = np.array([2.0, 4.0, 6.0])\nprint(error(1, 0, x, y))",
   "solucion": "import numpy as np\n\ndef error(w, b, x, y):\n    prediccion = w * x + b\n    return np.mean((prediccion - y) ** 2)\n\nx = np.array([1.0, 2.0, 3.0])\ny = np.array([2.0, 4.0, 6.0])\nprint(error(1, 0, x, y))",
   "pruebas": [
    [
-    "Una recta que acierta todo tiene error 0",
+    "A line that gets everything right has error 0",
     "igual(error(2, 0, np.array([1., 2., 3.]), np.array([2., 4., 6.])), 0)"
    ],
    [
-    "Fallar por 1, 2 y 3 da 14/3",
+    "Missing by 1, 2 and 3 gives 14/3",
     "igual(error(1, 0, np.array([1., 2., 3.]), np.array([2., 4., 6.])), 14 / 3)"
    ],
    [
-    "Tiene en cuenta b",
+    "It takes b into account",
     "igual(error(0, 5, np.array([1., 2.]), np.array([3., 9.])), 10)"
    ]
   ]
  },
  "01/entrenar": {
-  "titulo": "Bajar por el gradiente",
-  "pista": "Calcula los dos gradientes antes de cambiar nada. Si cambias <code>w</code> y luego usas el <code>w</code> nuevo para el gradiente de <code>b</code>, ya no es el mismo paso.",
-  "inicial": "import numpy as np\n\ndef entrenar(x, y, lr=0.1, pasos=500):\n    w, b = 0.0, 0.0\n    for _ in range(pasos):\n        fallo = w * x + b - y\n        # Calcula los dos gradientes y da el paso.\n        ...\n    return w, b\n\nx = np.linspace(-1, 1, 20)\ny = 3 * x + 2\nprint(entrenar(x, y))",
+  "titulo": "Going down the gradient",
+  "pista": "Compute both gradients before changing anything. If you change <code>w</code> and then use the new <code>w</code> for the gradient of <code>b</code>, it is no longer the same step.",
+  "inicial": "import numpy as np\n\ndef entrenar(x, y, lr=0.1, pasos=500):\n    w, b = 0.0, 0.0\n    for _ in range(pasos):\n        fallo = w * x + b - y\n        # Compute both gradients and take the step.\n        ...\n    return w, b\n\nx = np.linspace(-1, 1, 20)\ny = 3 * x + 2\nprint(entrenar(x, y))",
   "solucion": "import numpy as np\n\ndef entrenar(x, y, lr=0.1, pasos=500):\n    w, b = 0.0, 0.0\n    for _ in range(pasos):\n        fallo = w * x + b - y\n        grad_w = np.mean(2 * fallo * x)\n        grad_b = np.mean(2 * fallo)\n        w -= lr * grad_w\n        b -= lr * grad_b\n    return w, b\n\nx = np.linspace(-1, 1, 20)\ny = 3 * x + 2\nprint(entrenar(x, y))",
   "pruebas": [
    [
-    "Un solo paso va en la dirección correcta y mide lo que toca",
+    "A single step goes in the right direction and is the right size",
     "igual(entrenar(np.array([1., 2.]), np.array([2., 4.]), lr=0.1, pasos=1), (1.0, 0.6))"
    ],
    [
-    "Encuentra la recta 3x + 2",
+    "It finds the line 3x + 2",
     "x = np.linspace(-1, 1, 20); igual(entrenar(x, 3 * x + 2), (3, 2), 1e-3)"
    ],
    [
-    "También con pendiente negativa",
+    "Also with a negative slope",
     "x = np.linspace(-1, 1, 20); igual(entrenar(x, -4 * x + 1), (-4, 1), 1e-3)"
    ]
   ]

@@ -1,0 +1,1 @@
+There are two cases, so you need an `if clave is None:` with its `else:`. To ignore capitals, compare `clave.lower()` with `respuesta.lower()`. The words of an answer are counted with `len(respuesta.split())`.

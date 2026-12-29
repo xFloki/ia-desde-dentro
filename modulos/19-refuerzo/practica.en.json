@@ -1,0 +1,25 @@
+{
+ "q-learning": {
+  "titulo": "Learn from one step",
+  "enunciado": "Q-learning keeps in a table how much it expects to earn with each action in each place. After each step, it moves that figure closer to what it has seen:\n\n$$\\text{target} = \\text{reward} + \\text{discount} \\cdot \\max Q[\\text{next}]$$\n\nWrite `aprender(Q, s, a, premio, siguiente, fin, lr, descuento)`, which moves `Q[s, a]` a fraction `lr` of the way there. If `fin` (the end) is true, there is no next state and the target is just the reward, `premio`.",
+  "pista": "`Q[s, a] += lr * (objetivo - Q[s, a])`. For the future, `Q[siguiente].max()`.",
+  "pruebas": [
+   "It moves a fraction of the way to the reward",
+   "It counts what can be earned afterwards",
+   "At the end there is no future",
+   "The reward travels backwards"
+  ],
+  "inicial": "import numpy as np\n\ndef aprender(Q, s, a, premio, siguiente, fin, lr=0.5, descuento=0.9):\n    ...\n\n# A corridor with three squares. The reward is at the end, on the right (action 1).\nQ = np.zeros((3, 2))\nfor _ in range(20):\n    aprender(Q, 0, 1, 0, 1, False)\n    aprender(Q, 1, 1, 1, 2, True)\nprint(Q)",
+  "solucion": "import numpy as np\n\ndef aprender(Q, s, a, premio, siguiente, fin, lr=0.5, descuento=0.9):\n    objetivo = premio if fin else premio + descuento * Q[siguiente].max()\n    Q[s, a] += lr * (objetivo - Q[s, a])\n\n# A corridor with three squares. The reward is at the end, on the right (action 1).\nQ = np.zeros((3, 2))\nfor _ in range(20):\n    aprender(Q, 0, 1, 0, 1, False)\n    aprender(Q, 1, 1, 1, 2, True)\nprint(Q)"
+ },
+ "explorar": {
+  "titulo": "Explore or play safe",
+  "enunciado": "If you always go to your favourite restaurant, you never find a better one. Write `elegir(valores, explorar, rng)`: with probability `explorar` it returns a random action, and otherwise the one with the highest value. `rng` is a NumPy generator.",
+  "pista": "`rng.random()` gives a number between 0 and 1, and `rng.integers(n)` a whole number between 0 and n − 1.",
+  "pruebas": [
+   "Without exploring, always the best",
+   "Always exploring, they all come up",
+   "With 0.5 the best comes up about two times in three"
+  ]
+ }
+}

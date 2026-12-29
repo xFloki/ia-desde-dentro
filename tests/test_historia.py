@@ -71,3 +71,16 @@ def test_los_modulos_de_cada_capitulo_existen():
     assert [c["url"] for c in ficha["capitulos"]] == [f"historia/{c.name}.html" for c in CAPITULOS]
     for c in ficha["capitulos"]:
         assert all((RAIZ / "modulos" / m / "README.md").exists() for m in c["modulos"])
+
+
+def test_la_traduccion_del_codigo_sigue_al_original():
+    """Un comentario que cambia deja sin efecto su traducción, y nadie se entera."""
+    traducido = json.loads((RAIZ / "herramientas" / "web" / "en" / "historia.json").read_text(encoding="utf-8"))
+    todo = "".join(r.read_text(encoding="utf-8") for c in CAPITULOS for r in c.glob("*.py"))
+    assert [t for t in traducido if t not in todo] == []
+    for c in CAPITULOS:
+        for parte in ("inicial.py", "solucion.py"):
+            original = codigo = (c / parte).read_text(encoding="utf-8")
+            for t, ingles in traducido.items():
+                codigo = codigo.replace(t, ingles)
+            assert compile(codigo, parte, "exec").co_names == compile(original, parte, "exec").co_names

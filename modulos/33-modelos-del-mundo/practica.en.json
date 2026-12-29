@@ -1,0 +1,26 @@
+{
+ "imaginar": {
+  "titulo": "Try before acting",
+  "enunciado": "A world model lets you rehearse in your head. Write `imaginar(modelo, premio, s, plan)`: start from the state `s`, apply the actions of the plan one by one with `modelo(s, a)`, which gives the next state, and add up the reward `premio(s)` of each state it reaches. Then `mejor_plan(modelo, premio, s, planes)` returns the plan that adds up the most reward.",
+  "pista": "`max(planes, key=...)` keeps the best one. Do not count the reward of the starting state: you were already there.",
+  "pruebas": [
+   "It adds the reward of each state it reaches",
+   "An empty plan adds nothing",
+   "It chooses the plan that leads to 3"
+  ],
+  "inicial": "def imaginar(modelo, premio, s, plan):\n    ...\n\ndef mejor_plan(modelo, premio, s, planes):\n    ...\n\n# A point on a line that wants to reach 3.\nmodelo = lambda s, a: s + a\npremio = lambda s: -abs(s - 3)\nprint(imaginar(modelo, premio, 0, [1, 1, 1]))",
+  "solucion": "def imaginar(modelo, premio, s, plan):\n    total = 0\n    for a in plan:\n        s = modelo(s, a)\n        total += premio(s)\n    return total\n\ndef mejor_plan(modelo, premio, s, planes):\n    return max(planes, key=lambda plan: imaginar(modelo, premio, s, plan))\n\n# A point on a line that wants to reach 3.\nmodelo = lambda s, a: s + a\npremio = lambda s: -abs(s - 3)\nprint(imaginar(modelo, premio, 0, [1, 1, 1]))"
+ },
+ "deriva": {
+  "titulo": "Errors pile up",
+  "enunciado": "The model is a little wrong at each step, and each step starts from the previous error. Write `deriva(real, modelo, s, acciones)`: it moves the real world and the imagined one forward together, each from its own state, and returns the list of distances between the two after each action.",
+  "pista": "Keep two variables, `verdad` (truth) and `sueno` (dream), both starting at `s`. Do not correct the imagined one with the real one: that is the whole point.",
+  "pruebas": [
+   "A perfect model does not drift",
+   "An error of 1 per step piles up",
+   "If the world multiplies, the error grows faster"
+  ],
+  "inicial": "def deriva(real, modelo, s, acciones):\n    ...\n\nreal = lambda s, a: 1.10 * s + a\nmodelo = lambda s, a: 1.12 * s + a  # almost the same\nprint(deriva(real, modelo, 1.0, [0.5] * 8))",
+  "solucion": "def deriva(real, modelo, s, acciones):\n    verdad = sueno = s\n    distancias = []\n    for a in acciones:\n        verdad, sueno = real(verdad, a), modelo(sueno, a)\n        distancias.append(abs(verdad - sueno))\n    return distancias\n\nreal = lambda s, a: 1.10 * s + a\nmodelo = lambda s, a: 1.12 * s + a  # almost the same\nprint(deriva(real, modelo, 1.0, [0.5] * 8))"
+ }
+}

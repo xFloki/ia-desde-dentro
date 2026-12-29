@@ -1,44 +1,44 @@
 {
  "19/q-learning": {
-  "titulo": "Aprende de un paso",
-  "pista": "<code>Q[s, a] += lr * (objetivo - Q[s, a])</code>. Para el futuro, <code>Q[siguiente].max()</code>.",
-  "inicial": "import numpy as np\n\ndef aprender(Q, s, a, premio, siguiente, fin, lr=0.5, descuento=0.9):\n    ...\n\n# Un pasillo de tres casillas. El premio está al final, a la derecha (acción 1).\nQ = np.zeros((3, 2))\nfor _ in range(20):\n    aprender(Q, 0, 1, 0, 1, False)\n    aprender(Q, 1, 1, 1, 2, True)\nprint(Q)",
-  "solucion": "import numpy as np\n\ndef aprender(Q, s, a, premio, siguiente, fin, lr=0.5, descuento=0.9):\n    objetivo = premio if fin else premio + descuento * Q[siguiente].max()\n    Q[s, a] += lr * (objetivo - Q[s, a])\n\n# Un pasillo de tres casillas. El premio está al final, a la derecha (acción 1).\nQ = np.zeros((3, 2))\nfor _ in range(20):\n    aprender(Q, 0, 1, 0, 1, False)\n    aprender(Q, 1, 1, 1, 2, True)\nprint(Q)",
+  "titulo": "Learn from one step",
+  "pista": "<code>Q[s, a] += lr * (objetivo - Q[s, a])</code>. For the future, <code>Q[siguiente].max()</code>.",
+  "inicial": "import numpy as np\n\ndef aprender(Q, s, a, premio, siguiente, fin, lr=0.5, descuento=0.9):\n    ...\n\n# A corridor with three squares. The reward is at the end, on the right (action 1).\nQ = np.zeros((3, 2))\nfor _ in range(20):\n    aprender(Q, 0, 1, 0, 1, False)\n    aprender(Q, 1, 1, 1, 2, True)\nprint(Q)",
+  "solucion": "import numpy as np\n\ndef aprender(Q, s, a, premio, siguiente, fin, lr=0.5, descuento=0.9):\n    objetivo = premio if fin else premio + descuento * Q[siguiente].max()\n    Q[s, a] += lr * (objetivo - Q[s, a])\n\n# A corridor with three squares. The reward is at the end, on the right (action 1).\nQ = np.zeros((3, 2))\nfor _ in range(20):\n    aprender(Q, 0, 1, 0, 1, False)\n    aprender(Q, 1, 1, 1, 2, True)\nprint(Q)",
   "pruebas": [
    [
-    "Avanza una fracción hacia el premio",
+    "It moves a fraction of the way to the reward",
     "Q = np.zeros((2, 2)); aprender(Q, 0, 1, 1., 1, True); igual(Q, np.array([[0., .5], [0., 0.]]))"
    ],
    [
-    "Cuenta lo que se puede ganar después",
+    "It counts what can be earned afterwards",
     "Q = np.array([[0., 0.], [2., 10.]]); aprender(Q, 0, 0, 1., 1, False, lr=1., descuento=.5); igual(Q[0, 0], 6)"
    ],
    [
-    "Al terminar no hay futuro",
+    "At the end there is no future",
     "Q = np.array([[0., 0.], [2., 10.]]); aprender(Q, 0, 0, 1., 1, True, lr=1.); igual(Q[0, 0], 1)"
    ],
    [
-    "El premio llega hacia atrás",
+    "The reward travels backwards",
     "Q = np.zeros((3, 2)); [(aprender(Q, 0, 1, 0, 1, False), aprender(Q, 1, 1, 1, 2, True)) for _ in range(60)]; igual((Q[0, 1], Q[1, 1]), (.9, 1.), 1e-3)"
    ]
   ]
  },
  "19/explorar": {
-  "titulo": "Explorar o ir a lo seguro",
-  "pista": "<code>rng.random()</code> da un número entre 0 y 1, y <code>rng.integers(n)</code> uno entero entre 0 y n − 1.",
+  "titulo": "Explore or play safe",
+  "pista": "<code>rng.random()</code> gives a number between 0 and 1, and <code>rng.integers(n)</code> a whole number between 0 and n − 1.",
   "inicial": "import numpy as np\n\ndef elegir(valores, explorar, rng):\n    ...\n\nrng = np.random.default_rng(0)\nprint([elegir(np.array([1.0, 5.0, 2.0]), 0.3, rng) for _ in range(12)])",
   "solucion": "import numpy as np\n\ndef elegir(valores, explorar, rng):\n    if rng.random() < explorar:\n        return int(rng.integers(len(valores)))\n    return int(np.argmax(valores))\n\nrng = np.random.default_rng(0)\nprint([elegir(np.array([1.0, 5.0, 2.0]), 0.3, rng) for _ in range(12)])",
   "pruebas": [
    [
-    "Sin explorar, siempre la mejor",
+    "Without exploring, always the best",
     "r = np.random.default_rng(1); igual({int(elegir(np.array([1., 5., 2.]), 0, r)) for _ in range(50)}, {1})"
    ],
    [
-    "Explorando siempre, salen todas",
+    "Always exploring, they all come up",
     "r = np.random.default_rng(1); igual({int(elegir(np.array([1., 5., 2.]), 1, r)) for _ in range(200)}, {0, 1, 2})"
    ],
    [
-    "Con 0,5 la mejor sale unas dos de cada tres veces",
+    "With 0.5 the best comes up about two times in three",
     "r = np.random.default_rng(2); m = np.mean([elegir(np.array([1., 5., 2.]), .5, r) == 1 for _ in range(4000)]); assert .62 < m < .71"
    ]
   ]

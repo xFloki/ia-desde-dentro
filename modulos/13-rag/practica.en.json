@@ -1,0 +1,28 @@
+{
+ "trocear": {
+  "titulo": "Split the document into chunks",
+  "enunciado": "Before searching you have to split the documents. Write `trocear(texto, tamano, solape)`, which returns chunks of `tamano` words. Each chunk repeats the last `solape` words of the one before it, so as not to cut an idea in half. Stop as soon as a chunk reaches the end of the text.",
+  "pista": "Between the start of one chunk and the start of the next there are `tamano - solape` words. `\" \".join(lista)` joins the words back together.",
+  "pruebas": [
+   "With no overlap, it just splits",
+   "With overlap, it repeats the end of the one before",
+   "The last chunk may be shorter",
+   "A short text is a single chunk"
+  ],
+  "inicial": "def trocear(texto, tamano=5, solape=2):\n    palabras = texto.split()\n    ...\n\ntexto = \"you can return an order up to thirty days after it is delivered\"\nfor trozo in trocear(texto) or []:\n    print(\"-\", trozo)",
+  "solucion": "def trocear(texto, tamano=5, solape=2):\n    palabras = texto.split()\n    trozos, inicio = [], 0\n    while True:\n        trozos.append(\" \".join(palabras[inicio:inicio + tamano]))\n        if inicio + tamano >= len(palabras):\n            return trozos\n        inicio += tamano - solape\n\ntexto = \"you can return an order up to thirty days after it is delivered\"\nfor trozo in trocear(texto) or []:\n    print(\"-\", trozo)"
+ },
+ "fusion": {
+  "titulo": "Join two search engines",
+  "enunciado": "A search engine by words and another by meaning give different lists. RRF joins them looking only at the position: each document adds `1 / (k + position)` for each list it appears in, counting from 1. Write `fusion(listas, k)`, which returns the documents from most to fewest points.",
+  "pista": "`enumerate(lista, 1)` gives the positions starting at 1. Add them up in a dictionary with `puntos.get(doc, 0)`.",
+  "pruebas": [
+   "Appearing in both lists beats being first in one",
+   "With a single list, the order does not change",
+   "It does not repeat documents",
+   "With a small k the first place weighs more"
+  ],
+  "inicial": "def fusion(listas, k=60):\n    ...\n\npor_palabras = [\"delivery\", \"returns\", \"payments\"]\npor_significado = [\"returns\", \"warranty\", \"delivery\"]\nprint(fusion([por_palabras, por_significado]))",
+  "solucion": "def fusion(listas, k=60):\n    puntos = {}\n    for lista in listas:\n        for puesto, doc in enumerate(lista, 1):\n            puntos[doc] = puntos.get(doc, 0) + 1 / (k + puesto)\n    return sorted(puntos, key=puntos.get, reverse=True)\n\npor_palabras = [\"delivery\", \"returns\", \"payments\"]\npor_significado = [\"returns\", \"warranty\", \"delivery\"]\nprint(fusion([por_palabras, por_significado]))"
+ }
+}

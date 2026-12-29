@@ -1,0 +1,28 @@
+{
+ "ensuciar": {
+  "titulo": "Make an image dirty",
+  "enunciado": "Diffusion learns to clean, so first you have to make things dirty. With `limpio` (clean) between 0 and 1, which says how much of the original is left, the mixture is\n\n$$x_t = \\sqrt{\\text{limpio}}\\; x_0 + \\sqrt{1 - \\text{limpio}}\\; \\text{noise}$$\n\nWrite `ensuciar(x0, limpio, ruido)` and the way back, `limpiar(xt, limpio, ruido)`, which recovers `x0` if you know which noise (`ruido`) was added. That is what the network learns to guess.",
+  "pista": "For the way back, solve the formula for `x0`: subtract the noise with its weight and divide by the square root of `limpio`.",
+  "pruebas": [
+   "With limpio = 1 nothing changes",
+   "With limpio = 0 only noise is left",
+   "It uses the square roots, not the values",
+   "limpiar undoes what ensuciar does"
+  ],
+  "inicial": "import numpy as np\n\ndef ensuciar(x0, limpio, ruido):\n    ...\n\ndef limpiar(xt, limpio, ruido):\n    ...\n\nx0 = np.array([1.0, -1.0, 0.5])\nruido = np.array([0.3, -1.2, 0.8])\nxt = ensuciar(x0, 0.5, ruido)\nprint(\"dirty:\", xt)\nprint(\"clean:\", limpiar(xt, 0.5, ruido))",
+  "solucion": "import numpy as np\n\ndef ensuciar(x0, limpio, ruido):\n    return np.sqrt(limpio) * x0 + np.sqrt(1 - limpio) * ruido\n\ndef limpiar(xt, limpio, ruido):\n    return (xt - np.sqrt(1 - limpio) * ruido) / np.sqrt(limpio)\n\nx0 = np.array([1.0, -1.0, 0.5])\nruido = np.array([0.3, -1.2, 0.8])\nxt = ensuciar(x0, 0.5, ruido)\nprint(\"dirty:\", xt)\nprint(\"clean:\", limpiar(xt, 0.5, ruido))"
+ },
+ "guia": {
+  "titulo": "Follow the request",
+  "enunciado": "For the drawing to follow the request, it is computed twice: with it and without it. The difference says which way the request pulls, and guidance exaggerates that pull: `sin + guia * (con - sin)`, where `sin` is without and `con` is with.\n\nWrite `generar(velocidad, x, guia, pasos)`. `velocidad(x, t, clase)` says which way to move; with `clase=None` there is no request and with `clase=1` there is. Start at `t = 0` and take `pasos` equal steps up to `t = 1`, adding the velocity times the size of the step.",
+  "pista": "The size of the step is `1 / pasos`, and at step `i` the time is `i / pasos`.",
+  "pruebas": [
+   "With guidance 0 it ignores the request",
+   "With guidance 3 it exaggerates",
+   "It passes the right time at each step",
+   "The velocity depends on where the point is"
+  ],
+  "inicial": "def generar(velocidad, x, guia=1.0, pasos=10):\n    ...\n    return x\n\n# Without a request, the points move right at speed 1. With one, at speed 2.\ndef velocidad(x, t, clase):\n    return 1.0 if clase is None else 2.0\n\nfor guia in (0, 1, 3):\n    print(guia, generar(velocidad, 0.0, guia))",
+  "solucion": "def generar(velocidad, x, guia=1.0, pasos=10):\n    for i in range(pasos):\n        t = i / pasos\n        sin = velocidad(x, t, None)\n        con = velocidad(x, t, 1)\n        x = x + (sin + guia * (con - sin)) / pasos\n    return x\n\n# Without a request, the points move right at speed 1. With one, at speed 2.\ndef velocidad(x, t, clase):\n    return 1.0 if clase is None else 2.0\n\nfor guia in (0, 1, 3):\n    print(guia, generar(velocidad, 0.0, guia))"
+ }
+}

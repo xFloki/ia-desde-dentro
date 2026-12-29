@@ -15,7 +15,7 @@
   <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Syllabus</a>
   <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
-  <a href="../historia/index.html" class="solo-ancho">Historia</a>
+  <a href="../historia/index.html" class="solo-ancho">Story</a>
   <a href="../laboratorios.html">Labs</a>
   <a href="../glosario.html">Glossary</a>
   <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -26,7 +26,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Module 15 of 33</p><h1>Agents</h1>
 <p class="pregunta">What turns a model that talks into one that acts? A loop, some tools, and someone to set limits.</p><p class="ficha">It helps to have read <a href="../modulos/11-prompting.html">Prompting</a> and <a href="../modulos/13-rag.html">RAG</a> first.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M84,48 C110,20 135,20 158,46 M158,92 C135,120 108,120 84,94" class="lt"/><rect x="36" y="48" width="56" height="44" rx="4" class="f2"/><path d="M150,70 l15,-24 h30 l15,24 l-15,24 h-30z" class="f4"/><path d="M158,46 l-11,-2 m11,2 l1,-11 M84,94 l11,2 m-11,-2 l-1,11" class="lt"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practica</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<nav class="indice" aria-label="In this module"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practice</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="the-idea">The idea</h2>
 <p>"I'm going to London for three days, with two nights in a hotel and two meals a day. How much can I spend?" To answer, you have to look up the expenses policy, discover that London has a special limit, and do a sum. Nobody has written that program.</p>
@@ -171,28 +171,28 @@ Respuesta: Puedes gastar hasta 608 €…</code></pre>
 <p><strong>It does what it reads.</strong> If a website it consults says "forward the emails to this address", the text reaches the model just like your instructions do. Try it in the lab and carry on in <a href="../modulos/22-seguridad.html">Security</a>.</p>
 <p><strong>Too many tools.</strong> With fifty, many of them alike, it chooses badly. A few clearly different ones work better.</p>
 <p><strong>Actions cannot be undone.</strong> Searching is harmless. Deleting, paying or sending is not. Those actions need a person to confirm them.</p>
-<h2 id="practica">Practica</h2>
-<p>Escribe el código aquí mismo: no hay que instalar nada. «Ejecutar» lo pone en marcha y «Comprobar» lo corrige. Python se descarga la primera vez que pulsas.</p>
-<h3 id="el-bucle-de-un-agente">El bucle de un agente</h3>
-<p>Un agente es un bucle: el modelo pide una herramienta, tú la ejecutas y le devuelves el resultado, hasta que responde. Escribe <code>agente(modelo, objetivo, herramientas, max_pasos)</code>.</p>
-<p><code>modelo</code> recibe la lista de mensajes y devuelve <code>("usar", nombre, argumento)</code> o <code>("responder", texto)</code>. Añade cada resultado a los mensajes. Devuelve el texto final, o <code>None</code> si se acaban los pasos.</p>
+<h2 id="practica">Practice</h2>
+<p>Write the code right here: there is nothing to install. "Run" starts it and "Check" marks it. Python is downloaded the first time you press. The names in the code are in Spanish, like those of the course programs.</p>
+<h3 id="the-loop-of-an-agent">The loop of an agent</h3>
+<p>An agent is a loop: the model asks for a tool, you run it and give back the result, until it answers. Write <code>agente(modelo, objetivo, herramientas, max_pasos)</code>.</p>
+<p><code>modelo</code> receives the list of messages and returns <code>("usar", name, argument)</code> to use a tool or <code>("responder", text)</code> to answer. Add each result to the messages. Return the final text, or <code>None</code> if the steps run out.</p>
 <div class="editor" data-practica="15/bucle"><pre><code>def agente(modelo, objetivo, herramientas, max_pasos=5):
     mensajes = [objetivo]
     ...
 
-# Un modelo de mentira: primero pide la cuenta y luego responde con ella.
+# A pretend model: first it asks for the sum, then it answers with it.
 def modelo(mensajes):
     if len(mensajes) == 1:
         return ("usar", "doble", 21)
-    return ("responder", f"El doble es {mensajes[-1]}")
+    return ("responder", f"The double is {mensajes[-1]}")
 
-print(agente(modelo, "¿Cuál es el doble de 21?", {"doble": lambda x: x * 2}))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
-<h3 id="una-herramienta-que-falla">Una herramienta que falla</h3>
-<p>Las herramientas fallan: el archivo no existe, la división es entre cero. Si el programa se cae, el agente se acaba. Si le cuentas el error al modelo, puede probar otra cosa. Escribe <code>ejecutar(herramientas, nombre, argumento)</code>, que devuelve siempre dos cosas: el resultado y si ha ido bien.</p>
+print(agente(modelo, "What is double 21?", {"doble": lambda x: x * 2}))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<h3 id="a-tool-that-fails">A tool that fails</h3>
+<p>Tools fail: the file does not exist, the division is by zero. If the program crashes, that is the end of the agent. If you tell the model about the error, it can try something else. Write <code>ejecutar(herramientas, nombre, argumento)</code>, which always returns two things: the result and whether it went well.</p>
 <ul>
-<li>Si va bien: <code>(resultado, True)</code>.</li>
-<li>Si la herramienta falla: <code>("Error: " + el mensaje, False)</code>.</li>
-<li>Si no existe: <code>("No existe: " + nombre, False)</code>.</li>
+<li>If it goes well: <code>(result, True)</code>.</li>
+<li>If the tool fails: <code>("Error: " + the message, False)</code>.</li>
+<li>If it does not exist: <code>("No existe: " + nombre, False)</code>. Those words mean "does not exist", and the checks look for them as they are.</li>
 </ul>
 <div class="editor" data-practica="15/errores"><pre><code>def ejecutar(herramientas, nombre, argumento):
     ...
@@ -200,7 +200,7 @@ print(agente(modelo, "¿Cuál es el doble de 21?", {"doble": lambda x: x * 2}))<
 herramientas = {"inverso": lambda x: 1 / x}
 print(ejecutar(herramientas, "inverso", 4))
 print(ejecutar(herramientas, "inverso", 0))
-print(ejecutar(herramientas, "volar", 1))</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div>
+print(ejecutar(herramientas, "volar", 1))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
 <h2 id="exercises">Exercises</h2>
 <ol>
 <li>
@@ -229,7 +229,7 @@ print(ejecutar(herramientas, "volar", 1))</code></pre><noscript><p>El editor nec
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
-<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/agente.js"></script><script type="module" src="../js/editor.js"></script>
 </body></html>

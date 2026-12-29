@@ -1,0 +1,25 @@
+{
+ "potencia": {
+  "titulo": "The scaling law",
+  "enunciado": "As a model grows, its error falls following a power: `error = a * size ** b`, with a negative `b`. If you take logarithms, that is a straight line. Write `ajustar(tamanos, errores)`, given the sizes and the errors, which returns `a` and `b`.",
+  "pista": "`np.polyfit(np.log(tamanos), np.log(errores), 1)` returns the slope, which is `b`, and the height, which is the logarithm of `a`.",
+  "pruebas": [
+   "It recovers a = 5 and b = −0.3",
+   "It can predict a size you have not tried",
+   "If the error does not fall, b is 0"
+  ]
+ },
+ "duplicados": {
+  "titulo": "Remove the repeated texts",
+  "enunciado": "The internet is full of copies with small changes. To detect them, compare the fragments of `n` letters in a row. Write:\n\n- `fragmentos(texto, n)`: the set of all its pieces of `n` letters.\n- `parecido(a, b, n)`: how many fragments they share, divided by how many distinct ones there are counting both texts.\n- `limpiar(textos, tope)`: the list without those whose similarity to one already kept is `tope` or more.",
+  "pista": "With sets, `a & b` are those in common and `a | b` are all of them. In `limpiar`, add a text only if `all(parecido(t, g) < tope for g in guardados)`.",
+  "pruebas": [
+   "It gets the fragments",
+   "Two equal texts give 1 and two different ones, 0",
+   "It shares two out of four",
+   "It keeps the first copy and removes the second"
+  ],
+  "inicial": "def fragmentos(texto, n=5):\n    ...\n\ndef parecido(a, b, n=5):\n    ...\n\ndef limpiar(textos, tope=0.6):\n    ...\n\nprint(limpiar([\n    \"The cat sleeps on the sofa all afternoon\",\n    \"The cat sleeps on the sofa all afternoon.\",\n    \"It will rain in the north tomorrow\",\n]))",
+  "solucion": "def fragmentos(texto, n=5):\n    return {texto[i:i + n] for i in range(len(texto) - n + 1)}\n\ndef parecido(a, b, n=5):\n    a, b = fragmentos(a, n), fragmentos(b, n)\n    return len(a & b) / max(1, len(a | b))\n\ndef limpiar(textos, tope=0.6):\n    guardados = []\n    for t in textos:\n        if all(parecido(t, g) < tope for g in guardados):\n            guardados.append(t)\n    return guardados\n\nprint(limpiar([\n    \"The cat sleeps on the sofa all afternoon\",\n    \"The cat sleeps on the sofa all afternoon.\",\n    \"It will rain in the north tomorrow\",\n]))"
+ }
+}

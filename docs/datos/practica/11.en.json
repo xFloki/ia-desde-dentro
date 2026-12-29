@@ -1,48 +1,48 @@
 {
  "11/validar": {
-  "titulo": "No te fíes de la respuesta",
-  "pista": "<code>json.loads</code> lanza <code>json.JSONDecodeError</code> si el texto no vale. Ojo: en Python, <code>True</code> también es un <code>int</code>, así que para la nota comprueba <code>type(x) is int</code>.",
-  "inicial": "import json\n\ndef errores(texto):\n    ...\n\nprint(errores('{\"producto\": \"Lámpara\", \"nota\": 9, \"recomienda\": true}'))\nprint(errores(\"Claro, aquí tienes el JSON:\"))",
-  "solucion": "import json\n\ndef errores(texto):\n    try:\n        dato = json.loads(texto)\n    except json.JSONDecodeError:\n        return [\"json\"]\n    mal = []\n    if not isinstance(dato.get(\"producto\"), str):\n        mal.append(\"producto\")\n    nota = dato.get(\"nota\")\n    if type(nota) is not int or not 1 <= nota <= 5:\n        mal.append(\"nota\")\n    if not isinstance(dato.get(\"recomienda\"), bool):\n        mal.append(\"recomienda\")\n    return mal\n\nprint(errores('{\"producto\": \"Lámpara\", \"nota\": 9, \"recomienda\": true}'))\nprint(errores(\"Claro, aquí tienes el JSON:\"))",
+  "titulo": "Do not trust the answer",
+  "pista": "<code>json.loads</code> raises <code>json.JSONDecodeError</code> if the text is no good. Careful: in Python, <code>True</code> is also an <code>int</code>, so for the score check <code>type(x) is int</code>.",
+  "inicial": "import json\n\ndef errores(texto):\n    ...\n\nprint(errores('{\"producto\": \"Lamp\", \"nota\": 9, \"recomienda\": true}'))\nprint(errores(\"Sure, here is the JSON:\"))",
+  "solucion": "import json\n\ndef errores(texto):\n    try:\n        dato = json.loads(texto)\n    except json.JSONDecodeError:\n        return [\"json\"]\n    mal = []\n    if not isinstance(dato.get(\"producto\"), str):\n        mal.append(\"producto\")\n    nota = dato.get(\"nota\")\n    if type(nota) is not int or not 1 <= nota <= 5:\n        mal.append(\"nota\")\n    if not isinstance(dato.get(\"recomienda\"), bool):\n        mal.append(\"recomienda\")\n    return mal\n\nprint(errores('{\"producto\": \"Lamp\", \"nota\": 9, \"recomienda\": true}'))\nprint(errores(\"Sure, here is the JSON:\"))",
   "pruebas": [
    [
-    "Una respuesta correcta no tiene errores",
+    "A correct answer has no errors",
     "igual(errores('{\"producto\": \"Mesa\", \"nota\": 4, \"recomienda\": false}'), [])"
    ],
    [
-    "Detecta un texto que no es JSON",
+    "It detects a text that is not JSON",
     "igual(errores(\"Aquí tienes: {\"), [\"json\"])"
    ],
    [
-    "Detecta una nota fuera de rango",
+    "It detects a score out of range",
     "igual(errores('{\"producto\": \"Mesa\", \"nota\": 9, \"recomienda\": true}'), [\"nota\"])"
    ],
    [
-    "Detecta los campos que faltan",
+    "It detects missing fields",
     "igual(sorted(errores('{\"nota\": 3}')), [\"producto\", \"recomienda\"])"
    ],
    [
-    "«true» no es una nota",
+    "\"true\" is not a score",
     "igual(errores('{\"producto\": \"Mesa\", \"nota\": true, \"recomienda\": true}'), [\"nota\"])"
    ]
   ]
  },
  "11/reintentar": {
-  "titulo": "Pide que lo arregle",
-  "pista": "Tras un fallo, añade a <code>mensajes</code> dos cosas: lo que respondió el modelo y los errores. Así el siguiente intento sabe qué arreglar.",
-  "inicial": "def extraer(modelo, peticion, revisar, intentos=3):\n    mensajes = [peticion]\n    ...\n\n# Un modelo de mentira que solo acierta cuando ve su error.\ndef modelo(mensajes):\n    return \"4\" if \"no es un número\" in mensajes[-1] else \"cuatro\"\n\ndef revisar(texto):\n    return [] if texto.isdigit() else [\"no es un número\"]\n\nprint(extraer(modelo, \"¿Cuántas estrellas?\", revisar))",
-  "solucion": "def extraer(modelo, peticion, revisar, intentos=3):\n    mensajes = [peticion]\n    for _ in range(intentos):\n        texto = modelo(mensajes)\n        errores = revisar(texto)\n        if not errores:\n            return texto\n        mensajes += [texto, \"Corrige esto: \" + \", \".join(errores)]\n    return None\n\n# Un modelo de mentira que solo acierta cuando ve su error.\ndef modelo(mensajes):\n    return \"4\" if \"no es un número\" in mensajes[-1] else \"cuatro\"\n\ndef revisar(texto):\n    return [] if texto.isdigit() else [\"no es un número\"]\n\nprint(extraer(modelo, \"¿Cuántas estrellas?\", revisar))",
+  "titulo": "Ask it to fix it",
+  "pista": "After a failure, add two things to <code>mensajes</code>: what the model answered and the errors. That way the next attempt knows what to fix.",
+  "inicial": "def extraer(modelo, peticion, revisar, intentos=3):\n    mensajes = [peticion]\n    ...\n\n# A pretend model that is only right once it sees its error.\ndef modelo(mensajes):\n    return \"4\" if \"it is not a number\" in mensajes[-1] else \"four\"\n\ndef revisar(texto):\n    return [] if texto.isdigit() else [\"it is not a number\"]\n\nprint(extraer(modelo, \"How many stars?\", revisar))",
+  "solucion": "def extraer(modelo, peticion, revisar, intentos=3):\n    mensajes = [peticion]\n    for _ in range(intentos):\n        texto = modelo(mensajes)\n        errores = revisar(texto)\n        if not errores:\n            return texto\n        mensajes += [texto, \"Fix this: \" + \", \".join(errores)]\n    return None\n\n# A pretend model that is only right once it sees its error.\ndef modelo(mensajes):\n    return \"4\" if \"it is not a number\" in mensajes[-1] else \"four\"\n\ndef revisar(texto):\n    return [] if texto.isdigit() else [\"it is not a number\"]\n\nprint(extraer(modelo, \"How many stars?\", revisar))",
   "pruebas": [
    [
-    "Si acierta a la primera, no pregunta más",
+    "If it is right first time, it does not ask again",
     "n = []; igual(extraer(lambda m: n.append(1) or \"7\", \"?\", lambda t: []), \"7\"); igual(len(n), 1)"
    ],
    [
-    "El modelo ve su error en el siguiente intento",
+    "The model sees its error on the next attempt",
     "igual(extraer(lambda m: \"bien\" if \"falta la nota\" in str(m[1:]) else \"mal\", \"?\", lambda t: [] if t == \"bien\" else [\"falta la nota\"]), \"bien\")"
    ],
    [
-    "Se rinde al acabar los intentos",
+    "It gives up when the attempts run out",
     "n = []; igual(extraer(lambda m: n.append(1) or \"x\", \"?\", lambda t: [\"mal\"], 2), None); igual(len(n), 2)"
    ]
   ]

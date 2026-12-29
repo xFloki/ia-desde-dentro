@@ -1,0 +1,24 @@
+{
+ "neurona": {
+  "titulo": "A layer of neurons",
+  "enunciado": "A layer multiplies the inputs by its weights, adds the bias and passes the result through a function that is not a straight line. Write `capa(X, W, b)` with ReLU: negatives become 0.\n\n`X` has one row per example and `W` one column per neuron.",
+  "pista": "The matrix product is written with `@`. For the ReLU, `np.maximum(0, z)` does the job.",
+  "pruebas": [
+   "It returns one row per example and one column per neuron",
+   "Negatives become 0",
+   "It adds the bias before the ReLU"
+  ]
+ },
+ "gradiente": {
+  "titulo": "Check a gradient",
+  "enunciado": "How do you know a derivative is right? You nudge each number a tiny bit and see how much the result changes. Write `gradiente(f, x)`, which does that with every position of `x`:\n\n$$\\frac{f(x + \\epsilon) - f(x - \\epsilon)}{2\\epsilon}$$",
+  "pista": "Go through the positions with `for i in range(len(x))`. Work on `x.copy()`: if you change `x`, the sums that follow come out wrong.",
+  "pruebas": [
+   "The derivative of the sum of squares is 2x",
+   "The derivative of the sine is the cosine",
+   "It does not change the x it receives"
+  ],
+  "inicial": "import numpy as np\n\ndef gradiente(f, x, eps=1e-5):\n    g = np.zeros_like(x)\n    for i in range(len(x)):\n        ...\n    return g\n\n# The derivative of the sum of squares is 2x.\nprint(gradiente(lambda v: np.sum(v ** 2), np.array([1.0, -2.0, 3.0])))",
+  "solucion": "import numpy as np\n\ndef gradiente(f, x, eps=1e-5):\n    g = np.zeros_like(x)\n    for i in range(len(x)):\n        mas, menos = x.copy(), x.copy()\n        mas[i] += eps\n        menos[i] -= eps\n        g[i] = (f(mas) - f(menos)) / (2 * eps)\n    return g\n\n# The derivative of the sum of squares is 2x.\nprint(gradiente(lambda v: np.sum(v ** 2), np.array([1.0, -2.0, 3.0])))"
+ }
+}

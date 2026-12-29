@@ -1,48 +1,48 @@
 {
  "16/servidor": {
-  "titulo": "Un servidor MCP mínimo",
-  "pista": "<code>json.loads</code> lee la línea y <code>json.dumps</code> escribe la respuesta. Los argumentos son un diccionario, así que la llamada es <code>funcion(**argumentos)</code>.",
+  "titulo": "A minimal MCP server",
+  "pista": "<code>json.loads</code> reads the line and <code>json.dumps</code> writes the answer. The arguments are a dictionary, so the call is <code>funcion(**argumentos)</code>.",
   "inicial": "import json\n\ndef responder(linea, herramientas):\n    peticion = json.loads(linea)\n    respuesta = {\"jsonrpc\": \"2.0\", \"id\": peticion[\"id\"]}\n    ...\n\nherramientas = {\"sumar\": lambda a, b: a + b}\nprint(responder('{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}', herramientas))",
-  "solucion": "import json\n\ndef responder(linea, herramientas):\n    peticion = json.loads(linea)\n    respuesta = {\"jsonrpc\": \"2.0\", \"id\": peticion[\"id\"]}\n    metodo, params = peticion[\"method\"], peticion.get(\"params\", {})\n    if metodo == \"tools/list\":\n        respuesta[\"result\"] = {\"tools\": list(herramientas)}\n    elif metodo == \"tools/call\":\n        funcion = herramientas[params[\"name\"]]\n        respuesta[\"result\"] = {\"content\": funcion(**params[\"arguments\"])}\n    else:\n        respuesta[\"error\"] = {\"code\": -32601, \"message\": \"Método desconocido\"}\n    return json.dumps(respuesta)\n\nherramientas = {\"sumar\": lambda a, b: a + b}\nprint(responder('{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}', herramientas))",
+  "solucion": "import json\n\ndef responder(linea, herramientas):\n    peticion = json.loads(linea)\n    respuesta = {\"jsonrpc\": \"2.0\", \"id\": peticion[\"id\"]}\n    metodo, params = peticion[\"method\"], peticion.get(\"params\", {})\n    if metodo == \"tools/list\":\n        respuesta[\"result\"] = {\"tools\": list(herramientas)}\n    elif metodo == \"tools/call\":\n        funcion = herramientas[params[\"name\"]]\n        respuesta[\"result\"] = {\"content\": funcion(**params[\"arguments\"])}\n    else:\n        respuesta[\"error\"] = {\"code\": -32601, \"message\": \"Unknown method\"}\n    return json.dumps(respuesta)\n\nherramientas = {\"sumar\": lambda a, b: a + b}\nprint(responder('{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\"}', herramientas))",
   "pruebas": [
    [
-    "Enseña las herramientas que hay",
+    "It shows the tools there are",
     "import json; r = json.loads(responder('{\"id\": 1, \"method\": \"tools/list\"}', {\"a\": len, \"b\": len})); igual(r[\"result\"], {\"tools\": [\"a\", \"b\"]})"
    ],
    [
-    "Llama a la herramienta con sus argumentos",
+    "It calls the tool with its arguments",
     "import json; r = json.loads(responder('{\"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"restar\", \"arguments\": {\"b\": 1, \"a\": 5}}}', {\"restar\": lambda a, b: a - b})); igual(r[\"result\"], {\"content\": 4})"
    ],
    [
-    "Contesta con el mismo id",
+    "It answers with the same id",
     "import json; igual(json.loads(responder('{\"id\": 77, \"method\": \"tools/list\"}', {}))[\"id\"], 77)"
    ],
    [
-    "Un método desconocido da error y no resultado",
+    "An unknown method gives an error and no result",
     "import json; r = json.loads(responder('{\"id\": 3, \"method\": \"volar\"}', {})); igual((r[\"error\"][\"code\"], \"result\" in r), (-32601, False))"
    ]
   ]
  },
  "16/orquestador": {
-  "titulo": "Reparte y junta",
-  "pista": "Compara con <code>is not None</code>: un plazo de 0 días también es un plazo. Para la contradicción, mira cuántos valores distintos hay con <code>set(...)</code>.",
-  "inicial": "def orquestar(trabajador, documentos):\n    ...\n\ndef trabajador(texto):\n    numeros = [int(p) for p in texto.split() if p.isdigit()]\n    return numeros[0] if numeros else None\n\nprint(orquestar(trabajador, {\n    \"web\": \"Tienes 30 días para devolverlo\",\n    \"contrato\": \"El plazo es de 14 días\",\n    \"saludo\": \"Gracias por tu compra\",\n}))",
-  "solucion": "def orquestar(trabajador, documentos):\n    plazos = {}\n    for nombre, texto in documentos.items():\n        plazo = trabajador(texto)\n        if plazo is not None:\n            plazos[nombre] = plazo\n    return plazos, len(set(plazos.values())) > 1\n\ndef trabajador(texto):\n    numeros = [int(p) for p in texto.split() if p.isdigit()]\n    return numeros[0] if numeros else None\n\nprint(orquestar(trabajador, {\n    \"web\": \"Tienes 30 días para devolverlo\",\n    \"contrato\": \"El plazo es de 14 días\",\n    \"saludo\": \"Gracias por tu compra\",\n}))",
+  "titulo": "Hand out and gather",
+  "pista": "Compare with <code>is not None</code>: a limit of 0 days is a limit too. For the contradiction, see how many distinct values there are with <code>set(...)</code>.",
+  "inicial": "def orquestar(trabajador, documentos):\n    ...\n\ndef trabajador(texto):\n    numeros = [int(p) for p in texto.split() if p.isdigit()]\n    return numeros[0] if numeros else None\n\nprint(orquestar(trabajador, {\n    \"web\": \"You have 30 days to return it\",\n    \"contract\": \"The limit is 14 days\",\n    \"greeting\": \"Thank you for your order\",\n}))",
+  "solucion": "def orquestar(trabajador, documentos):\n    plazos = {}\n    for nombre, texto in documentos.items():\n        plazo = trabajador(texto)\n        if plazo is not None:\n            plazos[nombre] = plazo\n    return plazos, len(set(plazos.values())) > 1\n\ndef trabajador(texto):\n    numeros = [int(p) for p in texto.split() if p.isdigit()]\n    return numeros[0] if numeros else None\n\nprint(orquestar(trabajador, {\n    \"web\": \"You have 30 days to return it\",\n    \"contract\": \"The limit is 14 days\",\n    \"greeting\": \"Thank you for your order\",\n}))",
   "pruebas": [
    [
-    "Junta lo que encuentra cada uno",
+    "It gathers what each one finds",
     "igual(orquestar(len, {\"a\": \"xx\", \"b\": \"yy\"}), ({\"a\": 2, \"b\": 2}, False))"
    ],
    [
-    "Deja fuera a quien no encuentra nada",
+    "It leaves out whoever finds nothing",
     "igual(orquestar(lambda t: None if t == \"\" else 7, {\"a\": \"\", \"b\": \"x\"}), ({\"b\": 7}, False))"
    ],
    [
-    "Avisa si se contradicen",
+    "It warns if they contradict each other",
     "igual(orquestar(len, {\"a\": \"x\", \"b\": \"yy\"})[1], True)"
    ],
    [
-    "Un plazo de 0 días cuenta",
+    "A limit of 0 days counts",
     "igual(orquestar(len, {\"a\": \"\"}), ({\"a\": 0}, False))"
    ]
   ]

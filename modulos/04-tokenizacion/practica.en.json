@@ -1,0 +1,23 @@
+{
+ "pares": {
+  "titulo": "The most repeated pair",
+  "enunciado": "BPE starts by counting which two symbols appear together most often. Write `par_mas_comun(ids)`, which returns that pair as a tuple.",
+  "pista": "`zip(ids, ids[1:])` goes through all the consecutive pairs. `Counter(...).most_common(1)` gives a list with the most repeated one and its count.",
+  "pruebas": [
+   "In \"cascada\", \"ca\" wins",
+   "Also with numbers",
+   "It counts the pairs at the end"
+  ]
+ },
+ "fusionar": {
+  "titulo": "Join the pair",
+  "enunciado": "Once the pair is chosen, it is replaced by a new symbol throughout the text. Write `fusionar(ids, par, nuevo)`. With the list `[1, 2, 3, 1, 2]`, the pair `(1, 2)` and the new symbol `9`, you get `[9, 3, 9]`.",
+  "pista": "A `for` will not do, because sometimes you have to move two positions. Use `while i < len(ids)` and add 2 to `i` when you find the pair.",
+  "pruebas": [
+   "It replaces every occurrence",
+   "If the pair is not there, it touches nothing",
+   "Three the same in a row are one pair and one left over",
+   "An empty list stays empty"
+  ]
+ }
+}

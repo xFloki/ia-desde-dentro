@@ -1,0 +1,24 @@
+{
+ "softmax": {
+  "titulo": "From scores to percentages",
+  "enunciado": "Softmax turns any scores into probabilities: all positive and adding up to 1. Write `softmax(z)` so that it works on the last dimension and copes with scores of 1,000 without overflowing.",
+  "pista": "Subtract the maximum before the exponential: the result is the same and nothing overflows. With `axis=-1, keepdims=True` it works with vectors and with matrices.",
+  "pruebas": [
+   "Equal scores give equal probabilities",
+   "One more point multiplies the probability by e",
+   "It copes with scores of 1,000",
+   "In a matrix, each row adds up to 1"
+  ]
+ },
+ "atencion": {
+  "titulo": "Attention, in four lines",
+  "enunciado": "Write `atencion(Q, K, V)`. Each query compares itself with all the keys, turns the similarities into weights and mixes the values with them:\n\n$$\\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d}}\\right)V$$\n\nWith `causal=True`, a word cannot look at the ones that come after it. The `softmax` function is already written.",
+  "pista": "`np.triu(np.ones((n, n)), 1)` puts ones in the cells above the diagonal, which are the future. Put a very negative number there, such as `-1e9`, before the softmax.",
+  "pruebas": [
+   "If everything is equally similar, you get the mean of the values",
+   "It divides by the square root of d",
+   "With the mask, the first word only sees itself",
+   "Without the mask, it sees them all"
+  ]
+ }
+}

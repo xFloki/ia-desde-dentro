@@ -1,44 +1,44 @@
 {
  "26/potencia": {
-  "titulo": "La ley de escala",
-  "pista": "<code>np.polyfit(np.log(tamanos), np.log(errores), 1)</code> devuelve la pendiente, que es <code>b</code>, y la altura, que es el logaritmo de <code>a</code>.",
+  "titulo": "The scaling law",
+  "pista": "<code>np.polyfit(np.log(tamanos), np.log(errores), 1)</code> returns the slope, which is <code>b</code>, and the height, which is the logarithm of <code>a</code>.",
   "inicial": "import numpy as np\n\ndef ajustar(tamanos, errores):\n    ...\n\ntamanos = np.array([1e6, 1e7, 1e8])\nerrores = np.array([4.0, 3.2, 2.56])\nprint(ajustar(tamanos, errores))",
   "solucion": "import numpy as np\n\ndef ajustar(tamanos, errores):\n    b, log_a = np.polyfit(np.log(tamanos), np.log(errores), 1)\n    return np.exp(log_a), b\n\ntamanos = np.array([1e6, 1e7, 1e8])\nerrores = np.array([4.0, 3.2, 2.56])\nprint(ajustar(tamanos, errores))",
   "pruebas": [
    [
-    "Recupera a = 5 y b = −0,3",
+    "It recovers a = 5 and b = −0.3",
     "x = np.array([1., 10., 100., 1000.]); igual(tuple(ajustar(x, 5 * x ** -.3)), (5, -.3), 1e-4)"
    ],
    [
-    "Sirve para predecir un tamaño que no has probado",
+    "It can predict a size you have not tried",
     "x = np.array([10., 100., 1000.]); a, b = ajustar(x, 2 * x ** -.5); igual(a * 1e6 ** b, .002, 1e-4)"
    ],
    [
-    "Si el error no baja, b es 0",
+    "If the error does not fall, b is 0",
     "igual(ajustar(np.array([1., 10., 100.]), np.array([3., 3., 3.]))[1], 0)"
    ]
   ]
  },
  "26/duplicados": {
-  "titulo": "Quita los textos repetidos",
-  "pista": "Con conjuntos, <code>a &amp; b</code> son los comunes y <code>a | b</code> son todos. En <code>limpiar</code>, añade un texto solo si <code>all(parecido(t, g) &lt; tope for g in guardados)</code>.",
-  "inicial": "def fragmentos(texto, n=5):\n    ...\n\ndef parecido(a, b, n=5):\n    ...\n\ndef limpiar(textos, tope=0.6):\n    ...\n\nprint(limpiar([\n    \"El gato duerme en el sofá toda la tarde\",\n    \"El gato duerme en el sofá toda la tarde.\",\n    \"Mañana lloverá en el norte\",\n]))",
-  "solucion": "def fragmentos(texto, n=5):\n    return {texto[i:i + n] for i in range(len(texto) - n + 1)}\n\ndef parecido(a, b, n=5):\n    a, b = fragmentos(a, n), fragmentos(b, n)\n    return len(a & b) / max(1, len(a | b))\n\ndef limpiar(textos, tope=0.6):\n    guardados = []\n    for t in textos:\n        if all(parecido(t, g) < tope for g in guardados):\n            guardados.append(t)\n    return guardados\n\nprint(limpiar([\n    \"El gato duerme en el sofá toda la tarde\",\n    \"El gato duerme en el sofá toda la tarde.\",\n    \"Mañana lloverá en el norte\",\n]))",
+  "titulo": "Remove the repeated texts",
+  "pista": "With sets, <code>a &amp; b</code> are those in common and <code>a | b</code> are all of them. In <code>limpiar</code>, add a text only if <code>all(parecido(t, g) &lt; tope for g in guardados)</code>.",
+  "inicial": "def fragmentos(texto, n=5):\n    ...\n\ndef parecido(a, b, n=5):\n    ...\n\ndef limpiar(textos, tope=0.6):\n    ...\n\nprint(limpiar([\n    \"The cat sleeps on the sofa all afternoon\",\n    \"The cat sleeps on the sofa all afternoon.\",\n    \"It will rain in the north tomorrow\",\n]))",
+  "solucion": "def fragmentos(texto, n=5):\n    return {texto[i:i + n] for i in range(len(texto) - n + 1)}\n\ndef parecido(a, b, n=5):\n    a, b = fragmentos(a, n), fragmentos(b, n)\n    return len(a & b) / max(1, len(a | b))\n\ndef limpiar(textos, tope=0.6):\n    guardados = []\n    for t in textos:\n        if all(parecido(t, g) < tope for g in guardados):\n            guardados.append(t)\n    return guardados\n\nprint(limpiar([\n    \"The cat sleeps on the sofa all afternoon\",\n    \"The cat sleeps on the sofa all afternoon.\",\n    \"It will rain in the north tomorrow\",\n]))",
   "pruebas": [
    [
-    "Saca los fragmentos",
+    "It gets the fragments",
     "igual(fragmentos(\"abcab\", 2), {\"ab\", \"bc\", \"ca\"})"
    ],
    [
-    "Dos textos iguales dan 1 y dos distintos, 0",
+    "Two equal texts give 1 and two different ones, 0",
     "igual((parecido(\"hola mundo\", \"hola mundo\"), parecido(\"aaaaaa\", \"bbbbbb\")), (1, 0))"
    ],
    [
-    "Comparte dos de cuatro",
+    "It shares two out of four",
     "igual(parecido(\"abcd\", \"bcde\", 2), .5)"
    ],
    [
-    "Guarda la primera copia y quita la segunda",
+    "It keeps the first copy and removes the second",
     "igual(limpiar([\"una frase bastante larga\", \"otra cosa distinta\", \"una frase bastante larga!\"]), [\"una frase bastante larga\", \"otra cosa distinta\"])"
    ]
   ]

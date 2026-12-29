@@ -1,0 +1,25 @@
+{
+ "zero-shot": {
+  "titulo": "Classify without training",
+  "enunciado": "CLIP puts images and sentences in the same space. To classify a photo you only have to see which sentence is closest. Write `clasificar(imagen, textos, nombres)`, which returns the name of the most similar sentence by cosine similarity. `textos` has one vector per row.",
+  "pista": "Divide each row by its length: `np.linalg.norm(textos, axis=1, keepdims=True)`. Then, `np.argmax`.",
+  "pruebas": [
+   "It chooses the sentence that points the same way",
+   "It is not fooled by a long vector",
+   "It works with more classes"
+  ],
+  "inicial": "import numpy as np\n\ndef clasificar(imagen, textos, nombres):\n    ...\n\nnombres = [\"a cat\", \"a car\"]\ntextos = np.array([[0.9, 0.1], [2.0, 9.0]])\nprint(clasificar(np.array([1.0, 0.2]), textos, nombres))",
+  "solucion": "import numpy as np\n\ndef clasificar(imagen, textos, nombres):\n    unidad = textos / np.linalg.norm(textos, axis=1, keepdims=True)\n    return nombres[np.argmax(unidad @ imagen)]\n\nnombres = [\"a cat\", \"a car\"]\ntextos = np.array([[0.9, 0.1], [2.0, 9.0]])\nprint(clasificar(np.array([1.0, 0.2]), textos, nombres))"
+ },
+ "parches": {
+  "titulo": "From image to words",
+  "enunciado": "A transformer reads lists, not grids. That is why the image is cut into squares, the patches, and each one is stretched into a row of numbers. Write `a_parches(imagen, p)` for an image of height × width and patches of `p` × `p`, from left to right and top to bottom.",
+  "pista": "With two loops that move `p` at a time, `imagen[i:i + p, j:j + p].ravel()` is a stretched patch.",
+  "pruebas": [
+   "A 4 × 4 image gives four 2 × 2 patches",
+   "The first is the top left corner",
+   "The second is the one to its right",
+   "The image may not be square"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "vecinos": {
+  "titulo": "Find the nearest ones",
+  "enunciado": "Exact search compares the query with everything. Write `buscar(X, q, k)`: the row numbers of the `k` vectors of `X` most similar to `q`, from most to least. They all already have length 1, so the dot product is the similarity.",
+  "pista": "`X @ q` computes all the similarities at once. `np.argsort` sorts from smallest to largest, so flip their sign.",
+  "pruebas": [
+   "The first is the most similar",
+   "The opposite one comes last",
+   "It returns k results"
+  ]
+ },
+ "recall": {
+  "titulo": "How much an index misses",
+  "enunciado": "A fast index does not look at everything, so sometimes it leaves one out. *Recall* says what share of the true neighbours it has found. Write `recall(encontrados, reales)` (found and true). Each one is a list with a list of numbers per query; the result is the mean over all of them.",
+  "pista": "`set(a) & set(b)` gives those in both. Order does not matter.",
+  "pruebas": [
+   "Finding them all in another order gives 1",
+   "Finding none gives 0",
+   "It is the mean over the queries",
+   "It divides by how many there were to find"
+  ]
+ }
+}

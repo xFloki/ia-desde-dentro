@@ -1,0 +1,24 @@
+{
+ "cuantizar": {
+  "titulo": "Smaller numbers",
+  "enunciado": "A model takes up a quarter of the space if you store each weight in 8 bits instead of 32. Write two functions:\n\n- `cuantizar(W, bits)`: returns the integers and the scale. The scale is the largest absolute value divided by `2 ** (bits - 1) - 1`, which with 8 bits is 127.\n- `recuperar(enteros, escala)`: goes back to the original numbers, more or less.",
+  "pista": "The integers are `np.round(W / escala)`. Recovering is multiplying.",
+  "pruebas": [
+   "With 8 bits the largest is 127",
+   "With 4 bits the largest is 7",
+   "Recovering returns almost the same"
+  ]
+ },
+ "cache": {
+  "titulo": "Do not repeat work",
+  "enunciado": "When generating, each new letter needs the keys of all the earlier ones. Without a cache they are computed again at every step. Write `generar(calcular, siguiente, inicio, n)`:\n\n- `calcular(letra)` gives the key of a letter. This is the expensive part: call it once per letter.\n- `siguiente(claves)` chooses the next letter from the list of keys.\n\nReturn the whole text, with the start and the `n` new letters.",
+  "pista": "First compute the keys of the start. At each step, choose the letter and compute only the key of the new one.",
+  "pruebas": [
+   "It generates the right letters",
+   "The next one sees all the keys",
+   "It computes nothing twice"
+  ],
+  "inicial": "def generar(calcular, siguiente, inicio, n):\n    texto = inicio\n    ...\n    return texto\n\nllamadas = []\ndef calcular(letra):\n    llamadas.append(letra)\n    return ord(letra)\n\nprint(generar(calcular, lambda claves: chr(claves[-1] + 1), \"ab\", 5))\nprint(\"calls:\", len(llamadas))",
+  "solucion": "def generar(calcular, siguiente, inicio, n):\n    texto = inicio\n    claves = [calcular(letra) for letra in inicio]\n    for _ in range(n):\n        letra = siguiente(claves)\n        texto += letra\n        claves.append(calcular(letra))\n    return texto\n\nllamadas = []\ndef calcular(letra):\n    llamadas.append(letra)\n    return ord(letra)\n\nprint(generar(calcular, lambda claves: chr(claves[-1] + 1), \"ab\", 5))\nprint(\"calls:\", len(llamadas))"
+ }
+}

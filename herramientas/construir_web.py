@@ -417,7 +417,7 @@ def leer_historia() -> list[dict]:
             raise SystemExit(f"{c['carpeta']}: el título no coincide con historia.json")
         c["entradilla"], _, c["cuerpo"] = resto.strip().partition("\n\n")
         for parte in ("inicial.py", "solucion.py", "pruebas.py", "pista.md"):
-            c[parte] = idiomas.fuente(RAIZ / c["carpeta"] / parte).read_text(encoding="utf-8").strip()
+            c[parte] = idiomas.traducir_codigo(idiomas.fuente(RAIZ / c["carpeta"] / parte).read_text(encoding="utf-8").strip())
     return capitulos
 
 
