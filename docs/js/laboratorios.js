@@ -3,7 +3,7 @@ import { el } from "./web.js";
 const $ = id => document.getElementById(id), quieto = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const lista = $("labs"), fichas = [...lista.children], filtros = $("filtros"), temas = JSON.parse(filtros.dataset.temas);
 const llano = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const textos = new Map(fichas.map(f => [f, llano(f.textContent + " " + f.dataset.tema)]));
+const textos = new Map(fichas.map(f => [f, llano(f.textContent + " " + f.dataset.tema + " " + f.dataset.busca)]));
 let tema = "", abierto = null; const paneles = {};
 
 // Filtros

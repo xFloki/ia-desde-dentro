@@ -65,7 +65,7 @@ class _SoloTexto(HTMLParser):
 
 
 def leer_word(crudo: bytes) -> str:
-    """Un .docx es un .zip con un XML dentro. Solo interesan los párrafos, los títulos y las tablas."""
+    """Un .docx es un .zip con un XML dentro. Interesan los párrafos, los títulos y las tablas del cuerpo."""
     w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
     with zipfile.ZipFile(io.BytesIO(crudo)) as z:
         cuerpo = ElementTree.fromstring(z.read("word/document.xml")).find(f"{w}body")
@@ -74,8 +74,12 @@ def leer_word(crudo: bytes) -> str:
         return "".join(n.text or "" if n.tag == f"{w}t" else " " if n.tag in (f"{w}tab", f"{w}br") else ""
                        for n in nodo.iter())
 
+    def piezas(nodo):  # las plantillas y los índices meten los párrafos dentro de otra caja
+        for hijo in nodo:
+            yield from piezas(hijo.iterfind(f"{w}sdtContent/*")) if hijo.tag == f"{w}sdt" else [hijo]
+
     salida = []
-    for nodo in cuerpo:
+    for nodo in piezas(cuerpo):
         if nodo.tag == f"{w}tbl":
             salida += [" | ".join(texto(c).strip() for c in f.iter(f"{w}tc")) for f in nodo.iter(f"{w}tr")]
             continue
@@ -138,13 +142,20 @@ def trocear(nombre: str, texto: str, tope=900) -> list[Trozo]:
 def cargar(carpeta: Path) -> list[Trozo]:
     if not carpeta.is_dir():
         raise SystemExit(f"{carpeta} no es una carpeta")
+    # Los «~$» los deja Word mientras un documento está abierto.
     # Lo oculto (.git, .env...) no se lee: puede llevar contraseñas y acabaría en el modelo.
     todas = [r for r in sorted(carpeta.rglob("*"))
-             if r.is_file() and not any(p.startswith(".") for p in r.relative_to(carpeta).parts)]
+             if r.is_file() and not any(p.startswith((".", "~$")) for p in r.relative_to(carpeta).parts)]
     rutas = [r for r in todas if r.suffix.lower() in (".md", ".txt", ".html", ".htm", ".docx")]
     if len(rutas) < len(todas):
         print(f"Aviso: no sé leer {len(todas) - len(rutas)} archivos que no son .md, .txt, .html ni .docx")
-    trozos = [t for r in rutas for t in trocear(r.relative_to(carpeta).as_posix(), leer(r))]
+    trozos = []
+    for r in rutas:
+        nombre = r.relative_to(carpeta).as_posix()
+        try:
+            trozos += trocear(nombre, leer(r))
+        except (zipfile.BadZipFile, KeyError, ElementTree.ParseError):
+            print(f"Aviso: no he podido leer {nombre}. ¿Es de verdad un .docx?")
     if not trozos:
         raise SystemExit(f"No hay textos .md, .txt, .html o .docx en {carpeta}")
     return trozos

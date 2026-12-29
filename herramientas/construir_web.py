@@ -402,9 +402,9 @@ def pagina_laboratorios(modulos: list[dict], proyectos: list[dict]) -> str:
             tema = next(b[0] for b in TEMARIO["bloques"] if b[2] <= m["n"] <= b[3]) if "n" in m else "Proyectos"
             temas[tema] = temas.get(tema, 0) + 1
             tipo, de = ("modulos", f'Del módulo {m["n"]}, {m["titulo"]}') if "n" in m else ("proyectos", f'Del proyecto {m["titulo"]}')
-            titulo, frase = textos[m["lab"]]
+            titulo, frase, otras = textos[m["lab"]]
             dibujo = (miniaturas / f'{m["lab"]}.svg').read_text(encoding="utf-8").strip()
-            filas.append(f'<li data-lab-ficha="{m["lab"]}" data-tema="{tema}"><a href="{tipo}/{m["slug"]}.html#laboratorio">{dibujo}<b>{titulo}</b></a><p>{frase}</p>'
+            filas.append(f'<li data-lab-ficha="{m["lab"]}" data-tema="{tema}" data-busca="{otras}"><a href="{tipo}/{m["slug"]}.html#laboratorio">{dibujo}<b>{titulo}</b></a><p>{frase}</p>'
                          f'<p class="de">{de}</p></li>')
     contenido = f"""<header class="cabecera"><div class="ancho"><h1>Laboratorios</h1><p class="pregunta">{len(filas)} sitios donde tocar un control y ver qué cambia. Todo se calcula en tu navegador.</p></div></header>
 <section class="ancho mesa" aria-label="Laboratorios"><div class="filtros" id="filtros" data-temas='{json.dumps(temas, ensure_ascii=False)}' hidden></div>

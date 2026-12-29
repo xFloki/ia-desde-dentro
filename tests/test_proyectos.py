@@ -265,6 +265,7 @@ WORD = """<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformat
 <w:p><w:pPr><w:pStyle w:val="Ttulo1"/></w:pPr><w:r><w:t>Vacaciones</w:t></w:r></w:p>
 <w:p><w:r><w:t xml:space="preserve">Son veintitrés </w:t></w:r><w:r><w:t>días al año.</w:t></w:r></w:p>
 <w:tbl><w:tr><w:tc><w:p><w:r><w:t>Planta</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Plazas</w:t></w:r></w:p></w:tc></w:tr></w:tbl>
+<w:sdt><w:sdtContent><w:p><w:r><w:t>Uno.</w:t></w:r></w:p><w:p><w:r><w:t>Dos.</w:t></w:r></w:p></w:sdtContent></w:sdt>
 </w:body></w:document>"""
 
 
@@ -272,12 +273,32 @@ def test_lee_word_y_utf16(modulo, tmp_path):
     chat, clasificar = modulo("proyectos/chat-con-documentos/chat.py"), modulo("proyectos/clasificador-de-mensajes/clasificar.py")
     with zipfile.ZipFile(tmp_path / "a.docx", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("word/document.xml", WORD)
-    assert chat.leer(tmp_path / "a.docx") == "# Vacaciones\n\nSon veintitrés días al año.\n\nPlanta | Plazas"
+    assert chat.leer(tmp_path / "a.docx") == "# Vacaciones\n\nSon veintitrés días al año.\n\nPlanta | Plazas\n\nUno.\n\nDos."
+    (tmp_path / "roto.docx").write_bytes(b"nada")
+    (tmp_path / "~$a.docx").write_bytes(b"nada")
+    assert {t.fuente.split(":")[0] for t in chat.cargar(tmp_path)} == {"a.docx"}
     (tmp_path / "b.txt").write_bytes("Mañana".encode("utf-16"))
     assert chat.leer(tmp_path / "b.txt") == "Mañana"
     filas = "texto\tetiqueta\n" + "".join(f"hola {i}\t{'ab'[i % 2]}\n" for i in range(12))
     (tmp_path / "c.csv").write_bytes(filas.encode("utf-16"))
     assert len(clasificar.cargar(tmp_path / "c.csv")[0]) == 12
+
+
+def test_gestos_iguales_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/ensena-tus-gestos/gestos.py")
+    rng = np.random.default_rng(0)
+    fotos = np.round(rng.random((9, 48, 48)), 6)
+    fotos[:3, :, 20:28] += 1   # un poste
+    fotos[3:6, 20:28] += 1     # una viga
+    y = np.repeat([0, 1, 2], 3)
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/gestos.js').as_uri()}'), f = {json.dumps(fotos.reshape(9, -1).tolist())};"
+                 "const x = f.map(m.rasgos), c = new m.Cabeza(x.map((v, i) => [v, Math.floor(i / 3)]), 3);"
+                 "console.log(JSON.stringify({ x: x.map(v => [...v]), p: x.map(v => [...c.probabilidades(v)]) }))")
+    x = m.rasgos(fotos)
+    np.testing.assert_allclose(js["x"], x, atol=1e-9)
+    p = m.Cabeza(x, y, 3).probabilidades(x)
+    np.testing.assert_allclose(js["p"], p, atol=1e-9)
+    assert (p.argmax(1) == y).all()
 
 
 def test_los_coches_mejoran(modulo):

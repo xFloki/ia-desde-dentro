@@ -11,7 +11,7 @@ Ochenta coches que empiezan estrellándose y en unas pocas generaciones dan la v
 ```bash
 python proyectos/coche-que-aprende/coche.py                              # aprende en un circuito, unos 10 segundos
 python proyectos/coche-que-aprende/coche.py --circuitos ocho dientes     # aprende en dos a la vez
-python proyectos/coche-que-aprende/coche.py --examen                     # ¿sabe conducir, o se sabe el circuito?
+python proyectos/coche-que-aprende/coche.py --examen                     # ¿sabe conducir, o se sabe el circuito? Unos 3 minutos
 ```
 
 ```text
@@ -48,15 +48,15 @@ Sirve cuando no se puede calcular hacia dónde mejorar, solo quién lo ha hecho 
 
 ## ¿Sabe conducir, o se sabe el circuito?
 
-Cinco campeones de cada circuito, examinados en los cuatro. La tabla cuenta cuántos completan una vuelta:
+Cinco campeones de cada circuito, examinados en los cuatro («Curvas» es el circuito `ocho` del programa). La tabla cuenta cuántos completan una vuelta:
 
-| Aprendió en | Óvalo | Habichuela | Ocho | Dientes |
+| Aprendió en | Óvalo | Habichuela | Curvas | Dientes |
 |---|---|---|---|---|
 | Óvalo | 5 | 0 | 0 | 0 |
 | Habichuela | 5 | 3 | 2 | 0 |
-| Ocho | 5 | 0 | 5 | 0 |
+| Curvas | 5 | 0 | 5 | 0 |
 | **Dientes** | 5 | 3 | 5 | **5** |
-| Ocho y dientes | 5 | 4 | 4 | 4 |
+| Curvas y dientes | 5 | 4 | 4 | 4 |
 
 Quien se cría en el óvalo no sabe conducir: sabe girar siempre hacia el mismo lado. Quien se cría en el circuito difícil se las arregla casi en cualquiera, sin haberlos visto. Es el [sobreajuste](../../modulos/01-aprender-de-datos/README.md) de siempre, y la solución también: **la variedad con la que aprende importa más que las horas que le dedica**.
 

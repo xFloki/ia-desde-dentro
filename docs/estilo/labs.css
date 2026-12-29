@@ -106,3 +106,14 @@
 .circuito.dibuja{cursor:crosshair;touch-action:none;outline:3px dashed var(--marcador);outline-offset:-6px}
 .pmarcador{--c:var(--marcador)}
 .generaciones{display:flex;align-items:end;gap:3px;height:4.6rem;border-bottom:2px solid var(--linea-fuerte)}.generaciones i{flex:1 1 0;max-width:1.4rem;background:var(--dato-1);border-radius:2px 2px 0 0}.generaciones .ultima{background:var(--marcador)}
+.cuadro-inventar.dibuja{cursor:crosshair;touch-action:none}
+.numero-inventar{font:700 1.6rem Gabarito,sans-serif;letter-spacing:.2em;max-width:8em}
+.ojo{cursor:grab;touch-action:none}.ojo:active{cursor:grabbing}
+.tabla-gestos{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}.tabla-gestos li{display:grid;grid-template-columns:3.6rem 1fr 3.2rem auto;gap:.8rem;align-items:center;padding:.5rem;border-left:6px solid transparent;margin:0}
+.tabla-gestos .gana{border-left-color:var(--marcador)}.tabla-gestos canvas{width:3.6rem;height:3.6rem;background:var(--panel-2)}.tabla-gestos input{width:100%;box-sizing:border-box;padding:.25rem .4rem;margin-bottom:.35rem;font-weight:600}.tabla-gestos small{display:block;margin-top:.2rem}.tabla-gestos .valor{text-align:right;font-weight:600}
+.juego-gestos{margin-top:1.2rem}
+@media(max-width:30rem){.tabla-gestos li{grid-template-columns:2.8rem 1fr auto;gap:.5rem}.tabla-gestos .valor{display:none}.tabla-gestos canvas{width:2.8rem;height:2.8rem}}
+.tabla-gestos .pista-barra{display:block;height:.7rem;position:relative;background:var(--panel-2)}.tabla-gestos .pista-barra i{position:absolute;inset:0 auto 0 0;background:var(--dato-1)}
+.tabla-gestos input{font:600 1rem Gabarito,sans-serif;background:var(--fondo);color:var(--tinta);border:1.5px solid var(--linea-fuerte);border-radius:3px}
+.gestos{margin-top:1.2rem;align-items:start}.gestos .detalle{margin-top:1.4rem}.gestos .juego-gestos{margin:0}
+@media(max-width:40rem){.jugando .ojo{max-width:11rem!important}}

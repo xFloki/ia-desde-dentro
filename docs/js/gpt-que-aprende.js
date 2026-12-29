@@ -1,8 +1,6 @@
 // Un GPT que se entrena en el navegador: hacia delante, hacia atrás y Adam, escritos a mano.
-// La única pieza que no es JavaScript multiplica matrices con cuatro números a la vez (herramientas/wasm/multiplicar.wat).
-const WASM = "AGFzbQEAAAABDAFgCH9/f39/f39/AAMCAQAFAwEAAQcOAgNtZW0CAARnZW1tAAAKkQIBjgICCX8EewNAIAAhCCADIQkgBiEKA0AgCP0JAgAhESAIIAJqIQggCP0JAgAhEiAIIAJqIQggCP0JAgAhEyAIIAJqIQggCP0JAgAhFCAIIAJqIQggCSEMIAwgB2ohDSANIAdqIQ4gDiAHaiEPIA8gB2ohCSAEIRAgBCAHaiELA0AgECAQ/QAEACARIAz9AAQA/eYBIBIgDf0ABAD95gH95AEgEyAO/QAEAP3mASAUIA/9AAQA/eYB/eQB/eQB/eQB/QsEACAMQRBqIQwgDUEQaiENIA5BEGohDiAPQRBqIQ8gEEEQaiIQIAtJDQALIApBBGsiCg0ACyAAIAFqIQAgBCAHaiEEIAVBAWsiBQ0ACws=";
-const { instance } = await WebAssembly.instantiate(Uint8Array.from(atob(WASM), c => c.charCodeAt(0)));
-const { mem, gemm } = instance.exports;
+import { multiplicador } from "./multiplicar.js";
+const { mem, gemm } = await multiplicador();
 
 export class GPT {
   // letras: vocabulario. d: tamaño del vector. T: letras de contexto. B: trozos de texto por paso.

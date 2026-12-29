@@ -1,134 +1,177 @@
 {
   "gradiente": [
     "Descenso de gradiente",
-    "Elige el tamaño del paso y mira si la bola llega al fondo o sale disparada."
+    "Elige el tamaño del paso y mira si la bola llega al fondo o sale disparada.",
+    "aprender entrenar optimizar derivada"
   ],
   "red": [
     "Frontera de decisión",
-    "Añade neuronas hasta que la red consiga separar dos espirales."
+    "Añade neuronas hasta que la red consiga separar dos espirales.",
+    "neuronas clasificar mlp"
   ],
   "convolucion": [
     "Convolución",
-    "Pasa un filtro por una imagen y descubre qué busca."
+    "Pasa un filtro por una imagen y descubre qué busca.",
+    "imagenes vision foto cnn"
   ],
   "tokenizador": [
     "Tokenizador",
-    "Escribe una frase y cuenta en cuántos trozos la parte un modelo."
+    "Escribe una frase y cuenta en cuántos trozos la parte un modelo.",
+    "tokens chatgpt claude coste"
   ],
   "embeddings": [
     "Mapa de palabras",
-    "Busca una palabra y mira quién le queda cerca."
+    "Busca una palabra y mira quién le queda cerca.",
+    "vectores significado parecido semantica"
   ],
   "gpt": [
     "Un GPT que leyó el Quijote",
-    "Ponlo a escribir y mira a qué letras atiende en cada paso."
+    "Ponlo a escribir y mira a qué letras atiende en cada paso.",
+    "chatgpt llm transformer texto atencion"
   ],
   "vectores": [
     "Búsqueda vectorial",
-    "Mira en menos zonas para ir más rápido y comprueba qué se te escapa."
+    "Mira en menos zonas para ir más rápido y comprueba qué se te escapa.",
+    "base de datos embeddings faiss buscador"
   ],
   "rag": [
     "RAG paso a paso",
-    "Trocea un documento, busca en él y lee lo que recibe el modelo."
+    "Trocea un documento, busca en él y lee lo que recibe el modelo.",
+    "chatgpt preguntar buscador embeddings"
   ],
   "agente": [
     "Traza de un agente",
-    "Sigue sus decisiones una a una y luego intenta engañarlo."
+    "Sigue sus decisiones una a una y luego intenta engañarlo.",
+    "herramientas seguridad inyeccion chatgpt"
   ],
   "difusion": [
     "Del ruido a la forma",
-    "Quita ruido poco a poco hasta que aparezca un dibujo."
+    "Quita ruido poco a poco hasta que aparezca un dibujo.",
+    "imagenes generar midjourney"
   ],
   "refuerzo": [
     "Laberinto",
-    "Pon premios y castigos, y mira qué camino aprende."
+    "Pon premios y castigos, y mira qué camino aprende.",
+    "juego jugar q-learning"
   ],
   "generacion": [
     "Temperatura y recortes",
-    "Cambia el sorteo y lee cómo se nota en el texto."
+    "Cambia el sorteo y lee cómo se nota en el texto.",
+    "chatgpt creatividad azar llm escribir"
   ],
   "atencion": [
     "Diccionario blando",
-    "Arrastra una pregunta y mira a qué claves hace caso."
+    "Arrastra una pregunta y mira a qué claves hace caso.",
+    "transformer traducir traduccion"
   ],
   "restringida": [
     "Elegir entre opciones",
-    "Prohíbele letras a un modelo hasta que solo pueda darte una respuesta válida."
+    "Prohíbele letras a un modelo hasta que solo pueda darte una respuesta válida.",
+    "json formato salida"
   ],
   "evaluacion": [
     "Mejora o suerte",
-    "Repite un examen seiscientas veces y mira cuánto baila la nota."
+    "Repite un examen seiscientas veces y mira cuánto baila la nota.",
+    "medir estadistica"
   ],
   "memoria": [
     "Cabe o no cabe",
-    "Elige modelo, bits y equipo, y mira qué ocupa la memoria."
+    "Elige modelo, bits y equipo, y mira qué ocupa la memoria.",
+    "gpu ram coste cuantizacion ordenador"
   ],
   "muestras": [
     "Votar o verificar",
-    "Sube los intentos y descubre cuándo votar empeora el resultado."
+    "Sube los intentos y descubre cuándo votar empeora el resultado.",
+    "razonamiento pensar matematicas"
   ],
   "cabezas": [
     "Apagar cabezas",
-    "Desconecta piezas de un GPT real y mira qué letras deja de acertar."
+    "Desconecta piezas de un GPT real y mira qué letras deja de acertar.",
+    "interpretabilidad atencion transformer"
   ],
   "audio": [
     "Ver un sonido",
-    "Escucha una melodía, o tu voz, y mira de qué frecuencias está hecha."
+    "Escucha una melodía, o tu voz, y mira de qué frecuencias está hecha.",
+    "voz musica microfono sonido hablar"
   ],
   "letra": [
     "Lee tu letra",
-    "Dibuja una cifra con el dedo y mira cómo la reconoce una red."
+    "Dibuja una cifra con el dedo y mira cómo la reconoce una red.",
+    "imagenes numeros mnist vision foto"
   ],
   "raya": [
     "Cuatro en raya",
-    "Juega contra una red que aprendió sola y mira lo que piensa."
+    "Juega contra una red que aprendió sola y mira lo que piensa.",
+    "juego jugar conecta ajedrez alphazero tablero"
   ],
   "grafo": [
     "Contagio en un grafo",
-    "Etiqueta dos nodos y mira cómo se enteran los demás."
+    "Etiqueta dos nodos y mira cómo se enteran los demás.",
+    "redes amigos gnn"
   ],
   "recomendador": [
     "Recomendador de películas",
-    "Puntúa seis películas y mira en qué lugar del mapa te coloca."
+    "Puntúa seis películas y mira en qué lugar del mapa te coloca.",
+    "cine gustos netflix"
   ],
   "deteccion": [
     "Detector de figuras",
-    "Coloca figuras, mueve los límites y mira qué cajas propone la red."
+    "Coloca figuras, mueve los límites y mira qué cajas propone la red.",
+    "imagenes vision fotos objetos"
   ],
   "series": [
     "Pronóstico de ventas",
-    "Predice dos semanas, cambia el mundo a mitad y mira quién se entera antes."
+    "Predice dos semanas, cambia el mundo a mitad y mira quién se entera antes.",
+    "tiempo futuro prediccion"
   ],
   "arbol": [
     "Dibuja un árbol",
-    "Pon puntos de dos colores y mira qué preguntas hace para separarlos."
+    "Pon puntos de dos colores y mira qué preguntas hace para separarlos.",
+    "tablas bosque decidir"
   ],
   "grupos": [
     "Buscar grupos",
-    "Coloca los centros y descubre por qué el principio decide el final."
+    "Coloca los centros y descubre por qué el principio decide el final.",
+    "clustering kmeans clientes"
   ],
   "pendulo": [
     "Un péndulo que imagina",
-    "Mira los futuros que se inventa antes de cada movimiento."
+    "Mira los futuros que se inventa antes de cada movimiento.",
+    "robot juego modelos del mundo planificar"
   ],
   "migpt": [
     "Tu propio GPT",
-    "Dale un texto y mira cómo pasa de letras al azar a palabras."
+    "Dale un texto y mira cómo pasa de letras al azar a palabras.",
+    "chatgpt llm entrenar escribir"
   ],
   "clasificador": [
     "Clasificador que aprende de ti",
-    "Escribe un mensaje, corrígele si falla y vuelve a preguntarle."
+    "Escribe un mensaje, corrígele si falla y vuelve a preguntarle.",
+    "correo spam etiquetas texto sentimiento"
   ],
   "documentos": [
     "Pregunta a tus documentos",
-    "Suelta unos archivos y busca la frase que responde."
+    "Suelta unos archivos y busca la frase que responde.",
+    "rag word pdf buscador chatgpt"
   ],
   "ordenar": [
     "Agente con permiso",
-    "Deja que ordene una carpeta, dile que no y deshaz lo que ha hecho."
+    "Deja que ordene una carpeta, dile que no y deshaz lo que ha hecho.",
+    "permisos seguridad archivos"
   ],
   "coches": [
     "Coches que aprenden solos",
-    "Dibuja un circuito y mira cómo ochenta coches dejan de estrellarse."
+    "Dibuja un circuito y mira cómo ochenta coches dejan de estrellarse.",
+    "juego jugar evolucion genetico conducir"
+  ],
+  "gestos": [
+    "Enséñale tus gestos",
+    "Tres gestos con la cámara, un segundo y medio de clase, y a jugar.",
+    "camara webcam manos juego jugar imagenes vision fotos"
+  ],
+  "inventar": [
+    "Cifras inventadas",
+    "Pide un número y mira cómo la red lo saca del ruido.",
+    "imagenes difusion generar mnist dibujar"
   ]
 }

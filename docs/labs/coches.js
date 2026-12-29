@@ -32,7 +32,7 @@ function poner(p) { c = new Circuito(p); dibujando = false; trazo = null; const 
 function alzar() { const n = 9 + Math.floor(R() * 4), p = Array.from({ length: n }, (_, i) => { const a = i / n * 2 * Math.PI - 2.4, r = .5 + .5 * R(); return [.8 + .68 * r * Math.cos(a), .5 + .4 * r * Math.sin(a)]; }); cual.valor = ""; poner(p); arrancar(); }
 function nacer() { dibujando = false; trazo = null; coches = alAzar(N, R).map(g => new Coche(g).salir(c)); paso = generacion = 0; historia = []; graficar(); V.pintar(); }
 function siguiente() {
-  historia.push(lider().vueltas); generacion++; const g = criar(coches, R, cambio.valor); coches = g.map(x => new Coche(x).salir(c)); paso = 0;
+  historia.push(lider().vueltas); generacion++; if (historia.length === 4) nota = ""; const g = criar(coches, R, cambio.valor); coches = g.map(x => new Coche(x).salir(c)); paso = 0;
 }
 function avanzar() { let vivos = 0; for (const q of coches) { q.paso(c); vivos += q.vivo; } if (++paso >= PASOS || !vivos) { siguiente(); return true; } }
 function graficar() {
@@ -41,8 +41,9 @@ function graficar() {
 }
 function estado() {
   const m = historia.at(-1); if (m === undefined) return nota || "Cada coche lleva 90 números al azar que deciden cómo gira y acelera. Pulsa «Arrancar»: casi todos se estrellarán.";
-  const antes = historia.length > 6 ? historia.at(-6) : 0, frase = m < .3 ? "Casi todos se estrellan en la primera curva." : m < 1 ? "Aún no completa una vuelta: hay una curva que se le atraganta." : m - antes < .03 ? "Ya casi no mejora: va cerca de lo más rápido que puede." : "Ya da la vuelta entera, y cada vez más deprisa.";
-  return `Generación ${generacion}. El mejor ha dado ${num(m, 1)} vueltas. ${frase}${nota ? " " + nota : ""}`;
+  if (historia.length > 40 && m < .9) return `Generación ${generacion}. Llevan ${historia.length} generaciones aquí y ninguno pasa de ${num(m, 1)} vueltas. Puede ser una curva demasiado cerrada, o un cruce: prueba con otro circuito, sube cuánto cambian los hijos o empieza de cero.`;
+  const antes = historia.length > 6 ? historia.at(-6) : 0, frase = m < .3 ? "Casi todos se estrellan en la primera curva." : m < 1 ? "Aún no completa una vuelta: hay una curva que se le atraganta." : m - antes < .03 ? "Ya casi no mejora: va cerca de lo más rápido que puede." : "Ya da la vuelta entera, y cada vez más deprisa.", prisa = historia.length < 9 && m < 1 && ritmo.valor === "1" ? " Con «×4» irá más rápido." : "";
+  return `Generación ${generacion}. El mejor ha dado ${num(m, 1)} vueltas. ${frase}${prisa}${nota ? " " + nota : ""}`;
 }
 let ultimo = 0;
 function tic(t) {

@@ -19,7 +19,7 @@ for modulo in ("07-transformer", "04-tokenizacion"):
     sys.path.insert(0, str(RAIZ / "modulos" / modulo))
 sys.path.insert(0, str(RAIZ / "modulos" / "29-deteccion-y-segmentacion"))
 sys.path.insert(0, str(RAIZ / "modulos" / "33-modelos-del-mundo"))
-for proyecto in ("lee-tu-letra", "cuatro-en-raya"):
+for proyecto in ("lee-tu-letra", "cuatro-en-raya", "inventa-cifras"):
     sys.path.insert(0, str(RAIZ / "proyectos" / proyecto))
 
 from bpe import BPE  # noqa: E402
@@ -42,6 +42,15 @@ def empaquetar(parametros) -> tuple[bytes, list]:
         escalas.append(escala.ravel().astype("<f4").tobytes())
         enteros.append(Q.tobytes())
     return b"".join(escalas) + b"".join(enteros), formas
+
+
+def exportar_inventar():
+    from inventar import Red
+    red = Red.cargar()
+    datos, formas = empaquetar(red.parametros())
+    (DESTINO / "inventar.bin").write_bytes(datos)
+    (DESTINO / "inventar.json").write_text(json.dumps(dict(formas=formas)))
+    print(f"Inventar cifras: {len(datos) / 1024:.0f} KB")
 
 
 def exportar_cifras():
@@ -154,6 +163,6 @@ def exportar_tokenizador():
 if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
                  textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
-                 vision=exportar_vision, mundo=exportar_mundo)
+                 vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

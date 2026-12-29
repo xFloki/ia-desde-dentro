@@ -23,7 +23,8 @@ export async function leerWord(f) {
     const q = v.getUint32(p + 42, true), datos = new Blob([new Uint8Array(b, q + 30 + v.getUint16(q + 26, true) + v.getUint16(q + 28, true), v.getUint32(p + 20, true))]);
     const xml = await new Response(v.getUint16(p + 10, true) ? datos.stream().pipeThrough(new DecompressionStream("deflate-raw")) : datos).text();
     const hijos = (x, t) => [...x.getElementsByTagName(t)], texto = x => hijos(x, "*").map(n => n.nodeName === "w:t" ? n.textContent : /^w:(tab|br)$/.test(n.nodeName) ? " " : "").join("").trim();
-    return [...hijos(new DOMParser().parseFromString(xml, "application/xml"), "w:body")[0].children].map(x => { if (x.nodeName === "w:tbl") return hijos(x, "w:tr").map(r => hijos(r, "w:tc").map(texto).join(" | ")).join("\n\n"); const m = hijos(x, "w:pStyle")[0]?.getAttribute("w:val").match(/^(?:heading|t[ií]?tulo)\s?([1-6])$/i); return (m ? "#".repeat(+m[1]) + " " : "") + texto(x); }).join("\n\n");
+    const piezas = x => [...x.children].flatMap(h => h.nodeName === "w:sdt" ? [...h.children].filter(c => c.nodeName === "w:sdtContent").flatMap(piezas) : [h]);
+    return piezas(hijos(new DOMParser().parseFromString(xml, "application/xml"), "w:body")[0]).map(x => { if (x.nodeName === "w:tbl") return hijos(x, "w:tr").map(r => hijos(r, "w:tc").map(texto).join(" | ")).join("\n\n"); const m = hijos(x, "w:pStyle")[0]?.getAttribute("w:val").match(/^(?:heading|t[ií]?tulo)\s?([1-6])$/i); return (m ? "#".repeat(+m[1]) + " " : "") + texto(x); }).join("\n\n");
   }
   throw new Error("No es un .docx");
 }

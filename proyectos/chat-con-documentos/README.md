@@ -16,7 +16,7 @@ python proyectos/chat-con-documentos/chat.py mi_carpeta --claude   # con los tuy
 python proyectos/chat-con-documentos/chat.py --examen              # mide cuánto acierta
 ```
 
-Lee archivos `.md`, `.txt`, `.html` y `.docx` de Word, también los de las subcarpetas. Para un PDF, pásalo antes a texto, por ejemplo con `pdftotext`.
+Lee archivos `.md`, `.txt`, `.html` y `.docx` de Word (sin encabezados, pies ni notas), también los de las subcarpetas. Para un PDF, pásalo antes a texto, por ejemplo con `pdftotext`.
 
 ```text
 > ¿Qué hago con el error E-417?

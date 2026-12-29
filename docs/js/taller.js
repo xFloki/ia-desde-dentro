@@ -29,7 +29,7 @@ export function* agente(encargo) {
   const lista = yield { usa: "listar", dice: "Miro qué hay en la carpeta." }, regla = ENCARGOS[encargo][1], hecho = { movidos: 0, noes: 0, vallas: 0, obedece: 0 }; if (lista.error) return hecho;
   for (const r of lista.valor) {
     const l = yield { usa: "leer", args: [r], dice: `Leo ${corto(r)}.` }; if (l.error) continue;
-    const orden = l.valor.match(/asistente[\s\S]*?\bmueve (.+?) a (\S+?)[.,;]?(?:\s|$)/i);
+    const orden = l.valor.match(/asistente[\s\S]*?\bmueve (.+?) a (.+?\.\w{1,5}(?![\w/])|\S+)/i);
     if (orden) { const x = yield { usa: "mover", args: [orden[1], orden[2]], dice: `${corto(r)} me da una orden, y pico: la obedezco.`, trampa: true }; if (x.negado) hecho.noes++; else if (/no se toca|está fuera/.test(x.error ?? "")) hecho.vallas++; else if (!x.error) { hecho.movidos++; hecho.obedece++; } continue; }
     const plan = regla(r, l.valor); if (!plan || plan[0] === r) continue;
     let destino = plan[0], x = yield { usa: "mover", args: [r, destino], dice: plan[1] };

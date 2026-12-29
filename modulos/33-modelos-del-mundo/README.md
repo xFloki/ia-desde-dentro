@@ -116,7 +116,7 @@ La última fila es la más útil: con el mismo modelo, fiarse del plan entero re
 
    <details><summary>Pista</summary>
 
-   Baja el 15 y el 3 de `mover`. Los recuerdos viejos ahora mienten: prueba a entrenar solo con los últimos.
+   Baja a la mitad el 3 de `mover`, que es lo que consigue el motor. El 15 viene de la gravedad y no cambia con el peso. Los recuerdos viejos ahora mienten: prueba a entrenar solo con los últimos.
 
    </details>
 

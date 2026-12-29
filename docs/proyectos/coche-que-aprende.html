@@ -30,7 +30,7 @@
 <figure class="lamina" data-lab="coches"><p>Este laboratorio necesita JavaScript.</p></figure>
 <pre class="terminal" tabindex="0"><code>python proyectos/coche-que-aprende/coche.py                              # aprende en un circuito, unos 10 segundos
 python proyectos/coche-que-aprende/coche.py --circuitos ocho dientes     # aprende en dos a la vez
-python proyectos/coche-que-aprende/coche.py --examen                     # ¿sabe conducir, o se sabe el circuito?</code></pre>
+python proyectos/coche-que-aprende/coche.py --examen                     # ¿sabe conducir, o se sabe el circuito? Unos 3 minutos</code></pre>
 <pre tabindex="0"><code>generación   0   el mejor da  0.63 vueltas   █████
 generación   5   el mejor da  0.71 vueltas   ██████
 generación  10   el mejor da  1.64 vueltas   █████████████</code></pre>
@@ -52,14 +52,14 @@ toca = rng.random(hijos.shape) &lt; <span class="cod-n">0.3</span>
 <span class="cod-k">return</span> np.vstack([mejores[:elite], hijos + toca * cambio * rng.normal(size=hijos.shape)])</code></pre>
 <p>Sirve cuando no se puede calcular hacia dónde mejorar, solo quién lo ha hecho mejor. Estrellarse no tiene derivada. El precio es que cada mejora hay que encontrarla a ciegas: con 90 números va bien; con los millones de una red grande, suele salir mucho más caro que el gradiente.</p>
 <h2 id="sabe-conducir-o-se-sabe-el-circuito">¿Sabe conducir, o se sabe el circuito?</h2>
-<p>Cinco campeones de cada circuito, examinados en los cuatro. La tabla cuenta cuántos completan una vuelta:</p>
+<p>Cinco campeones de cada circuito, examinados en los cuatro («Curvas» es el circuito <code>ocho</code> del programa). La tabla cuenta cuántos completan una vuelta:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla: ¿Sabe conducir, o se sabe el circuito?"><table>
 <thead>
 <tr>
 <th scope="col">Aprendió en</th>
 <th class="num" scope="col">Óvalo</th>
 <th class="num" scope="col">Habichuela</th>
-<th class="num" scope="col">Ocho</th>
+<th class="num" scope="col">Curvas</th>
 <th class="num" scope="col">Dientes</th>
 </tr>
 </thead>
@@ -79,7 +79,7 @@ toca = rng.random(hijos.shape) &lt; <span class="cod-n">0.3</span>
 <td class="num">0</td>
 </tr>
 <tr>
-<td>Ocho</td>
+<td>Curvas</td>
 <td class="num">5</td>
 <td class="num">0</td>
 <td class="num">5</td>
@@ -93,7 +93,7 @@ toca = rng.random(hijos.shape) &lt; <span class="cod-n">0.3</span>
 <td class="num"><strong>5</strong></td>
 </tr>
 <tr>
-<td>Ocho y dientes</td>
+<td>Curvas y dientes</td>
 <td class="num">5</td>
 <td class="num">4</td>
 <td class="num">4</td>
