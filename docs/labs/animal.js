@@ -55,17 +55,36 @@ function fallo() {
   L.leer(`Mis siguientes ideas eran: ${otros}. Si me dices cuál era, me lo apunto con tus respuestas.`);
   nombre.focus({ preventScroll: true });
 }
+// «Un zorro» y «zorro» son el mismo animal.
+const limpiar = t => t.trim().toLowerCase().replace(/\s+/g, " ").replace(/^(un|una|el|la|los|las|unos|unas) /, "");
 function aprender(texto) {
-  const n = texto.trim().toLowerCase().replace(/\s+/g, " ");
+  const n = limpiar(texto);
   if (!n) return L.leer("Escribe el nombre del animal.");
-  const fila = [...(todos()[n] ?? claves.map(() => 0.5))];
+  const fila = [...(todos()[n] ?? claves.map(() => 0.5))], hechas = new Set(juego.hechas.map(([q]) => q));
   for (const [pq, r] of juego.hechas) if (r !== 0.5) fila[pq] = r;
+  const faltan = claves.map((_, q) => q).filter(q => !hechas.has(q));
+  if (!faltan.length) return guardar(n, fila, 0);
+  estado = "completa"; let k = 0, contestadas = 0;
+  const otra = () => {
+    if (k >= faltan.length) return guardar(n, fila, contestadas);
+    const q = faltan[k];
+    pregunta.textContent = `Sobre ${articulo(n).replace(/^una? /, m => m === "un " ? "el " : "la ")}: ${textos[q]}`;
+    const di = v => () => { if (v !== null) { fila[q] = v; contestadas++; } k++; otra(); };
+    botones.replaceChildren(boton("Sí", di(1), true), boton("No", di(0)), boton("No sé", di(null)), boton("Guardar ya", () => guardar(n, fila, contestadas)));
+    L.leer(`Me quedan ${faltan.length - k} preguntas que no te hice. Con ellas lo encontraré casi siempre; sin ellas, unas dos veces de cada tres.`);
+  };
+  otra();
+}
+function guardar(n, fila, contestadas) {
   aprendidos = { ...aprendidos, [n]: fila };
   try { localStorage.setItem(GUARDA, JSON.stringify(aprendidos)); } catch { /* sin almacenamiento: dura hasta cerrar la página */ }
-  const nuevo = !(n in datos.animales), sabe = juego.hechas.filter(([, r]) => r !== 0.5).length;
+  const nuevo = !(n in datos.animales), dudas = fila.filter(v => v === 0.5).length;
   estado = "fin"; pregunta.textContent = `Apuntado: ${articulo(n)}.`;
   botones.replaceChildren(boton("Otra vez", empezar, true));
-  L.leer(nuevo ? `De ${n} solo sé tus ${sabe} respuestas; lo demás lo dejo a medias (ni sí ni no). Piensa otra vez en ${articulo(n)} y mira si ahora lo encuentra.` : `Ya conocía ${articulo(n)}, pero ahora uso tus respuestas en vez de las mías. Si contestaste distinto de lo que yo creía, quizá el que se equivocaba era yo.`);
+  const gemelo = Object.entries(todos()).find(([a, f]) => a !== n && f.every((v, q) => v === fila[q]))?.[0];
+  L.leer(gemelo ? `Para mis preguntas, ${articulo(n)} y ${articulo(gemelo)} son iguales: no podré distinguirlos hasta que haya una pregunta que los separe.`
+    : nuevo ? `${dudas ? `De ${dudas} preguntas no sé la respuesta y las dejo a medias. ` : ""}Piensa otra vez en ${articulo(n)} y mira si ahora lo encuentra.`
+    : `Ya conocía ${articulo(n)}, pero ahora uso tus respuestas en vez de las mías. Si contestaste distinto de lo que yo creía, quizá el que se equivocaba era yo.`);
   V.pintar();
 }
 
@@ -92,7 +111,13 @@ function dibujar(g, W, H, T) {
   const ox = vertical ? 0 : ancho1 + hueco, oy = vertical ? alto1 + arriba + 14 : 0, ancho2 = vertical ? W : W - ox, alto2 = (vertical ? H - oy : H) - arriba;
   const cand = estado === "pregunta" ? juego.candidatas().slice(0, 5) : [];
   g.fillStyle = T.suave; g.textAlign = "left";
-  g.fillText(cand.length ? "Lo que promete cada pregunta" : "", ox, oy + 9);
+  g.fillText(cand.length ? "Lo que promete cada pregunta" : "Lo que me has contestado", ox, oy + 9);
+  if (!cand.length) { // fuera de las preguntas, ese hueco enseña las respuestas: por eso cree lo que cree
+    const lineas = Math.max(1, Math.floor(alto2 / 22)), hechas = juego.hechas.slice(-lineas);
+    g.font = "500 13px Gabarito, sans-serif"; g.textBaseline = "top";
+    hechas.forEach(([pq, r], k) => { const y = oy + arriba + k * 22, dice = r === 1 ? "sí" : r === 0 ? "no" : "no sé"; g.fillStyle = T.tinta; g.fillText(dice, ox, y); g.fillStyle = T.suave; g.fillText(recorta(g, textos[pq], ancho2 - 46), ox + 42, y); });
+    g.textBaseline = "middle"; return;
+  }
   const fila2 = alto2 / 5, maxb = Math.max(.01, ...cand.map(([, b]) => b));
   g.font = "500 13px Gabarito, sans-serif";
   cand.forEach(([pq, b], k) => {

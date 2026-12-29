@@ -1,6 +1,6 @@
 # Adivina tu animal
 
-Piensa en un animal y contesta sí o no. El programa lo adivina en menos de diez preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.
+Piensa en un animal y contesta sí o no. El programa lo adivina en unas nueve preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.
 
 ## Pruébalo
 
@@ -38,13 +38,13 @@ Lo que le enseñas se guarda en `aprendidos.json`, junto al programa. En la web,
 
 | Cómo juega | Acierta | Preguntas |
 |---|---|---|
-| Siempre en el mismo orden, tachando a los que no encajan | 94 % | 12,3 |
-| La pregunta que más enseña, tachando | 96 % | 6,1 |
-| La pregunta que más enseña, tachando, y tú fallas 1 de cada 10 | 51 % | 5,9 |
-| La pregunta que más enseña, perdonando (0,95) | 96 % | 8,7 |
-| La pregunta que más enseña, perdonando, y tú fallas 1 de cada 10 | **66 %** | 11,3 |
+| Siempre en el mismo orden, tachando a los que no encajan | 93 % | 12,6 |
+| La pregunta que más enseña, tachando | 95 % | 6,2 |
+| La pregunta que más enseña, tachando, y tú fallas 1 de cada 10 | 51 % | 6,0 |
+| La pregunta que más enseña, perdonando (0,95) | 95 % | 9,1 |
+| La pregunta que más enseña, perdonando, y tú fallas 1 de cada 10 | **66 %** | 11,6 |
 
-**Elegir bien la pregunta ahorra la mitad.** De 12,3 a 6,1, muy cerca del mínimo de 5,8.
+**Elegir bien la pregunta ahorra la mitad.** De 12,6 a 6,2, muy cerca del mínimo de 5,8. Es una media: según el animal, de 4 a 10.
 
 **Perdonar cuesta preguntas y compra aciertos.** Si contestas siempre bien, perdonar solo te hace contestar dos o tres preguntas más, porque no se fía hasta que varias respuestas coinciden. Pero si fallas una de cada diez, tachar sin piedad acierta la mitad de las veces, y perdonar, dos de cada tres. En el laboratorio puedes cambiar de modo y equivocarte a propósito.
 
@@ -54,7 +54,7 @@ Lo que le enseñas se guarda en `aprendidos.json`, junto al programa. En la web,
 
 **Animales gemelos.** Con estas 19 preguntas, el lobo y el perro solo se distinguen por si viven con personas y si salen de noche. Si piensas en un zorro, que no conoce, acabará diciendo lobo, y con razón: para sus preguntas son iguales. Cuando le enseñes el zorro, apuntará tus respuestas, pero si no añades una pregunta nueva no podrá separarlos.
 
-**Aprender de una sola partida es poco.** De un animal nuevo solo sabe lo que le contestaste esa vez; lo demás queda a 0,5. Por eso la segunda vez quizá necesite más preguntas. Los programas de este tipo que funcionan bien juntan las respuestas de miles de partidas, y entonces la tabla son frecuencias de verdad, no unos y ceros escritos a mano.
+**Aprender de una sola partida es poco.** De un animal nuevo solo sabe lo que le contestaste esa vez; lo demás queda a 0,5, y ese «quizá» pesa en contra cuando otros animales encajan del todo. Por eso, al enseñárselo, te ofrece contestar las preguntas que no te hizo. Lo hemos medido quitando cada animal de la tabla, enseñándoselo tras fallar y jugando otra vez: solo con las respuestas de la partida lo encuentra el 64 % de las veces; contestando también las que faltaban, el 95 %. Los programas de este tipo que funcionan bien juntan las respuestas de miles de partidas, y entonces la tabla son frecuencias de verdad, no unos y ceros escritos a mano.
 
 **Las preguntas no salen de los datos.** Elige entre las 19 que hay. Inventar preguntas nuevas, como hacen los árboles del módulo 31 al probar cortes, necesitaría muchos más ejemplos.
 

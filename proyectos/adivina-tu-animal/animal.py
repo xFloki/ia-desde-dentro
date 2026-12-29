@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -183,17 +184,30 @@ def jugar():
         return
     otros = ", ".join(n for n, _ in a.ranking(4)[1:])
     print(f"Vaya. Mis siguientes ideas eran: {otros}.")
-    nuevo = input("¿En qué animal pensabas? ").strip().lower()
+    nuevo = limpiar(input("¿En qué animal pensabas? "))
     if not nuevo:
         return
-    fila = animales.get(nuevo, [0.5] * len(claves))
+    fila = list(animales.get(nuevo, [0.5] * len(claves)))
     for k, v in respuestas.items():
         fila[claves.index(k)] = v
+    faltan = [q for q in range(len(claves)) if claves[q] not in respuestas]
+    if faltan and preguntar(f"¿Me contestas las {len(faltan)} preguntas que no te hice? Así lo encontraré mucho mejor. ",
+                            {"sí": 1, "si": 1, "s": 1, "no": 0, "n": 0}):
+        for q in faltan:
+            r = preguntar(f"   {preguntas[q]} ", {"sí": 1, "si": 1, "s": 1, "no": 0, "n": 0, "no sé": None, "no se": None, "?": None})
+            fila[q] = 0.5 if r is None else r
     aprendidos = json.loads(APRENDIDOS.read_text(encoding="utf-8")) if APRENDIDOS.exists() else {}
     aprendidos[nuevo] = fila
     APRENDIDOS.write_text(json.dumps(aprendidos, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"Apuntado: {articulo(nuevo)}, con tus {len(respuestas)} respuestas. Lo guardo en {APRENDIDOS.name} y la próxima vez lo tendré en cuenta.")
+    print(f"Apuntado: {articulo(nuevo)}. Lo guardo en {APRENDIDOS.name} y la próxima vez lo tendré en cuenta.")
+    if gemelo := next((a for a, f in {**animales, **aprendidos}.items() if a != nuevo and f == fila), None):
+        print(f"Ojo: para mis preguntas, {articulo(nuevo)} y {articulo(gemelo)} son iguales. No podré distinguirlos hasta que añadas una pregunta que los separe.")
 
+
+def limpiar(texto: str) -> str:
+    """«Un zorro» y «zorro» son el mismo animal."""
+    t = " ".join(texto.strip().lower().split())
+    return re.sub(r"^(un|una|el|la|los|las|unos|unas)\s+", "", t)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

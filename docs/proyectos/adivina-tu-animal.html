@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adivina tu animal | ia desde dentro</title>
-<meta name="description" content="Piensa en un animal y contesta sí o no. El programa lo adivina en menos de diez preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.">
-<meta property="og:title" content="Adivina tu animal | ia desde dentro"><meta property="og:description" content="Piensa en un animal y contesta sí o no. El programa lo adivina en menos de diez preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.">
+<meta name="description" content="Piensa en un animal y contesta sí o no. El programa lo adivina en unas nueve preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.">
+<meta property="og:title" content="Adivina tu animal | ia desde dentro"><meta property="og:description" content="Piensa en un animal y contesta sí o no. El programa lo adivina en unas nueve preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
@@ -21,7 +21,7 @@
 </div></header>
 <main id="contenido">
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Adivina tu animal</h1>
-<p class="pregunta">Piensa en un animal y contesta sí o no. El programa lo adivina en menos de diez preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="96" y="14" width="48" height="26" rx="4" style="fill:var(--marcador)"/><path d="M120,40 L70,70 M120,40 L170,70 M70,90 L44,118 M70,90 L96,118" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="48" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="148" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="44" cy="122" r="9" style="fill:var(--dato-2)"/><circle cx="96" cy="122" r="9" style="fill:var(--linea-fuerte)"/><path d="M170,90 L170,112" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="170" cy="122" r="9" style="fill:var(--tinta)"/></svg></div></div></header>
+<p class="pregunta">Piensa en un animal y contesta sí o no. El programa lo adivina en unas nueve preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="96" y="14" width="48" height="26" rx="4" style="fill:var(--marcador)"/><path d="M120,40 L70,70 M120,40 L170,70 M70,90 L44,118 M70,90 L96,118" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="48" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="148" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="44" cy="122" r="9" style="fill:var(--dato-2)"/><circle cx="96" cy="122" r="9" style="fill:var(--linea-fuerte)"/><path d="M170,90 L170,112" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="170" cy="122" r="9" style="fill:var(--tinta)"/></svg></div></div></header>
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
@@ -52,37 +52,37 @@ python proyectos/adivina-tu-animal/animal.py --examen     # ¿cuántas preguntas
 <tbody>
 <tr>
 <td>Siempre en el mismo orden, tachando a los que no encajan</td>
-<td class="num">94 %</td>
-<td class="num">12,3</td>
+<td class="num">93 %</td>
+<td class="num">12,6</td>
 </tr>
 <tr>
 <td>La pregunta que más enseña, tachando</td>
-<td class="num">96 %</td>
-<td class="num">6,1</td>
+<td class="num">95 %</td>
+<td class="num">6,2</td>
 </tr>
 <tr>
 <td>La pregunta que más enseña, tachando, y tú fallas 1 de cada 10</td>
 <td class="num">51 %</td>
-<td class="num">5,9</td>
+<td class="num">6,0</td>
 </tr>
 <tr>
 <td>La pregunta que más enseña, perdonando (0,95)</td>
-<td class="num">96 %</td>
-<td class="num">8,7</td>
+<td class="num">95 %</td>
+<td class="num">9,1</td>
 </tr>
 <tr>
 <td>La pregunta que más enseña, perdonando, y tú fallas 1 de cada 10</td>
 <td class="num"><strong>66 %</strong></td>
-<td class="num">11,3</td>
+<td class="num">11,6</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Elegir bien la pregunta ahorra la mitad.</strong> De 12,3 a 6,1, muy cerca del mínimo de 5,8.</p>
+<p><strong>Elegir bien la pregunta ahorra la mitad.</strong> De 12,6 a 6,2, muy cerca del mínimo de 5,8. Es una media: según el animal, de 4 a 10.</p>
 <p><strong>Perdonar cuesta preguntas y compra aciertos.</strong> Si contestas siempre bien, perdonar solo te hace contestar dos o tres preguntas más, porque no se fía hasta que varias respuestas coinciden. Pero si fallas una de cada diez, tachar sin piedad acierta la mitad de las veces, y perdonar, dos de cada tres. En el laboratorio puedes cambiar de modo y equivocarte a propósito.</p>
 <h2 id="donde-falla">Dónde falla</h2>
 <p><strong>Sabe lo que pone la tabla.</strong> Si para ti la araña no come carne, o crees que el cerdo vive en el campo, contestas distinto que la tabla y le cuesta más. Con «no sé» se salta la pregunta sin cambiar de idea.</p>
 <p><strong>Animales gemelos.</strong> Con estas 19 preguntas, el lobo y el perro solo se distinguen por si viven con personas y si salen de noche. Si piensas en un zorro, que no conoce, acabará diciendo lobo, y con razón: para sus preguntas son iguales. Cuando le enseñes el zorro, apuntará tus respuestas, pero si no añades una pregunta nueva no podrá separarlos.</p>
-<p><strong>Aprender de una sola partida es poco.</strong> De un animal nuevo solo sabe lo que le contestaste esa vez; lo demás queda a 0,5. Por eso la segunda vez quizá necesite más preguntas. Los programas de este tipo que funcionan bien juntan las respuestas de miles de partidas, y entonces la tabla son frecuencias de verdad, no unos y ceros escritos a mano.</p>
+<p><strong>Aprender de una sola partida es poco.</strong> De un animal nuevo solo sabe lo que le contestaste esa vez; lo demás queda a 0,5, y ese «quizá» pesa en contra cuando otros animales encajan del todo. Por eso, al enseñárselo, te ofrece contestar las preguntas que no te hizo. Lo hemos medido quitando cada animal de la tabla, enseñándoselo tras fallar y jugando otra vez: solo con las respuestas de la partida lo encuentra el 64 % de las veces; contestando también las que faltaban, el 95 %. Los programas de este tipo que funcionan bien juntan las respuestas de miles de partidas, y entonces la tabla son frecuencias de verdad, no unos y ceros escritos a mano.</p>
 <p><strong>Las preguntas no salen de los datos.</strong> Elige entre las 19 que hay. Inventar preguntas nuevas, como hacen los árboles del módulo 31 al probar cortes, necesitaría muchos más ejemplos.</p>
 <h2 id="para-seguir">Para seguir</h2>
 <ul>

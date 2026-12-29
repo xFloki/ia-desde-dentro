@@ -575,6 +575,7 @@ def test_animal_adivina_y_es_igual_en_python_y_en_el_navegador(modulo, tmp_path)
         if 0.5 not in animales[a]:
             assert m.jugar_solo(m.Adivino(animales), animales[a])[0] == a
     assert m.articulo("cebra") == "una cebra" and m.articulo("águila") == "un águila" and m.articulo("panda") == "un panda"
+    assert m.limpiar("  Un  Zorro ") == "zorro" and m.limpiar("unicornio") == "unicornio"
     # Una partida con un «no sé» y una respuesta que no encaja, en los dos lenguajes.
     py = m.Adivino(animales)
     pasos = []
