@@ -16,7 +16,7 @@ const oido = segmentos("Sabe qué letras suenan igual", [["si", "Sí"], ["no", "
 const fia = rango("Cuánto se fía de las palabras que no ha leído", { min: 0, max: 4, valor: 2, formato: i => ["Nada", "Muy poco", "Poco", "Bastante", "Mucho"][i], ayuda: "Poco: corrige casi todo, también palabras buenas que no conoce. Mucho: casi no corrige." }, rehacer);
 L.controles.append(el("div", { className: "control" }, "Sabe qué letras suenan igual (b y v, la h, ll e y…)", oido.nodo), fia.nodo);
 const QUE = { "palabra nueva": "ninguno: es una palabra que no ha leído", "bien escrita": "ya está bien", "tilde": "cambiar una tilde", "suena igual": "suena igual", "una letra": "cambiar una letra", "dos letras": "cambiar dos letras" };
-const PROB = { "palabra nueva": "lo que digas abajo", "bien escrita": "95 %", "tilde": "10 %", "suena igual": "5 %", "una letra": "1 %", "dos letras": "0,01 %" };
+const PROB = { "palabra nueva": "según «Cuánto se fía»", "bien escrita": "95 %", "tilde": "10 %", "suena igual": "5 %", "una letra": "1 %", "dos letras": "0,01 %" };
 function candidatas(p) { if (!cache.has(p)) cache.set(p, corrector.candidatas(p)); return cache.get(p); }
 function pintar() {
   const t = escribe.value, partes = [], cambios = [], raras = new Set();
@@ -24,7 +24,7 @@ function pintar() {
   for (const m of t.matchAll(/[\p{L}]+/gu)) {
     partes.push(t.slice(ultimo, m.index)); ultimo = m.index + m[0].length;
     const p = m[0].toLowerCase(), ok = /^[a-záéíóúüñ]+$/.test(p), cs = ok ? candidatas(p) : [], nueva = cs[0]?.[0] ?? p;
-    const b = el("button", { type: "button", className: "palabra-corregida" + (nueva !== p ? " cambia" : !cs.length || cs[0][1] === "palabra nueva" ? " rara" : ""), textContent: nueva !== p ? (m[0][0] !== p[0] ? nueva[0].toUpperCase() + nueva.slice(1) : nueva) : m[0] });
+    const b = el("button", { type: "button", className: "palabra-corregida" + (nueva !== p ? " cambia" : !cs.length || cs[0][1] === "palabra nueva" ? " rara" : ""), textContent: nueva !== p ? (m[0].length > 1 && m[0] === m[0].toUpperCase() ? nueva.toUpperCase() : m[0][0] !== p[0] ? nueva[0].toUpperCase() + nueva.slice(1) : nueva) : m[0] });
     b.setAttribute("aria-pressed", p === mira); b.addEventListener("click", () => { mira = p; pintar(); salida.querySelector("[aria-pressed=true]")?.focus({ preventScroll: true }); });
     if (nueva !== p) { b.title = `Antes: ${m[0]}`; cambios.push([p, nueva]); } else if (!cs.length || cs[0][1] === "palabra nueva") raras.add(p);
     partes.push(b);

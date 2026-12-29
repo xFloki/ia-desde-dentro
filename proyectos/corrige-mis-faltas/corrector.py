@@ -115,7 +115,9 @@ class Corrector:
     def frase(self, texto: str) -> str:
         def una(m):
             w, nueva = m.group(), self.corregir(m.group())
-            return nueva[0].upper() + nueva[1:] if w[0].isupper() and nueva != w.lower() else w if nueva == w.lower() else nueva
+            if nueva == w.lower():
+                return w
+            return nueva.upper() if w.isupper() and len(w) > 1 else nueva[0].upper() + nueva[1:] if w[0].isupper() else nueva
         return re.sub(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", una, unicodedata.normalize("NFC", texto))
 
 

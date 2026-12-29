@@ -55,6 +55,18 @@ Contar palabras ayuda. Saber qué suena igual no cambia nada con las faltas fabr
 
 Una palabra que sí ha leído nunca la cambia, aunque otra parecida sea más frecuente. Si no, «sé» se convertiría en «se».
 
+## Dónde falla
+
+**Solo conoce lo que ha leído.** «necesito», «excepción», «lápiz» y «ojalá» no salen ni en el Quijote ni en el curso. Para él no existen, y «nesecito» o «lapiz» se quedan como están.
+
+**No mira alrededor.** «cojer» lo cambia por «comer», que ha leído muchas más veces que «coger». Y «a ver» y «haber» suenan igual, pero solo el resto de la frase dice cuál es. Un modelo que mire las palabras vecinas lo resolvería, y es lo que hacen los correctores de los móviles.
+
+**Estropea lo que no conoce.** Aun con su mejor ajuste, de cada 100 palabras bien escritas de frases corrientes cambia unas 9: «cine» por «cien», «parque» por «porque», «jueves» por «jueces». Ha leído poco español de todos los días.
+
+**No ve las faltas que forman otra palabra.** «ves» y «vez» existen las dos. Si escribes «otra ves», no dice nada.
+
+**Las probabilidades de los errores son inventadas.** Están puestas a ojo. Lo correcto es medirlas con miles de faltas reales y sus correcciones.
+
 ## Para seguir
 
 - **Sin programar.** En el laboratorio, apaga «Sabe qué letras suenan igual» y vuelve a escribir «hechar» y «asta». Luego escribe una frase sin faltas y mueve «Cuánto se fía».

@@ -23,7 +23,7 @@
 <header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Corrige mis faltas</h1>
 <p class="pregunta">Escribe con faltas y las corrige mientras escribes. No sabe gramática ni tiene diccionario: ha leído el Quijote y este curso, ha contado cuántas veces sale cada palabra y sabe cómo suele equivocarse la gente. Con eso arregla «tambien», «aprobechar» y «hechar».</p></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <h3 id="laboratorio">Laboratorio</h3>
 <p>Escribe con faltas y mira en qué se basa para corregir.</p>
@@ -132,6 +132,12 @@ python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arre
 <p>Contar palabras ayuda. Saber qué suena igual no cambia nada con las faltas fabricadas, porque el azar no se equivoca como las personas, pero con las de verdad sube del 62 al 79 %. Un buen modelo del error vale tanto como un buen modelo del idioma.</p>
 <p><strong>El tercer examen es el que más duele.</strong> Sin más, estropea 16 de 91 palabras bien escritas: «autobús» se convierte en «autores» y «huevos» en «nuevos», porque no las ha leído nunca. Por eso tiene una última pieza: la posibilidad de que una palabra desconocida esté bien escrita. Cuanto más se fía de eso, menos estropea, pero también menos corrige. No hay un punto que gane en todo: hay que elegir, y el laboratorio deja moverlo. El programa usa el de la fila en negrita.</p>
 <p>Una palabra que sí ha leído nunca la cambia, aunque otra parecida sea más frecuente. Si no, «sé» se convertiría en «se».</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Solo conoce lo que ha leído.</strong> «necesito», «excepción», «lápiz» y «ojalá» no salen ni en el Quijote ni en el curso. Para él no existen, y «nesecito» o «lapiz» se quedan como están.</p>
+<p><strong>No mira alrededor.</strong> «cojer» lo cambia por «comer», que ha leído muchas más veces que «coger». Y «a ver» y «haber» suenan igual, pero solo el resto de la frase dice cuál es. Un modelo que mire las palabras vecinas lo resolvería, y es lo que hacen los correctores de los móviles.</p>
+<p><strong>Estropea lo que no conoce.</strong> Aun con su mejor ajuste, de cada 100 palabras bien escritas de frases corrientes cambia unas 9: «cine» por «cien», «parque» por «porque», «jueves» por «jueces». Ha leído poco español de todos los días.</p>
+<p><strong>No ve las faltas que forman otra palabra.</strong> «ves» y «vez» existen las dos. Si escribes «otra ves», no dice nada.</p>
+<p><strong>Las probabilidades de los errores son inventadas.</strong> Están puestas a ojo. Lo correcto es medirlas con miles de faltas reales y sus correcciones.</p>
 <h2 id="para-seguir">Para seguir</h2>
 <ul>
 <li><strong>Sin programar.</strong> En el laboratorio, apaga «Sabe qué letras suenan igual» y vuelve a escribir «hechar» y «asta». Luego escribe una frase sin faltas y mueve «Cuánto se fía».</li>
