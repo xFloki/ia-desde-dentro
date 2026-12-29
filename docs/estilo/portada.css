@@ -87,3 +87,6 @@
 .candidatas :focus-visible{outline-color:var(--marcador);outline-offset:-3px}
 @media (min-width:56rem){.candidatas{margin-top:-.9rem;padding-block:.9rem 1.2rem}}
 @media (max-width:40rem){#rutas{display:flex;flex-wrap:nowrap;overflow-x:auto;margin-inline:-1.25rem;padding:.3rem 1.25rem;scrollbar-width:none}#rutas .boton{flex:none}}
+
+/* La entrada lateral de un proyecto no ensancha la página; clip no rompe lo que se queda fijo */
+main{overflow-x:clip}

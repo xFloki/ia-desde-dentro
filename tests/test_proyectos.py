@@ -608,6 +608,20 @@ def test_pagerank_lee_enlaces_y_es_igual_en_python_y_en_el_navegador(modulo, tmp
     assert grafo == {"README.md": {"a.md", "sub/index.html"}, "a.md": {"README.md", "sub/index.html"}, "sub/index.html": {"a.md"}}
     p, _ = m.pagerank(nodos, grafo)
     assert abs(sum(p.values()) - 1) < 1e-9 and max(p, key=p.get) == "a.md"
+    # Los formatos de verdad: Obsidian, enlaces desde la raíz, href sin comillas, referencias, <con espacios>, sin extensión, y nada dentro de código.
+    notas = tmp_path / "notas"
+    (notas / "web").mkdir(parents=True)
+    (notas / "uno.md").write_text("[[Dos]] y [[nota 3|la tercera]]. `[no](cuatro.md)`\n```\n[tampoco](cuatro.md)\n```\n", encoding="utf-8")
+    (notas / "dos.md").write_text("[ver][1] y [x](<nota 3.md>)\n\n[1]: cuatro\n", encoding="utf-8")
+    (notas / "nota 3.md").write_text("[[uno#principio]]", encoding="utf-8")
+    (notas / "cuatro.md").write_text("nada", encoding="utf-8")
+    (notas / "web" / "a.html").write_text('<a href=/web/b.html>b</a> <a href="/notas/cuatro.md">4</a>', encoding="utf-8")
+    (notas / "web" / "b.html").write_text("<a href=a.html?x=1>a</a>", encoding="utf-8")
+    _, g = m.enlaces(notas)
+    assert g == {"cuatro.md": set(), "dos.md": {"cuatro.md", "nota 3.md"}, "nota 3.md": {"uno.md"}, "uno.md": {"dos.md", "nota 3.md"},
+                 "web/a.html": {"web/b.html", "cuatro.md"}, "web/b.html": {"web/a.html"}}
+    a_b = {"a": {"b"}, "b": {"a"}, "c": {"a"}}
+    assert m.pagerank(list(a_b), a_b, salto=0)[1] == 1000   # sin saltos, dos que se enlazan entre sí no se paran nunca
 
     foto = json.loads((RAIZ / "proyectos/pagina-mas-importante/curso.json").read_text(encoding="utf-8"))
     nodos, grafo = list(foto), {x: set(v) for x, v in foto.items()}

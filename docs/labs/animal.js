@@ -71,7 +71,7 @@ function aprender(texto) {
     pregunta.textContent = `Sobre ${articulo(n).replace(/^una? /, m => m === "un " ? "el " : "la ")}: ${textos[q]}`;
     const di = v => () => { if (v !== null) { fila[q] = v; contestadas++; } k++; otra(); };
     botones.replaceChildren(boton("Sí", di(1), true), boton("No", di(0)), boton("No sé", di(null)), boton("Guardar ya", () => guardar(n, fila, contestadas)));
-    L.leer(`Me quedan ${faltan.length - k} preguntas que no te hice. Con ellas lo encontraré casi siempre; sin ellas, unas dos veces de cada tres.`);
+    L.leer(`${faltan.length - k === 1 ? "Me queda 1 pregunta que no te hice" : `Me quedan ${faltan.length - k} preguntas que no te hice`}. Con ellas lo encontraré casi siempre; sin ellas, unas dos veces de cada tres.`);
   };
   otra();
 }

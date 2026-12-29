@@ -23,6 +23,7 @@ function calcular() {
   res = pagerank(nombres(), grafo, salto, fiar ? reales : null);
   rellenar();
   visitas = new Map(nombres().map(n => [n, 0])); clics = 0; surfistas = [];
+  if (typeof contador !== "undefined") contador.textContent = "";
   V.pintar(); explicar();
 }
 
@@ -34,7 +35,7 @@ function explicar() {
     return L.leer(`${elegida}: ${pct(p.get(elegida), 1)} de las visitas. ${vienen.length ? `Le enlazan ${enumerar(vienen)}` : "Nadie le enlaza: solo le llegan los saltos al azar"}${grafo.get(elegida).size ? `, y reparte lo suyo entre ${grafo.get(elegida).size === 1 ? "su único enlace" : `sus ${grafo.get(elegida).size} enlaces`}.` : ". No enlaza a nadie: quien llega aquí, salta a una página cualquiera."}`);
   }
   const granja = falsas().length;
-  let t = `La más visitada es ${top}, con el ${pct(p.get(top), 1)}. Hacen falta ${res.vueltas} vueltas de repartir para que los números dejen de moverse.`;
+  let t = `La más visitada es ${top}, con el ${pct(p.get(top), 1)}. ${res.vueltas < 1000 ? `Hacen falta ${res.vueltas} vueltas de repartir para que los números dejen de moverse.` : "Tras 1.000 vueltas los números siguen moviéndose: hay páginas que se pasan las visitas de una a otra sin parar. Para eso están los saltos al azar: súbelos un poco."}`;
   if (masEnlaces !== top) t += ` ${masEnlaces} recibe más enlaces (${e.get(masEnlaces)} frente a ${e.get(top)}), pero a ${top} le enlazan páginas que a su vez reciben muchas visitas.`;
   if (granja) {
     const victima = [...grafo.get(falsas()[0].nombre)][0], puesto = [...reales].sort((a, b) => p.get(b) - p.get(a)).indexOf(victima) + 1;
@@ -142,13 +143,16 @@ function siguiente(s) {
   const salta = Math.random() < salto || !sale.length;
   return { de: aqui, a: salta ? todas[Math.floor(Math.random() * todas.length)] : sale[Math.floor(Math.random() * sale.length)], t: 0, salta };
 }
+const contador = el("p", { className: "ayuda-lab" });
+L.vista.append(contador);
 const suelta = boton("Soltar surfistas", () => {}, true);
 motor(suelta, ["Soltar surfistas", "Parar a los surfistas"], () => {
   if (!surfistas.length) surfistas = Array.from({ length: 40 }, nuevoSurfista);
   const v = quieto() ? 1 : .06;
   surfistas = surfistas.map(s => { s.t += s.salta ? .25 : v; return s.t >= 1 ? siguiente(s) : s; });
   V.pintar();
-  if (clics > 200 && clics % 50 < 40) L.leer(`Los surfistas llevan ${miles(clics)} clics. Cuantos más dan, más se parece lo que cuentan (el segundo número de cada página) a lo que sale del cálculo. Los puntos de color son saltos a una página cualquiera.`);
+  const cuenta = `Los surfistas llevan ${miles(clics)} clics. Cuantos más dan, más se parece lo que cuentan (el segundo número de cada página) a lo que sale del cálculo. Los puntos de color son saltos a una página cualquiera.`;
+  if (clics > 200 && contador.textContent !== cuenta) contador.textContent = cuenta;
 });
 
 // --- mandos --------------------------------------------------------------------

@@ -149,3 +149,6 @@
 
 /* La página más importante: arrastrar desde un círculo enlaza; desde el fondo, la pantalla se desplaza. */
 [data-lab=pagerank] .lienzo { touch-action: pan-y; cursor: crosshair; }
+
+/* Con el dedo, todo lo que se pulsa mide al menos 44 px de alto */
+@media (pointer:coarse){.ejemplos .boton,.archivo,.tabla-gestos input,.palabra-corregida{min-height:2.75rem}}

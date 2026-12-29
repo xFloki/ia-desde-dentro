@@ -18,8 +18,11 @@ from urllib.parse import unquote
 RAIZ = Path(__file__).resolve().parents[2]
 FOTO = Path(__file__).with_name("curso.json")   # los enlaces del curso el día que se escribió el README: el examen no cambia aunque el curso crezca
 SALTO = 0.15          # de cada 100 clics, 15 se van a una página cualquiera (el «factor de amortiguación» 0,85)
-ENLACE_MD = re.compile(r"\]\(([^)\s]+)")
-ENLACE_HTML = re.compile(r"""href\s*=\s*["']([^"'#?]+)""", re.I)
+ENLACE_MD = re.compile(r"\]\(\s*(?:<([^>]+)>|([^)\s]+))")             # [texto](destino) y [texto](<con espacios.md>)
+REFERENCIA = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)", re.M)    # [1]: destino, para [texto][1]
+OBSIDIAN = re.compile(r"\[\[([^\]|#]+)")                                # [[nota]], [[nota|texto]], [[nota#apartado]]
+ENLACE_HTML = re.compile(r"""href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""", re.I)
+CODIGO = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`", re.S)             # lo que está en un bloque de código no es un enlace
 FUERA = ("node_modules", ".git", ".venv", "venv", "__pycache__")
 
 
@@ -28,25 +31,51 @@ def paginas(carpeta: Path) -> list[Path]:
                   and not any(parte in FUERA or parte.startswith(".") for parte in p.relative_to(carpeta).parts))
 
 
+def destinos(texto: str, markdown: bool) -> list[str]:
+    if not markdown:
+        return [next(x for x in m if x) for m in ENLACE_HTML.findall(texto) if any(m)]
+    texto = CODIGO.sub(" ", texto)
+    return [a or b for a, b in ENLACE_MD.findall(texto)] + REFERENCIA.findall(texto) + ["[[" + x.strip() for x in OBSIDIAN.findall(texto)]
+
+
 def enlaces(carpeta: Path) -> tuple[list[str], dict[str, set[str]]]:
     """Cada página y las páginas de la misma carpeta a las que enlaza (sin contar los enlaces a sí misma)."""
+    carpeta = carpeta.resolve()
     todas = paginas(carpeta)
     nombre = {p.resolve(): p.relative_to(carpeta).as_posix() for p in todas}
+    por_nombre = {}   # para [[nota]] de Obsidian: el nombre del archivo, sin carpeta ni extensión
+    for p in todas:
+        por_nombre.setdefault(p.stem.lower(), p.resolve())
     grafo = {n: set() for n in nombre.values()}
+
+    def buscar(origen: Path, destino: str):
+        if destino.startswith("[["):
+            return por_nombre.get(destino[2:].lower().removesuffix(".md"))
+        if destino.startswith("/"):   # desde la raíz de la web: probamos la carpeta, y la carpeta sin su primer nivel
+            partes = destino.strip("/").split("/")
+            opciones = [carpeta.joinpath(*partes), carpeta.joinpath(*partes[1:])] if partes[0] else [carpeta]
+        else:
+            opciones = [origen.parent / destino]
+        for d in opciones:
+            for prueba in (d, d.with_name(d.name + ".md"), d.with_name(d.name + ".html")):
+                prueba = prueba.resolve()
+                if prueba.is_dir():
+                    prueba = next((prueba / i for i in ("README.md", "index.html") if (prueba / i).exists()), prueba)
+                if prueba in nombre:
+                    return prueba
+        return None
+
     for p in todas:
         try:
             texto = p.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue   # sin permiso para leerla: cuenta como página, pero sin enlaces
-        patron = ENLACE_MD if p.suffix.lower() == ".md" else ENLACE_HTML
-        for destino in patron.findall(texto):
-            destino = unquote(destino.split("#")[0])
-            if not destino or re.match(r"[a-z]+:", destino, re.I):
+        for destino in destinos(texto, p.suffix.lower() == ".md"):
+            destino = unquote(destino.split("#")[0].split("?")[0])
+            if not destino or re.match(r"[a-z][a-z0-9+.-]*:", destino, re.I):
                 continue   # anclas dentro de la página, http:, mailto:...
-            d = (p.parent / destino).resolve()
-            if d.is_dir():
-                d = next((d / i for i in ("README.md", "index.html") if (d / i).exists()), d)
-            if d in nombre and nombre[d] != nombre[p.resolve()]:
+            d = buscar(p, destino)
+            if d is not None and nombre[d] != nombre[p.resolve()]:
                 grafo[nombre[p.resolve()]].add(nombre[d])
     return list(grafo), grafo
 
@@ -105,8 +134,8 @@ def tabla(nodos, grafo, cuantas=12):
     e = entrantes(nodos, grafo)
     orden_e = sorted(nodos, key=lambda x: (-e[x], x))
     mayor = max(p.values())
-    print(f"{len(nodos)} páginas y {sum(map(len, grafo.values()))} enlaces entre ellas. "
-          f"PageRank tras {vueltas} vueltas.\n")
+    quieto = f"PageRank tras {vueltas} vueltas." if vueltas < 1000 else "Tras 1.000 vueltas los números aún se mueven: hay páginas que se pasan las visitas sin parar. Sube los saltos."
+    print(f"{len(nodos)} páginas y {sum(map(len, grafo.values()))} enlaces entre ellas. {quieto}\n")
     print(f"{'':<4}{'página':<44}{'visitas':>8}  {'':<20}{'enlaces que recibe':>20}")
     for i, x in enumerate(sorted(nodos, key=lambda x: -p[x])[:cuantas], 1):
         barra = "█" * round(20 * p[x] / mayor)

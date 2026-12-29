@@ -191,7 +191,7 @@ def jugar():
     for k, v in respuestas.items():
         fila[claves.index(k)] = v
     faltan = [q for q in range(len(claves)) if claves[q] not in respuestas]
-    if faltan and preguntar(f"¿Me contestas las {len(faltan)} preguntas que no te hice? Así lo encontraré mucho mejor. ",
+    if faltan and preguntar(("¿Me contestas la pregunta que no te hice?" if len(faltan) == 1 else f"¿Me contestas las {len(faltan)} preguntas que no te hice?") + " Así lo encontraré mucho mejor. ",
                             {"sí": 1, "si": 1, "s": 1, "no": 0, "n": 0}):
         for q in faltan:
             r = preguntar(f"   {preguntas[q]} ", {"sí": 1, "si": 1, "s": 1, "no": 0, "n": 0, "no sé": None, "no se": None, "?": None})
