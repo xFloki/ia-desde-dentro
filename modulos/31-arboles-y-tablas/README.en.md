@@ -22,7 +22,7 @@ visits per month ≤ 4.0?
 
 There is no need to scale the columns, or to worry about mixing euros with years, or to explain what a weight is. You can read it aloud.
 
-The project [Guess your animal](../../proyectos/adivina-tu-animal/README.md) chooses its questions with this same criterion, and on the website you can play against it.
+The project [Guess your animal](../../proyectos/adivina-tu-animal/README.en.md) chooses its questions with this same criterion, and on the website you can play against it.
 
 <!-- pregunta: apuesta -->
 **We let a tree ask as many questions as it likes, until it gets 100% of the 1,000 training cases right. What happens with 5,000 new cases?**

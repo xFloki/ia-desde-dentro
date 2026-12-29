@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adivina el idioma | ia desde dentro</title>
-<meta name="description" content="Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.">
-<meta property="og:title" content="Adivina el idioma | ia desde dentro"><meta property="og:description" content="Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.">
+<title>Guess the language | ia desde dentro</title>
+<meta name="description" content="Type a sentence and it guesses which language it is in, out of 17, as you type. It does not know a single word of any of them: it only counts which bits of letters are typical of each one. &quot;th&quot; sounds English, &quot;ñ&quot; Spanish and &quot;ää&quot; Finnish. If it gets one wrong, you teach it and it learns on the spot.">
+<meta property="og:title" content="Guess the language | ia desde dentro"><meta property="og:description" content="Type a sentence and it guesses which language it is in, out of 17, as you type. It does not know a single word of any of them: it only counts which bits of letters are typical of each one. &quot;th&quot; sounds English, &quot;ñ&quot; Spanish and &quot;ää&quot; Finnish. If it gets one wrong, you teach it and it learns on the spot.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-el-idioma.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/adivina-el-idioma.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-el-idioma.html">
@@ -22,79 +22,79 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Adivina el idioma</h1>
-<p class="pregunta">Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="28" width="96" height="40" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M36,92 L40,68 L58,68" style="fill:none;stroke:var(--tinta);stroke-width:5;stroke-linejoin:round"/><text x="68" y="56" text-anchor="middle" style="font:700 22px Gabarito,sans-serif;fill:var(--tinta)">ñ ß ç</text><rect x="140" y="34" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="58" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="82" width="14" height="12" style="fill:var(--linea-fuerte)"/><rect x="136" y="28" width="2.5" height="72" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Guess the language</h1>
+<p class="pregunta">Type a sentence and it guesses which language it is in, out of 17, as you type. It does not know a single word of any of them: it only counts which bits of letters are typical of each one. "th" sounds English, "ñ" Spanish and "ää" Finnish. If it gets one wrong, you teach it and it learns on the spot.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="28" width="96" height="40" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M36,92 L40,68 L58,68" style="fill:none;stroke:var(--tinta);stroke-width:5;stroke-linejoin:round"/><text x="68" y="56" text-anchor="middle" style="font:700 22px Gabarito,sans-serif;fill:var(--tinta)">ñ ß ç</text><rect x="140" y="34" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="58" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="82" width="14" height="12" style="fill:var(--linea-fuerte)"/><rect x="136" y="28" width="2.5" height="72" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
-<p id="laboratorio">Escribe y mira cómo cambia de idea letra a letra.</p>
+<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#does-it-get-it-right">Does it get it right?</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
+<article class="cuerpo"><h2 id="try-it">Try it</h2>
+<p id="laboratorio">Type and watch it change its mind letter by letter.</p>
 <figure class="lamina" data-lab="idiomas"><p>This lab needs JavaScript.</p></figure>
-<p>En tu ordenador:</p>
+<p>On your computer:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/adivina-el-idioma/idiomas.py "Bon dia, com estàs?"   # catalán (84 %)
 python proyectos/adivina-el-idioma/idiomas.py --examen                 # ¿con cuántas letras acierta?</code></pre>
-<p>El examen descarga los textos la primera vez (1,2 MB) y tarda unos segundos.</p>
-<h2 id="como-funciona">Cómo funciona</h2>
-<p><strong>Ha leído un solo texto por idioma:</strong> la Declaración Universal de los Derechos Humanos, que está traducida a casi todos. Son unas 1.700 palabras en cada uno.</p>
-<p><strong>Lo parte en trozos.</strong> Cada palabra, con un hueco a cada lado, se corta en trozos de una, dos y tres letras. «el» da <code>e</code>, <code>l</code>, <code>_e</code>, <code>el</code>, <code>l_</code>, <code>_el</code> y <code>el_</code>. El guion bajo marca el principio o el final de la palabra, que dice mucho: en español muchas palabras acaban en <code>os_</code>, y en inglés muchas empiezan por <code>_th</code>.</p>
-<p><strong>Y cuenta.</strong> Para cada idioma apunta cuántas veces sale cada trozo. Eso es todo el modelo: 6.636 trozos distintos y sus cuentas.</p>
-<p><strong>Para adivinar, multiplica.</strong> Para cada idioma, multiplica lo típico que es allí cada trozo de tu frase. Gana el idioma donde el producto es mayor. Para no multiplicar por cero cuando un trozo nunca salió, se suma medio a todas las cuentas. Es el clasificador <em>naive Bayes</em>, de los más antiguos del aprendizaje automático y aún hoy de los primeros que conviene probar. No aprende con pérdidas ni gradientes como las redes del <a href="../modulos/01-aprender-de-datos.html">módulo 1</a>: solo cuenta. Es ingenuo porque trata cada trozo como si no dependiera de los demás, y aun así funciona muy bien.</p>
-<p><strong>Las pistas se pueden leer.</strong> Para cada respuesta enseña los trozos que más empujan hacia el idioma ganador y en contra del segundo. Con «Where is the train station?», son <code>th</code>, <code>_th</code>, <code>the</code> y <code>wh</code>.</p>
-<h2 id="acierta">¿Acierta?</h2>
-<p>Aprende con tres cuartas partes de cada texto y se examina con frases del resto, que no ha visto. Cien frases por idioma y largo:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: ¿Acierta?"><table>
+<p>The exam downloads the texts the first time (1.2 MB) and takes a few seconds.</p>
+<h2 id="how-it-works">How it works</h2>
+<p><strong>It has read a single text per language:</strong> the Universal Declaration of Human Rights, which has been translated into almost all of them. That is about 1,700 words in each one.</p>
+<p><strong>It cuts it into pieces.</strong> Each word, with a gap on either side, is cut into pieces of one, two and three letters. "el" gives <code>e</code>, <code>l</code>, <code>_e</code>, <code>el</code>, <code>l_</code>, <code>_el</code> and <code>el_</code>. The underscore marks the beginning or end of the word, which says a lot: in Spanish many words end in <code>os_</code>, and in English many begin with <code>_th</code>.</p>
+<p><strong>And it counts.</strong> For each language it notes down how many times each piece appears. That is the whole model: 6,636 different pieces and their counts.</p>
+<p><strong>To guess, it multiplies.</strong> For each language, it multiplies how typical each piece of your sentence is there. The language with the largest product wins. To avoid multiplying by zero when a piece never appeared, half is added to every count. It is the <em>naive Bayes</em> classifier, one of the oldest in machine learning and still one of the first worth trying. It does not learn with losses or gradients like the networks in <a href="../modulos/01-aprender-de-datos.html">module 1</a>: it just counts. It is naive because it treats each piece as if it did not depend on the others, and even so it works very well.</p>
+<p><strong>The clues can be read.</strong> For each answer it shows the pieces that push hardest towards the winning language and against the second one. With "Where is the train station?", they are <code>th</code>, <code>_th</code>, <code>the</code> and <code>wh</code>.</p>
+<h2 id="does-it-get-it-right">Does it get it right?</h2>
+<p>It learns from three quarters of each text and is examined with sentences from the rest, which it has not seen. A hundred sentences per language and length:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Does it get it right?"><table>
 <thead>
 <tr>
-<th scope="col">Largo de la frase</th>
-<th class="num" scope="col">Por trozos de letras</th>
-<th class="num" scope="col">Por palabras enteras</th>
+<th scope="col">Sentence length</th>
+<th class="num" scope="col">With pieces of letters</th>
+<th class="num" scope="col">With whole words</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Unas 5 letras</td>
-<td class="num">77 %</td>
-<td class="num">57 %</td>
+<td>About 5 letters</td>
+<td class="num">77%</td>
+<td class="num">57%</td>
 </tr>
 <tr>
-<td>Unas 10 letras</td>
-<td class="num">86 %</td>
-<td class="num">67 %</td>
+<td>About 10 letters</td>
+<td class="num">86%</td>
+<td class="num">67%</td>
 </tr>
 <tr>
-<td>Unas 20 letras</td>
-<td class="num">95 %</td>
-<td class="num">84 %</td>
+<td>About 20 letters</td>
+<td class="num">95%</td>
+<td class="num">84%</td>
 </tr>
 <tr>
-<td>Unas 40 letras</td>
-<td class="num">98 %</td>
-<td class="num">94 %</td>
+<td>About 40 letters</td>
+<td class="num">98%</td>
+<td class="num">94%</td>
 </tr>
 <tr>
-<td>Unas 80 letras</td>
-<td class="num">100 %</td>
-<td class="num">98 %</td>
+<td>About 80 letters</td>
+<td class="num">100%</td>
+<td class="num">98%</td>
 </tr>
 </tbody>
 </table></div>
-<p>La columna de la derecha es el mismo método con palabras enteras en vez de trozos. Pierde con frases cortas porque casi todas sus palabras son nuevas para él. Los trozos se repiten aunque la palabra no: si nunca ha visto «zapatillas», sí ha visto <code>_za</code>, <code>ill</code> y <code>as_</code>.</p>
-<p><strong>Lo que más confunde son los vecinos.</strong> Con unas 20 letras, de cada 100 frases en gallego cree que 15 son español y 9 portugués. Con el portugués pasa algo parecido, y el italiano a veces le parece latín.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Solo ha leído leyes.</strong> En el examen, con doce frases de todos los días en español («¿Dónde está el baño?», «Quiero un café con leche»…) acierta 8. Las otras cuatro las cree portugués, francés, catalán y gallego. En inglés acierta las doce. El español de una declaración de derechos tiene poca «y», poca «ñ» y ningún «hoy». Prueba «hola qué tal»: dice catalán al 95 %, y el español ni aparece. «Hola» no sale en toda la declaración, y «tal» y «qué» casi tampoco. Enséñale la frase en el laboratorio y mira cuánto le cuesta cambiar de idea.</p>
-<p><strong>Está seguro aunque falle.</strong> Como trata cada trozo por separado, cuenta la misma pista varias veces: <code>_th</code>, <code>th</code> y <code>the</code> son casi lo mismo, y los suma como tres pruebas. Por eso dice 100 % a menudo, también cuando se equivoca. Ese exceso de confianza es típico de naive Bayes.</p>
-<p><strong>Aprender de ti cuesta.</strong> Lo que le enseñas se suma a las cuentas como cualquier otro texto. Unas pocas frases apenas mueven nada.</p>
-<p><strong>Mezclas.</strong> Si escribes medio en español y medio en inglés, tiene que elegir uno.</p>
-<p><strong>Solo alfabeto latino.</strong> Con griego, ruso o japonés no tiene ni un trozo conocido, y lo dice.</p>
-<h2 id="para-seguir">Para seguir</h2>
+<p>The right-hand column is the same method with whole words instead of pieces. It loses on short sentences because almost all their words are new to it. The pieces repeat even when the word does not: if it has never seen "zapatillas" (slippers), it has seen <code>_za</code>, <code>ill</code> and <code>as_</code>.</p>
+<p><strong>Neighbours confuse it most.</strong> With about 20 letters, out of every 100 sentences in Galician it thinks 15 are Spanish and 9 Portuguese. Something similar happens with Portuguese, and Italian sometimes looks like Latin to it.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>It has only read laws.</strong> In the exam, with twelve everyday sentences in Spanish ("¿Dónde está el baño?", "Quiero un café con leche"…) it gets 8 right. The other four it takes for Portuguese, French, Catalan and Galician. In English it gets all twelve right. The Spanish in a declaration of rights has few "y", few "ñ" and not one "hoy" (today). Try "hola qué tal" (hello, how are you): it says Catalan at 95%, and Spanish does not even show up. "Hola" does not appear in the whole declaration, and "tal" and "qué" hardly do either. Teach it the sentence in the lab and see how hard it is for it to change its mind.</p>
+<p><strong>It is sure even when it is wrong.</strong> Since it treats each piece separately, it counts the same clue several times: <code>_th</code>, <code>th</code> and <code>the</code> are almost the same thing, and it adds them up as three pieces of evidence. That is why it often says 100%, even when it is wrong. That overconfidence is typical of naive Bayes.</p>
+<p><strong>Learning from you is hard.</strong> What you teach it is added to the counts like any other text. A few sentences hardly move anything.</p>
+<p><strong>Mixtures.</strong> If you write half in Spanish and half in English, it has to choose one.</p>
+<p><strong>Latin alphabet only.</strong> With Greek, Russian or Japanese it does not know a single piece, and it says so.</p>
+<h2 id="going-further">Going further</h2>
 <ul>
-<li><strong>Sin programar.</strong> Escribe «Quiero un café con leche», mira qué dice, elige «español» y pulsa «Enséñale esta frase». Esa frase la acierta ya, pero otras parecidas casi no mejoran: tres frases pesan poco al lado de un texto entero. Para arreglarlo de verdad haría falta leer mucho español de todos los días.</li>
-<li>Añade un idioma: en <code>IDIOMAS</code> pon el nombre de su archivo dentro del zip y ejecuta <code>--entrenar</code>.</li>
-<li>Usa solo trozos de tres letras, o añade de cuatro, y repite el examen.</li>
-<li>Cambia <code>SUAVIZADO</code> de 0,5 a 0,01 o a 5. ¿Qué pasa con las frases cortas?</li>
+<li><strong>No programming.</strong> Type "Quiero un café con leche", see what it says, choose "Spanish" and press "Teach it this sentence". It now gets that sentence right, but similar ones hardly improve: three sentences weigh little next to a whole text. To really fix it, it would need to read a lot of everyday Spanish.</li>
+<li>Add a language: in <code>IDIOMAS</code> put the name of its file inside the zip and run <code>--entrenar</code>.</li>
+<li>Use only three-letter pieces, or add four-letter ones, and repeat the exam.</li>
+<li>Change <code>SUAVIZADO</code> from 0.5 to 0.01 or to 5. What happens with short sentences?</li>
 </ul>
-<p>Textos: la Declaración Universal de los Derechos Humanos, del corpus UDHR de NLTK. El programa la descarga; no se incluye en el repositorio. Las cuentas, que son el modelo, sí.</p>
-<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-el-idioma">See the code for this project</a></p></div></article></div>
-<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="corrige-mis-faltas.html"><svg viewBox="0 0 240 140" aria-hidden="true"><text x="28" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta)">asta</text><path d="M28,74 q6,-6 12,0 t12,0 t12,0 t12,0" style="fill:none;stroke:var(--mal);stroke-width:3"/><path d="M104,52 H140 M128,42 L140,52 L128,62" style="fill:none;stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/><text x="150" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta)">hasta</text><rect x="150" y="72" width="72" height="5" style="fill:var(--marcador)"/><rect x="150" y="96" width="60" height="9" style="fill:var(--linea-fuerte)"/><rect x="150" y="112" width="20" height="9" style="fill:var(--linea-fuerte)"/></svg><span>Next project</span><b>Corrige mis faltas</b></a></div></nav>
+<p>Texts: the Universal Declaration of Human Rights, from NLTK's UDHR corpus. The program downloads it; it is not included in the repository. The counts, which are the model, are.</p>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-el-idioma">See the code for this project</a></p></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="corrige-mis-faltas.html"><svg viewBox="0 0 240 140" aria-hidden="true"><text x="28" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta)">asta</text><path d="M28,74 q6,-6 12,0 t12,0 t12,0 t12,0" style="fill:none;stroke:var(--mal);stroke-width:3"/><path d="M104,52 H140 M128,42 L140,52 L128,62" style="fill:none;stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/><text x="150" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta)">hasta</text><rect x="150" y="72" width="72" height="5" style="fill:var(--marcador)"/><rect x="150" y="96" width="60" height="9" style="fill:var(--linea-fuerte)"/><rect x="150" y="112" width="20" height="9" style="fill:var(--linea-fuerte)"/></svg><span>Next project</span><b>Fix my spelling</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

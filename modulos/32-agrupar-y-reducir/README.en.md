@@ -69,7 +69,7 @@ python modulos/32-agrupar-y-reducir/agrupar.py
 
 Everything is programmed from scratch in [`agrupar.py`](agrupar.py), t-SNE included.
 
-**The messages.** It uses the vectors from the [message classifier](../../proyectos/clasificador-de-mensajes/README.md). Some groups make sense: in one, 24 out of 36 are returns, and in another, 20 out of 35 are about accounts. Others are a jumble.
+**The messages.** It uses the vectors from the [message classifier](../../proyectos/clasificador-de-mensajes/README.en.md). Some groups make sense: in one, 24 out of 36 are returns, and in another, 20 out of 35 are about accounts. Others are a jumble.
 
 **How many numbers are needed.** The vectors have 384. With 100, 92% of the variation is kept, and with 30, 60%. But careful, that is on the same messages the axes were computed with. Computing them with 120 and looking at the other 60, 100 numbers keep only 57%. To summarise well you need many more examples than axes. Then it does help to make searches faster. What gets thrown away is not always what is surplus: PCA keeps what varies most, which may not be what interests you.
 

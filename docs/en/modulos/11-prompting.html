@@ -96,7 +96,7 @@ escrito += vocab.letras[int(np.argmax(logits + mascara))]</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>In production, use your provider's structured outputs or a library such as Outlines, and Pydantic to validate. The <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/README.md#con-un-modelo-de-verdad">main README</a> explains how to connect a real model.</p>
+<p>In production, use your provider's structured outputs or a library such as Outlines, and Pydantic to validate. The <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/README.en.md#con-un-modelo-de-verdad">main README</a> explains how to connect a real model.</p>
 <h2 id="where-it-fails">Where it fails</h2>
 <p><strong>Valid JSON can be a lie.</strong> The schema checks types, not facts. You have to evaluate separately whether the content is correct.</p>
 <p><strong>Forcing the format can make the answer worse.</strong> If the first field is <code>resultado</code> (result), the model has to decide before it thinks. Put the reasoning first.</p>

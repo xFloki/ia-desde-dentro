@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La paleta de tu foto | ia desde dentro</title>
-<meta name="description" content="Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace.">
-<meta property="og:title" content="La paleta de tu foto | ia desde dentro"><meta property="og:description" content="Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace.">
+<title>The palette of your photo | ia desde dentro</title>
+<meta name="description" content="Give it a photo and it extracts its main colours. Then it paints it again using only those. Nobody tells it which colours to look for: it groups the pixels that look alike, round after round, and in the lab you can see how it does it.">
+<meta property="og:title" content="The palette of your photo | ia desde dentro"><meta property="og:description" content="Give it a photo and it extracts its main colours. Then it paints it again using only those. Nobody tells it which colours to look for: it groups the pixels that look alike, round after round, and in the lab you can see how it does it.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/paleta-de-tu-foto.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/paleta-de-tu-foto.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/paleta-de-tu-foto.html">
@@ -22,77 +22,77 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>La paleta de tu foto</h1>
-<p class="pregunta">Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="24" width="96" height="64" style="fill:none;stroke:var(--tinta);stroke-width:5"/><circle cx="80" cy="50" r="10" style="fill:var(--marcador)"/><path d="M22,72 Q50,60 70,72 T114,70" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="136" y="30" width="18" height="18" style="fill:var(--marcador)"/><rect x="158" y="30" width="18" height="18" style="fill:var(--dato-2)"/><rect x="180" y="30" width="18" height="18" style="fill:var(--tinta)"/><rect x="202" y="30" width="18" height="18" style="fill:var(--linea-fuerte)"/><rect x="20" y="104" width="60" height="14" style="fill:var(--marcador)"/><rect x="80" y="104" width="44" height="14" style="fill:var(--dato-2)"/><rect x="124" y="104" width="70" height="14" style="fill:var(--tinta)"/><rect x="194" y="104" width="26" height="14" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>The palette of your photo</h1>
+<p class="pregunta">Give it a photo and it extracts its main colours. Then it paints it again using only those. Nobody tells it which colours to look for: it groups the pixels that look alike, round after round, and in the lab you can see how it does it.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="24" width="96" height="64" style="fill:none;stroke:var(--tinta);stroke-width:5"/><circle cx="80" cy="50" r="10" style="fill:var(--marcador)"/><path d="M22,72 Q50,60 70,72 T114,70" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="136" y="30" width="18" height="18" style="fill:var(--marcador)"/><rect x="158" y="30" width="18" height="18" style="fill:var(--dato-2)"/><rect x="180" y="30" width="18" height="18" style="fill:var(--tinta)"/><rect x="202" y="30" width="18" height="18" style="fill:var(--linea-fuerte)"/><rect x="20" y="104" width="60" height="14" style="fill:var(--marcador)"/><rect x="80" y="104" width="44" height="14" style="fill:var(--dato-2)"/><rect x="124" y="104" width="70" height="14" style="fill:var(--tinta)"/><rect x="194" y="104" width="26" height="14" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#funciona">¿Funciona?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
-<p id="laboratorio">Usa tu foto y mira cómo encuentra su paleta.</p>
+<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#does-it-work">Does it work?</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
+<article class="cuerpo"><h2 id="try-it">Try it</h2>
+<p id="laboratorio">Use your photo and see how it finds its palette.</p>
 <figure class="lamina" data-lab="paleta"><p>This lab needs JavaScript.</p></figure>
-<p>En la web, tu foto no sale del navegador. En tu ordenador funciona con PNG, sin instalar nada más que NumPy:</p>
+<p>On the website, your photo does not leave the browser. On your computer it works with PNG files, without installing anything but NumPy:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/paleta-de-tu-foto/paleta.py                     # con un atardecer de ejemplo
 python proyectos/paleta-de-tu-foto/paleta.py mi-foto.png -k 6    # la paleta y mi-foto-6-colores.png
 python proyectos/paleta-de-tu-foto/paleta.py --examen            # ¿cuánto se pierde con pocos colores?</code></pre>
-<h2 id="como-funciona">Cómo funciona</h2>
-<p><strong>Cada píxel es un punto.</strong> Su rojo, su verde y su azul son tres números del 0 al 255, así que cada píxel es un punto en un cubo. Los píxeles de un cielo naranja quedan juntos en una esquina; los del mar, en otra.</p>
-<p><strong>Buscar la paleta es agrupar esos puntos.</strong> Es k-medias, el del <a href="../modulos/32-agrupar-y-reducir.html">módulo 32</a>, y se repiten dos pasos:</p>
+<h2 id="how-it-works">How it works</h2>
+<p><strong>Each pixel is a point.</strong> Its red, green and blue are three numbers from 0 to 255, so each pixel is a point in a cube. The pixels of an orange sky are together in one corner; those of the sea, in another.</p>
+<p><strong>Finding the palette means clustering those points.</strong> It is k-means, the one from <a href="../modulos/32-agrupar-y-reducir.html">module 32</a>, and two steps are repeated:</p>
 <ol>
-<li>Cada píxel se va con el color de la paleta que más se le parece.</li>
-<li>Cada color de la paleta se mueve a la media de los píxeles que se han ido con él.</li>
+<li>Each pixel goes with the palette colour it most resembles.</li>
+<li>Each palette colour moves to the average of the pixels that went with it.</li>
 </ol>
-<p>Cuando nadie cambia de grupo, ha terminado. En el atardecer bastan 5 vueltas; en una foto de verdad, entre 8 y 30. Si llega a 30 se para igual: lo que queda por mover ya apenas cambia nada.</p>
-<p><strong>Cómo empezar importa.</strong> Si los primeros colores salen de píxeles al azar, dos pueden caer en el mismo cielo y quedarse ahí. k-medias++ elige el primero al azar y cada uno de los siguientes, con más probabilidad cuanto más lejos esté de los que ya hay.</p>
-<p><strong>El programa lee y escribe PNG él solo</strong>, con la biblioteca estándar de Python: descomprime los datos y deshace los cinco filtros con los que PNG guarda cada fila. Así no hace falta instalar nada.</p>
-<h2 id="funciona">¿Funciona?</h2>
-<p>Error medio por píxel al pintar el atardecer de ejemplo con k colores. Es la distancia en el cubo de colores entre el píxel de verdad y el que lo sustituye, que va de 0 a 442:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: ¿Funciona?"><table>
+<p>When nobody changes group, it has finished. In the sunset, 5 rounds are enough; in a real photo, between 8 and 30. If it reaches 30 it stops anyway: what is left to move hardly changes anything.</p>
+<p><strong>How you start matters.</strong> If the first colours come from random pixels, two may land in the same sky and stay there. k-means++ chooses the first at random and each of the following ones with a higher probability the further it is from those already there.</p>
+<p><strong>The program reads and writes PNG on its own</strong>, with Python's standard library: it decompresses the data and undoes the five filters PNG uses to store each row. That way there is nothing to install.</p>
+<h2 id="does-it-work">Does it work?</h2>
+<p>Average error per pixel when painting the example sunset with k colours. It is the distance in the colour cube between the real pixel and the one that replaces it, which goes from 0 to 442:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Does it work?"><table>
 <thead>
 <tr>
-<th class="num" scope="col">Colores</th>
-<th class="num" scope="col">Los k más frecuentes</th>
-<th class="num" scope="col">k-medias</th>
+<th class="num" scope="col">Colours</th>
+<th class="num" scope="col">The k most frequent</th>
+<th class="num" scope="col">k-means</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="num">2</td>
-<td class="num">63,2</td>
-<td class="num">49,2</td>
+<td class="num">63.2</td>
+<td class="num">49.2</td>
 </tr>
 <tr>
 <td class="num">4</td>
-<td class="num">57,2</td>
-<td class="num">28,5</td>
+<td class="num">57.2</td>
+<td class="num">28.5</td>
 </tr>
 <tr>
 <td class="num">8</td>
-<td class="num">31,7</td>
-<td class="num">13,1</td>
+<td class="num">31.7</td>
+<td class="num">13.1</td>
 </tr>
 <tr>
 <td class="num">16</td>
-<td class="num">19,2</td>
-<td class="num">5,6</td>
+<td class="num">19.2</td>
+<td class="num">5.6</td>
 </tr>
 </tbody>
 </table></div>
-<p>La columna del medio no aprende nada: redondea cada color a ocho niveles y se queda con los k que más salen. Gasta colores en matices del cielo que casi no se distinguen y deja sin color al sol. k-medias reparte los colores donde más se nota el error.</p>
-<p><strong>No siempre acaba en el mismo sitio.</strong> Con 6 colores y diez puntos de partida distintos, el error final va de 19,6 a 26,3 si se empieza con píxeles al azar, y de 19,7 a 24,1 con k-medias++. Ninguno de los dos garantiza la mejor paleta. Por eso el laboratorio tiene un botón para volver a empezar.</p>
-<p><strong>Comprime.</strong> Con 16 colores, cada píxel necesita 4 bits en vez de 24. Es lo que hacían los GIF y lo que siguen haciendo los PNG con paleta.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Mide los colores como un cubo, y nuestros ojos no.</strong> Para el cubo, dos verdes pueden estar tan lejos como un verde y un gris que vemos mucho más distintos. Se arregla pasando a un espacio de color hecho a la medida del ojo, como CIELAB, antes de agrupar.</p>
-<p><strong>Lo pequeño se pierde.</strong> El sol del atardecer son pocos píxeles: pesan poco en la media, y si no le toca un color propio su amarillo acaba mezclado con el naranja del horizonte. Con diez puntos de partida distintos, con 3 colores el sol desaparece en 9 de 10; con 4, en la mitad; con 6, solo en uno. Y ese uno es justo el que usa el programa por defecto, el peor de los diez: pulsa «Otra vez, empezando distinto» en el laboratorio y lo verás volver. Lo mismo le pasa a cualquier detalle pequeño, como unos ojos azules.</p>
-<p><strong>Hay que decirle k.</strong> No sabe cuántos colores tiene la foto. El módulo 32 cuenta cómo elegirlo y por qué no hay una respuesta única.</p>
-<p><strong>Solo PNG normales.</strong> En tu ordenador no lee JPG ni PNG con paleta o de 16 bits. Ábrelos con cualquier programa de fotos y guárdalos como PNG.</p>
-<h2 id="para-seguir">Para seguir</h2>
+<p>The middle column learns nothing: it rounds each colour to eight levels and keeps the k that appear most. It spends colours on shades of the sky you can hardly tell apart and leaves the sun without one. k-means shares out the colours where the error is most noticeable.</p>
+<p><strong>It does not always end up in the same place.</strong> With 6 colours and ten different starting points, the final error goes from 19.6 to 26.3 when starting with random pixels, and from 19.7 to 24.1 with k-means++. Neither of the two guarantees the best palette. That is why the lab has a button for starting again.</p>
+<p><strong>It compresses.</strong> With 16 colours, each pixel needs 4 bits instead of 24. It is what GIFs did and what PNGs with a palette still do.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>It measures colours as a cube, and our eyes do not.</strong> To the cube, two greens may be as far apart as a green and a grey that we see as much more different. It is fixed by moving to a colour space made to suit the eye, such as CIELAB, before clustering.</p>
+<p><strong>Small things get lost.</strong> The sun in the sunset is only a few pixels: they weigh little in the average, and if it does not get a colour of its own its yellow ends up mixed with the orange of the horizon. With ten different starting points, with 3 colours the sun disappears in 9 out of 10; with 4, in half; with 6, in just one. And that one is precisely the one the program uses by default, the worst of the ten: press "Again, starting differently" in the lab and you will see it come back. The same happens to any small detail, such as blue eyes.</p>
+<p><strong>You have to tell it k.</strong> It does not know how many colours the photo has. Module 32 explains how to choose it and why there is no single answer.</p>
+<p><strong>Ordinary PNGs only.</strong> On your computer it does not read JPGs, or PNGs with a palette or with 16 bits. Open them with any photo program and save them as PNG.</p>
+<h2 id="going-further">Going further</h2>
 <ul>
-<li><strong>Sin programar.</strong> Sube una foto tuya, pon 2 colores y ve subiendo. ¿Con cuántos la reconoces?</li>
-<li>Pulsa varias veces «Otra vez, empezando distinto» con 6 colores. ¿Sale siempre la misma paleta?</li>
-<li>En <code>kmedias</code>, pon <code>al_azar=True</code> y compara las paletas del ejemplo.</li>
-<li>Agrupa también por posición: añade x e y a cada píxel. Ahora los grupos son trozos de la foto, y eso es una forma sencilla de segmentar (<a href="../modulos/29-deteccion-y-segmentacion.html">módulo 29</a>).</li>
+<li><strong>No programming.</strong> Upload a photo of yours, set 2 colours and go up from there. With how many do you recognise it?</li>
+<li>Press "Again, starting differently" several times with 6 colours. Does the same palette always come out?</li>
+<li>In <code>kmedias</code>, set <code>al_azar=True</code> and compare the palettes of the example.</li>
+<li>Cluster by position too: add x and y to each pixel. Now the groups are pieces of the photo, and that is a simple way of segmenting (<a href="../modulos/29-deteccion-y-segmentacion.html">module 29</a>).</li>
 </ul>
-<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/paleta-de-tu-foto">See the code for this project</a></p></div></article></div>
-<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="adivina-tu-animal.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="96" y="14" width="48" height="26" rx="4" style="fill:var(--marcador)"/><path d="M120,40 L70,70 M120,40 L170,70 M70,90 L44,118 M70,90 L96,118" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="48" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="148" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="44" cy="122" r="9" style="fill:var(--dato-2)"/><circle cx="96" cy="122" r="9" style="fill:var(--linea-fuerte)"/><path d="M170,90 L170,112" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="170" cy="122" r="9" style="fill:var(--tinta)"/></svg><span>Next project</span><b>Adivina tu animal</b></a></div></nav>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/paleta-de-tu-foto">See the code for this project</a></p></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="adivina-tu-animal.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="96" y="14" width="48" height="26" rx="4" style="fill:var(--marcador)"/><path d="M120,40 L70,70 M120,40 L170,70 M70,90 L44,118 M70,90 L96,118" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="48" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="148" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="44" cy="122" r="9" style="fill:var(--dato-2)"/><circle cx="96" cy="122" r="9" style="fill:var(--linea-fuerte)"/><path d="M170,90 L170,112" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="170" cy="122" r="9" style="fill:var(--tinta)"/></svg><span>Next project</span><b>Guess your animal</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

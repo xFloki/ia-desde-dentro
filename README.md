@@ -1,12 +1,14 @@
 # IA desde dentro
 
+[Read this in English](README.en.md)
+
 Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, dieciocho proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
 
 **[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Proyectos](#proyectos) · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
 
 ## Proyectos
 
-Quince programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
+Dieciocho programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
 
 <img alt="Los proyectos en la web: ochenta coches aprenden a dar la vuelta a un circuito, una red adivina que el dibujo es una casa antes de que esté terminado, una serpiente pasa de no saber nada a comer una y otra vez, un programa adivina que piensas en una jirafa con ocho preguntas, cuatro cifras salen poco a poco de una imagen de ruido, unos surfistas recorren una web dibujada a mano y descubren su página más importante, aunque alguien intente hacer trampa, un atardecer se queda en seis colores que nadie ha elegido, y luego en tres, diez y dieciséis, y una carta cifrada se va leyendo sola sin conocer la clave." src="docs/proyectos.gif" width="800">
 
@@ -197,7 +199,7 @@ export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_
 | Carpeta | Contenido |
 |---|---|
 | [`modulos/`](modulos) | Un directorio por módulo, con su explicación y sus programas |
-| [`proyectos/`](proyectos) | Quince programas completos para usar con tus datos |
+| [`proyectos/`](proyectos) | Dieciocho programas completos para usar con tus datos |
 | [`minia/`](minia) | El motor: tensores con gradiente, capas, optimizador y acceso a modelos |
 | [`datos/`](datos) | El Quijote, los documentos de una empresa inventada, vectores y pesos |
 | [`guias/`](guias) | Textos que cruzan varios módulos |

@@ -123,7 +123,7 @@ The embeddings come from small multilingual E5 and are already computed, so you 
 
    <details><summary>Hint</summary>
 
-   Use `modo="lexico"`, because a new question has no stored vector (that is what `calcular_embeddings.py` is for). The BM25 score has no fixed scale: "¿Cuál es el límite de hotel en Tokio?" (What is the hotel limit in Tokyo?) scores 6.3 and has no answer, and "¿Cuántos días de vacaciones tengo?" (How many days of holiday do I have?) scores 4.0 and does. The project [Chat with your documents](../../proyectos/chat-con-documentos/README.md) measures exactly this.
+   Use `modo="lexico"`, because a new question has no stored vector (that is what `calcular_embeddings.py` is for). The BM25 score has no fixed scale: "¿Cuál es el límite de hotel en Tokio?" (What is the hotel limit in Tokyo?) scores 6.3 and has no answer, and "¿Cuántos días de vacaciones tengo?" (How many days of holiday do I have?) scores 4.0 and does. The project [Chat with your documents](../../proyectos/chat-con-documentos/README.en.md) measures exactly this.
 
    </details>
 

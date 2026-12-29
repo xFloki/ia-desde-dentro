@@ -10,7 +10,7 @@ You drop an agent into a maze. It has no map. All it knows is that reaching the 
 
 Nobody has shown it the way. It has been told **what** is wanted and not **how**. It is a very powerful way of learning, and a very literal one: it will do exactly what you reward, even if that is not what you wanted.
 
-The project [The snake that learns](../../proyectos/serpiente-que-aprende/README.md) uses this same idea in a real game, and you can watch it learn on the website.
+The project [The snake that learns](../../proyectos/serpiente-que-aprende/README.en.md) uses this same idea in a real game, and you can watch it learn on the website.
 
 <!-- pregunta: apuesta -->
 **There is a reward of 0.2 nearby and one of 1 further away. An agent that always repeats the best it knows: how many times out of 20 does it learn to go for the big one?**

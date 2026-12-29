@@ -47,7 +47,7 @@ def textos() -> str:
     """El Quijote, para el español de siempre, y los README del curso, para el de hoy."""
     curso = [p.read_text(encoding="utf-8") for carpeta, patron in (("modulos", "*/README.md"), ("proyectos", "*/README.md"), ("guias", "*.md"))
              for p in sorted((RAIZ / carpeta).glob(patron))
-             if p.parent != AQUI]  # el README de este proyecto está lleno de faltas a propósito
+             if p.parent != AQUI and not p.name.endswith(".en.md")]  # el README de este proyecto está lleno de faltas a propósito
     curso = [re.sub(r"```.*?```|`[^`]*`|\(http[^)]*\)|\$[^$]*\$|<[^>]*>", " ", t, flags=re.S) for t in curso]
     return (RAIZ / "datos" / "quijote.txt").read_text(encoding="utf-8") + "\n".join(curso)
 

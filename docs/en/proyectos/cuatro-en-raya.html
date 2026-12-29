@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cuatro en raya | ia desde dentro</title>
-<meta name="description" content="Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.">
-<meta property="og:title" content="Cuatro en raya | ia desde dentro"><meta property="og:description" content="Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.">
+<title>Connect Four | ia desde dentro</title>
+<meta name="description" content="A network that has learned to play on its own, without seeing human games or any strategy advice. Play against it.">
+<meta property="og:title" content="Connect Four | ia desde dentro"><meta property="og:description" content="A network that has learned to play on its own, without seeing human games or any strategy advice. Play against it.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/cuatro-en-raya.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/cuatro-en-raya.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/cuatro-en-raya.html">
@@ -22,79 +22,79 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Cuatro en raya</h1>
-<p class="pregunta">Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Connect Four</h1>
+<p class="pregunta">A network that has learned to play on its own, without seeing human games or any strategy advice. Play against it.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
-<p id="laboratorio">Juega contra la red y mira lo que piensa.</p>
+<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#how-well-it-does">How well it does</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
+<article class="cuerpo"><h2 id="try-it">Try it</h2>
+<p id="laboratorio">Play against the network and see what it is thinking.</p>
 <figure class="lamina" data-lab="raya"><p>This lab needs JavaScript.</p></figure>
 <pre class="terminal" tabindex="0"><code>python proyectos/cuatro-en-raya/jugar.py                     # en la terminal
 python proyectos/cuatro-en-raya/jugar.py --torneo            # la pone a prueba contra otros programas
 python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero</code></pre>
-<p><code>entrenar.py</code> sustituye los pesos que vienen con el proyecto. Si quieres conservarlos, copia antes <code>pesos.npz</code>.</p>
-<h2 id="como-funciona">Cómo funciona</h2>
-<p>Es la receta de <a href="https://arxiv.org/abs/1712.01815">AlphaZero</a>, el programa que aprendió ajedrez, shogi y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.</p>
-<p><strong>La intuición</strong> es una red de 107.000 parámetros. Ve el tablero y contesta dos cosas: qué columnas le gustan y quién cree que va ganando. Antes de pensar, mira con los mismos filtros cada una de las 69 líneas de cuatro que caben en el tablero. Es la idea de la convolución, adaptada a lo que importa aquí. También es una ayuda que le damos: sabe de entrada qué casillas forman línea, y la red de AlphaZero no tenía una pista así.</p>
-<p><strong>La búsqueda</strong> comprueba esa intuición. Imagina jugadas, respuestas y respuestas a las respuestas, y dedica más tiempo a lo que promete. Cada simulación elige la jugada con mejor</p>
-<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>media</mtext><mo>&#x0002B;</mo><mi>c</mi><mo>&#x000B7;</mo><mtext>intuición</mtext><mo>&#x000B7;</mo><mfrac><mrow><msqrt><mrow><mi>N</mi></mrow></msqrt></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi></mrow></mfrac></mrow></math></div>
-<p>La media es cómo ha ido hasta ahora por ese camino, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> las visitas a la posición, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> las visitas a esa jugada y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> cuánto se explora. Lo poco visitado recibe un empujón, y ese empujón se apaga al visitarlo.</p>
-<p>Hay una sola regla puesta a mano: si puede ganar en ese turno, gana. Sin ella a veces lo dejaba para más tarde, porque ganar luego le parecía igual de bueno.</p>
-<p>El aprendizaje es un círculo (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/cuatro-en-raya/entrenar.py"><code>entrenar.py</code></a>):</p>
+<p><code>entrenar.py</code> replaces the weights that come with the project. If you want to keep them, copy <code>pesos.npz</code> first.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>It is the recipe of <a href="https://arxiv.org/abs/1712.01815">AlphaZero</a>, the program that learned chess, shogi and Go by playing against itself, reduced to a small game. It has two pieces that teach each other.</p>
+<p><strong>Intuition</strong> is a network of 107,000 parameters. It sees the board and answers two things: which columns it likes and who it thinks is winning. Before thinking, it looks with the same filters at each of the 69 lines of four that fit on the board. It is the idea of convolution, adapted to what matters here. It is also some help we give it: it knows from the outset which squares form a line, and AlphaZero's network had no such clue.</p>
+<p><strong>Search</strong> checks that intuition. It imagines moves, replies and replies to the replies, and spends more time on what looks promising. Each simulation chooses the move with the best</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>average</mtext><mo>&#x0002B;</mo><mi>c</mi><mo>&#x000B7;</mo><mtext>intuition</mtext><mo>&#x000B7;</mo><mfrac><mrow><msqrt><mrow><mi>N</mi></mrow></msqrt></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi></mrow></mfrac></mrow></math></div>
+<p>The average is how that path has gone so far, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> the visits to the position, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> the visits to that move and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> how much to explore. What has been visited little gets a push, and that push fades as it is visited.</p>
+<p>There is only one rule put in by hand: if it can win on this turn, it wins. Without it, it sometimes left it for later, because winning later seemed just as good.</p>
+<p>Learning is a circle (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/cuatro-en-raya/entrenar.py"><code>entrenar.py</code></a>):</p>
 <ol>
-<li>Juega cientos de partidas contra sí misma, usando la búsqueda en cada jugada.</li>
-<li>Entrena la red para que su intuición se parezca a lo que decidió la búsqueda, y su pronóstico, a quién ganó al final.</li>
-<li>Con mejor intuición, la búsqueda llega más lejos. Vuelta al paso 1.</li>
+<li>It plays hundreds of games against itself, using the search on every move.</li>
+<li>It trains the network so that its intuition resembles what the search decided, and its forecast, who won in the end.</li>
+<li>With better intuition, the search gets further. Back to step 1.</li>
 </ol>
-<p>Nadie le dice que el centro es bueno o que hay que tapar tres en raya. Lo único que recibe es el resultado de cada partida (<a href="../modulos/19-refuerzo.html">módulo 19</a>).</p>
-<h2 id="que-tal-lo-hace">Qué tal lo hace</h2>
-<p>La que viene con el proyecto jugó unas 200.000 partidas contra sí misma, en algo menos de una hora y con dos núcleos. Cien partidas contra cada rival, la mitad empezando ella:</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: Qué tal lo hace"><table>
+<p>Nobody tells it that the centre is good or that three in a row has to be blocked. All it receives is the result of each game (<a href="../modulos/19-refuerzo.html">module 19</a>).</p>
+<h2 id="how-well-it-does">How well it does</h2>
+<p>The one that comes with the project played about 200,000 games against itself, in a little under an hour and on two cores. A hundred games against each opponent, starting half of them:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: How well it does"><table>
 <thead>
 <tr>
-<th scope="col">Rival</th>
-<th scope="col">Solo intuición</th>
-<th scope="col">Mirando 200 posiciones</th>
+<th scope="col">Opponent</th>
+<th scope="col">Intuition only</th>
+<th scope="col">Looking at 200 positions</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Juega al azar</td>
-<td>gana 98, empata 1</td>
-<td>gana 100</td>
+<td>Plays at random</td>
+<td>wins 98, draws 1</td>
+<td>wins 100</td>
 </tr>
 <tr>
-<td>Calcula 2 jugadas</td>
-<td>gana 81, empata 7</td>
-<td>gana 95, empata 3</td>
+<td>Calculates 2 moves</td>
+<td>wins 81, draws 7</td>
+<td>wins 95, draws 3</td>
 </tr>
 <tr>
-<td>Calcula 4 jugadas</td>
-<td>gana 71, empata 7</td>
-<td>gana 92, empata 2</td>
+<td>Calculates 4 moves</td>
+<td>wins 71, draws 7</td>
+<td>wins 92, draws 2</td>
 </tr>
 <tr>
-<td>Calcula 6 jugadas</td>
-<td>gana 72, empata 6</td>
-<td><strong>gana 91, empata 3</strong></td>
+<td>Calculates 6 moves</td>
+<td>wins 72, draws 6</td>
+<td><strong>wins 91, draws 3</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>La columna de la izquierda es lo llamativo: sin calcular nada, solo mirando el tablero, gana siete de cada diez partidas a un programa que examina todas las jugadas hasta seis más adelante. Buscar le da el resto.</p>
-<p>Con cien partidas por casilla, tres o cuatro arriba o abajo no significan nada. Y estos rivales calculan, pero no entienden: más allá de lo que ven, todas las posiciones les parecen iguales.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Sin buscar, se despista.</strong> Elige «Nada: solo intuición» y prepárale una amenaza doble. La red ve patrones, no calcula.</p>
-<p><strong>No es perfecta.</strong> El cuatro en raya de 7×6 está resuelto desde 1988: quien empieza por el centro gana si no falla nunca. Esta red puede fallar, y un programa que calcule hasta el final le gana siempre que empiece él.</p>
-<p><strong>Solo sabe esto.</strong> Cambia el tablero a 8×8 y no sirve de nada: hay que entrenarla otra vez.</p>
-<h2 id="para-seguir">Para seguir</h2>
+<p>The left-hand column is the striking one: without calculating anything, just looking at the board, it wins seven out of ten games against a program that examines every move up to six ahead. Searching gives it the rest.</p>
+<p>With a hundred games per cell, three or four up or down mean nothing. And these opponents calculate, but do not understand: beyond what they can see, all positions look the same to them.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>Without searching, it gets distracted.</strong> Choose "Nothing: intuition only" and set up a double threat. The network sees patterns, it does not calculate.</p>
+<p><strong>It is not perfect.</strong> 7×6 Connect Four has been solved since 1988: whoever starts in the centre wins if they never slip up. This network can slip up, and a program that calculates to the end always beats it if it goes first.</p>
+<p><strong>It only knows this.</strong> Change the board to 8×8 and it is useless: it has to be trained again.</p>
+<h2 id="going-further">Going further</h2>
 <ul>
-<li><strong>Sin programar.</strong> En la página, gánale dos veces seguidas sin que piense. Después déjale pensar y repite las mismas jugadas.</li>
-<li>Entrena con <code>--simulaciones 16</code> y con <code>256</code> durante el mismo tiempo. ¿Es mejor jugar más partidas o pensarlas más?</li>
-<li>Quita el espejo de <code>estudiar</code>. ¿Cuánto tarda de más en aprender?</li>
-<li>Cambia las reglas en <code>juego.py</code>: por ejemplo, que pierda quien haga cuatro. El resto del código no se toca.</li>
+<li><strong>No programming.</strong> On the page, beat it twice in a row without letting it think. Then let it think and repeat the same moves.</li>
+<li>Train with <code>--simulaciones 16</code> and with <code>256</code> for the same amount of time. Is it better to play more games or to think harder about them?</li>
+<li>Remove the mirror from <code>estudiar</code>. How much longer does it take to learn?</li>
+<li>Change the rules in <code>juego.py</code>: for example, whoever makes four loses. The rest of the code is not touched.</li>
 </ul>
-<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/cuatro-en-raya">See the code for this project</a></p></div></article></div>
-<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="chat-con-documentos.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="36" y="18" width="78" height="104" rx="3" class="g"/><path d="M48,36 H102 M48,50 H98 M48,92 H102 M48,106 H86" class="lh"/><rect x="46" y="62" width="58" height="16" class="gg"/><path d="M116,70 H146" class="lm"/><rect x="148" y="50" width="66" height="40" rx="4" class="f1"/></svg><span>Next project</span><b>Chat con tus documentos</b></a></div></nav>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/cuatro-en-raya">See the code for this project</a></p></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="chat-con-documentos.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="36" y="18" width="78" height="104" rx="3" class="g"/><path d="M48,36 H102 M48,50 H98 M48,92 H102 M48,106 H86" class="lh"/><rect x="46" y="62" width="58" height="16" class="gg"/><path d="M116,70 H146" class="lm"/><rect x="148" y="50" width="66" height="40" rx="4" class="f1"/></svg><span>Next project</span><b>Chat with your documents</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

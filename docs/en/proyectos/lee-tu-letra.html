@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lee tu letra | ia desde dentro</title>
-<meta name="description" content="Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso.">
-<meta property="og:title" content="Lee tu letra | ia desde dentro"><meta property="og:description" content="Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso.">
+<title>Read your handwriting | ia desde dentro</title>
+<meta name="description" content="A small network that recognises the digits you draw, trained with the course&#x27;s engine.">
+<meta property="og:title" content="Read your handwriting | ia desde dentro"><meta property="og:description" content="A small network that recognises the digits you draw, trained with the course&#x27;s engine.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/lee-tu-letra.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/lee-tu-letra.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/lee-tu-letra.html">
@@ -22,70 +22,70 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Lee tu letra</h1>
-<p class="pregunta">Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="22" width="96" height="96" rx="4" class="g"/><path d="M58,46 C74,30 106,34 100,56 C96,70 78,70 78,70 C108,70 112,102 82,102 C68,102 60,96 56,90" class="lt"/><rect x="150" y="28" width="8" height="9" rx="2" class="g"/><rect x="150" y="44" width="14" height="9" rx="2" class="g"/><rect x="150" y="60" width="6" height="9" rx="2" class="g"/><rect x="150" y="76" width="62" height="9" rx="2" class="f5"/><rect x="150" y="92" width="10" height="9" rx="2" class="g"/><rect x="150" y="108" width="18" height="9" rx="2" class="g"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Read your handwriting</h1>
+<p class="pregunta">A small network that recognises the digits you draw, trained with the course's engine.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="22" width="96" height="96" rx="4" class="g"/><path d="M58,46 C74,30 106,34 100,56 C96,70 78,70 78,70 C108,70 112,102 82,102 C68,102 60,96 56,90" class="lt"/><rect x="150" y="28" width="8" height="9" rx="2" class="g"/><rect x="150" y="44" width="14" height="9" rx="2" class="g"/><rect x="150" y="60" width="6" height="9" rx="2" class="g"/><rect x="150" y="76" width="62" height="9" rx="2" class="f5"/><rect x="150" y="92" width="10" height="9" rx="2" class="g"/><rect x="150" y="108" width="18" height="9" rx="2" class="g"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
-<p id="laboratorio">Dibuja una cifra y mira qué ve la red por dentro.</p>
+<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#how-well-it-does">How well it does</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
+<article class="cuerpo"><h2 id="try-it">Try it</h2>
+<p id="laboratorio">Draw a digit and see what the network sees inside.</p>
 <figure class="lamina" data-lab="letra"><p>This lab needs JavaScript.</p></figure>
 <pre class="terminal" tabindex="0"><code>python proyectos/lee-tu-letra/cifras.py              # mide la red ya entrenada
 python proyectos/lee-tu-letra/cifras.py --ver        # enseña sus peores errores
 python proyectos/lee-tu-letra/cifras.py --entrenar   # empieza de cero, unos 4 minutos</code></pre>
-<p>La primera vez descarga MNIST, 70.000 cifras escritas a mano por empleados del censo y estudiantes de instituto de Estados Unidos (11 MB).</p>
-<h2 id="como-funciona">Cómo funciona</h2>
-<p>Es una red convolucional (<a href="../modulos/03-arquitecturas-clasicas.html">módulo 3</a>) con 19.306 parámetros:</p>
+<p>The first time it downloads MNIST, 70,000 digits handwritten by census employees and secondary school students in the United States (11 MB).</p>
+<h2 id="how-it-works">How it works</h2>
+<p>It is a convolutional network (<a href="../modulos/03-arquitecturas-clasicas.html">module 3</a>) with 19,306 parameters:</p>
 <ol>
-<li>Doce filtros de 5×5 recorren la imagen de 28×28 y dejan doce mapas de 14×14. En el laboratorio se ven: unos responden a bordes verticales, otros a curvas.</li>
-<li>Otros 24 filtros recorren esos mapas y los reducen a 7×7.</li>
-<li>Una capa final da una nota a cada cifra.</li>
+<li>Twelve 5×5 filters sweep over the 28×28 image and leave twelve 14×14 maps. You can see them in the lab: some respond to vertical edges, others to curves.</li>
+<li>Another 24 filters sweep over those maps and reduce them to 7×7.</li>
+<li>A final layer gives a score to each digit.</li>
 </ol>
-<p><code>minia</code> no trae convoluciones, así que aquí se construye una con lo que hay. Una convolución es multiplicar cada ventana por los mismos pesos, y basta con saber qué casillas mira cada ventana (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/lee-tu-letra/cifras.py"><code>cifras.py</code></a>):</p>
+<p><code>minia</code> has no convolutions, so here one is built out of what there is. A convolution means multiplying each window by the same weights, and all you need to know is which cells each window looks at (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/lee-tu-letra/cifras.py"><code>cifras.py</code></a>):</p>
 <pre tabindex="0"><code>ventanas = concatenar([x, borde], eje=<span class="cod-n">1</span>)[:, self.indices]
 <span class="cod-k">return</span> self.filtro(ventanas.reshape(n, len(self.indices), -<span class="cod-n">1</span>)).relu()</code></pre>
-<p>Al entrenar, cada imagen se gira, se inclina y se estira un poco. La red no ve dos veces la misma, y aprende que un 7 torcido sigue siendo un 7.</p>
-<h2 id="que-tal-lo-hace">Qué tal lo hace</h2>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: Qué tal lo hace"><table>
+<p>During training, each image is rotated, slanted and stretched a little. The network never sees the same one twice, and it learns that a crooked 7 is still a 7.</p>
+<h2 id="how-well-it-does">How well it does</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: How well it does"><table>
 <thead>
 <tr>
-<th scope="col">Prueba, con 10.000 cifras que no ha visto</th>
-<th class="num" scope="col">Acierto</th>
+<th scope="col">Test, with 10,000 digits it has not seen</th>
+<th class="num" scope="col">Accuracy</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Tal cual</td>
-<td class="num">99,2 %</td>
+<td>As they are</td>
+<td class="num">99.2%</td>
 </tr>
 <tr>
-<td>Movidas 4 píxeles a un lado</td>
-<td class="num">97,6 %</td>
+<td>Moved 4 pixels to one side</td>
+<td class="num">97.6%</td>
 </tr>
 <tr>
-<td>Del revés</td>
-<td class="num">45,1 %</td>
+<td>Upside down</td>
+<td class="num">45.1%</td>
 </tr>
 <tr>
-<td>En negativo (negro por blanco)</td>
-<td class="num">12,0 %</td>
+<td>In negative (black for white)</td>
+<td class="num">12.0%</td>
 </tr>
 </tbody>
 </table></div>
-<p>Las dos últimas filas son la lección. Para una persona, una cifra en negativo es igual de fácil. Para la red es algo que no ha visto nunca, y acierta poco más que al azar.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Tu dibujo no es MNIST.</strong> Aquellas cifras se encogieron a 20×20 y se centraron por su peso. Quita esa preparación en el laboratorio, dibuja pequeño en una esquina y mira cómo empeora. Es el fallo más común al llevar un modelo a la realidad: los datos de fuera no se parecen a los de dentro.</p>
-<p><strong>No sabe decir «esto no es una cifra».</strong> Dibuja una cara. Contestará con un número, a veces con mucha seguridad.</p>
-<p><strong>Se equivoca convencida.</strong> Entre sus errores hay varios con un 99 % de confianza.</p>
-<h2 id="para-seguir">Para seguir</h2>
+<p>The last two rows are the lesson. For a person, a digit in negative is just as easy. For the network it is something it has never seen, and it does little better than chance.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>Your drawing is not MNIST.</strong> Those digits were shrunk to 20×20 and centred by their weight. Switch off that preparation in the lab, draw small in a corner and see how it gets worse. It is the most common failure when taking a model into the real world: the data outside does not look like the data inside.</p>
+<p><strong>It cannot say "this is not a digit".</strong> Draw a face. It will answer with a number, sometimes with great confidence.</p>
+<p><strong>It is wrong with conviction.</strong> Among its mistakes there are several with 99% confidence.</p>
+<h2 id="going-further">Going further</h2>
 <ul>
-<li><strong>Sin programar.</strong> En la página, dibuja un 7 que ella lea como un 1. ¿Qué trazo lo decide?</li>
-<li>Entrena sin <code>deformar</code> y compara el acierto con las cifras movidas.</li>
-<li>Añade una clase «nada de esto» con garabatos hechos por ti.</li>
-<li>Quita filtros hasta que baje del 98 %. ¿Cuántos parámetros hacen falta de verdad?</li>
+<li><strong>No programming.</strong> On the page, draw a 7 that it reads as a 1. Which stroke decides it?</li>
+<li>Train without <code>deformar</code> and compare the accuracy on the moved digits.</li>
+<li>Add a "none of these" class with scribbles of your own.</li>
+<li>Remove filters until it drops below 98%. How many parameters does it really need?</li>
 </ul>
-<p>Los datos son de <a href="https://en.wikipedia.org/wiki/MNIST_database">MNIST</a>, preparados por Yann LeCun, Corinna Cortes y Christopher Burges. No se incluyen en el repositorio: se descargan al usarlos.</p>
-<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/lee-tu-letra">See the code for this project</a></p></div></article></div>
-<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="cuatro-en-raya.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg><span>Next project</span><b>Cuatro en raya</b></a></div></nav>
+<p>The data comes from <a href="https://en.wikipedia.org/wiki/MNIST_database">MNIST</a>, prepared by Yann LeCun, Corinna Cortes and Christopher Burges. It is not included in the repository: it is downloaded when you use it.</p>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/lee-tu-letra">See the code for this project</a></p></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="cuatro-en-raya.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg><span>Next project</span><b>Connect Four</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

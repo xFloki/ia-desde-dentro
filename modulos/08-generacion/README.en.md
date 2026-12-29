@@ -10,7 +10,7 @@ The model does not write. All it does is look at a text and share out probabilit
 
 The text is written by whoever picks from those probabilities. With the same model, one way of picking gives loops, another gives prose and another gives noise.
 
-Those probabilities also work the other way round: to judge whether a text sounds like Spanish. The project [Crack the message](../../proyectos/descifra-el-mensaje/README.md) breaks a cipher like that, with a model that only knows which letter tends to follow which.
+Those probabilities also work the other way round: to judge whether a text sounds like Spanish. The project [Crack the message](../../proyectos/descifra-el-mensaje/README.en.md) breaks a cipher like that, with a model that only knows which letter tends to follow which.
 
 <!-- pregunta: apuesta -->
 **If we always chose the most likely letter, what would come out?**

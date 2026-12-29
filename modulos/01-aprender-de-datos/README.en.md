@@ -118,7 +118,7 @@ In production nobody writes this by hand: scikit-learn has everything in this mo
 
 ## Where it fails
 
-**Data lies.** The model learns what is in the examples, biases and gaps included. If it has only seen flats in the city centre, it will give city-centre prices for a village. The guide on [impact and regulation](../../guias/impacto-y-regulacion.md) has a measured example.
+**Data lies.** The model learns what is in the examples, biases and gaps included. If it has only seen flats in the city centre, it will give city-centre prices for a village. The guide on [impact and regulation](../../guias/impacto-y-regulacion.en.md) has a measured example.
 
 **Data leakage.** If a column contains the answer in disguise, or if you normalise using the test data too, the result looks magnificent and then collapses in the real world.
 

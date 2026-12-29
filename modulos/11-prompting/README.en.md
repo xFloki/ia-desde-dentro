@@ -104,7 +104,7 @@ Applied to the *Don Quixote* GPT, choosing from three words:
 | el Caballero de la Triste (the Knight of the Sorrowful) | Figura (Face) | Yes |
 | Subió sobre (He climbed onto) | Sancho | No: it should be Rocinante |
 
-In production, use your provider's structured outputs or a library such as Outlines, and Pydantic to validate. The [main README](../../README.md#con-un-modelo-de-verdad) explains how to connect a real model.
+In production, use your provider's structured outputs or a library such as Outlines, and Pydantic to validate. The [main README](../../README.en.md#con-un-modelo-de-verdad) explains how to connect a real model.
 
 ## Where it fails
 

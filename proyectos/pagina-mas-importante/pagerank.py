@@ -153,7 +153,7 @@ def granja(nodos, grafo, victima, cuantas):
 
 def del_curso():
     nodos, grafo = enlaces(RAIZ)
-    nodos = [x for x in nodos if not x.startswith("docs/")]   # la web generada repite los README
+    nodos = [x for x in nodos if not x.startswith("docs/") and not x.endswith(".en.md")]   # la web y la traducción repiten los README
     return nodos, {x: {y for y in grafo[x] if y in nodos} for x in nodos}
 
 

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adivina tu animal | ia desde dentro</title>
-<meta name="description" content="Piensa en un animal y contesta sí o no. El programa lo adivina en unas nueve preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.">
-<meta property="og:title" content="Adivina tu animal | ia desde dentro"><meta property="og:description" content="Piensa en un animal y contesta sí o no. El programa lo adivina en unas nueve preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.">
+<title>Guess your animal | ia desde dentro</title>
+<meta name="description" content="Think of an animal and answer yes or no. The program guesses it in about nine questions, and nobody has told it in what order to ask them: each time it chooses the one it expects to learn most from. If it fails, you tell it which one it was and it learns it.">
+<meta property="og:title" content="Guess your animal | ia desde dentro"><meta property="og:description" content="Think of an animal and answer yes or no. The program guesses it in about nine questions, and nobody has told it in what order to ask them: each time it chooses the one it expects to learn most from. If it fails, you tell it which one it was and it learns it.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-tu-animal.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/adivina-tu-animal.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-tu-animal.html">
@@ -22,79 +22,79 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Adivina tu animal</h1>
-<p class="pregunta">Piensa en un animal y contesta sí o no. El programa lo adivina en unas nueve preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="96" y="14" width="48" height="26" rx="4" style="fill:var(--marcador)"/><path d="M120,40 L70,70 M120,40 L170,70 M70,90 L44,118 M70,90 L96,118" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="48" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="148" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="44" cy="122" r="9" style="fill:var(--dato-2)"/><circle cx="96" cy="122" r="9" style="fill:var(--linea-fuerte)"/><path d="M170,90 L170,112" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="170" cy="122" r="9" style="fill:var(--tinta)"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Guess your animal</h1>
+<p class="pregunta">Think of an animal and answer yes or no. The program guesses it in about nine questions, and nobody has told it in what order to ask them: each time it chooses the one it expects to learn most from. If it fails, you tell it which one it was and it learns it.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="96" y="14" width="48" height="26" rx="4" style="fill:var(--marcador)"/><path d="M120,40 L70,70 M120,40 L170,70 M70,90 L44,118 M70,90 L96,118" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="48" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="148" y="68" width="44" height="22" rx="4" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="44" cy="122" r="9" style="fill:var(--dato-2)"/><circle cx="96" cy="122" r="9" style="fill:var(--linea-fuerte)"/><path d="M170,90 L170,112" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="170" cy="122" r="9" style="fill:var(--tinta)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this project"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
-<article class="cuerpo"><p class="ficha">This page has not been translated yet, so it is shown in Spanish.</p><div lang="es"><h2 id="pruebalo">Pruébalo</h2>
-<p id="laboratorio">Piensa en un animal y mira por qué elige cada pregunta.</p>
+<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#does-it-get-it-right">Does it get it right?</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
+<article class="cuerpo"><h2 id="try-it">Try it</h2>
+<p id="laboratorio">Think of an animal and see why it chooses each question.</p>
 <figure class="lamina" data-lab="animal"><p>This lab needs JavaScript.</p></figure>
-<p>En tu ordenador no necesita nada más que Python:</p>
+<p>On your computer it needs nothing but Python (it plays in Spanish):</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/adivina-tu-animal/animal.py              # a jugar: sí, no o no sé
 python proyectos/adivina-tu-animal/animal.py --arbol      # todas sus preguntas, en forma de árbol
 python proyectos/adivina-tu-animal/animal.py --examen     # ¿cuántas preguntas necesita? ¿y si te equivocas?</code></pre>
-<p>Lo que le enseñas se guarda en <code>aprendidos.json</code>, junto al programa. En la web, en tu navegador.</p>
-<h2 id="como-funciona">Cómo funciona</h2>
-<p><strong>Una tabla.</strong> Conoce 54 animales y 19 preguntas, en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/adivina-tu-animal/animales.json"><code>animales.json</code></a>. Para cada animal y cada pregunta hay un 1 (sí), un 0 (no) o un 0,5 (a veces, o depende de a quién preguntes: ¿un oso come sobre todo carne?).</p>
-<p><strong>Una probabilidad por animal.</strong> Al empezar, todos valen lo mismo: 1 entre 54. Cada respuesta multiplica la de cada animal por lo bien que encaja. Si dices que vuela, el águila se multiplica por 0,95 y el elefante por 0,05. Luego todo se reparte otra vez para que sume 1. Es la regla de Bayes, la misma del <a href="../modulos/01-aprender-de-datos.html">módulo 1</a>.</p>
-<p><strong>Por qué 0,95 y no 1.</strong> Porque te puedes equivocar, o pensar distinto que la tabla. Con 1, un solo «no» mal dado borra al animal correcto para siempre. Con 0,95 solo lo hunde, y si las demás respuestas encajan con él, vuelve a subir.</p>
-<p><strong>Qué preguntar: la que más bits promete.</strong> Un bit es lo que aprendes con una pregunta de sí o no cuya respuesta no podías adivinar: la que parte a los candidatos en dos mitades justas. Para 54 animales hacen falta como poco log2(54) = 5,8. Antes de cada pregunta calcula cuánto dudará, de media, tras oír la respuesta, y elige la que más reduce esa duda (la <strong>entropía</strong>). Al principio gana «¿Anda a cuatro patas?», que separa casi por la mitad; «¿Tiene caparazón o concha?» casi siempre dice «no» y enseña poco.</p>
-<p><strong>Eso es un árbol de decisión.</strong> Si contestas siempre bien, las preguntas que hace dependen solo de las respuestas anteriores: es un árbol, como los del <a href="../modulos/31-arboles-y-tablas.html">módulo 31</a>, y <code>--arbol</code> lo dibuja entero. Allí el árbol se construye con datos de miles de personas; aquí, con la tabla, y el criterio es el mismo: la pregunta que deja los grupos más puros.</p>
-<p><strong>Cuándo se lanza.</strong> Cuando un animal pasa del 90 %, cuando ninguna pregunta enseña ya nada, o a las veinte.</p>
-<h2 id="acierta">¿Acierta?</h2>
-<p><code>--examen</code> juega con cada uno de los 54 animales, veinte veces, contestando como dice la tabla. Donde la tabla dice «a veces», contesta a cara o cruz.</p>
-<div class="tabla" tabindex="0" role="group" aria-label="Table: ¿Acierta?"><table>
+<p>What you teach it is saved in <code>aprendidos.json</code>, next to the program. On the website, in your browser.</p>
+<h2 id="how-it-works">How it works</h2>
+<p><strong>A table.</strong> It knows 54 animals and 19 questions, in <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/proyectos/adivina-tu-animal/animales.json"><code>animales.json</code></a>. For each animal and each question there is a 1 (yes), a 0 (no) or a 0.5 (sometimes, or it depends on whom you ask: does a bear eat mostly meat?).</p>
+<p><strong>One probability per animal.</strong> At the start, they are all worth the same: 1 in 54. Each answer multiplies each animal's by how well it fits. If you say it flies, the eagle is multiplied by 0.95 and the elephant by 0.05. Then everything is shared out again so that it adds up to 1. It is Bayes' rule, the same as in <a href="../modulos/01-aprender-de-datos.html">module 1</a>.</p>
+<p><strong>Why 0.95 and not 1.</strong> Because you may be mistaken, or see things differently from the table. With 1, a single wrong "no" erases the right animal for ever. With 0.95 it only sinks it, and if the other answers fit it, it comes back up.</p>
+<p><strong>What to ask: the one that promises most bits.</strong> One bit is what you learn from a yes-or-no question whose answer you could not guess: the one that splits the candidates into two equal halves. For 54 animals you need at least log2(54) = 5.8. Before each question it works out how much doubt it will have left, on average, after hearing the answer, and chooses the one that reduces that doubt most (the <strong>entropy</strong>). At first "Does it walk on four legs?" wins, because it splits them almost in half; "Does it have a shell?" almost always says "no" and teaches little.</p>
+<p><strong>That is a decision tree.</strong> If you always answer correctly, the questions it asks depend only on the previous answers: it is a tree, like the ones in <a href="../modulos/31-arboles-y-tablas.html">module 31</a>, and <code>--arbol</code> draws the whole thing. There the tree is built from data on many people; here, from the table, and the criterion is the same: the question that leaves the purest groups.</p>
+<p><strong>When it takes the plunge.</strong> When one animal goes above 90%, when no question teaches anything any more, or after twenty.</p>
+<h2 id="does-it-get-it-right">Does it get it right?</h2>
+<p><code>--examen</code> plays with each of the 54 animals, twenty times, answering as the table says. Where the table says "sometimes", it answers by tossing a coin.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Does it get it right?"><table>
 <thead>
 <tr>
-<th scope="col">Cómo juega</th>
-<th class="num" scope="col">Acierta</th>
-<th class="num" scope="col">Preguntas</th>
+<th scope="col">How it plays</th>
+<th class="num" scope="col">Right</th>
+<th class="num" scope="col">Questions</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Siempre en el mismo orden, tachando a los que no encajan</td>
-<td class="num">93 %</td>
-<td class="num">12,6</td>
+<td>Always in the same order, crossing out the ones that do not fit</td>
+<td class="num">93%</td>
+<td class="num">12.6</td>
 </tr>
 <tr>
-<td>La pregunta que más enseña, tachando</td>
-<td class="num">95 %</td>
-<td class="num">6,2</td>
+<td>The question that teaches most, crossing out</td>
+<td class="num">95%</td>
+<td class="num">6.2</td>
 </tr>
 <tr>
-<td>La pregunta que más enseña, tachando, y tú fallas 1 de cada 10</td>
-<td class="num">51 %</td>
-<td class="num">6,0</td>
+<td>The question that teaches most, crossing out, and you get 1 in 10 wrong</td>
+<td class="num">51%</td>
+<td class="num">6.0</td>
 </tr>
 <tr>
-<td>La pregunta que más enseña, perdonando (0,95)</td>
-<td class="num">95 %</td>
-<td class="num">9,1</td>
+<td>The question that teaches most, forgiving (0.95)</td>
+<td class="num">95%</td>
+<td class="num">9.1</td>
 </tr>
 <tr>
-<td>La pregunta que más enseña, perdonando, y tú fallas 1 de cada 10</td>
-<td class="num"><strong>66 %</strong></td>
-<td class="num">11,6</td>
+<td>The question that teaches most, forgiving, and you get 1 in 10 wrong</td>
+<td class="num"><strong>66%</strong></td>
+<td class="num">11.6</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Elegir bien la pregunta ahorra la mitad.</strong> De 12,6 a 6,2, muy cerca del mínimo de 5,8. Es una media: según el animal, de 4 a 10.</p>
-<p><strong>Perdonar cuesta preguntas y compra aciertos.</strong> Si contestas siempre bien, perdonar solo te hace contestar dos o tres preguntas más, porque no se fía hasta que varias respuestas coinciden. Pero si fallas una de cada diez, tachar sin piedad acierta la mitad de las veces, y perdonar, dos de cada tres. En el laboratorio puedes cambiar de modo y equivocarte a propósito.</p>
-<h2 id="donde-falla">Dónde falla</h2>
-<p><strong>Sabe lo que pone la tabla.</strong> Si para ti la araña no come carne, o crees que el cerdo vive en el campo, contestas distinto que la tabla y le cuesta más. Con «no sé» se salta la pregunta sin cambiar de idea.</p>
-<p><strong>Animales gemelos.</strong> Con estas 19 preguntas, el lobo y el perro solo se distinguen por si viven con personas y si salen de noche. Si piensas en un zorro, que no conoce, acabará diciendo lobo, y con razón: para sus preguntas son iguales. Cuando le enseñes el zorro, apuntará tus respuestas, pero si no añades una pregunta nueva no podrá separarlos.</p>
-<p><strong>Aprender de una sola partida es poco.</strong> De un animal nuevo solo sabe lo que le contestaste esa vez; lo demás queda a 0,5, y ese «quizá» pesa en contra cuando otros animales encajan del todo. Por eso, al enseñárselo, te ofrece contestar las preguntas que no te hizo. Lo hemos medido quitando cada animal de la tabla, enseñándoselo tras fallar y jugando otra vez: solo con las respuestas de la partida lo encuentra el 64 % de las veces; contestando también las que faltaban, el 95 %. Los programas de este tipo que funcionan bien juntan las respuestas de miles de partidas, y entonces la tabla son frecuencias de verdad, no unos y ceros escritos a mano.</p>
-<p><strong>Las preguntas no salen de los datos.</strong> Elige entre las 19 que hay. Inventar preguntas nuevas, como hacen los árboles del módulo 31 al probar cortes, necesitaría muchos más ejemplos.</p>
-<h2 id="para-seguir">Para seguir</h2>
+<p><strong>Choosing the question well saves half of them.</strong> From 12.6 to 6.2, very close to the minimum of 5.8. It is an average: depending on the animal, from 4 to 10.</p>
+<p><strong>Forgiving costs questions and buys accuracy.</strong> If you always answer correctly, forgiving only makes you answer two or three more questions, because it does not trust you until several answers agree. But if you get one in ten wrong, crossing out without mercy is right half the time, and forgiving, two times out of three. In the lab you can change mode and make a mistake on purpose.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>It knows what the table says.</strong> If you think spiders do not eat meat, or that pigs live in the wild, you answer differently from the table and it finds it harder. With "don't know" it skips the question without changing its mind.</p>
+<p><strong>Twin animals.</strong> With these 19 questions, the wolf and the dog differ only in whether they live with people and whether they come out at night. If you think of a fox, which it does not know, it will end up saying wolf, and rightly so: as far as its questions go they are identical. When you teach it the fox, it will note down your answers, but unless you add a new question it will not be able to tell them apart.</p>
+<p><strong>Learning from a single game is not much.</strong> About a new animal it knows only what you answered that time; the rest stays at 0.5, and that "maybe" counts against it when other animals fit completely. That is why, when you teach it one, it offers you the questions it did not ask. We have measured it by removing each animal from the table, teaching it after a failure and playing again: with only the answers from the game it finds it 64% of the time; answering the missing ones as well, 95%. The programs of this kind that work well combine the answers from thousands of games, and then the table holds real frequencies, not ones and zeros written by hand.</p>
+<p><strong>The questions do not come from the data.</strong> It chooses among the 19 there are. Making up new questions, as the trees in module 31 do when they try cuts, would need many more examples.</p>
+<h2 id="going-further">Going further</h2>
 <ul>
-<li><strong>Sin programar.</strong> Juega con «Tacha sin piedad» y equivócate una vez a propósito. Luego lo mismo con «Me perdona errores». ¿Cuándo lo encuentra?</li>
-<li>Cambia <code>FIABLE</code> a 0,8 o a 0,99 y vuelve a pasar <code>--examen</code>. ¿Qué pasa con las preguntas y con los aciertos si fallas 1 de 10?</li>
-<li>Añade una pregunta que separe el perro del lobo y comprueba con <code>--arbol</code> dónde la usa.</li>
-<li>En vez de la pregunta que más bits promete, elige una al azar entre las tres mejores. ¿Cuántas preguntas más hacen falta? Así se ve cuánto vale pensar la pregunta.</li>
+<li><strong>No programming.</strong> Play with "Cross out without mercy" and make one mistake on purpose. Then the same with "Forgive my mistakes". When does it find it?</li>
+<li>Change <code>FIABLE</code> to 0.8 or 0.99 and run <code>--examen</code> again. What happens to the questions and the accuracy if you get 1 in 10 wrong?</li>
+<li>Add a question that separates the dog from the wolf and check with <code>--arbol</code> where it uses it.</li>
+<li>Instead of the question that promises most bits, choose one at random from the best three. How many more questions are needed? That shows how much it is worth thinking about the question.</li>
 </ul>
-<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-tu-animal">See the code for this project</a></p></div></article></div>
-<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="pagina-mas-importante.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M60,40 L112,70 M180,36 L130,64 M64,110 L110,82 M178,108 L134,84 M60,40 L170,34" style="fill:none;stroke:var(--linea-fuerte);stroke-width:4"/><circle cx="122" cy="74" r="22" style="fill:var(--marcador)"/><circle cx="56" cy="38" r="12" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="184" cy="34" r="14" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="58" cy="112" r="9" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="186" cy="110" r="9" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="92" cy="58" r="4" style="fill:var(--tinta)"/><circle cx="152" cy="94" r="4" style="fill:var(--dato-2)"/></svg><span>Next project</span><b>La página más importante</b></a></div></nav>
+<p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-tu-animal">See the code for this project</a></p></article></div>
+<nav class="final" aria-label="More projects"><div class="ancho"><a href="../index.html#t-proyectos"><span>All</span><b>All 18 projects</b></a><a href="pagina-mas-importante.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M60,40 L112,70 M180,36 L130,64 M64,110 L110,82 M178,108 L134,84 M60,40 L170,34" style="fill:none;stroke:var(--linea-fuerte);stroke-width:4"/><circle cx="122" cy="74" r="22" style="fill:var(--marcador)"/><circle cx="56" cy="38" r="12" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="184" cy="34" r="14" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="58" cy="112" r="9" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="186" cy="110" r="9" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="92" cy="58" r="4" style="fill:var(--tinta)"/><circle cx="152" cy="94" r="4" style="fill:var(--dato-2)"/></svg><span>Next project</span><b>The most important page</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

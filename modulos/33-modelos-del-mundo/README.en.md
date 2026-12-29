@@ -58,7 +58,7 @@ It is trained like any other: there is a right answer, which is what happened. N
 A pendulum is three numbers. With a camera, each observation is millions, and predicting every pixel is very expensive and almost all of it useless: it does not matter how each leaf on the tree moves. There are several ways out, and all of them are called "world models", although they do different things. The first two were born for deciding, the third for understanding (although it is now also used for planning) and the fourth for generating:
 
 - **Imagining in summary.** The image is compressed into a vector and the next vector is predicted. **Dreamer** learns this way, and practises inside what it imagines.
-- **Predicting only what helps to decide.** **MuZero**, heir to AlphaZero, does not rebuild the board: it predicts moves, rewards and who wins. It is [Connect Four](../../proyectos/cuatro-en-raya/README.md) without being given the rules.
+- **Predicting only what helps to decide.** **MuZero**, heir to AlphaZero, does not rebuild the board: it predicts moves, rewards and who wins. It is [Connect Four](../../proyectos/cuatro-en-raya/README.en.md) without being given the rules.
 - **Predicting the meaning, not the pixels.** This is what **JEPA** proposes: filling in the missing part of a video in the space of [embeddings](../05-embeddings/README.en.md).
 - **Generating the whole video.** Models such as [**Genie**](https://arxiv.org/abs/2402.15391) make up settings you can move around in. They are impressive, and their problem is the one in this module: the further they imagine, the more they drift.
 

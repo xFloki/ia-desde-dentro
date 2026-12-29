@@ -10,7 +10,7 @@ You have 300 scientific papers and want to know which topic each one belongs to.
 
 That is a **graph**: points, called nodes, joined by lines, called edges. A **graph network** uses both things at once, what each node says and whom it keeps company with.
 
-The project [The most important page](../../proyectos/pagina-mas-importante/README.md) uses a graph like this, the links of a website, to find its key pages.
+The project [The most important page](../../proyectos/pagina-mas-importante/README.en.md) uses a graph like this, the links of a website, to find its key pages.
 
 <!-- pregunta: apuesta -->
 **Reading only the words gets 43% of the topics right. How many does someone get right who ignores the words and looks only at the links?**

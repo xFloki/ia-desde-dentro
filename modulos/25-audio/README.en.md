@@ -111,7 +111,7 @@ To transcribe for real, Whisper runs on a laptop with `faster-whisper` or `whisp
 
 **Everything at once.** Two people talking over each other, background music or an echoing room are still difficult.
 
-**Voices can be copied.** A few seconds of audio are enough to imitate someone. Using that to impersonate a person can be a crime, and in Europe the AI Act requires, depending on the case, that synthetic content be marked and deepfakes disclosed. See the guide on [impact and regulation](../../guias/impacto-y-regulacion.md).
+**Voices can be copied.** A few seconds of audio are enough to imitate someone. Using that to impersonate a person can be a crime, and in Europe the AI Act requires, depending on the case, that synthetic content be marked and deepfakes disclosed. See the guide on [impact and regulation](../../guias/impacto-y-regulacion.en.md).
 
 ## Exercises
 

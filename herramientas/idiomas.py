@@ -258,13 +258,13 @@ def nombres_js() -> list[str]:
 
 # ---------------------------------------------------------------- qué falta
 
-ESPANOL = re.compile(r"[áéíóúñ¿¡«]|\b(el|la|los|las|un|una|de|del|que|con|para|por|se|en|es|no|más|cada|sin|y|o|su|al)\b", re.I)
+ESPANOL = re.compile(r"[áéíóúñ¿¡«]|\b(el|la|los|las|un|una|de|del|que|con|para|por|se|en|es|más|cada|sin|y|su)\b", re.I)
 
 
 def faltan(paginas_en: dict[str, str]) -> list[str]:
     lista = []
     for md in [RAIZ / "README.md", *(RAIZ / "guias").glob("*.md"), *RAIZ.glob("*/*/README.md")]:
-        if ".en." not in md.name and "herramientas" not in md.parts and not md.with_name(md.stem + ".en.md").exists():
+        if ".en." not in md.name and not {"herramientas", "docs"} & set(md.relative_to(RAIZ).parts) and not md.with_name(md.stem + ".en.md").exists():
             lista.append(f"{md.relative_to(RAIZ).as_posix()}: sin traducir")
     vistos = set()
     for pagina, texto in paginas_en.items():
