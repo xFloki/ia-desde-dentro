@@ -93,6 +93,12 @@ La afinidad entre las posiciones 3 y 7 es +1,618. Entre la 103 y la 107, tambié
 | Agrupada (8) | 13,1 |
 | Una sola para todas | 1,6 |
 
+<!-- laboratorio: memoria-kv -->
+**Laboratorio.** [Llena una GPU de 80 GB y cuenta cuántas conversaciones caben](https://xfloki.github.io/ia-desde-dentro/modulos/10-arquitecturas-modernas.html#laboratorio)
+<!-- /laboratorio -->
+
+El laboratorio usa la misma cuenta con la forma publicada de Llama 3: 32 capas, 32 cabezas y 8 grupos de clave y valor en el modelo de 8.000 millones de parámetros, y 80 capas, 64 cabezas y 8 grupos en el de 70.000 millones. No cuenta la memoria de trabajo de cada paso, así que en la práctica caben algunas menos.
+
 | Función con cuatro comportamientos | Parámetros | Activos | Error |
 |---|---|---|---|
 | Red densa | 37 | 37 | 0,171 |

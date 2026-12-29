@@ -6,7 +6,7 @@
 <meta name="description" content="¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.">
 <meta property="og:title" content="Arquitecturas modernas | ia desde dentro"><meta property="og:description" content="¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
 </head>
 <body data-base="../" data-modulo="10-arquitecturas-modernas">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -26,7 +26,7 @@
   <p class="pregunta">¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p>
 </div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
 <h2 id="la-idea">La idea</h2>
 <p>Un modelo con 32 cabezas de atención conversa sobre un documento de 100.000 tokens. Solo para recordar lo que ha leído, sin contar sus pesos, necesita 52 GB de memoria (32 capas, 32 cabezas de 128 números y 16 bits por número). No cabe en una tarjeta gráfica normal, y es una sola conversación.</p>
@@ -80,7 +80,11 @@ y[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], y[..., <span
 </tr>
 </tbody>
 </table></div>
-<div class="tabla" tabindex="0" role="group" aria-label="Tabla: En el código"><table>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Llena una GPU de 80 GB y cuenta cuántas conversaciones caben.</p>
+<figure class="lamina" data-lab="memoria-kv"><p>Este laboratorio necesita JavaScript.</p></figure>
+<p>El laboratorio usa la misma cuenta con la forma publicada de Llama 3: 32 capas, 32 cabezas y 8 grupos de clave y valor en el modelo de 8.000 millones de parámetros, y 80 capas, 64 cabezas y 8 grupos en el de 70.000 millones. No cuenta la memoria de trabajo de cada paso, así que en la práctica caben algunas menos.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Laboratorio"><table>
 <thead>
 <tr>
 <th scope="col">Función con cuatro comportamientos</th>
@@ -137,5 +141,5 @@ y[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], y[..., <span
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="09-ajuste-fino.html"><span>Anterior</span><b>Ajuste fino</b></a><a href="11-prompting.html"><span>Siguiente</span><b>Prompting y salidas estructuradas</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/memoria-kv.js"></script>
 </body></html>
