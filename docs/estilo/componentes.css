@@ -285,7 +285,7 @@ q{quotes:"«" "»" "“" "”"}
 @media (min-width:56rem){.letra-glosario{grid-template-columns:7rem minmax(0,1fr)}}
 
 /* Hueco reservado: la página no salta cuando se cargan la animación o el laboratorio */
-.cuerpo>ia-animacion{display:block;min-height:49rem}
-@media (max-width:40rem){.cuerpo>ia-animacion{min-height:60rem}}
+.cuerpo>ia-animacion{display:block;min-height:56rem}
+@media (max-width:40rem){.cuerpo>ia-animacion{min-height:65rem}}
 .lamina[data-lab]{min-height:36rem}
 th.num{font-family:var(--fuente-titulo);white-space:normal}
