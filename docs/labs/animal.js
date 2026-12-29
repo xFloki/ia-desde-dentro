@@ -13,7 +13,7 @@ const botones = el("div", { className: "fila respuestas-animal" });
 const nombre = el("input", { type: "text", className: "nombre-animal", placeholder: "por ejemplo, nutria", maxLength: 30 });
 nombre.setAttribute("aria-label", "¿En qué animal pensabas?");
 nombre.addEventListener("keydown", e => { if (e.key === "Enter" && estado === "fallo") aprender(nombre.value); });
-const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? 1.05 : .46, maximo: 900, etiqueta: "Los animales más probables y lo que vale cada pregunta posible" }, dibujar);
+const V = lienzo(L.vista, { proporcion: innerWidth < 480 ? 1.5 : innerWidth < 640 ? 1.05 : .46, maximo: 900, etiqueta: "Los animales más probables y lo que vale cada pregunta posible" }, dibujar);
 L.vista.prepend(pregunta, botones);
 
 function todos() { return { ...datos.animales, ...aprendidos }; }
@@ -76,7 +76,7 @@ function paso(t) { V.pintar(); if (t - tiempo < 500) requestAnimationFrame(paso)
 function dibujar(g, W, H, T) {
   if (!juego) return;
   const vertical = W < 560, top = juego.ranking(8), arriba = 24, hueco = 26;
-  const ancho1 = vertical ? W : W * .56, alto1 = vertical ? H * .56 - arriba : H - arriba, fila1 = alto1 / top.length;
+  const ancho1 = vertical ? W : W * .56, alto1 = vertical ? H - 2 * arriba - 194 : H - arriba, fila1 = alto1 / top.length;
   g.font = "600 14px Gabarito, sans-serif"; g.textBaseline = "middle";
   g.fillStyle = T.suave; g.textAlign = "left"; g.fillText("Lo que creo ahora", 0, 9);
   const x0 = Math.min(118, ancho1 * .34), largo = ancho1 - x0 - 52;
@@ -108,6 +108,6 @@ function dibujar(g, W, H, T) {
 function recorta(g, t, w) { if (g.measureText(t).width <= w) return t; while (t.length > 3 && g.measureText(t + "…").width > w) t = t.slice(0, -1); return t + "…"; }
 
 const modo = segmentos("Si contesto mal", [["perdona", "Me perdona errores"], ["tacha", "Tacha sin piedad"]], "perdona", v => { fiable = v === "perdona" ? FIABLE : 0.999; empezar(); });
-L.controles.append(boton("Empezar otra vez", empezar), modo.nodo,
-  boton("Olvidar lo que le enseñé", () => { aprendidos = {}; try { localStorage.removeItem(GUARDA); } catch { /* nada */ } empezar(); }));
+L.controles.append(modo.nodo, el("div", { className: "fila" }, boton("Empezar otra vez", empezar),
+  boton("Olvidar lo que le enseñé", () => { aprendidos = {}; try { localStorage.removeItem(GUARDA); } catch { /* nada */ } empezar(); })));
 empezar();
