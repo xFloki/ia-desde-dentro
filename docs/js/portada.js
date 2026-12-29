@@ -1,10 +1,10 @@
 // Temario de la portada y rutas.
-import { BLOQUES, RUTAS } from "./temario.js";
-import { el, listaModulos } from "./web.js";
+import { RUTAS } from "./temario.js";
+import { el, hechos } from "./web.js";
 const $ = id => document.getElementById(id);
 const temario = $("temario");
-$("bloques").replaceChildren(...BLOQUES.map(([nombre, resumen, modulos]) =>
-  el("div", { className: "bloque" }, el("div", {}, el("h3", { textContent: nombre }), el("p", { textContent: resumen })), listaModulos(modulos))));
+const ya = hechos();
+temario.querySelectorAll("li[data-slug]").forEach(li => { if (ya.has(li.dataset.slug)) li.querySelector(".t").after(el("span", { className: "hecho", textContent: "✓ Hecho" })); });
 const botones = [["", ["Todo el temario"]], ...Object.entries(RUTAS)].map(([clave, [nombre]]) => {
   const b = el("button", { type: "button", className: "boton", textContent: nombre });
   b.setAttribute("aria-pressed", clave === "");
@@ -25,7 +25,7 @@ const tablado = $("tablado"), actos = [...tablado.querySelectorAll(".acto")];
 const lista = el("div", { className: "pestanas" }), marca = el("span", { className: "resalte" }); let actual = -1;
 lista.setAttribute("role", "tablist"); lista.setAttribute("aria-labelledby", "t-proyectos");
 const pestanas = actos.map((acto, i) => {
-  const b = el("button", { type: "button", id: "pestana-" + acto.id }, el("b", { textContent: acto.dataset.nombre }), el("span", { textContent: acto.dataset.frase }));
+  const b = el("button", { type: "button", id: "pestana-" + acto.id }, ...acto.querySelectorAll(":scope>svg"), el("b", { textContent: acto.dataset.nombre }), el("span", { textContent: acto.dataset.frase }));
   b.setAttribute("role", "tab"); b.setAttribute("aria-controls", acto.id);
   acto.setAttribute("role", "tabpanel"); acto.setAttribute("aria-labelledby", b.id);
   b.addEventListener("click", () => { mostrar(i); if (tablado.getBoundingClientRect().top < 0) tablado.scrollIntoView({ block: "start", behavior: quieto() ? "auto" : "smooth" }); });

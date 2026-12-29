@@ -11,7 +11,7 @@
 <body data-base="../">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
-  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
@@ -20,13 +20,12 @@
   <button class="tema" type="button" aria-label="Cambiar tema"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Dibuja y lo adivina</h1>
-<p class="pregunta">Te pide que dibujes un gato y tienes veinte segundos para que una red pequeña lo reconozca. Mira cada trazo mientras lo haces y va cambiando de opinión.</p></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Dibuja y lo adivina</h1>
+<p class="pregunta">Te pide que dibujes un gato y tienes veinte segundos para que una red pequeña lo reconozca. Mira cada trazo mientras lo haces y va cambiando de opinión.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" style="stroke:var(--tinta)"><path d="M48,58 L44,24 L68,40 Q86,34 104,40 L128,24 L124,58 Q134,100 86,112 Q38,100 48,58"/><path d="M70,66 v5 M102,66 v5 M82,84 l4,4 l4,-4"/><path d="M34,82 L16,78 M34,92 L16,96 M138,82 L156,78"/></g><rect x="176" y="34" width="50" height="11" style="fill:var(--marcador)"/><rect x="176" y="58" width="16" height="11" style="fill:var(--linea-fuerte)"/><rect x="176" y="82" width="8" height="11" style="fill:var(--linea-fuerte)"/><rect x="172" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#cuanto-acierta">Cuánto acierta</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#cuanto-acierta">Cuánto acierta</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
-<h3 id="laboratorio">Laboratorio</h3>
-<p>Dibuja, y la red intenta adivinarlo.</p>
+<p id="laboratorio">Dibuja, y la red intenta adivinarlo.</p>
 <figure class="lamina" data-lab="adivina"><p>Este laboratorio necesita JavaScript.</p></figure>
 <p>Tus dibujos no salen del navegador. En tu ordenador puedes ver los de otras personas y repetir el examen:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/adivina-mi-dibujo/adivinar.py --ver gato    # tres gatos, y qué ve la red
@@ -90,8 +89,11 @@ python proyectos/adivina-mi-dibujo/adivinar.py               # cuánto acierta (
 </ul>
 <p>Dibujos: <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw!</a>, de Google, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. El programa los descarga; no se incluyen en el repositorio.</p>
 <p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-mi-dibujo">Ver el código de este proyecto</a></p></article></div>
-<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 15 proyectos</b></a><a href="serpiente-que-aprende.html"><span>Siguiente proyecto</span><b>La serpiente que aprende</b></a></div></nav>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 15 proyectos</b></a><a href="serpiente-que-aprende.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g style="fill:var(--tinta)"><rect x="40" y="86" width="18" height="18" rx="4"/><rect x="62" y="86" width="18" height="18" rx="4"/><rect x="84" y="86" width="18" height="18" rx="4"/><rect x="84" y="64" width="18" height="18" rx="4"/><rect x="84" y="42" width="18" height="18" rx="4"/></g><rect x="106" y="42" width="18" height="18" rx="4" style="fill:var(--marcador)"/><rect x="152" y="44" width="14" height="14" rx="4" style="fill:var(--dato-2)"/><rect x="186" y="34" width="10" height="11" style="fill:var(--linea-fuerte)"/><rect x="186" y="58" width="40" height="11" style="fill:var(--marcador)"/><rect x="186" y="82" width="18" height="11" style="fill:var(--linea-fuerte)"/><rect x="183" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg><span>Siguiente proyecto</span><b>La serpiente que aprende</b></a></div></nav>
 </main>
-<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/adivina.js"></script>
 </body></html>

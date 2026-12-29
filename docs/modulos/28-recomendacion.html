@@ -11,7 +11,7 @@
 <body data-base="../" data-modulo="28-recomendacion">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
-  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
@@ -20,11 +20,8 @@
   <button class="tema" type="button" aria-label="Cambiar tema"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo 28 de 33</p>
-  <h1>Sistemas de recomendación</h1>
-  <p class="pregunta">¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella? Porque has dejado pistas, y porque hay gente que se parece a ti.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a> y <a href="../modulos/12-busqueda-vectorial.html">Búsqueda vectorial</a>.</p>
-</div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 28 de 33</p><h1>Sistemas de recomendación</h1>
+<p class="pregunta">¿Cómo sabe una web qué película te va a gustar, si nunca has hablado con ella? Porque has dejado pistas, y porque hay gente que se parece a ti.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a> y <a href="../modulos/12-busqueda-vectorial.html">Búsqueda vectorial</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="52" y="18" width="24" height="22" class="f3"/><rect x="82" y="18" width="24" height="22" class="g"/><rect x="112" y="18" width="24" height="22" class="f4"/><rect x="142" y="18" width="24" height="22" class="g"/><rect x="172" y="18" width="24" height="22" class="f3"/><rect x="52" y="46" width="24" height="22" class="f3"/><rect x="82" y="46" width="24" height="22" class="g"/><rect x="112" y="46" width="24" height="22" class="g"/><rect x="142" y="46" width="24" height="22" class="f4"/><rect x="172" y="46" width="24" height="22" class="f3"/><rect x="52" y="74" width="24" height="22" class="g"/><rect x="82" y="74" width="24" height="22" class="f4"/><rect x="112" y="74" width="24" height="22" class="f3"/><rect x="142" y="74" width="24" height="22" class="g"/><rect x="172" y="74" width="24" height="22" class="g"/><rect x="52" y="102" width="24" height="22" class="f3"/><rect x="82" y="102" width="24" height="22" class="g"/><rect x="112" y="102" width="24" height="22" class="f4"/><rect x="142" y="102" width="24" height="22" class="fm"/><rect x="172" y="102" width="24" height="22" class="g"/></svg></div></div></header>
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
@@ -176,8 +173,11 @@ np.add.at(self.Q, b, self.ritmo * (error[:, <span class="cod-k">None</span>] * p
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/28-recomendacion">Ver el código de este módulo</a></p>
 </article></div>
-<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="27-redes-de-grafos.html"><span>Anterior</span><b>Redes de grafos</b></a><a href="29-deteccion-y-segmentacion.html"><span>Siguiente</span><b>Detección y segmentación</b></a></div></nav>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="27-redes-de-grafos.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M40,40 L78,84" class="lh"/><path d="M40,40 L98,34" class="lh"/><path d="M78,84 L36,108" class="lh"/><path d="M98,34 L128,72" class="lh"/><path d="M78,84 L128,72" class="lh"/><path d="M128,72 L164,36" class="lh"/><path d="M164,36 L204,58" class="lh"/><path d="M204,58 L170,104" class="lh"/><path d="M170,104 L210,112" class="lh"/><path d="M128,72 L170,104" class="lh"/><path d="M204,58 L210,112" class="lh"/><circle cx="40" cy="40" r="11" class="f1"/><circle cx="78" cy="84" r="11" class="f1"/><circle cx="36" cy="108" r="11" class="f1"/><circle cx="98" cy="34" r="11" class="f1"/><circle cx="128" cy="72" r="11" class="gg"/><circle cx="164" cy="36" r="11" class="f3"/><circle cx="204" cy="58" r="11" class="f3"/><circle cx="170" cy="104" r="11" class="f3"/><circle cx="210" cy="112" r="11" class="f3"/></svg><span>Anterior</span><b>Redes de grafos</b></a><a href="29-deteccion-y-segmentacion.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="78" cy="58" r="26" class="gg"/><path d="M160,56 h16 v-20 h14 v20 h16 v14 h-16 v20 h-14 v-20 h-16 z" class="gg"/><rect x="48" y="28" width="60" height="60" class="lm"/><rect x="54" y="35" width="58" height="56" fill="none" stroke="var(--dato-1)" stroke-width="3"/><rect x="155" y="31" width="56" height="64" fill="none" stroke="var(--dato-3)" stroke-width="3"/><path d="M30,120 H212" class="lh"/></svg><span>Siguiente</span><b>Detección y segmentación</b></a></div></nav>
 </main>
-<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/recomendador.js"></script>
 </body></html>

@@ -10,7 +10,7 @@ function pintar(foco) {
   $("frase").textContent = texto.slice(-60);
   $("candidatas").replaceChildren(...lista.map(([letra, p]) => {
     const pc = Math.round(p * 100);
-    const barra = el("span", { className: "b" }); barra.style.width = p * 100 + "%";
+    const barra = el("span", { className: "b" }); barra.style.width = p / Math.max(.35, lista[0][1]) * 100 + "%";
     const b = el("button", { type: "button" }, el("span", { className: "oculto", textContent: "Añadir " }),
       el("span", { className: "l" + (letra === " " ? " nombre" : ""), textContent: visible(letra) }), " ",
       el("span", { className: "v", textContent: pc < 1 ? "<1 %" : pc + " %" }), barra);

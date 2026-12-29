@@ -11,7 +11,7 @@
 <body data-base="../" data-modulo="06-atencion">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
-  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
@@ -20,11 +20,8 @@
   <button class="tema" type="button" aria-label="Cambiar tema"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo 6 de 33</p>
-  <h1>Atención</h1>
-  <p class="pregunta">¿Cómo decide una palabra a cuáles de las demás mirar? Hace una pregunta, compara con lo que ofrece cada una y mezcla las respuestas en proporción al parecido.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a>.</p>
-</div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 6 de 33</p><h1>Atención</h1>
+<p class="pregunta">¿Cómo decide una palabra a cuáles de las demás mirar? Hace una pregunta, compara con lo que ofrece cada una y mezcla las respuestas en proporción al parecido.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M120,75 V22 M120,75 L74,101 M120,75 L166,101" class="lt"/><circle cx="120" cy="20" r="9" class="f1"/><circle cx="72" cy="102" r="7" class="f3"/><circle cx="168" cy="102" r="7" class="f5"/><path d="M120,75 L142,34" class="l4"/><circle cx="143" cy="32" r="9" class="fm"/></svg></div></div></header>
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
@@ -141,8 +138,11 @@
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/06-atencion">Ver el código de este módulo</a></p>
 </article></div>
-<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="05-embeddings.html"><span>Anterior</span><b>Embeddings</b></a><a href="07-transformer.html"><span>Siguiente</span><b>Transformer</b></a></div></nav>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="05-embeddings.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M66,50 L172,38" class="lh"/><circle cx="60" cy="40" r="6" class="f1"/><circle cx="72" cy="52" r="6" class="f1"/><circle cx="52" cy="58" r="6" class="f1"/><circle cx="165" cy="35" r="6" class="f3"/><circle cx="180" cy="48" r="6" class="f3"/><circle cx="192" cy="30" r="6" class="f3"/><circle cx="150" cy="100" r="6" class="f2"/><circle cx="168" cy="108" r="6" class="f2"/><circle cx="80" cy="108" r="6" class="f2"/><circle cx="62" cy="50" r="27" class="lm"/></svg><span>Anterior</span><b>Embeddings</b></a><a href="07-transformer.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="65" y="16" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="16" width="16" height="16" rx="2" class="g"/><rect x="101" y="16" width="16" height="16" rx="2" class="g"/><rect x="119" y="16" width="16" height="16" rx="2" class="g"/><rect x="137" y="16" width="16" height="16" rx="2" class="g"/><rect x="155" y="16" width="16" height="16" rx="2" class="g"/><rect x="65" y="34" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="34" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="34" width="16" height="16" rx="2" class="g"/><rect x="119" y="34" width="16" height="16" rx="2" class="g"/><rect x="137" y="34" width="16" height="16" rx="2" class="g"/><rect x="155" y="34" width="16" height="16" rx="2" class="g"/><rect x="65" y="52" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="52" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="52" width="16" height="16" rx="2" class="g"/><rect x="137" y="52" width="16" height="16" rx="2" class="g"/><rect x="155" y="52" width="16" height="16" rx="2" class="g"/><rect x="65" y="70" width="16" height="16" rx="2" class="f2 o3"/><rect x="83" y="70" width="16" height="16" rx="2" class="f2 o1"/><rect x="101" y="70" width="16" height="16" rx="2" class="f2 o2"/><rect x="119" y="70" width="16" height="16" rx="2" class="f2 o4"/><rect x="137" y="70" width="16" height="16" rx="2" class="g"/><rect x="155" y="70" width="16" height="16" rx="2" class="g"/><rect x="65" y="88" width="16" height="16" rx="2" class="f2 o2"/><rect x="83" y="88" width="16" height="16" rx="2" class="f2 o4"/><rect x="101" y="88" width="16" height="16" rx="2" class="f2 o1"/><rect x="119" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="137" y="88" width="16" height="16" rx="2" class="f2 o3"/><rect x="155" y="88" width="16" height="16" rx="2" class="g"/><rect x="65" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="83" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="101" y="106" width="16" height="16" rx="2" class="f2 o3"/><rect x="119" y="106" width="16" height="16" rx="2" class="f2 o1"/><rect x="137" y="106" width="16" height="16" rx="2" class="f2 o2"/><rect x="155" y="106" width="16" height="16" rx="2" class="f2 o4"/></svg><span>Siguiente</span><b>Transformer</b></a></div></nav>
 </main>
-<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/atencion.js"></script>
 </body></html>

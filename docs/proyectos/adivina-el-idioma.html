@@ -11,7 +11,7 @@
 <body data-base="../">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
-  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
@@ -20,13 +20,12 @@
   <button class="tema" type="button" aria-label="Cambiar tema"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Adivina el idioma</h1>
-<p class="pregunta">Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.</p></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Adivina el idioma</h1>
+<p class="pregunta">Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="28" width="96" height="40" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M36,92 L40,68 L58,68" style="fill:none;stroke:var(--tinta);stroke-width:5;stroke-linejoin:round"/><text x="68" y="56" text-anchor="middle" style="font:700 22px Gabarito,sans-serif;fill:var(--tinta)">ñ ß ç</text><rect x="140" y="34" width="80" height="12" style="fill:var(--marcador)"/><rect x="140" y="58" width="30" height="12" style="fill:var(--linea-fuerte)"/><rect x="140" y="82" width="14" height="12" style="fill:var(--linea-fuerte)"/><rect x="136" y="28" width="2.5" height="72" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
-<h3 id="laboratorio">Laboratorio</h3>
-<p>Escribe y mira cómo cambia de idea letra a letra.</p>
+<p id="laboratorio">Escribe y mira cómo cambia de idea letra a letra.</p>
 <figure class="lamina" data-lab="idiomas"><p>Este laboratorio necesita JavaScript.</p></figure>
 <p>En tu ordenador:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/adivina-el-idioma/idiomas.py "Bon dia, com estàs?"   # catalán (84 %)
@@ -93,8 +92,11 @@ python proyectos/adivina-el-idioma/idiomas.py --examen                 # ¿con c
 </ul>
 <p>Textos: la Declaración Universal de los Derechos Humanos, del corpus UDHR de NLTK. El programa la descarga; no se incluye en el repositorio. Las cuentas, que son el modelo, sí.</p>
 <p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/adivina-el-idioma">Ver el código de este proyecto</a></p></article></div>
-<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 15 proyectos</b></a><a href="corrige-mis-faltas.html"><span>Siguiente proyecto</span><b>Corrige mis faltas</b></a></div></nav>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 15 proyectos</b></a><a href="corrige-mis-faltas.html"><svg viewBox="0 0 240 140" aria-hidden="true"><text x="28" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta)">asta</text><path d="M28,74 q6,-6 12,0 t12,0 t12,0 t12,0" style="fill:none;stroke:var(--mal);stroke-width:3"/><path d="M104,52 H140 M128,42 L140,52 L128,62" style="fill:none;stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/><text x="150" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta)">hasta</text><rect x="150" y="72" width="72" height="5" style="fill:var(--marcador)"/><rect x="150" y="96" width="60" height="9" style="fill:var(--linea-fuerte)"/><rect x="150" y="112" width="20" height="9" style="fill:var(--linea-fuerte)"/></svg><span>Siguiente proyecto</span><b>Corrige mis faltas</b></a></div></nav>
 </main>
-<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/idiomas.js"></script>
 </body></html>

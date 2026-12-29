@@ -31,7 +31,7 @@
   --dato-1:#4697F9; --dato-2:#B870C9; --dato-3:#B58116; --dato-4:#FB626C; --dato-5:#31A985;
   --bien:#5CC795; --mal:#FF8A80;
 }}
-:root[data-theme="dark"]{
+:root[data-theme="dark"],.noche{
   color-scheme:dark;
   --fondo:#121A33; --panel:#1A2340; --panel-2:#26325A;
   --tinta:#EEF2FC; --tinta-suave:#AEBAD6; --linea:#34426B; --linea-fuerte:#7F8DB3;

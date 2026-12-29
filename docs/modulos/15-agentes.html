@@ -11,7 +11,7 @@
 <body data-base="../" data-modulo="15-agentes">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
-  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
@@ -20,11 +20,8 @@
   <button class="tema" type="button" aria-label="Cambiar tema"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo 15 de 33</p>
-  <h1>Agentes</h1>
-  <p class="pregunta">¿Qué convierte a un modelo que habla en uno que actúa? Un bucle, unas herramientas y alguien que ponga límites.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/11-prompting.html">Prompting</a> y <a href="../modulos/13-rag.html">RAG</a>.</p>
-</div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 15 de 33</p><h1>Agentes</h1>
+<p class="pregunta">¿Qué convierte a un modelo que habla en uno que actúa? Un bucle, unas herramientas y alguien que ponga límites.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/11-prompting.html">Prompting</a> y <a href="../modulos/13-rag.html">RAG</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M84,48 C110,20 135,20 158,46 M158,92 C135,120 108,120 84,94" class="lt"/><rect x="36" y="48" width="56" height="44" rx="4" class="f2"/><path d="M150,70 l15,-24 h30 l15,24 l-15,24 h-30z" class="f4"/><path d="M158,46 l-11,-2 m11,2 l1,-11 M84,94 l11,2 m-11,-2 l-1,11" class="lt"/></svg></div></div></header>
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
@@ -195,8 +192,11 @@ Respuesta: Puedes gastar hasta 608 €…</code></pre>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/15-agentes">Ver el código de este módulo</a></p>
 </article></div>
-<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="14-rag-avanzado.html"><span>Anterior</span><b>RAG avanzado</b></a><a href="16-mcp-y-multiagente.html"><span>Siguiente</span><b>MCP y sistemas multiagente</b></a></div></nav>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="14-rag-avanzado.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--tinta)"><circle cx="62" cy="58" r="26"/><path d="M81,77 L104,100"/></g><rect x="128" y="30" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="34" width="62" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="62" width="22" height="18" style="fill:none;stroke:var(--linea-fuerte);stroke-width:3"/><rect x="158" y="66" width="48" height="10" style="fill:var(--linea-fuerte)"/><rect x="128" y="94" width="22" height="18" style="fill:var(--marcador)"/><rect x="158" y="98" width="56" height="10" style="fill:var(--linea-fuerte)"/></svg><span>Anterior</span><b>RAG avanzado</b></a><a href="16-mcp-y-multiagente.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><rect x="154" y="36" width="64" height="68" rx="6" style="fill:none;stroke:var(--tinta);stroke-width:5"/><path d="M96,58 H140 M128,48 L140,58 L128,68" style="fill:none;stroke:var(--marcador);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M144,86 H100 M112,76 L100,86 L112,96" style="fill:none;stroke:var(--linea-fuerte);stroke-width:6;stroke-linecap:round;stroke-linejoin:round"/><path d="M36,56 h36 M36,70 h24 M168,56 h36 M168,70 h28" style="stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round"/></svg><span>Siguiente</span><b>MCP y sistemas multiagente</b></a></div></nav>
 </main>
-<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/agente.js"></script>
 </body></html>

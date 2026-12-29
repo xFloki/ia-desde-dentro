@@ -11,7 +11,7 @@
 <body data-base="../" data-modulo="22-seguridad">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
-  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
@@ -20,11 +20,8 @@
   <button class="tema" type="button" aria-label="Cambiar tema"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo 22 de 33</p>
-  <h1>Seguridad</h1>
-  <p class="pregunta">¿Qué puede salir mal cuando un modelo lee texto ajeno? Que lo obedezca. Y ningún aviso en el prompt lo impide del todo, así que hay que limitar lo que puede hacer.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/15-agentes.html">Agentes</a>.</p>
-</div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Módulo 22 de 33</p><h1>Seguridad</h1>
+<p class="pregunta">¿Qué puede salir mal cuando un modelo lee texto ajeno? Que lo obedezca. Y ningún aviso en el prompt lo impide del todo, así que hay que limitar lo que puede hacer.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/15-agentes.html">Agentes</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="22" y="22" width="120" height="96" rx="4" fill="none" stroke-width="4" style="stroke:var(--tinta)"/><path d="M22,26 L82,72 L142,26" fill="none" stroke-width="4" style="stroke:var(--tinta)"/><rect x="40" y="86" width="84" height="10" style="fill:var(--marcador)"/><rect x="170" y="30" width="46" height="12" style="fill:var(--linea-fuerte)"/><rect x="170" y="58" width="46" height="12" style="fill:var(--linea-fuerte)"/><rect x="170" y="86" width="46" height="12" style="fill:var(--tinta)"/></svg></div></div></header>
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
 <article class="cuerpo">
@@ -153,8 +150,11 @@ python modulos/22-seguridad/diseno_seguro.py</code></pre>
 </ul>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/22-seguridad">Ver el código de este módulo</a></p>
 </article></div>
-<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="21-inferencia.html"><span>Anterior</span><b>Inferencia eficiente</b></a><a href="23-razonamiento.html"><span>Siguiente</span><b>Modelos que razonan</b></a></div></nav>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="21-inferencia.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="50" width="188" height="40" rx="3" class="g"/><rect x="26" y="50" width="92" height="40" class="f2"/><rect x="118" y="50" width="46" height="40" class="f3"/><path d="M186,36 V104" class="lt"/></svg><span>Anterior</span><b>Inferencia eficiente</b></a><a href="23-razonamiento.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M34,96 C60,40 90,26 210,22" class="lt"/><path d="M34,96 C70,86 120,70 210,62" class="l4"/><path d="M30,116 H212" class="lh"/><circle cx="118" cy="29" r="7" class="f5"/><circle cx="118" cy="76" r="7" class="f2"/></svg><span>Siguiente</span><b>Modelos que razonan</b></a></div></nav>
 </main>
-<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/inyeccion.js"></script>
 </body></html>

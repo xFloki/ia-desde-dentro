@@ -41,6 +41,8 @@ def sin_etiquetas(texto: str) -> str:
 
 # ---------------------------------------------------------------- código con color
 
+MARCA = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>'
+
 CLAVES = ("and as assert async await break class continue def del elif else except finally for from "
           "if import in is lambda not or pass raise return try while with yield None True False").split()
 PIEZAS = re.compile(
@@ -250,6 +252,25 @@ def poner_ids(cuerpo: str) -> tuple[str, list[tuple[str, str]]]:
     return re.sub(r'<h[23] id="[^"]*">(.*?)</h[23]>|aria-label="(Tabla|Diagrama)"', nombrar, cuerpo), indice
 
 
+def dibujo(nombre: str) -> str:
+    """El dibujo de un laboratorio, un proyecto o una guía. Usa los colores del tema."""
+    ruta = PLANTILLAS / "miniaturas" / f"{nombre}.svg"
+    return ruta.read_text(encoding="utf-8").strip() if ruta.exists() else ""
+
+
+def cabecera(titulo: str, texto: str = "", rotulo: str = "", ventana: str = "") -> str:
+    """La banda amarilla. La ventana oscura enseña lo que hay dentro: un dibujo o un índice."""
+    numero = f'<p class="numero">{rotulo}</p>' if rotulo else ""
+    if ventana.startswith("<svg"):
+        ventana = f'<div class="ventana noche" aria-hidden="true">{ventana}</div>'
+    clase = "ancho con-ventana" if ventana else "ancho"
+    return f'<header class="cabecera"><div class="{clase}"><div class="titular">{numero}<h1>{titulo}</h1>\n{texto}</div>{ventana}</div></header>'
+
+
+def vecino(destino: str, rotulo: str, titulo: str, lab: str = "") -> str:
+    return f'<a href="{destino}">{dibujo(lab) if lab else ""}<span>{rotulo}</span><b>{titulo}</b></a>'
+
+
 def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estilos=(), guiones=()) -> str:
     def nav(destino, texto, extra=""):
         aqui = ' aria-current="page"' if destino == actual else ""
@@ -270,7 +291,7 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
 <body{datos}>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
-  {nav("index.html", "ia desde dentro", ' class="marca"')}
+  {nav("index.html", MARCA + "ia desde dentro", ' class="marca"')}
   <a href="{base}index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="{base}index.html#proyectos">Proyectos</a>
   {nav("laboratorios.html", "Laboratorios")}
@@ -281,7 +302,10 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
 <main id="contenido">
 {contenido}
 </main>
-<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="{GITHUB}/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<footer class="pie noche"><div class="ancho"><div><p class="lema">{MARCA}ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="{GITHUB}/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="{base}index.html#temario">Temario</a></li><li><a href="{base}index.html#proyectos">Proyectos</a></li><li><a href="{base}laboratorios.html">Laboratorios</a></li><li><a href="{base}glosario.html">Glosario</a></li></ul>
+<ul><li><a href="{base}guias/proyecto-final.html">Proyecto final</a></li><li><a href="{base}guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="{GITHUB}">Código en GitHub</a></li></ul></div></footer>
 {js}
 </body></html>
 """
@@ -297,7 +321,7 @@ def leer_modulos() -> list[dict]:
         modulos.append(dict(
             slug=ruta.parent.name, n=int(numero), titulo=titulo, entradilla=partes[1],
             pregunta=re.search(r"¿[^?]+\?", partes[1])[0], previo=partes[2] if len(partes) > 2 else "",
-            cuerpo="## " + resto, lab=(re.findall(r"<!-- laboratorio: (\w+)", resto) or [None])[0]))
+            cuerpo="## " + resto, lab=(re.findall(r"<!-- laboratorio: ([\w-]+)", resto) or [None])[0]))
     return modulos
 
 
@@ -310,12 +334,8 @@ def pagina_modulo(m: dict, modulos: list[dict]) -> str:
     for rotulo, i in (("Anterior", m["n"] - 2), ("Siguiente", m["n"])):
         if 0 <= i < len(modulos):
             v = modulos[i]
-            vecinos.append(f'<a href="{v["slug"]}.html"><span>{rotulo}</span><b>{v["titulo"]}</b></a>')
-    contenido = f"""<header class="cabecera"><div class="ancho">
-  <p class="numero">Módulo {m["n"]} de {len(modulos)}</p>
-  <h1>{m["titulo"]}</h1>
-  {entradilla}{previo}
-</div></header>
+            vecinos.append(vecino(f'{v["slug"]}.html', rotulo, v["titulo"], v["lab"]))
+    contenido = f"""{cabecera(m["titulo"], entradilla + previo, f'Módulo {m["n"]} de {len(modulos)}', dibujo(m["lab"] or ""))}
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este módulo"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
 <article class="cuerpo">
@@ -334,8 +354,8 @@ def pagina_guia(ruta: Path) -> str:
     p = Pagina("guias")
     entradilla, _, cuerpo = resto.strip().partition("\n\n")
     cuerpo, indice = poner_ids(p.convertir(cuerpo))
-    contenido = f"""<header class="cabecera"><div class="ancho"><p class="numero">Guía</p><h1>{titulo}</h1>
-{p.convertir(entradilla).replace("<p>", '<p class="pregunta">', 1)}</div></header>
+    texto = p.convertir(entradilla).replace("<p>", '<p class="pregunta">', 1)
+    contenido = f"""{cabecera(titulo, texto, "Guía", dibujo("guia-" + ruta.stem))}
 <div class="ancho leccion">
 <nav class="indice" aria-label="En esta guía"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
 <article class="cuerpo">{cuerpo}</article></div>"""
@@ -348,7 +368,7 @@ def leer_proyectos() -> list[dict]:
         titulo, resto = (RAIZ / "proyectos" / slug / "README.md").read_text(encoding="utf-8").split("\n", 1)
         entradilla, _, cuerpo = resto.strip().partition("\n\n")
         proyectos.append(dict(slug=slug, titulo=titulo.removeprefix("# ").strip(), entradilla=entradilla, cuerpo=cuerpo,
-                              lab=(re.findall(r"<!-- laboratorio: (\w+)", cuerpo) or [None])[0]))
+                              lab=(re.findall(r"<!-- laboratorio: ([\w-]+)", cuerpo) or [None])[0]))
     return proyectos
 
 
@@ -357,13 +377,16 @@ def pagina_proyecto(q: dict, proyectos: list[dict]) -> str:
     sig = proyectos[(proyectos.index(q) + 1) % len(proyectos)]
     entradilla = p.convertir(q["entradilla"]).replace("<p>", '<p class="pregunta">', 1)
     cuerpo, indice = poner_ids(p.convertir(q["cuerpo"]))
-    contenido = f"""<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>{q["titulo"]}</h1>
-{entradilla}</div></header>
+    # Un proyecto abre con su laboratorio: el título de encima ya lo dice, así que el suyo sobra.
+    cuerpo, pegado = re.subn(r'(</h2>\s*)<h3 id="laboratorio">.*?</h3>\s*<p>', r'\1<p id="laboratorio">', cuerpo, count=1)
+    if pegado:
+        indice = [x for x in indice if x[0] != "laboratorio"]
+    contenido = f"""{cabecera(q["titulo"], entradilla, "Proyecto", dibujo(q["lab"] or ""))}
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este proyecto"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
 <article class="cuerpo">{cuerpo}
 <p class="fila cierre"><a href="{GITHUB}/tree/main/proyectos/{q["slug"]}">Ver el código de este proyecto</a></p></article></div>
-<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los {len(proyectos)} proyectos</b></a><a href="{sig["slug"]}.html"><span>Siguiente proyecto</span><b>{sig["titulo"]}</b></a></div></nav>"""
+<nav class="final" aria-label="Más proyectos"><div class="ancho">{vecino("../index.html#t-proyectos", "Todos", f"Los {len(proyectos)} proyectos")}{vecino(f'{sig["slug"]}.html', "Siguiente proyecto", sig["titulo"], sig["lab"])}</div></nav>"""
     return armazon(f"{q['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
                    estilos=["labs"] if p.labs else [], guiones=[f"labs/{x}.js" for x in p.labs])
 
@@ -386,7 +409,9 @@ def pagina_glosario(modulos: list[dict]) -> str:
         clave = letra.lower()
         secciones.append(f'<section class="letra-glosario" aria-labelledby="letra-{clave}"><h2 id="letra-{clave}">{letra}</h2>'
                          f'<dl>{"".join(filas)}</dl></section>')
-    contenido = f"""<header class="cabecera"><div class="ancho"><h1>Glosario</h1><p class="pregunta">Cada término en una o dos frases, con el módulo donde se explica a fondo.</p></div></header>
+    letras = '<nav class="ventana noche letras" aria-label="Letras">' + "".join(f'<a href="#letra-{x.lower()}">{x}</a>' for x in grupos) + "</nav>"
+    texto = '<p class="pregunta">Cada término en una o dos frases, con el módulo donde se explica a fondo.</p>'
+    contenido = f"""{cabecera("Glosario", texto, ventana=letras)}
 <div class="ancho glosario">
 <label class="control buscador" hidden>Buscar un término<input id="buscar" type="search" autocomplete="off" spellcheck="false"></label>
 <p id="cuantos" role="status"></p>
@@ -398,7 +423,6 @@ def pagina_glosario(modulos: list[dict]) -> str:
 
 def pagina_laboratorios(modulos: list[dict], proyectos: list[dict]) -> str:
     textos = json.loads((PLANTILLAS / "laboratorios.json").read_text(encoding="utf-8"))
-    miniaturas = PLANTILLAS / "miniaturas"
     filas, temas = [], {}
     for m in modulos + proyectos:
         if m["lab"]:
@@ -406,10 +430,10 @@ def pagina_laboratorios(modulos: list[dict], proyectos: list[dict]) -> str:
             temas[tema] = temas.get(tema, 0) + 1
             tipo, de = ("modulos", f'Del módulo {m["n"]}, {m["titulo"]}') if "n" in m else ("proyectos", f'Del proyecto {m["titulo"]}')
             titulo, frase, otras = textos[m["lab"]]
-            dibujo = (miniaturas / f'{m["lab"]}.svg').read_text(encoding="utf-8").strip()
-            filas.append(f'<li data-lab-ficha="{m["lab"]}" data-tema="{tema}" data-busca="{otras}"><a href="{tipo}/{m["slug"]}.html#laboratorio">{dibujo}<b>{titulo}</b></a><p>{frase}</p>'
+            filas.append(f'<li data-lab-ficha="{m["lab"]}" data-tema="{tema}" data-busca="{otras}"><a href="{tipo}/{m["slug"]}.html#laboratorio">{dibujo(m["lab"])}<b>{titulo}</b></a><p>{frase}</p>'
                          f'<p class="de">{de}</p></li>')
-    contenido = f"""<header class="cabecera"><div class="ancho"><h1>Laboratorios</h1><p class="pregunta">{len(filas)} sitios donde tocar un control y ver qué cambia. Todo se calcula en tu navegador.</p></div></header>
+    texto = f'<p class="pregunta">{len(filas)} sitios donde tocar un control y ver qué cambia. Todo se calcula en tu navegador.</p>'
+    contenido = f"""{cabecera("Laboratorios", texto, ventana=dibujo("red"))}
 <section class="ancho mesa" aria-label="Laboratorios"><div class="filtros" id="filtros" data-temas='{json.dumps(temas, ensure_ascii=False)}' hidden></div>
 <ul class="labs" id="labs">{"".join(filas)}</ul></section>"""
     return armazon("Laboratorios | ia desde dentro", f"{len(filas)} laboratorios interactivos de inteligencia artificial que funcionan en el navegador.",
@@ -420,12 +444,13 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
     contenido = (PLANTILLAS / "portada.html").read_text(encoding="utf-8")
     bloques = "".join(
         f'<div class="bloque"><div><h3>{nombre}</h3><p>{resumen}</p></div><ul class="modulos">'
-        + "".join(f'<li><a href="modulos/{m["slug"]}.html"><span class="n">{m["n"]:02}</span><span class="t">{m["titulo"]}</span>'
+        + "".join(f'<li data-n="{m["n"]}" data-slug="{m["slug"]}"><a href="modulos/{m["slug"]}.html">{dibujo(m["lab"] or "")}<span class="t"><span class="n">{m["n"]}</span> {m["titulo"]}</span>'
                   f'<span class="q">{m["pregunta"]}</span></a></li>' for m in modulos[a - 1:b]) + "</ul></div>"
         for nombre, resumen, a, b in TEMARIO["bloques"])
-    contenido = contenido.replace("{{modulos}}", str(len(modulos))).replace("{{bloques}}", bloques).replace("{{proyectos}}", "".join(
-        f'<li><a href="proyectos/{q["slug"]}.html"><span class="n" aria-hidden="true"></span><span class="t">{q["titulo"]}</span>'
-        f'<span class="q">{sin_etiquetas(q["entradilla"])}</span></a></li>' for q in proyectos))
+    contenido = contenido.replace("{{modulos}}", str(len(modulos))).replace("{{bloques}}", bloques)
+    contenido = re.sub(r"\{\{dibujo: ([\w-]+)\}\}", lambda x: dibujo(x[1]), contenido)
+    # Cada proyecto lleva su dibujo, que portada.js pone en la pestaña.
+    contenido = re.sub(r'(<section class="acto"[^>]*>)(.*?data-lab="([\w-]+)")', lambda x: x[1] + dibujo(x[3]) + x[2], contenido, flags=re.S)
     return armazon("ia desde dentro: aprende inteligencia artificial construyéndola",
                    f"{len(modulos)} módulos en español con explicaciones, laboratorios interactivos y código que se ejecuta en tu ordenador, sin claves ni servicios externos.",
                    contenido, actual="index.html", estilos=["labs", "portada"], guiones=["js/portada.js", "js/visor.js"])

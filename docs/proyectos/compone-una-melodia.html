@@ -11,7 +11,7 @@
 <body data-base="../">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
-  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
   <a href="../index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
   <a href="../laboratorios.html">Laboratorios</a>
@@ -20,13 +20,12 @@
   <button class="tema" type="button" aria-label="Cambiar tema"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho"><p class="numero">Proyecto</p><h1>Compone una melodía</h1>
-<p class="pregunta">Toca cuatro notas al piano y una red pequeña sigue la canción, con sus acordes. También compone sola. Es el mismo GPT que en este curso escribe letra a letra como el Quijote, sin cambiarle una línea.</p></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Compone una melodía</h1>
+<p class="pregunta">Toca cuatro notas al piano y una red pequeña sigue la canción, con sus acordes. También compone sola. Es el mismo GPT que en este curso escribe letra a letra como el Quijote, sin cambiarle una línea.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="0" width="1.5" height="140" style="fill:var(--linea-fuerte)"/><rect x="112" y="0" width="1.5" height="140" style="fill:var(--linea-fuerte)"/><rect x="168" y="0" width="1.5" height="140" style="fill:var(--linea-fuerte)"/><rect x="20" y="96" width="30" height="11" rx="2" style="fill:var(--tinta)"/><rect x="58" y="82" width="14" height="11" rx="2" style="fill:var(--tinta)"/><rect x="76" y="68" width="30" height="11" rx="2" style="fill:var(--tinta)"/><rect x="114" y="54" width="14" height="11" rx="2" style="fill:var(--tinta)"/><rect x="132" y="68" width="14" height="11" rx="2" style="fill:var(--marcador)"/><rect x="150" y="40" width="46" height="11" rx="2" style="fill:var(--marcador)"/><rect x="204" y="54" width="18" height="11" rx="2" style="fill:var(--marcador)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#compone-o-repite-lo-que-ha-oido">¿Compone, o repite lo que ha oído?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#compone-o-repite-lo-que-ha-oido">¿Compone, o repite lo que ha oído?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
-<h3 id="laboratorio">Laboratorio</h3>
-<p>Empieza una melodía y deja que la red la siga.</p>
+<p id="laboratorio">Empieza una melodía y deja que la red la siga.</p>
 <figure class="lamina" data-lab="componer"><p>Este laboratorio necesita JavaScript.</p></figure>
 <p>En tu ordenador deja la canción en un archivo que se abre con cualquier reproductor:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/compone-una-melodia/componer.py                    # una giga, en melodia.wav
@@ -104,8 +103,11 @@ python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe mú
 </ul>
 <p>Partituras: <a href="https://github.com/jukedeck/nottingham-dataset">Nottingham Music Database</a>, reunida por Eric Foxley y corregida por Jukedeck. El programa las descarga; no se incluyen en el repositorio. Los pesos de la red sí.</p>
 <p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/compone-una-melodia">Ver el código de este proyecto</a></p></article></div>
-<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 15 proyectos</b></a><a href="ensena-tus-gestos.html"><span>Siguiente proyecto</span><b>Enséñale tus gestos</b></a></div></nav>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 15 proyectos</b></a><a href="ensena-tus-gestos.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><g style="stroke:var(--linea-fuerte)"><path d="M40,124 V74 M40,78 L22,96 L18,112 M40,78 L58,96 L62,112"/><path d="M200,124 V74 M200,78 L222,66 L232,48 M200,78 L180,88 L170,104"/></g><path d="M120,124 V74 M120,78 L98,62 L92,38 M120,78 L142,62 L148,38" style="stroke:var(--tinta)"/></g><g><circle cx="40" cy="52" r="12" style="fill:var(--linea-fuerte)"/><circle cx="200" cy="52" r="12" style="fill:var(--linea-fuerte)"/><circle cx="120" cy="52" r="12" style="fill:var(--tinta)"/></g><rect x="74" y="18" width="92" height="112" rx="4" fill="none" stroke-width="4" style="stroke:var(--marcador)"/></svg><span>Siguiente proyecto</span><b>Enséñale tus gestos</b></a></div></nav>
 </main>
-<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/componer.js"></script>
 </body></html>
