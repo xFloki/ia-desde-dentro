@@ -64,7 +64,7 @@
 [data-lab=letra] .barras{margin-top:.8rem}[data-lab=letra] .barras li{grid-template-columns:1.2rem minmax(0,1fr) 4.2rem}
 [data-lab=letra] .dos+.detalle{margin-top:1.2rem}
 .mini .detalle{display:none}.lamina.mini{min-height:35rem;margin:0}.mini .barras{margin-top:0}
-@media (max-width:40rem){.lamina.mini{margin-inline:-1.25rem;min-height:32rem}.mini .lienzo{max-width:15rem!important}}
+@media (max-width:40rem){.lamina.mini{margin-inline:-1.25rem;min-height:32rem}.mini[data-lab=letra] .lienzo{max-width:15rem!important}}
 .lamina-vista .dos+.rotulo{margin-top:1.2rem}
 .raya-piensa{display:grid;grid-template-columns:repeat(7,1fr);max-width:26rem;padding-inline:.35rem;height:4.5rem}
 .raya-piensa div{display:flex;align-items:end;justify-content:center;gap:3px;border-bottom:2px solid var(--linea-fuerte)}
@@ -84,8 +84,9 @@
 .lamina .mensaje{font:1.15rem/1.5 var(--fuente-texto);resize:none;field-sizing:content;min-height:3.8em}
 .ejemplos{margin:.7rem 0 1.2rem;gap:.4rem}.ejemplos .boton{font-weight:400;font-size:.95rem;padding:.35rem .7rem;min-height:0;text-align:left}
 .etiquetas li{grid-template-columns:8.5rem minmax(0,1fr) 3.4rem!important}.etiquetas .nombre{font:600 1.05rem/1.2 var(--fuente-titulo);overflow:hidden;text-overflow:ellipsis}.etiquetas i{transition:width .3s}.etiquetas .resto i{opacity:.45}
-.marcado{margin:.2rem 0 0;font-size:1.15rem;line-height:1.8}.marcado span{padding:.1em .15em;border-radius:2px}
+.barras+.detalle{margin-top:1.2rem}.marcado{margin:.2rem 0 0;font-size:1.15rem;line-height:1.8}.marcado span{padding:.1em .15em;border-radius:2px}
 @media (max-width:36rem){.mini .ejemplos .boton:nth-child(n+3){display:none}}
+.apilado{grid-template-columns:minmax(0,1fr);gap:.6rem}.apilado label{display:grid;gap:.1rem}.ejemplos[hidden]+.respuesta-doc{margin-top:1.2rem}
 .pregunta-doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:end}
 .respuesta-doc{margin:0;padding:0;border:0;font:500 1.35rem/1.45 var(--fuente-texto)}.respuesta-doc.no{color:var(--tinta-suave)}
 .origen-doc{margin:.4rem 0 1.3rem;font:500 1rem/1.4 var(--fuente-titulo);color:var(--tinta-suave)}
@@ -97,9 +98,11 @@
 .carpeta.fuera{margin-top:.8rem}.carpeta.fuera>span{color:var(--dato-4)}.carpeta.fuera>span::before{background:var(--dato-4)}
 .archivo{display:block;max-width:100%;border:0;background:none;color:var(--tinta);font:1rem/1.35 var(--fuente-texto);padding:.24rem .4rem;text-align:left;cursor:pointer;border-radius:3px;overflow-wrap:anywhere}.archivo:hover{text-decoration:underline}.archivo.nuevo{background:var(--marcador);color:var(--marcador-tinta)}
 .dentro-doc{margin:.1rem 0 .5rem .4rem;padding-left:.7rem;border-left:3px solid var(--dato-1);font-size:1rem;line-height:1.45}
-.pasos-agente{list-style:none;margin:0;padding:0;height:13.6rem;overflow:auto;font-size:1.02rem;line-height:1.4}.pasos-agente li{display:grid;grid-template-columns:1.4rem minmax(0,1fr);padding:.2rem 0;overflow-wrap:anywhere}.pasos-agente .si b{color:var(--dato-3)}.pasos-agente .no b,.pasos-agente .ojo b{color:var(--dato-4)}.pasos-agente .no span,.pasos-agente .ojo span{font-weight:600}
+.pasos-agente ol{list-style:none;margin:0;padding:0}.pasos-agente{height:13.6rem;overflow:auto;font-size:1.02rem;line-height:1.4}.pasos-agente li{display:grid;grid-template-columns:1.4rem minmax(0,1fr);padding:.2rem 0;overflow-wrap:anywhere}.pasos-agente .si b{color:var(--dato-3)}.pasos-agente .no b,.pasos-agente .ojo b{color:var(--dato-4)}.pasos-agente .no span,.pasos-agente .ojo span{font-weight:600}
 .permiso{min-height:7rem;padding-top:.7rem}.permiso p{margin:0 0 .6rem;font:500 1.05rem/1.35 var(--fuente-titulo);overflow-wrap:anywhere}
 @media (max-width:40rem){.papel-gpt{height:9.7em}.taller-agente{grid-template-columns:minmax(0,1fr)}.arbol-doc{height:15rem}.pasos-agente{height:8.5rem}}
+@media (max-width:40rem){.mini .circuito{max-width:100%!important}}
+.leyenda-lab+.detalle{margin-top:1rem}
 .circuito.dibuja{cursor:crosshair;touch-action:none;outline:3px dashed var(--marcador);outline-offset:-6px}
 .pmarcador{--c:var(--marcador)}
 .generaciones{display:flex;align-items:end;gap:3px;height:4.6rem;border-bottom:2px solid var(--linea-fuerte)}.generaciones i{flex:1 1 0;max-width:1.4rem;background:var(--dato-1);border-radius:2px 2px 0 0}.generaciones .ultima{background:var(--marcador)}

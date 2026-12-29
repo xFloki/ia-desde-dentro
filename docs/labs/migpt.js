@@ -9,7 +9,7 @@ const V = lienzo(L.vista, { proporcion: innerWidth < 640 ? .6 : .3, maximo: 860,
   g.font = "500 13px Gabarito, sans-serif"; g.lineWidth = 1; g.strokeStyle = T.linea; g.fillStyle = T.suave;
   for (const n of [64, 32, 16, 8, 4, 2].filter(n => n > baja)) { const y = Y(Math.log(n)); g.textAlign = "right"; g.fillText(n, 32, y + 4); g.beginPath(); g.moveTo(40, y); g.lineTo(W - 12, y); g.stroke(); }
   const paso = [5, 10, 20, 60].find(p => fin / p <= 7) ?? 60; g.textAlign = "center"; for (let s = 0; s <= fin; s += paso) g.fillText(s + " s", X(s), H - 6);
-  if (info) for (const [v, t] of [[info.uno, "Contar parejas de letras"], [info.dos, "Contar tríos de letras"]]) { g.setLineDash([6, 5]); g.lineWidth = 2; g.strokeStyle = T.d3; g.beginPath(); g.moveTo(40, Y(v)); g.lineTo(W - 12, Y(v)); g.stroke(); g.setLineDash([]); g.fillStyle = T.tinta; g.textAlign = "right"; g.fillText(t, W - 14, Y(v) - 6); }
+  if (info) for (const [v, t, dy] of [[info.uno, "Contar parejas de letras", -6], [info.dos, "Contar tríos de letras", 15]]) { g.setLineDash([6, 5]); g.lineWidth = 2; g.strokeStyle = T.d3; g.beginPath(); g.moveTo(40, Y(v)); g.lineTo(W - 12, Y(v)); g.stroke(); g.setLineDash([]); g.fillStyle = T.tinta; g.textAlign = "right"; g.fillText(t, W - 14, Y(v) + dy); }
   if (!historia.length) return;
   g.strokeStyle = T.d1; g.lineWidth = 3.5; g.lineJoin = "round"; g.beginPath(); historia.forEach(h => g.lineTo(X(h.segundos), Y(h.sorpresa))); g.stroke();
   const h = historia.at(viendo); g.beginPath(); g.arc(X(h.segundos), Y(h.sorpresa), 6.5, 0, 7); g.fillStyle = T.marcador; g.fill(); g.lineWidth = 2; g.strokeStyle = T.tinta; g.stroke();
@@ -19,7 +19,7 @@ L.vista.append(el("div", { className: "detalle" }, leyenda([[1, "Tu GPT, con tex
 
 const propio = el("textarea", { rows: 6, spellcheck: false, placeholder: "Pega aquí un texto largo: tus diarios, letras de canciones, un libro…" });
 const abrir = async ([f]) => { if (estado !== "nada") soltar(); propio.value = (await leerTexto(f)).slice(0, 2e6); fuente.valor = "mio"; mio.hidden = false; principio.value = ""; tamano(); }; soltarEn(L.figura, abrir);
-const mio = el("div", { className: "control ancho-total", hidden: true }, el("label", {}, "Tu texto", propio), fila(elegirArchivo("Abrir un archivo de texto", { accept: ".txt,.md,.csv,.py,.js,text/*" }, abrir)));
+const mio = el("div", { className: "control ancho-total apilado", hidden: true }, el("label", {}, "Tu texto", propio), fila(elegirArchivo("Abrir un archivo de texto", { accept: ".txt,.md,.csv,.py,.js,text/*" }, abrir)));
 propio.addEventListener("input", () => tamano());
 function tamano() { const n = propio.value.length; L.leer(n < 3000 ? `Tienes ${miles(n)} letras. Hacen falta al menos 3.000, y a partir de 50.000 sale mucho mejor.` : `${miles(n)} letras. ${n < 50000 ? "Es poco: vigila si copia frases enteras." : "Buen tamaño."} Pulsa «Entrenar». Nada de esto sale de tu navegador.`); }
 const FUENTES = { quijote: ["El Quijote", "Don Quijote", "En un lugar "], codigo: ["Código de este curso", "código Python", "def "], mio: ["Un texto mío", "tu texto", ""] };
@@ -65,3 +65,4 @@ function pintar() {
 }
 soltar();
 document.addEventListener("visibilitychange", () => { if (document.hidden && estado === "entrena") pulsar(); }); // no gasta batería a escondidas
+new ResizeObserver(([e]) => { if (!e.contentRect.width && estado === "entrena") pulsar(); }).observe(L.figura); // tampoco al cambiar de pestaña en la portada
