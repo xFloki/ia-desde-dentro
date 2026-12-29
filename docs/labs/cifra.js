@@ -66,6 +66,7 @@ const boton1 = boton("Cifrar y descifrar", () => {}, true);
 const m = motor(boton1, ["Cifrar y descifrar", "Parar"], () => { if (intento >= INTENTOS) preparar(); return paso(); }, 40);
 const otra = boton("Otra vez, con otro azar", () => { m.parar(); semilla++; preparar(); boton1.click(); });
 escribe.addEventListener("input", () => { m.parar(); preparar(); });
-L.controles.append(boton1, otra, largo.nodo);
+// Los botones, encima de los dos textos: así se ve cómo cambian las letras al pulsarlos.
+escribe.after(el("div", { className: "fila" }, boton1, otra)); L.controles.append(largo.nodo);
 preparar();
 L.leer("Escribe un mensaje, o usa el de la abuela, y pulsa «Cifrar y descifrar». Cada letra se cambia siempre por la misma otra letra; los espacios se quedan donde estaban.");

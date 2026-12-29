@@ -8,7 +8,7 @@ Un curso abierto y en español para entender la inteligencia artificial construy
 
 Quince programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
 
-<img alt="Los proyectos en la web: ochenta coches aprenden a dar la vuelta a un circuito, una red adivina que el dibujo es una casa antes de que esté terminado, una serpiente pasa de no saber nada a comer una y otra vez, un programa adivina que piensas en una jirafa con ocho preguntas, cuatro cifras salen poco a poco de una imagen de ruido, un corrector arregla una frase con faltas y enseña por qué ha elegido cada palabra, y un atardecer se queda en seis colores que nadie ha elegido, y luego en tres, diez y dieciséis." src="docs/proyectos.gif" width="800">
+<img alt="Los proyectos en la web: ochenta coches aprenden a dar la vuelta a un circuito, una red adivina que el dibujo es una casa antes de que esté terminado, una serpiente pasa de no saber nada a comer una y otra vez, un programa adivina que piensas en una jirafa con ocho preguntas, cuatro cifras salen poco a poco de una imagen de ruido, unos surfistas recorren una web dibujada a mano y descubren su página más importante, aunque alguien intente hacer trampa, un atardecer se queda en seis colores que nadie ha elegido, y luego en tres, diez y dieciséis, y una carta cifrada se va leyendo sola sin conocer la clave." src="docs/proyectos.gif" width="800">
 
 <!-- proyectos -->
 

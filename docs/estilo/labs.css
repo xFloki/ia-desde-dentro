@@ -159,3 +159,6 @@
 .texto-cifrado { color: var(--tinta-suave); }
 .texto-descifrado { margin-bottom: 1rem; }
 .texto-descifrado mark { background: var(--marcador); color: var(--marcador-tinta, var(--tinta)); }
+[data-lab=cifra] .correo-inyeccion+.fila{margin-top:.8rem}
+.texto-descifrado{font-size:1.1rem;font-weight:500}
+@media (max-width:40rem){.texto-cifrado{font-size:.92rem;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.texto-descifrado{font-size:1rem;line-height:1.55}}
