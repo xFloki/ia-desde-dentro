@@ -1,0 +1,17 @@
+{
+  "bloques": [
+    ["Fundamentos", "Cómo aprende una máquina, desde una recta hasta una red con memoria.", 1, 3],
+    ["Lenguaje", "Un modelo de lenguaje desmontado pieza a pieza, y vuelto a montar.", 4, 10],
+    ["Construir con LLM", "De llamar a un modelo a darle documentos, herramientas y compañeros.", 11, 16],
+    ["Más allá del texto", "Imágenes, varios sentidos a la vez y aprender a base de recompensas.", 17, 19],
+    ["Llevarlo a producción", "Medirlo, abaratarlo y que no te la cuelen.", 20, 22],
+    ["Fronteras", "Lo que más se está moviendo: razonar, mirar dentro, escuchar y crecer.", 23, 26]
+  ],
+  "rutas": {
+    "chat": ["Entender cómo funciona un chat", [1, 2, 4, 5, 6, 7, 8, 9]],
+    "documentos": ["Buscar en mis documentos", [5, 11, 12, 13, 14, 20]],
+    "agentes": ["Construir agentes", [8, 11, 13, 15, 16, 20, 22]],
+    "imagenes": ["Generar imágenes", [1, 2, 3, 17, 18]],
+    "investigacion": ["Asomarme a la investigación", [7, 10, 19, 23, 24, 26]]
+  }
+}

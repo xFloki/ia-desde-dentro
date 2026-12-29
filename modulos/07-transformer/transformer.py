@@ -105,7 +105,7 @@ class GPT(Modulo):
         np.savez(ruta, letras=letras, config=np.array(list(self.config.values())), **pesos)
 
     @staticmethod
-    def cargar(ruta) -> tuple["GPT", Vocabulario]:
+    def cargar(ruta) -> tuple[GPT, Vocabulario]:
         z = np.load(ruta)
         modelo = GPT(*(int(v) for v in z["config"]))
         for i, p in enumerate(modelo.parametros()):

@@ -56,7 +56,7 @@ La aplicación que contiene el modelo es el **anfitrión**, y abre un **cliente*
   <img alt="El orquestador divide la tarea en tres partes y las asigna a tres trabajadores que trabajan en paralelo, cada uno con su contexto. Después una síntesis reúne sus resultados en la respuesta." src="../../docs/diagramas/16-orquestador-claro.svg" width="640">
 </picture>
 
-El patrón que mejor funciona es el de **orquestador y trabajadores**. Uno divide la tarea, los demás trabajan en paralelo con su propio contexto limpio y devuelven un resumen. No se hablan entre ellos.
+Un patrón muy usado es el de **orquestador y trabajadores**. Uno divide la tarea, los demás trabajan en paralelo con su propio contexto limpio y devuelven un resumen. No se hablan entre ellos.
 
 | Repartir compensa si… | Mejor un solo agente si… |
 |---|---|
@@ -73,7 +73,7 @@ python modulos/16-mcp-y-multiagente/cliente_mcp.py     # arranca el servidor y l
 python modulos/16-mcp-y-multiagente/multiagente.py
 ```
 
-El cliente imprime cada mensaje. Esta es una llamada completa, sin los metadatos:
+El cliente imprime cada mensaje. Esta es una llamada, sin los metadatos ni el campo `"jsonrpc": "2.0"` que lleva todo mensaje:
 
 ```text
 → {"id": 3, "method": "tools/call", "params": {"name": "responsable_de", "arguments": {"equipo": "Rocinante"}}}

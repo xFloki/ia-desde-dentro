@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokenización | ia desde dentro</title>
+<meta name="description" content="¿En qué trozos lee un modelo de lenguaje, y por qué el español suele costarle más? No lee letras ni palabras: lee tokens, trozos frecuentes que se aprenden contando.">
+<meta property="og:title" content="Tokenización | ia desde dentro"><meta property="og:description" content="¿En qué trozos lee un modelo de lenguaje, y por qué el español suele costarle más? No lee letras ni palabras: lee tokens, trozos frecuentes que se aprenden contando.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="04-tokenizacion">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 4 de 26</p>
+  <h1>Tokenización</h1>
+  <p class="pregunta">¿En qué trozos lee un modelo de lenguaje, y por qué el español suele costarle más? No lee letras ni palabras: lee <strong>tokens</strong>, trozos frecuentes que se aprenden contando.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Un modelo solo maneja números, así que hay que convertir el texto en una lista de ellos. Si usas letras, la lista es larguísima. Si usas palabras, el vocabulario es infinito y el primer apellido raro te deja sin código.</p>
+<p>El punto medio es usar trozos. «Mancha» sale tanto en el Quijote que merece un trozo propio. «Hidalgo» se parte en <code>hi</code>, <code>d</code>, <code>al</code> y <code>go</code>. Y cualquier cosa, por rara que sea, se puede escribir con los 256 bytes básicos.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Un tokenizador aprende con el Quijote. ¿Cuál de estas dos frases le cuesta más tokens? «El caballero llegó a la venta» o «The knight arrived at the inn»</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Más o menos lo mismo, porque miden casi igual</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>La inglesa, por mucho</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>La española, porque tiene tildes</span></label></div><div class="respuesta"><p>Son 7 tokens frente a 19. El tokenizador ahorra en lo que ha visto mucho. Los modelos comerciales se entrenan sobre todo con texto en inglés, así que a nosotros suele tocarnos la parte cara.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p>El método más usado se llama <strong>BPE</strong> (<em>byte pair encoding</em>) y se cuenta en una frase: busca la pareja de trozos vecinos más frecuente, conviértela en un trozo nuevo y repite.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/04-fusiones-bpe-claro.svg" alt="Ejemplo con el texto casa cama capa. Primero se une c con a, que aparece tres veces, y sale ca. Después se une a con el espacio, que aparece dos veces. El vocabulario crece con cada fusión." width="640" height="376" loading="lazy"><img class="solo-oscuro" src="../diagramas/04-fusiones-bpe-oscuro.svg" alt="Ejemplo con el texto casa cama capa. Primero se une c con a, que aparece tres veces, y sale ca. Después se une a con el espacio, que aparece dos veces. El vocabulario crece con cada fusión." width="640" height="376" loading="lazy"></div></figure>
+<ia-animacion nombre="tokenizacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/tokenizacion.gif" alt="Seis palabras separadas en letras. En cada vuelta se unen las dos fichas vecinas que más se repiten, y con las reglas aprendidas se parte una palabra nueva."></noscript>
+<ol>
+<li>Se empieza con los 256 bytes como vocabulario.</li>
+<li>Se cuentan todas las parejas de trozos vecinos en el corpus.</li>
+<li>La ganadora se convierte en un token nuevo.</li>
+<li>Se vuelve al paso 2 hasta tener el tamaño de vocabulario deseado.</li>
+</ol>
+<p>Para tokenizar un texto nuevo se aplican las mismas fusiones <strong>en el mismo orden</strong> en que se aprendieron. Deshacerlo es trivial: cada token sabe qué bytes representa.</p>
+<p>Partir de bytes, y no de letras, garantiza que ningún texto se quede fuera. A cambio, los caracteres que no son ASCII ocupan varios: la «í» suele ocupar dos bytes, y la mayoría de los emojis, cuatro o más.</p>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Trocea cualquier frase.</p>
+<figure class="lamina" data-lab="tokenizador"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/04-tokenizacion/bpe.py</code></pre>
+<p>El corazón de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/04-tokenizacion/bpe.py"><code>bpe.py</code></a> es el bucle que codifica una palabra:</p>
+<pre tabindex="0"><code><span class="cod-k">while</span> len(ids) &gt; <span class="cod-n">1</span>:
+    <span class="cod-c"># aplicar siempre la fusión que se aprendió antes</span>
+    par = min(zip(ids, ids[<span class="cod-n">1</span>:]), key=<span class="cod-k">lambda</span> q: self.fusiones.get(q, <span class="cod-n">1</span> &lt;&lt; <span class="cod-n">30</span>))
+    <span class="cod-k">if</span> par <span class="cod-k">not</span> <span class="cod-k">in</span> self.fusiones:
+        <span class="cod-k">break</span>
+    ids = fusionar(ids, par, self.fusiones[par])</code></pre>
+<p>Con más fusiones, menos tokens para el mismo texto:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Fusiones</th>
+<th class="num" scope="col">Tokens para 20.000 letras</th>
+<th class="num" scope="col">Bytes por token</th>
+<th scope="col">«…de la Mancha vivía un hidalgo»</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">0</td>
+<td class="num">20.454</td>
+<td class="num">1,00</td>
+<td>byte a byte</td>
+</tr>
+<tr>
+<td class="num">50</td>
+<td class="num">12.917</td>
+<td class="num">1,58</td>
+<td><code>de</code> <code>la</code> <code>M</code> <code>an</code> <code>c</code> <code>h</code> <code>a</code> <code>v</code> <code>i</code> <code>v</code> <code>í</code> <code>a</code>…</td>
+</tr>
+<tr>
+<td class="num">200</td>
+<td class="num">9.516</td>
+<td class="num">2,15</td>
+<td><code>de</code> <code>la</code> <code>M</code> <code>an</code> <code>ch</code> <code>a</code> <code>vi</code> <code>v</code> <code>ía</code>…</td>
+</tr>
+<tr>
+<td class="num">800</td>
+<td class="num">6.923</td>
+<td class="num">2,95</td>
+<td><code>de</code> <code>la</code> <code>Mancha</code> <code>vi</code> <code>v</code> <code>ía</code> <code>un</code> <code>hi</code> <code>d</code> <code>al</code> <code>go</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Las primeras fusiones que aprende son <code>d</code> con espacio delante, <code>ue</code>, <code>e</code> con espacio delante… y pronto aparece <code>que</code>. Con el tokenizador de 800 fusiones, estas frases cuestan:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Texto</th>
+<th class="num" scope="col">Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El caballero llegó a la venta</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>The knight arrived at the inn</td>
+<td class="num">19</td>
+</tr>
+<tr>
+<td>騎士は宿屋に着いた</td>
+<td class="num">27</td>
+</tr>
+<tr>
+<td><code>def f(x): return x**2</code></td>
+<td class="num">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para trabajar de verdad se usa el tokenizador que trae cada modelo (con <code>tokenizers</code> de Hugging Face o el recuento de tokens de cada API). Nunca se mezclan: el token 1.234 de un modelo no significa nada en otro.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>El modelo no ve letras.</strong> Preguntarle cuántas erres hay en «ferrocarril» es preguntarle por algo que recibió troceado. Puede haberlo aprendido, pero no lo está mirando.</p>
+<p><strong>Los números se parten mal.</strong> Según el tokenizador, 1234 puede ser <code>12</code> y <code>34</code>, o <code>1</code> y <code>234</code>. Por eso algunos modelos trocean las cifras de una en una o de tres en tres.</p>
+<p><strong>El precio depende del idioma.</strong> Las API cobran por token y el contexto se mide en tokens. El mismo contenido ocupa más en los idiomas con poca presencia en el corpus.</p>
+<p><strong>Un vocabulario congelado envejece.</strong> Las palabras nuevas se pueden escribir, pero en trozos cada vez más pequeños.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Entrena el tokenizador con un texto en inglés y repite la tabla de idiomas. ¿Se da la vuelta?</p>
+<details><summary>Pista</summary><p>Cualquier libro del Proyecto Gutenberg sirve. Mantén las mismas 800 fusiones para que la comparación sea justa.</p></details>
+</li>
+<li>
+<p>Escribe una función que cuente cuántos tokens distintos se usan de verdad al codificar el Quijote entero.</p>
+<details><summary>Pista</summary><p>Muchos tokens intermedios quedan huérfanos: <code>Manch</code> solo existió para llegar a <code>Mancha</code>.</p></details>
+</li>
+<li>
+<p>El modelo de este curso usa letras sueltas en vez de BPE. ¿Qué gana y qué pierde?</p>
+<details><summary>Pista</summary><p>Con 76 letras el vocabulario es minúsculo y la última capa también. Pero cada paso avanza una sola letra, y en 96 posiciones de contexto caben muchas menos palabras.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units</a> (Sennrich y otros, 2015). El artículo que llevó BPE al procesamiento del lenguaje, para traducir. Los modelos de lenguaje lo adoptaron después.</li>
+<li><a href="https://arxiv.org/abs/1808.06226">SentencePiece</a> (Kudo y Richardson, 2018). Tokenizar sin suponer que los espacios separan palabras.</li>
+<li><a href="https://arxiv.org/abs/2412.09871">Byte Latent Transformer</a> (Pagnoni y otros, 2024). Cómo podría ser un modelo sin tokenizador.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/04-tokenizacion">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="03-arquitecturas-clasicas.html"><span>Anterior</span><b>Arquitecturas clásicas</b></a><a href="05-embeddings.html"><span>Siguiente</span><b>Embeddings</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/tokenizador.js"></script>
+</body></html>

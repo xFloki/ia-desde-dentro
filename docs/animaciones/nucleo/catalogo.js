@@ -22,4 +22,8 @@ export const CATALOGO = {
   evaluacion: { titulo: 'Evaluar con intervalos', modulo: '20-evaluacion' },
   'cache-kv': { titulo: 'La caché de claves y valores', modulo: '21-inferencia' },
   inyeccion: { titulo: 'Inyección de instrucciones', modulo: '22-seguridad' },
+  razonamiento: { titulo: 'Pensar paso a paso', modulo: '23-razonamiento' },
+  induccion: { titulo: 'La cabeza de inducción', modulo: '24-interpretabilidad' },
+  ctc: { titulo: 'De la voz a las letras', modulo: '25-audio' },
+  escala: { titulo: 'Repartir el presupuesto', modulo: '26-preentrenamiento-y-escala' },
 };

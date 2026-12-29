@@ -37,7 +37,7 @@ En cada paso entran $N$ parejas de imagen y texto. Se calcula el parecido de tod
 
 $$L = \tfrac{1}{2}\big[\text{EC}(e^{s}\,I\,T^\top) + \text{EC}(e^{s}\,T\,I^\top)\big]$$
 
-Aquí $I$ y $T$ son las matrices con los vectores de las imágenes y de los textos, EC es la entropía cruzada con la diagonal como respuesta correcta y $s$ una escala que también se aprende. Nadie tiene que etiquetar nada: internet está llena de fotos con un texto al lado.
+Aquí $I$ y $T$ son las matrices con los vectores de las imágenes y de los textos, EC es la entropía cruzada con la diagonal como respuesta correcta y $s$ una escala que también se aprende. Nadie tiene que etiquetar a mano: internet está llena de fotos con un texto al lado, aunque muchos sean malos y haya que filtrarlos.
 
 <!-- animacion: clip -->
 <img alt="Cuatro imágenes y cuatro frases se convierten en vectores. Una tabla compara todas con todas y, al entrenar, los parecidos altos se quedan en la diagonal. Después se clasifica una imagen nueva." src="../../docs/animaciones/gif/clip.gif" width="640">

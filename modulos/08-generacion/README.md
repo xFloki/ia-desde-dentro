@@ -95,7 +95,7 @@ Ojo al usarlo con modelos comerciales: algunos ya no aceptan estos ajustes y ges
 
 **Temperatura 0 no garantiza la misma respuesta.** En un servidor real, el orden en que se agrupan las peticiones cambia los redondeos y, de vez en cuando, la letra ganadora.
 
-**La temperatura baja no vuelve veraz al modelo.** Lo vuelve repetible. Si lo más probable es falso, lo dirá siempre.
+**La temperatura baja no vuelve veraz al modelo.** Lo vuelve más repetible. Si lo más probable es falso, lo dirá casi siempre.
 
 **Un paso no se puede deshacer.** Si sale una letra desafortunada, el modelo tiene que seguir desde ahí. No hay borrador.
 

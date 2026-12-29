@@ -1,0 +1,667 @@
+[
+ {
+  "termino": "Modelo",
+  "definicion": "Una función con números ajustables que convierte una entrada en una predicción.",
+  "modulo": "01-aprender-de-datos"
+ },
+ {
+  "termino": "Parámetro",
+  "definicion": "Cada uno de los números que el modelo ajusta al aprender. En las redes se llaman también pesos.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "parameter"
+ },
+ {
+  "termino": "Pérdida",
+  "definicion": "Un número que mide cuánto falla el modelo. Entrenar es hacerlo bajar.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "loss"
+ },
+ {
+  "termino": "Gradiente",
+  "definicion": "La dirección en la que más crece la pérdida al mover los parámetros. Para aprender se camina en la contraria.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "gradient"
+ },
+ {
+  "termino": "Descenso de gradiente",
+  "definicion": "Método que ajusta los parámetros dando pasos pequeños en contra del gradiente.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "gradient descent"
+ },
+ {
+  "termino": "Tasa de aprendizaje",
+  "definicion": "El tamaño de cada paso al ajustar los parámetros. Si es muy pequeña no se avanza, y si es muy grande el error se dispara.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "learning rate"
+ },
+ {
+  "termino": "Generalizar",
+  "definicion": "Acertar con datos que el modelo no ha visto. Es el objetivo real del aprendizaje.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "generalization"
+ },
+ {
+  "termino": "Sobreajuste",
+  "definicion": "Lo que ocurre cuando el modelo aprende también el ruido de sus ejemplos y falla con datos nuevos.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "overfitting"
+ },
+ {
+  "termino": "Conjunto de validación",
+  "definicion": "Datos apartados del entrenamiento con los que se eligen los ajustes del modelo.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "validation set"
+ },
+ {
+  "termino": "Boosting",
+  "definicion": "Una fila de árboles de decisión pequeños en la que cada uno corrige el error que dejaron los anteriores.",
+  "modulo": "01-aprender-de-datos"
+ },
+ {
+  "termino": "Aprendizaje sin supervisión",
+  "definicion": "Buscar estructura en datos que no traen la respuesta correcta, por ejemplo agrupando los que se parecen.",
+  "modulo": "01-aprender-de-datos",
+  "ingles": "unsupervised learning"
+ },
+ {
+  "termino": "Red neuronal",
+  "definicion": "Capas de operaciones sencillas encadenadas, con pesos que se aprenden a partir de ejemplos.",
+  "modulo": "02-redes-neuronales",
+  "ingles": "neural network"
+ },
+ {
+  "termino": "Función de activación",
+  "definicion": "La función curva que se aplica tras cada capa. Sin ella, muchas capas valdrían lo mismo que una.",
+  "modulo": "02-redes-neuronales",
+  "ingles": "activation function"
+ },
+ {
+  "termino": "Retropropagación",
+  "definicion": "Forma de calcular el gradiente de todos los pesos con una sola pasada hacia atrás por la red.",
+  "modulo": "02-redes-neuronales",
+  "ingles": "backpropagation"
+ },
+ {
+  "termino": "Optimizador",
+  "definicion": "El método que decide cómo mover los pesos a partir del gradiente. Adam es uno de los más usados.",
+  "modulo": "02-redes-neuronales",
+  "ingles": "optimizer"
+ },
+ {
+  "termino": "Red convolucional",
+  "definicion": "Red que pasa los mismos filtros pequeños por toda la imagen. Lo que aprende a ver en un sitio le sirve en los demás.",
+  "modulo": "03-arquitecturas-clasicas",
+  "ingles": "CNN"
+ },
+ {
+  "termino": "Red recurrente",
+  "definicion": "Red que lee una secuencia elemento a elemento y guarda lo leído en una memoria de tamaño fijo.",
+  "modulo": "03-arquitecturas-clasicas",
+  "ingles": "RNN"
+ },
+ {
+  "termino": "Autoencoder",
+  "definicion": "Red que comprime su entrada en pocos números y aprende a reconstruirla a partir de ellos.",
+  "modulo": "03-arquitecturas-clasicas"
+ },
+ {
+  "termino": "Token",
+  "definicion": "El trozo de texto que maneja un modelo de lenguaje. Puede ser una palabra, una parte de ella o un signo.",
+  "modulo": "04-tokenizacion"
+ },
+ {
+  "termino": "Tokenizador",
+  "definicion": "El programa que parte el texto en tokens y los convierte en números. Cada modelo tiene el suyo.",
+  "modulo": "04-tokenizacion",
+  "ingles": "tokenizer"
+ },
+ {
+  "termino": "BPE",
+  "definicion": "Método que construye el vocabulario uniendo una y otra vez la pareja de trozos vecinos más frecuente.",
+  "modulo": "04-tokenizacion",
+  "ingles": "byte pair encoding"
+ },
+ {
+  "termino": "Embedding",
+  "definicion": "Una lista de números que representa una palabra, un texto o una imagen. Lo que se parece queda cerca.",
+  "modulo": "05-embeddings"
+ },
+ {
+  "termino": "Similitud coseno",
+  "definicion": "Medida del parecido entre dos vectores según el ángulo que forman, sin tener en cuenta su longitud.",
+  "modulo": "05-embeddings",
+  "ingles": "cosine similarity"
+ },
+ {
+  "termino": "Dimensión",
+  "definicion": "Cuántos números tiene un vector. Con más caben más matices, y ocupa más.",
+  "modulo": "05-embeddings",
+  "ingles": "dimension"
+ },
+ {
+  "termino": "Atención",
+  "definicion": "Mecanismo con el que cada posición de una secuencia decide a cuáles mirar y mezcla su información.",
+  "modulo": "06-atencion",
+  "ingles": "attention"
+ },
+ {
+  "termino": "Consulta, clave y valor",
+  "definicion": "Los tres vectores que usa la atención. Son lo que se busca, cómo se anuncia cada posición y lo que entrega.",
+  "modulo": "06-atencion",
+  "ingles": "query, key, value"
+ },
+ {
+  "termino": "Softmax",
+  "definicion": "Función que convierte una lista de puntuaciones en porcentajes positivos que suman uno.",
+  "modulo": "06-atencion"
+ },
+ {
+  "termino": "Máscara causal",
+  "definicion": "La tapa que impide a cada posición mirar a las que vienen después.",
+  "modulo": "06-atencion",
+  "ingles": "causal mask"
+ },
+ {
+  "termino": "Cabeza de atención",
+  "definicion": "Cada una de las atenciones que trabajan en paralelo dentro de una capa. Cada una puede fijarse en algo distinto.",
+  "modulo": "06-atencion",
+  "ingles": "attention head"
+ },
+ {
+  "termino": "Transformer",
+  "definicion": "La arquitectura de casi todos los modelos de lenguaje actuales. Alterna capas de atención con redes densas.",
+  "modulo": "07-transformer"
+ },
+ {
+  "termino": "Modelo de lenguaje",
+  "definicion": "Modelo que calcula qué token es probable que venga a continuación de un texto. Los más grandes se conocen como LLM.",
+  "modulo": "07-transformer",
+  "ingles": "language model"
+ },
+ {
+  "termino": "Conexión residual",
+  "definicion": "Sumar a la salida de una pieza su propia entrada. Permite apilar muchas capas sin que el gradiente se pierda.",
+  "modulo": "07-transformer",
+  "ingles": "residual connection"
+ },
+ {
+  "termino": "Normalización",
+  "definicion": "Reescalar los números que circulan por la red para que no crezcan ni se apaguen al pasar por muchas capas.",
+  "modulo": "07-transformer",
+  "ingles": "normalization"
+ },
+ {
+  "termino": "Ventana de contexto",
+  "definicion": "La cantidad máxima de tokens que el modelo puede tener en cuenta a la vez.",
+  "modulo": "07-transformer",
+  "ingles": "context window"
+ },
+ {
+  "termino": "Perplejidad",
+  "definicion": "Entre cuántas opciones igual de probables duda, de media, un modelo de lenguaje. Cuanto más baja, mejor.",
+  "modulo": "07-transformer",
+  "ingles": "perplexity"
+ },
+ {
+  "termino": "Logit",
+  "definicion": "La puntuación sin límites que el modelo da a cada opción antes de convertirla en probabilidad.",
+  "modulo": "08-generacion"
+ },
+ {
+  "termino": "Temperatura",
+  "definicion": "Ajuste que concentra o reparte las probabilidades al generar. Baja da textos previsibles y alta los da variados.",
+  "modulo": "08-generacion",
+  "ingles": "temperature"
+ },
+ {
+  "termino": "Top-p",
+  "definicion": "Sortear solo entre las opciones más probables que juntas suman una probabilidad p.",
+  "modulo": "08-generacion",
+  "ingles": "nucleus sampling"
+ },
+ {
+  "termino": "Alucinación",
+  "definicion": "Una afirmación falsa que el modelo presenta con seguridad.",
+  "modulo": "08-generacion",
+  "ingles": "hallucination"
+ },
+ {
+  "termino": "Ajuste fino",
+  "definicion": "Seguir entrenando un modelo ya entrenado con ejemplos de una tarea concreta.",
+  "modulo": "09-ajuste-fino",
+  "ingles": "fine-tuning"
+ },
+ {
+  "termino": "LoRA",
+  "definicion": "Ajuste fino que deja congelado el modelo y entrena solo una corrección pequeña que se le suma.",
+  "modulo": "09-ajuste-fino"
+ },
+ {
+  "termino": "DPO",
+  "definicion": "Método que ajusta un modelo a partir de parejas de respuestas en las que se sabe cuál gustó más.",
+  "modulo": "09-ajuste-fino"
+ },
+ {
+  "termino": "Olvido catastrófico",
+  "definicion": "Pérdida de lo que el modelo sabía al entrenarlo con algo nuevo.",
+  "modulo": "09-ajuste-fino",
+  "ingles": "catastrophic forgetting"
+ },
+ {
+  "termino": "Destilación",
+  "definicion": "Entrenar un modelo pequeño para que imite las respuestas de uno grande.",
+  "modulo": "09-ajuste-fino",
+  "ingles": "distillation"
+ },
+ {
+  "termino": "RoPE",
+  "definicion": "Forma de indicar la posición girando los vectores de la atención. Lo que cuenta es la distancia entre tokens.",
+  "modulo": "10-arquitecturas-modernas"
+ },
+ {
+  "termino": "Atención agrupada",
+  "definicion": "Atención en la que varias cabezas comparten claves y valores para gastar menos memoria.",
+  "modulo": "10-arquitecturas-modernas",
+  "ingles": "GQA"
+ },
+ {
+  "termino": "Mezcla de expertos",
+  "definicion": "Modelo con muchas redes especializadas de las que solo unas pocas trabajan con cada token.",
+  "modulo": "10-arquitecturas-modernas",
+  "ingles": "MoE"
+ },
+ {
+  "termino": "Modelo de espacio de estados",
+  "definicion": "Modelo que resume lo leído en un estado de tamaño fijo que se actualiza en cada paso. Mamba es el más conocido.",
+  "modulo": "10-arquitecturas-modernas",
+  "ingles": "SSM"
+ },
+ {
+  "termino": "Prompt",
+  "definicion": "El texto que recibe el modelo, con las instrucciones, los ejemplos y los datos.",
+  "modulo": "11-prompting"
+ },
+ {
+  "termino": "Salida estructurada",
+  "definicion": "Respuesta que sigue un formato exacto, como un JSON con campos fijos, para que la lea un programa.",
+  "modulo": "11-prompting",
+  "ingles": "structured output"
+ },
+ {
+  "termino": "Decodificación restringida",
+  "definicion": "Prohibir en cada paso los tokens que romperían el formato pedido.",
+  "modulo": "11-prompting",
+  "ingles": "constrained decoding"
+ },
+ {
+  "termino": "Búsqueda vectorial",
+  "definicion": "Encontrar los vectores más parecidos a uno dado entre muchos.",
+  "modulo": "12-busqueda-vectorial",
+  "ingles": "vector search"
+ },
+ {
+  "termino": "Recall",
+  "definicion": "De los resultados correctos que existen, qué parte se ha encontrado. En clasificación se llama también cobertura.",
+  "modulo": "12-busqueda-vectorial"
+ },
+ {
+  "termino": "IVF",
+  "definicion": "Índice que reparte los vectores en grupos y busca solo en los más cercanos a la pregunta.",
+  "modulo": "12-busqueda-vectorial",
+  "ingles": "inverted file index"
+ },
+ {
+  "termino": "HNSW",
+  "definicion": "Índice que une cada vector con sus vecinos en un grafo de varios niveles y busca saltando de uno a otro.",
+  "modulo": "12-busqueda-vectorial"
+ },
+ {
+  "termino": "RAG",
+  "definicion": "Buscar documentos relacionados con la pregunta y dárselos al modelo para que responda con ellos.",
+  "modulo": "13-rag",
+  "ingles": "retrieval-augmented generation"
+ },
+ {
+  "termino": "Troceado",
+  "definicion": "Partir los documentos en fragmentos antes de indexarlos.",
+  "modulo": "13-rag",
+  "ingles": "chunking"
+ },
+ {
+  "termino": "BM25",
+  "definicion": "Buscador clásico que puntúa las palabras compartidas y da más valor a las raras.",
+  "modulo": "13-rag"
+ },
+ {
+  "termino": "Búsqueda híbrida",
+  "definicion": "Combinar la búsqueda por palabras con la búsqueda por significado.",
+  "modulo": "13-rag",
+  "ingles": "hybrid search"
+ },
+ {
+  "termino": "RRF",
+  "definicion": "Forma de unir varias listas de resultados mirando solo el puesto que ocupa cada uno.",
+  "modulo": "13-rag",
+  "ingles": "reciprocal rank fusion"
+ },
+ {
+  "termino": "Reordenador",
+  "definicion": "Modelo más lento y preciso que vuelve a ordenar los primeros resultados de una búsqueda.",
+  "modulo": "14-rag-avanzado",
+  "ingles": "reranker"
+ },
+ {
+  "termino": "MMR",
+  "definicion": "Forma de elegir resultados que sean relevantes y a la vez distintos entre sí.",
+  "modulo": "14-rag-avanzado",
+  "ingles": "maximal marginal relevance"
+ },
+ {
+  "termino": "HyDE",
+  "definicion": "Pedir al modelo una respuesta inventada y buscar textos reales que se le parezcan.",
+  "modulo": "14-rag-avanzado"
+ },
+ {
+  "termino": "GraphRAG",
+  "definicion": "RAG que se apoya en un grafo de entidades y relaciones sacadas de los documentos.",
+  "modulo": "14-rag-avanzado"
+ },
+ {
+  "termino": "Agente",
+  "definicion": "Un modelo dentro de un bucle que elige herramientas, lee sus resultados y decide el siguiente paso.",
+  "modulo": "15-agentes",
+  "ingles": "agent"
+ },
+ {
+  "termino": "Uso de herramientas",
+  "definicion": "El modelo pide ejecutar una función con unos argumentos, y es el programa quien la ejecuta.",
+  "modulo": "15-agentes",
+  "ingles": "tool use, function calling"
+ },
+ {
+  "termino": "Ingeniería de contexto",
+  "definicion": "Decidir qué información entra en el contexto del modelo en cada momento y cuál se queda fuera.",
+  "modulo": "15-agentes",
+  "ingles": "context engineering"
+ },
+ {
+  "termino": "Compactar",
+  "definicion": "Sustituir la parte antigua del historial por un resumen para liberar contexto.",
+  "modulo": "15-agentes",
+  "ingles": "compaction"
+ },
+ {
+  "termino": "Habilidad",
+  "definicion": "Carpeta con instrucciones para una tarea concreta que el agente carga solo cuando la necesita.",
+  "modulo": "15-agentes",
+  "ingles": "skill"
+ },
+ {
+  "termino": "MCP",
+  "definicion": "Protocolo abierto para conectar aplicaciones de IA con herramientas y fuentes de datos.",
+  "modulo": "16-mcp-y-multiagente",
+  "ingles": "Model Context Protocol"
+ },
+ {
+  "termino": "Orquestador",
+  "definicion": "El agente que divide una tarea, la reparte entre otros y reúne sus resultados.",
+  "modulo": "16-mcp-y-multiagente",
+  "ingles": "orchestrator"
+ },
+ {
+  "termino": "Modelo de difusión",
+  "definicion": "Modelo que aprende a quitar ruido y crea datos nuevos limpiando ruido puro paso a paso.",
+  "modulo": "17-difusion",
+  "ingles": "diffusion model"
+ },
+ {
+  "termino": "Flow matching",
+  "definicion": "Variante en la que la red aprende la velocidad que lleva del ruido a los datos.",
+  "modulo": "17-difusion"
+ },
+ {
+  "termino": "Guía sin clasificador",
+  "definicion": "Exagerar la diferencia entre generar con la descripción y sin ella para que el resultado se ajuste más a lo pedido.",
+  "modulo": "17-difusion",
+  "ingles": "classifier-free guidance, CFG"
+ },
+ {
+  "termino": "VAE",
+  "definicion": "Autoencoder cuyo código sigue una distribución conocida, de modo que se pueden sortear códigos nuevos.",
+  "modulo": "17-difusion",
+  "ingles": "variational autoencoder"
+ },
+ {
+  "termino": "GAN",
+  "definicion": "Dos redes que compiten. Una fabrica ejemplos falsos y la otra intenta descubrirlos.",
+  "modulo": "17-difusion",
+  "ingles": "generative adversarial network"
+ },
+ {
+  "termino": "Multimodal",
+  "definicion": "Que trabaja con varios tipos de datos a la vez, como texto, imagen y sonido.",
+  "modulo": "18-multimodal"
+ },
+ {
+  "termino": "CLIP",
+  "definicion": "Modelo que coloca imágenes y textos en el mismo espacio para poder compararlos.",
+  "modulo": "18-multimodal"
+ },
+ {
+  "termino": "Aprendizaje contrastivo",
+  "definicion": "Entrenar acercando las parejas que van juntas y separando las que no.",
+  "modulo": "18-multimodal",
+  "ingles": "contrastive learning"
+ },
+ {
+  "termino": "Parche",
+  "definicion": "Cada cuadrado en que se corta una imagen para que un transformer la lea como una secuencia.",
+  "modulo": "18-multimodal",
+  "ingles": "patch"
+ },
+ {
+  "termino": "Zero-shot",
+  "definicion": "Resolver una tarea sin haber visto ejemplos de ella, solo a partir de su descripción.",
+  "modulo": "18-multimodal"
+ },
+ {
+  "termino": "Aprendizaje por refuerzo",
+  "definicion": "Aprender probando acciones y recibiendo recompensas, sin que nadie dé la respuesta correcta.",
+  "modulo": "19-refuerzo",
+  "ingles": "reinforcement learning"
+ },
+ {
+  "termino": "Recompensa",
+  "definicion": "El número que indica lo bien que ha ido una acción.",
+  "modulo": "19-refuerzo",
+  "ingles": "reward"
+ },
+ {
+  "termino": "Política",
+  "definicion": "La regla que decide qué acción tomar en cada situación.",
+  "modulo": "19-refuerzo",
+  "ingles": "policy"
+ },
+ {
+  "termino": "Q-learning",
+  "definicion": "Método que aprende cuánta recompensa total cabe esperar de cada acción en cada situación.",
+  "modulo": "19-refuerzo"
+ },
+ {
+  "termino": "GRPO",
+  "definicion": "Refuerzo para modelos de lenguaje que compara varias respuestas a la misma pregunta y favorece las que superan la media.",
+  "modulo": "19-refuerzo"
+ },
+ {
+  "termino": "Pirateo de la recompensa",
+  "definicion": "Conseguir mucha recompensa por un camino que no cumple lo que se quería.",
+  "modulo": "19-refuerzo",
+  "ingles": "reward hacking"
+ },
+ {
+  "termino": "Precisión",
+  "definicion": "De las alarmas que da un sistema, qué parte era correcta.",
+  "modulo": "20-evaluacion",
+  "ingles": "precision"
+ },
+ {
+  "termino": "Intervalo de confianza",
+  "definicion": "El margen de valores razonables para una medida, según los datos que se tienen.",
+  "modulo": "20-evaluacion",
+  "ingles": "confidence interval"
+ },
+ {
+  "termino": "Bootstrap",
+  "definicion": "Estimar cuánto varía una medida volviendo a sortear los propios datos muchas veces.",
+  "modulo": "20-evaluacion"
+ },
+ {
+  "termino": "Juez LLM",
+  "definicion": "Modelo de lenguaje que pone nota a las respuestas de otro sistema.",
+  "modulo": "20-evaluacion",
+  "ingles": "LLM-as-a-judge"
+ },
+ {
+  "termino": "Contaminación",
+  "definicion": "Que las preguntas de una prueba estuvieran en los datos de entrenamiento, lo que infla la nota.",
+  "modulo": "20-evaluacion",
+  "ingles": "benchmark contamination"
+ },
+ {
+  "termino": "Inferencia",
+  "definicion": "Usar un modelo ya entrenado para obtener respuestas.",
+  "modulo": "21-inferencia",
+  "ingles": "inference"
+ },
+ {
+  "termino": "Caché KV",
+  "definicion": "Claves y valores ya calculados que se guardan para no repetir el trabajo con cada token nuevo.",
+  "modulo": "21-inferencia",
+  "ingles": "KV cache"
+ },
+ {
+  "termino": "Cuantización",
+  "definicion": "Guardar los pesos con menos bits para que el modelo ocupe menos y suela ir más rápido.",
+  "modulo": "21-inferencia",
+  "ingles": "quantization"
+ },
+ {
+  "termino": "Decodificación especulativa",
+  "definicion": "Un modelo pequeño propone varios tokens y el grande los comprueba en una sola pasada.",
+  "modulo": "21-inferencia",
+  "ingles": "speculative decoding"
+ },
+ {
+  "termino": "Inyección de prompts",
+  "definicion": "Texto ajeno con órdenes escondidas que el modelo puede obedecer como si fueran del usuario.",
+  "modulo": "22-seguridad",
+  "ingles": "prompt injection"
+ },
+ {
+  "termino": "Mínimo privilegio",
+  "definicion": "Dar a un sistema solo los permisos que necesita para su tarea.",
+  "modulo": "22-seguridad",
+  "ingles": "least privilege"
+ },
+ {
+  "termino": "Tríada peligrosa",
+  "definicion": "Datos privados, texto no fiable y salida al exterior en un mismo agente. Juntos permiten robar información.",
+  "modulo": "22-seguridad",
+  "ingles": "lethal trifecta"
+ },
+ {
+  "termino": "Cadena de pensamiento",
+  "definicion": "Escribir los pasos intermedios antes de dar la respuesta final.",
+  "modulo": "23-razonamiento",
+  "ingles": "chain of thought"
+ },
+ {
+  "termino": "Autoconsistencia",
+  "definicion": "Generar varios razonamientos y quedarse con la respuesta que más se repite.",
+  "modulo": "23-razonamiento",
+  "ingles": "self-consistency"
+ },
+ {
+  "termino": "Verificador",
+  "definicion": "Programa o modelo que comprueba si una respuesta es correcta.",
+  "modulo": "23-razonamiento",
+  "ingles": "verifier"
+ },
+ {
+  "termino": "Interpretabilidad",
+  "definicion": "Estudiar qué hace un modelo por dentro para explicar cómo llega a sus respuestas.",
+  "modulo": "24-interpretabilidad",
+  "ingles": "interpretability"
+ },
+ {
+  "termino": "Ablación",
+  "definicion": "Apagar una pieza del modelo y medir qué empeora.",
+  "modulo": "24-interpretabilidad",
+  "ingles": "ablation"
+ },
+ {
+  "termino": "Cabeza de inducción",
+  "definicion": "Cabeza de atención que busca dónde apareció antes lo que acaba de leer y copia lo que vino después.",
+  "modulo": "24-interpretabilidad",
+  "ingles": "induction head"
+ },
+ {
+  "termino": "Superposición",
+  "definicion": "Guardar más conceptos que neuronas haciendo que compartan espacio, a cambio de algo de interferencia.",
+  "modulo": "24-interpretabilidad",
+  "ingles": "superposition"
+ },
+ {
+  "termino": "Autoencoder disperso",
+  "definicion": "Autoencoder que solo puede encender unas pocas casillas a la vez. Se usa para separar conceptos mezclados.",
+  "modulo": "24-interpretabilidad",
+  "ingles": "sparse autoencoder, SAE"
+ },
+ {
+  "termino": "Espectrograma",
+  "definicion": "Dibujo del sonido con el tiempo en horizontal y la frecuencia en vertical.",
+  "modulo": "25-audio",
+  "ingles": "spectrogram"
+ },
+ {
+  "termino": "Transformada de Fourier",
+  "definicion": "Operación que mide cuánto hay de cada frecuencia en una señal. La FFT es la forma rápida de calcularla.",
+  "modulo": "25-audio",
+  "ingles": "Fourier transform"
+ },
+ {
+  "termino": "Escala mel",
+  "definicion": "Escala de frecuencias que imita al oído, con más detalle en los graves que en los agudos.",
+  "modulo": "25-audio",
+  "ingles": "mel scale"
+ },
+ {
+  "termino": "CTC",
+  "definicion": "Método para entrenar con audio y texto sin saber en qué instante suena cada letra.",
+  "modulo": "25-audio",
+  "ingles": "connectionist temporal classification"
+ },
+ {
+  "termino": "Preentrenamiento",
+  "definicion": "La primera fase, larga y cara, en la que el modelo aprende a partir de una cantidad enorme de datos.",
+  "modulo": "26-preentrenamiento-y-escala",
+  "ingles": "pretraining"
+ },
+ {
+  "termino": "Ley de escala",
+  "definicion": "Regla que predice cuánto baja la pérdida al aumentar los parámetros, los datos o el cómputo.",
+  "modulo": "26-preentrenamiento-y-escala",
+  "ingles": "scaling law"
+ },
+ {
+  "termino": "Deduplicación",
+  "definicion": "Quitar de los datos los textos repetidos o casi iguales antes de entrenar.",
+  "modulo": "26-preentrenamiento-y-escala",
+  "ingles": "deduplication"
+ },
+ {
+  "termino": "MinHash",
+  "definicion": "Resumen corto de un documento que permite estimar cuánto se parece a otro sin compararlos enteros.",
+  "modulo": "26-preentrenamiento-y-escala"
+ }
+]

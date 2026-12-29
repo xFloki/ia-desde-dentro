@@ -33,6 +33,12 @@ A una red le pasa lo mismo. Responder de golpe la obliga a resolverlo todo en un
   <img alt="Problema: tres cajas de doce huevos, se rompen cinco. Al responder de golpe el modelo dice 36, que está mal. Escribiendo los pasos calcula 3 por 12 igual a 36, y 36 menos 5 igual a 31, que es correcto." src="../../docs/diagramas/23-cadena-de-pasos-claro.svg" width="640">
 </picture>
 
+<!-- animacion: razonamiento -->
+<img alt="Una red suma seis cifras y da la última del resultado. De golpe acierta como al azar. Si escribe cada resultado parcial y se apoya en él, acierta siempre, aunque un error en un paso estropea todos los siguientes." src="../../docs/animaciones/gif/razonamiento.gif" width="640">
+
+[Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/23-razonamiento.html#animacion)
+<!-- /animacion -->
+
 La **cadena de pensamiento** parte un problema difícil en pasos fáciles. Al principio se conseguía pidiéndolo («piensa paso a paso»). Los modelos que razonan están entrenados para hacerlo solos, y pueden escribir miles de palabras antes de contestar.
 
 ### Probar varias veces
@@ -47,7 +53,7 @@ Otra forma de gastar más cómputo es generar varias respuestas y quedarse con u
 - **Votar**: gana la más repetida. Funciona si los errores son variados.
 - **Verificar**: un comprobador puntúa cada una. Funciona si el comprobador es bueno.
 
-Con un verificador perfecto, si cada intento acierta con probabilidad $p$, la de que alguno de $n$ acierte es
+Con un verificador perfecto, si cada intento acierta con probabilidad $p$, la de que alguno de $n$ intentos independientes acierte es
 
 $$1 - (1 - p)^n$$
 
@@ -62,7 +68,7 @@ Con un verificador automático se puede aplicar [aprendizaje por refuerzo](../19
   <img alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." src="../../docs/diagramas/23-grpo-claro.svg" width="640">
 </picture>
 
-Nadie le enseña cómo hay que pensar. DeepSeek-R1 mostró en 2025 que, entrenando así, los modelos empiezan a escribir razonamientos más largos y a revisarse, porque eso les da más aciertos. En el módulo 19 está el programa que lo hace en pequeño, y también lo que ocurre si el verificador tiene un agujero.
+Nadie le enseña cómo hay que pensar. DeepSeek mostró en 2025, con R1-Zero, que un modelo entrenado así acaba escribiendo razonamientos más largos y revisándose. Hay debate sobre cuánto se debe al entrenamiento: [otro estudio](https://arxiv.org/abs/2503.20783) encontró esas revisiones ya en el modelo base, y que GRPO alarga las respuestas por un sesgo propio. En el módulo 19 está el programa que lo hace en pequeño, y también lo que ocurre si el verificador tiene un agujero.
 
 ## En el código
 
@@ -84,7 +90,7 @@ for t in range(x.shape[1]):  # funciona con listas de cualquier longitud
 | 3.000 | 9 % | 100 % |
 | 30.000 | 10 % | 100 % |
 
-Un aviso para leer bien la tabla: las dos se entrenan durante el mismo número de iteraciones. Con muchísimo más entrenamiento la primera podría mejorar. Lo que se compara es cuánto cuesta aprender cada forma.
+Dos avisos para leer bien la tabla. La que va paso a paso juega con ventaja, porque al entrenar ve los resultados parciales y la otra solo el final. Y las dos se entrenan durante el mismo número de iteraciones. Con muchísimo más entrenamiento la primera podría mejorar. Lo que se compara es cuánto cuesta aprender cada forma.
 
 [`muchas_muestras.py`](muchas_muestras.py) simula miles de problemas de distinta dificultad:
 
@@ -101,7 +107,7 @@ Dos lecciones. Cuatro intentos con un buen verificador valen casi lo mismo que d
 
 **Lo que escribe no siempre es lo que ha hecho.** El razonamiento puede ser una justificación posterior. En varios estudios, los modelos usan una pista que no mencionan. No lo tomes como un registro fiel de su proceso.
 
-**Pensar cuesta.** Más palabras son más tiempo y más dinero, y para preguntas fáciles no aporta nada. Muchos modelos permiten regular el esfuerzo.
+**Pensar cuesta.** Más palabras son más tiempo y más dinero, y para preguntas fáciles suele aportar poco. Muchos modelos permiten regular el esfuerzo.
 
 **Un error temprano se arrastra.** Si el segundo paso está mal, los veinte siguientes se construyen encima. Comprobar los pasos, y no solo el final, ayuda.
 

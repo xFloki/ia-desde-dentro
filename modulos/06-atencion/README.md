@@ -51,7 +51,7 @@ De dentro hacia fuera: $Q K^\top$ mide el parecido de cada consulta con cada cla
 
 ### Por qué se divide entre √d
 
-Al multiplicar vectores largos salen números grandes, y un softmax con números grandes pone casi todo el peso en una sola opción. Entonces el gradiente desaparece y deja de aprender. Con la división, el peso máximo se queda igual sea cual sea el tamaño:
+Al multiplicar vectores largos salen números grandes, y un softmax con números grandes pone casi todo el peso en una sola opción. Entonces el gradiente desaparece y deja de aprender. Con la división, el peso máximo apenas depende del tamaño. Con vectores al azar:
 
 | Dimensión | Peso máximo sin dividir | Dividiendo |
 |---|---|---|
@@ -108,7 +108,7 @@ Nadie le dijo dónde mirar. Lo descubrió porque era la única forma de bajar la
 
 **Los pesos no son una explicación.** Que una palabra reciba mucho peso no prueba que haya causado la respuesta. Para eso hay que intervenir: quitarla y ver qué cambia.
 
-**Siempre elige algo.** El softmax reparte el 100 % aunque ninguna clave encaje. No existe el «no he encontrado nada», salvo que el modelo aprenda a guardar un sitio para eso.
+**Siempre elige algo.** El softmax reparte el 100 % aunque ninguna clave encaje. No existe el «no he encontrado nada», salvo que el modelo aprenda a mandar el peso sobrante a una posición que no aporta nada. Muchos modelos lo hacen con el primer token.
 
 ## Ejercicios
 

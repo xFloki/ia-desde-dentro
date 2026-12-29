@@ -137,6 +137,6 @@ Para un proyecto real: hasta unos cien mil vectores, NumPy y búsqueda exacta. S
 
 ## Para saber más
 
-- [Efficient and robust approximate nearest neighbor search using HNSW graphs](https://arxiv.org/abs/1603.09320) (Malkov y Yashunin, 2016). El índice más usado hoy.
+- [Efficient and robust approximate nearest neighbor search using HNSW graphs](https://arxiv.org/abs/1603.09320) (Malkov y Yashunin, 2016). Uno de los índices más usados hoy.
 - [The Faiss library](https://arxiv.org/abs/2401.08281) (Douze y otros, 2024). Un buen repaso de todas las opciones y sus compromisos.
 - [MTEB](https://arxiv.org/abs/2210.07316) (Muennighoff y otros, 2022). Cómo se comparan los modelos de embeddings.

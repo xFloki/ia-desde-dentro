@@ -1,5 +1,6 @@
 """Módulos 23 a 26 y ampliaciones de los anteriores."""
 from math import cos, hypot, pi, radians, sin
+
 from lienzo import Lienzo
 from parte1 import _ficha
 

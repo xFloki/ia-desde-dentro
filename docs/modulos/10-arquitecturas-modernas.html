@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arquitecturas modernas | ia desde dentro</title>
+<meta name="description" content="¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.">
+<meta property="og:title" content="Arquitecturas modernas | ia desde dentro"><meta property="og:description" content="¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../" data-modulo="10-arquitecturas-modernas">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 10 de 26</p>
+  <h1>Arquitecturas modernas</h1>
+  <p class="pregunta">¿Qué ha cambiado desde el primer transformer? El esqueleto, casi nada. Las piezas, casi todas, y casi siempre por el mismo motivo: que quepa más texto y cueste menos.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Un modelo con 32 cabezas de atención conversa sobre un documento de 100.000 tokens. Solo para recordar lo que ha leído, sin contar sus pesos, necesita 52 GB de memoria (32 capas, 32 cabezas de 128 números y 16 bits por número). No cabe en una tarjeta gráfica normal, y es una sola conversación.</p>
+<p>De problemas así salen las mejoras de los últimos años. Ninguna cambia la idea de fondo: cada una ataca un coste concreto.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Un modelo tiene cuatro veces más parámetros que otro. ¿Puede costar casi lo mismo ejecutarlo?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>No, el coste depende de los parámetros</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Sí, si solo usa una parte en cada token</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Sí, pero entonces no es mejor</span></label></div><div class="respuesta"><p>Es la mezcla de expertos. En el ejemplo de abajo, 156 parámetros de los que solo se usan 45 reducen el error más de cinco veces respecto a una red de 37.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="rope-la-posicion-es-un-giro">RoPE: la posición es un giro</h3>
+<p>El GPT del módulo 7 suma un vector distinto por posición, y si el texto es más largo de lo previsto, no hay vector para él. <strong>RoPE</strong> gira las consultas y las claves un ángulo proporcional a su posición. Al compararlas, lo que cuenta es la diferencia de ángulos, es decir, la distancia:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x027E8;</mi><msub><mi>R</mi><mi>i</mi></msub><mspace width="0.167em" /><mi>q</mi><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>R</mi><mi>j</mi></msub><mspace width="0.167em" /><mi>k</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>&#x027E8;</mi><mi>q</mi><mo>&#x0002C;</mo><mspace width="0.278em" /><msub><mi>R</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mi>i</mi></mrow></msub><mspace width="0.167em" /><mi>k</mi><mi>&#x027E9;</mi></mrow></math></div>
+<p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>i</mi></msub></mrow></math> es el giro que toca a la posición <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math> una consulta y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> una clave. Dos palabras separadas por cuatro posiciones se relacionan igual al principio que en la página cien. Eso no basta para leer textos mucho más largos que los del entrenamiento: suele hacer falta ajustar los giros.</p>
+<h3 id="gqa-compartir-la-memoria">GQA: compartir la memoria</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/10-atencion-agrupada-claro.svg" alt="Comparación con ocho cabezas de consulta. En la atención multicabeza hay ocho pares K y V; en la agrupada, GQA, dos; en la de una sola consulta, MQA, uno. La caché ocupa 8, 2 y 1 partes respectivamente." width="640" height="344" loading="lazy"><img class="solo-oscuro" src="../diagramas/10-atencion-agrupada-oscuro.svg" alt="Comparación con ocho cabezas de consulta. En la atención multicabeza hay ocho pares K y V; en la agrupada, GQA, dos; en la de una sola consulta, MQA, uno. La caché ocupa 8, 2 y 1 partes respectivamente." width="640" height="344" loading="lazy"></div></figure>
+<p>Al generar se guardan las claves y los valores de todo lo leído. La <strong>atención agrupada</strong> hace que varias cabezas de consulta compartan claves y valores. Con 8 grupos en lugar de 32 cabezas se necesita cuatro veces menos memoria, con muy poca pérdida de calidad.</p>
+<h3 id="moe-muchos-expertos-pocos-trabajando">MoE: muchos expertos, pocos trabajando</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/10-mezcla-de-expertos-claro.svg" alt="Un token entra en un enrutador que elige dos de cuatro expertos, con pesos 0,7 y 0,3. La salida es la suma ponderada de los dos; el resto no se calcula." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/10-mezcla-de-expertos-oscuro.svg" alt="Un token entra en un enrutador que elige dos de cuatro expertos, con pesos 0,7 y 0,3. La salida es la suma ponderada de los dos; el resto no se calcula." width="640" height="380" loading="lazy"></div></figure>
+<p>La red densa de cada bloque se sustituye por varias, y un <strong>enrutador</strong> decide cuáles trabajan con cada token. El modelo sabe más sin calcular más. A cambio hay que tener todos los expertos en memoria y vigilar que el enrutador no se los mande todos al mismo.</p>
+<ia-animacion nombre="mezcla-expertos" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/mezcla-expertos.gif" alt="Cinco fichas llegan a un repartidor que puntúa cuatro redes expertas. Cada ficha se envía solo a las mejores y sus respuestas se combinan."></noscript>
+<h3 id="ssm-memoria-de-tamano-fijo">SSM: memoria de tamaño fijo</h3>
+<p>Los <strong>modelos de espacio de estados</strong>, como Mamba, vuelven a la recurrencia del <a href="../modulos/03-arquitecturas-clasicas.html">módulo 3</a>, pero lineal:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>a</mi><mspace width="0.167em" /><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mi>b</mi><mspace width="0.167em" /><msub><mi>x</mi><mi>t</mi></msub><mspace width="2em" /><msub><mi>y</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>c</mi><mspace width="0.167em" /><msub><mi>h</mi><mi>t</mi></msub></mrow></math></div>
+<p>Que sea lineal permite calcularla de dos formas: paso a paso al generar, con memoria constante, o de golpe como una convolución al entrenar. El programa comprueba que ambas dan lo mismo. Mamba añade que <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> y el ritmo de olvido dependan de lo que se lee.</p>
+<h3 id="lo-que-se-lleva-ahora">Lo que se lleva ahora</h3>
+<p>Muchos modelos recientes son <strong>híbridos</strong>: varias capas baratas, lineales, por cada capa de atención completa. Las capas baratas leen mucho y las completas buscan con precisión. También se ve atención con ventana deslizante, atención dispersa y transformers que repiten las mismas capas en bucle.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/10-arquitecturas-modernas/modernas.py</code></pre>
+<p>Todo RoPE cabe en una función de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/10-arquitecturas-modernas/modernas.py"><code>modernas.py</code></a>:</p>
+<pre tabindex="0"><code>angulo = pos[..., <span class="cod-k">None</span>] * base ** (-np.arange(<span class="cod-n">0</span>, d, <span class="cod-n">2</span>) / d)
+c, s = np.cos(angulo), np.sin(angulo)
+a, b = x[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], x[..., <span class="cod-n">1</span>::<span class="cod-n">2</span>]
+y[..., <span class="cod-n">0</span>::<span class="cod-n">2</span>], y[..., <span class="cod-n">1</span>::<span class="cod-n">2</span>] = a * c - b * s, a * s + b * c</code></pre>
+<p>La afinidad entre las posiciones 3 y 7 es +1,618. Entre la 103 y la 107, también. Entre la 3 y la 57 es otra.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Memoria para 100.000 tokens (32 capas)</th>
+<th class="num" scope="col">GB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una clave y un valor por cabeza (32)</td>
+<td class="num">52,4</td>
+</tr>
+<tr>
+<td>Agrupada (8)</td>
+<td class="num">13,1</td>
+</tr>
+<tr>
+<td>Una sola para todas</td>
+<td class="num">1,6</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Función con cuatro comportamientos</th>
+<th class="num" scope="col">Parámetros</th>
+<th class="num" scope="col">Activos</th>
+<th class="num" scope="col">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red densa</td>
+<td class="num">37</td>
+<td class="num">37</td>
+<td class="num">0,171</td>
+</tr>
+<tr>
+<td>Mezcla de cuatro expertos</td>
+<td class="num">156</td>
+<td class="num">45</td>
+<td class="num">0,032</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mira qué experto se elige a lo largo del eje: <code>2222222222222222 1111111111111111 1 0000…</code>. Se han repartido el terreno solos, y uno de los cuatro se ha quedado sin trabajo. Ocurre también a gran escala.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>La ventana larga no es atención larga.</strong> Que quepan 100.000 tokens no significa que los use bien. En muchos modelos, lo que está en medio se recuerda peor que lo del principio y lo del final.</p>
+<p><strong>El MoE ahorra cálculo, no memoria.</strong> Los expertos parados también tienen que estar cargados.</p>
+<p><strong>La memoria fija olvida.</strong> Un estado de tamaño constante no puede contener un texto de longitud arbitraria. Por eso los modelos puramente recurrentes sufren cuando hay que copiar un dato exacto de muy atrás, y triunfan los híbridos.</p>
+<p><strong>Las comparaciones engañan.</strong> Un modelo nuevo suele cambiar a la vez arquitectura, datos y receta. Es difícil saber cuál de las tres lo hizo mejor.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Sustituye las posiciones aprendidas del <a href="../modulos/07-transformer.html">módulo 7</a> por RoPE. ¿Cuántos parámetros ahorras?</p>
+<details><summary>Pista</summary><p>Se gira <code>q</code> y <code>k</code> dentro de <code>AutoAtencion</code>, no el embedding. Con el motor <code>minia</code> tendrás que escribir el giro con operaciones de <code>Tensor</code>.</p></details>
+</li>
+<li>
+<p>Quita el término de reparto del MoE (<code>+ reparto.mean() * 0.05</code>). ¿Cuántos expertos sobreviven?</p>
+<details><summary>Pista</summary><p>Prueba varias semillas. Cuando un experto se adelanta un poco recibe más ejemplos, mejora más y recibe todavía más.</p></details>
+</li>
+<li>
+<p>¿Cuánto tiempo recuerda un SSM? Pon <code>a = 0.9</code> y mira cuánto queda de una entrada tras 50 pasos. ¿Y con 0,99?</p>
+<details><summary>Pista</summary><p>Queda <code>a ** 50</code>. El valor de <code>a</code> decide la duración de la memoria, y por eso se usan muchos distintos a la vez.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2104.09864">RoFormer: Enhanced Transformer with Rotary Position Embedding</a> (Su y otros, 2021). RoPE.</li>
+<li><a href="https://arxiv.org/abs/2305.13245">GQA</a> (Ainslie y otros, 2023). La atención agrupada.</li>
+<li><a href="https://arxiv.org/abs/1701.06538">Outrageously Large Neural Networks</a> (Shazeer y otros, 2017). La mezcla de expertos moderna.</li>
+<li><a href="https://arxiv.org/abs/2312.00752">Mamba</a> (Gu y Dao, 2023). El modelo de espacio de estados que devolvió la recurrencia al debate.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/10-arquitecturas-modernas">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="09-ajuste-fino.html"><span>Anterior</span><b>Ajuste fino</b></a><a href="11-prompting.html"><span>Siguiente</span><b>Prompting y salidas estructuradas</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+</body></html>

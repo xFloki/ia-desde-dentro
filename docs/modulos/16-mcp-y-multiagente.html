@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP y sistemas multiagente | ia desde dentro</title>
+<meta name="description" content="¿Cómo se conectan los modelos con herramientas y entre sí? Con un enchufe común para lo primero, y repartiendo el trabajo para lo segundo, solo cuando compensa.">
+<meta property="og:title" content="MCP y sistemas multiagente | ia desde dentro"><meta property="og:description" content="¿Cómo se conectan los modelos con herramientas y entre sí? Con un enchufe común para lo primero, y repartiendo el trabajo para lo segundo, solo cuando compensa.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../" data-modulo="16-mcp-y-multiagente">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 16 de 26</p>
+  <h1>MCP y sistemas multiagente</h1>
+  <p class="pregunta">¿Cómo se conectan los modelos con herramientas y entre sí? Con un enchufe común para lo primero, y repartiendo el trabajo para lo segundo, solo cuando compensa.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/15-agentes.html">Agentes</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Tienes tres aplicaciones con IA y diez servicios que quieres conectarles: el calendario, la base de datos, el almacén. Hechos a mano son treinta conectores. Con un protocolo común son trece: cada aplicación aprende a hablarlo una vez, y cada servicio también. Eso es <strong>MCP</strong>, el <em>Model Context Protocol</em>.</p>
+<p>La otra mitad del módulo trata de repartir. Si hay que leer ocho documentos, un agente puede leerlos todos y acabar con la cabeza llena, o puede encargar cada uno a un ayudante y recibir solo las conclusiones.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. ¿Cuántos tokens más que una conversación normal gastaba el sistema multiagente que midió Anthropic en 2025?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El doble</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Unas 4 veces más</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Unas 15 veces más</span></label></div><div class="respuesta"><p>Unas 4 veces más era lo que gastaba un solo agente. Varios a la vez, unas 15. Tiene que valer la pena.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="mcp">MCP</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/16-mcp-arquitectura-claro.svg" alt="Una aplicación anfitriona contiene el LLM y dos clientes MCP. Un cliente habla por stdio con un servidor local de archivos y otro por Streamable HTTP con un servidor remoto. Cada servidor ofrece herramientas, recursos y prompts." width="640" height="410" loading="lazy"><img class="solo-oscuro" src="../diagramas/16-mcp-arquitectura-oscuro.svg" alt="Una aplicación anfitriona contiene el LLM y dos clientes MCP. Un cliente habla por stdio con un servidor local de archivos y otro por Streamable HTTP con un servidor remoto. Cada servidor ofrece herramientas, recursos y prompts." width="640" height="410" loading="lazy"></div></figure>
+<p>La aplicación que contiene el modelo es el <strong>anfitrión</strong>, y abre un <strong>cliente</strong> por cada <strong>servidor</strong>. Un servidor ofrece herramientas (acciones), recursos (datos para leer) y prompts (plantillas). Se habla por la entrada y salida estándar si es local, o por HTTP si es remoto. Los mensajes son JSON-RPC: un método, unos parámetros y un número para emparejar la respuesta.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/16-mcp-llamada-claro.svg" alt="Secuencia entre cliente y servidor: server/discover, opcional; tools/list, que devuelve la lista de herramientas; y tools/call, que devuelve el resultado. Cada petición lleva su versión del protocolo y las capacidades del cliente." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/16-mcp-llamada-oscuro.svg" alt="Secuencia entre cliente y servidor: server/discover, opcional; tools/list, que devuelve la lista de herramientas; y tools/call, que devuelve el resultado. Cada petición lleva su versión del protocolo y las capacidades del cliente." width="640" height="440" loading="lazy"></div></figure>
+<ia-animacion nombre="mcp" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/mcp.gif" alt="Primero, tres aplicaciones y cuatro servicios se conectan todos con todos. Con MCP cada uno habla un solo protocolo. Después se ve el intercambio de mensajes para usar una herramienta."></noscript>
+<blockquote>
+<p>La revisión del 28 de julio de 2026 cambió bastante. Ya no hay saludo inicial (<code>initialize</code>) ni sesiones: cada petición lleva su versión y sus capacidades en <code>_meta</code>. Muchos tutoriales explican la forma antigua. El código de este módulo usa la nueva.</p>
+</blockquote>
+<h3 id="varios-agentes">Varios agentes</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/16-orquestador-claro.svg" alt="El orquestador divide la tarea en tres partes y las asigna a tres trabajadores que trabajan en paralelo, cada uno con su contexto. Después una síntesis reúne sus resultados en la respuesta." width="640" height="410" loading="lazy"><img class="solo-oscuro" src="../diagramas/16-orquestador-oscuro.svg" alt="El orquestador divide la tarea en tres partes y las asigna a tres trabajadores que trabajan en paralelo, cada uno con su contexto. Después una síntesis reúne sus resultados en la respuesta." width="640" height="410" loading="lazy"></div></figure>
+<p>Un patrón muy usado es el de <strong>orquestador y trabajadores</strong>. Uno divide la tarea, los demás trabajan en paralelo con su propio contexto limpio y devuelven un resumen. No se hablan entre ellos.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Repartir compensa si…</th>
+<th scope="col">Mejor un solo agente si…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Las partes son independientes</td>
+<td>Cada paso depende del anterior</td>
+</tr>
+<tr>
+<td>Hay mucho que leer y poco que contar</td>
+<td>Todos necesitan ver lo mismo</td>
+</tr>
+<tr>
+<td>El resultado vale lo que cuesta</td>
+<td>La tarea es corta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Buscar en veinte fuentes se reparte bien. Escribir un programa entre cinco suele salir peor que escribirlo uno, porque cada decisión afecta a las demás.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/16-mcp-y-multiagente/cliente_mcp.py     # arranca el servidor y le habla
+python modulos/16-mcp-y-multiagente/multiagente.py</code></pre>
+<p>El cliente imprime cada mensaje. Esta es una llamada, sin los metadatos ni el campo <code>"jsonrpc": "2.0"</code> que lleva todo mensaje:</p>
+<pre tabindex="0"><code>→ {"id": 3, "method": "tools/call", "params": {"name": "responsable_de", "arguments": {"equipo": "Rocinante"}}}
+← {"id": 3, "result": {"resultType": "complete", "content": [{"type": "text", "text": "Sansón Carrasco"}], "isError": false}}</code></pre>
+<p>Con un equipo que no existe responde <code>"isError": true</code> y el texto «No existe el equipo 'babieca'. Equipos: rocinante, rucio, yelmo». Es un error de la <strong>herramienta</strong>, no del protocolo, y por eso llega como texto: para que el modelo lo lea y corrija.</p>
+<p>El servidor, en <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/16-mcp-y-multiagente/servidor_mcp.py"><code>servidor_mcp.py</code></a>, solo usa la biblioteca estándar, para que se vean los mensajes. Para uno de verdad, el SDK oficial de MCP lo reduce a decorar funciones.</p>
+<p>En <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/16-mcp-y-multiagente/multiagente.py"><code>multiagente.py</code></a>, ocho trabajadores leen un documento cada uno y extraen los plazos. Leen 4.290 caracteres entre todos y al orquestador le llegan 1.438. Su contexto queda un 66 % más pequeño. El reparto son dos líneas:</p>
+<pre tabindex="0"><code><span class="cod-k">with</span> ThreadPoolExecutor(paralelo) <span class="cod-k">as</span> grupo:
+    <span class="cod-k">return</span> list(grupo.map(<span class="cod-k">lambda</span> d: trabajador(modelo, *d), documentos.items()))</code></pre>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Instalar un servidor es ejecutar código ajeno.</strong> Un servidor local tiene los permisos de tu usuario. Y las descripciones de sus herramientas las lee el modelo, así que pueden llevar órdenes escondidas.</p>
+<p><strong>El teléfono escacharrado.</strong> Cada resumen pierde detalles. Si un trabajador malinterpreta su encargo, el orquestador recibe una conclusión limpia y equivocada.</p>
+<p><strong>Encargos vagos.</strong> «Investiga el tema» hace que tres trabajadores busquen lo mismo. Cada uno necesita un objetivo, un formato de salida y unos límites.</p>
+<p><strong>Depurar cuesta mucho más.</strong> Con cinco agentes en paralelo hacen falta trazas de cada uno para entender qué ha pasado.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Añade al servidor la herramienta <code>buscar_politica(consulta)</code> usando el buscador del <a href="../modulos/13-rag.html">módulo 13</a>.</p>
+<details><summary>Pista</summary><p>Una entrada más en <code>HERRAMIENTAS</code> y una rama más en <code>atender</code>. Cuida la descripción: es todo lo que verá el modelo.</p></details>
+</li>
+<li>
+<p>Conecta el agente del <a href="../modulos/15-agentes.html">módulo 15</a> al servidor MCP: que descubra las herramientas en lugar de tenerlas escritas.</p>
+<details><summary>Pista</summary><p><code>para_el_modelo</code> ya traduce la descripción. Falta crear una función por herramienta que llame a <code>c.pedir("tools/call", ...)</code>.</p></details>
+</li>
+<li>
+<p>Haz que el orquestador detecte contradicciones: dos trabajadores que dan plazos distintos para lo mismo.</p>
+<details><summary>Pista</summary><p>Necesitas que cada hallazgo diga a qué se refiere con palabras comparables. Pide un formato más estricto a los trabajadores.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">Cambios de MCP 2026-07-28</a>. Lo que ha cambiado y por qué.</li>
+<li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">How We Built Our Multi-Agent Research System</a> (Anthropic, 2025). De aquí salen las cifras de gasto.</li>
+<li><a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a> (Cemri y otros, 2025). Un catálogo de fallos reales.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/16-mcp-y-multiagente">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="15-agentes.html"><span>Anterior</span><b>Agentes</b></a><a href="17-difusion.html"><span>Siguiente</span><b>Difusión y modelos generativos</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+</body></html>

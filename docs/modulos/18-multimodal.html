@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelos multimodales | ia desde dentro</title>
+<meta name="description" content="¿Cómo comparten espacio una foto y su descripción? Entrenando dos redes para que lo que va junto caiga en el mismo sitio.">
+<meta property="og:title" content="Modelos multimodales | ia desde dentro"><meta property="og:description" content="¿Cómo comparten espacio una foto y su descripción? Entrenando dos redes para que lo que va junto caiga en el mismo sitio.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../" data-modulo="18-multimodal">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 18 de 26</p>
+  <h1>Modelos multimodales</h1>
+  <p class="pregunta">¿Cómo comparten espacio una foto y su descripción? Entrenando dos redes para que lo que va junto caiga en el mismo sitio.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a> y <a href="../modulos/06-atencion.html">Atención</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Tienes diez mil fotos sin etiquetar y quieres las que muestran «un triángulo amarillo». Un clasificador normal no sirve: solo conoce las categorías con las que lo entrenaron.</p>
+<p>Pero si una red convierte imágenes en vectores, otra convierte frases en vectores, y las dos se entrenan para que cada foto quede cerca de su descripción, buscar es medir distancias. Y clasificar también: escribes las categorías como frases y miras cuál queda más cerca. Aunque te las acabes de inventar.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. El modelo ha visto cruces verdes y círculos rojos, pero ninguna cruz roja. ¿La reconoce?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Sí, porque ya conoce el rojo y las cruces</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>A veces</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Nunca</span></label></div><div class="respuesta"><p>Acierta el 45 % de las combinaciones que no vio, frente al 99 % de las que sí. Reconoce por separado el color (96 %) y la forma (97 %), y aun así le cuesta juntarlos en algo nuevo.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="clip-el-mismo-mapa-para-imagenes-y-textos">CLIP: el mismo mapa para imágenes y textos</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/18-clip-claro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-clip-oscuro.svg" alt="Cuatro imágenes y cuatro textos pasan por codificadores separados. Una matriz compara todos con todos: el entrenamiento sube los valores de la diagonal, que son las parejas correctas, y baja el resto." width="640" height="416" loading="lazy"></div></figure>
+<p>En cada paso entran <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> parejas de imagen y texto. Se calcula el parecido de todas con todas, que es una tabla de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x000D7;</mo><mi>N</mi></mrow></math>. Las parejas verdaderas están en la diagonal, y la pérdida pide que ganen en su fila y en su columna:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo minsize="1.2em" maxsize="1.2em">[</mo><mtext>EC</mtext><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mrow><mi>s</mi></mrow></msup><mspace width="0.167em" /><mi>I</mi><mspace width="0.167em" /><msup><mi>T</mi><mo>&#x022A4;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mtext>EC</mtext><mo stretchy="false">&#x00028;</mo><msup><mi>e</mi><mrow><mi>s</mi></mrow></msup><mspace width="0.167em" /><mi>T</mi><mspace width="0.167em" /><msup><mi>I</mi><mo>&#x022A4;</mo></msup><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
+<p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>I</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> son las matrices con los vectores de las imágenes y de los textos, EC es la entropía cruzada con la diagonal como respuesta correcta y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> una escala que también se aprende. Nadie tiene que etiquetar a mano: internet está llena de fotos con un texto al lado, aunque muchos sean malos y haya que filtrarlos.</p>
+<ia-animacion nombre="clip" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/clip.gif" alt="Cuatro imágenes y cuatro frases se convierten en vectores. Una tabla compara todas con todas y, al entrenar, los parecidos altos se quedan en la diagonal. Después se clasifica una imagen nueva."></noscript>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/18-zero-shot-claro.svg" alt="Una imagen de un perro se codifica y se compara con tres frases: una foto de un gato, de un perro y de un coche. La similitud mayor es la de perro y esa es la clase elegida. Valores de ejemplo." width="640" height="356" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-zero-shot-oscuro.svg" alt="Una imagen de un perro se codifica y se compara con tres frases: una foto de un gato, de un perro y de un coche. La similitud mayor es la de perro y esa es la clase elegida. Valores de ejemplo." width="640" height="356" loading="lazy"></div></figure>
+<h3 id="una-imagen-dentro-de-un-modelo-de-lenguaje">Una imagen dentro de un modelo de lenguaje</h3>
+<p>CLIP compara, pero no conversa. Para que un modelo de lenguaje «vea», hay que darle la imagen en su idioma, que son los tokens:</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/18-imagen-en-un-llm-claro.svg" alt="Una imagen se corta en nueve parches. Un codificador visual y una proyección los convierten en tokens que se colocan junto a los tokens de la pregunta. El LLM lee la secuencia completa y responde." width="640" height="358" loading="lazy"><img class="solo-oscuro" src="../diagramas/18-imagen-en-un-llm-oscuro.svg" alt="Una imagen se corta en nueve parches. Un codificador visual y una proyección los convierten en tokens que se colocan junto a los tokens de la pregunta. El LLM lee la secuencia completa y responde." width="640" height="358" loading="lazy"></div></figure>
+<ol>
+<li>La imagen se corta en <strong>parches</strong> cuadrados, como un mosaico.</li>
+<li>Un codificador visual convierte cada parche en un vector.</li>
+<li>Un <strong>proyector</strong> adapta esos vectores al tamaño que usa el modelo de lenguaje.</li>
+<li>Se colocan en la secuencia junto a los tokens de la pregunta. A partir de ahí es atención normal.</li>
+</ol>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/18-multimodal/clip.py
+python modulos/18-multimodal/parches.py</code></pre>
+<p>La pérdida de CLIP son tres líneas (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/18-multimodal/clip.py"><code>clip.py</code></a>):</p>
+<pre tabindex="0"><code>s = self.imagen(imagenes) @ self.frase(frases).transponer(<span class="cod-n">1</span>, <span class="cod-n">0</span>) * self.log_escala.exp()
+y = np.arange(len(frases))
+<span class="cod-k">return</span> (entropia_cruzada(s, y) + entropia_cruzada(s.transponer(<span class="cod-n">1</span>, <span class="cod-n">0</span>), y)) * <span class="cod-n">0.5</span></code></pre>
+<p>Con dibujos de 10×10 píxeles, eligiendo entre 16 descripciones (al azar, un 6 %):</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Prueba</th>
+<th class="num" scope="col">Acierto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Combinaciones vistas al entrenar</td>
+<td class="num">99 %</td>
+</tr>
+<tr>
+<td>Combinaciones nuevas</td>
+<td class="num">45 %</td>
+</tr>
+<tr>
+<td>Solo el color</td>
+<td class="num">96 %</td>
+</tr>
+<tr>
+<td>Solo la forma</td>
+<td class="num">97 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/18-multimodal/parches.py"><code>parches.py</code></a> construye un modelo mínimo que responde preguntas sobre imágenes y enseña el recorrido:</p>
+<pre tabindex="0"><code>imagen (2, 10, 10, 3) -&gt; parches (2, 4, 75) -&gt; tokens visuales (2, 4, 32) -&gt; con la pregunta (2, 5, 32)</code></pre>
+<p>Acierta el color el 100 % de las veces y la forma el 97 %, con la misma imagen y distinta pregunta. También calcula por qué las fotos grandes salen caras, con parches de 14×14:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Imagen</th>
+<th class="num" scope="col">Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>224×224</td>
+<td class="num">256</td>
+</tr>
+<tr>
+<td>448×448</td>
+<td class="num">1.024</td>
+</tr>
+<tr>
+<td>1344×1344</td>
+<td class="num">9.216</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una foto grande puede ocupar más contexto que un capítulo de un libro. Por eso muchos modelos reducen o agrupan los parches.</p>
+<p>Para trabajar de verdad hay CLIP y SigLIP ya entrenados en <code>open_clip</code> y en <code>transformers</code>, que funcionan en un portátil.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Junta mal lo que conoce por separado.</strong> «Un perro persigue a un gato» y «un gato persigue a un perro» le parecen casi iguales. Entiende qué cosas hay, y peor cómo se relacionan.</p>
+<p><strong>Lee los carteles.</strong> Si pegas a una manzana un papel que dice «iPod», un modelo como CLIP puede creerse el papel. Con modelos que actúan, un texto dentro de una imagen es una vía de <a href="../modulos/22-seguridad.html">ataque</a>.</p>
+<p><strong>Los detalles pequeños desaparecen.</strong> Un número diminuto en una factura puede ocupar menos que un parche. Recorta y amplía antes de preguntar.</p>
+<p><strong>Ve lo que espera ver.</strong> Si preguntas «¿de qué color es el paraguas?» y no hay paraguas, es fácil que conteste un color.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Añade más formas y colores manteniendo fuera las mismas tres combinaciones. ¿Mejora con las nuevas?</p>
+<details><summary>Pista</summary><p>Con más variedad, memorizar parejas deja de compensar y sale más a cuenta aprender color y forma por separado.</p></details>
+</li>
+<li>
+<p>Sustituye la entropía cruzada por la pérdida sigmoide de SigLIP: cada celda de la tabla es una pregunta de sí o no.</p>
+<details><summary>Pista</summary><p>Es <code>-log(sigmoide(z * (s + b)))</code>, con <code>z</code> igual a 1 en la diagonal y a −1 fuera. Necesita un sesgo <code>b</code> que empiece negativo, porque casi todas las celdas son «no».</p></details>
+</li>
+<li>
+<p>En <code>parches.py</code>, imprime a qué parche mira la pregunta «¿forma?». ¿Tiene sentido?</p>
+<details><summary>Pista</summary><p>La variable <code>pesos</code> ya lo contiene. El color se puede leer en un solo parche. La forma, no.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language Supervision</a> (Radford y otros, 2021). CLIP.</li>
+<li><a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words</a> (Dosovitskiy y otros, 2020). Los parches y el transformer de visión.</li>
+<li><a href="https://arxiv.org/abs/2304.08485">Visual Instruction Tuning</a> (Liu y otros, 2023). LLaVA, el puente sencillo entre un codificador visual y un modelo de lenguaje.</li>
+<li><a href="https://arxiv.org/abs/2303.15343">Sigmoid Loss for Language Image Pre-Training</a> (Zhai y otros, 2023). SigLIP.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/18-multimodal">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="17-difusion.html"><span>Anterior</span><b>Difusión y modelos generativos</b></a><a href="19-refuerzo.html"><span>Siguiente</span><b>Aprendizaje por refuerzo</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+</body></html>

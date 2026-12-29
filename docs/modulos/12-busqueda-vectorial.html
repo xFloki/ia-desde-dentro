@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Búsqueda vectorial | ia desde dentro</title>
+<meta name="description" content="¿Cómo se encuentra lo parecido entre millones sin mirarlo todo? Organizando los vectores antes de que llegue la pregunta.">
+<meta property="og:title" content="Búsqueda vectorial | ia desde dentro"><meta property="og:description" content="¿Cómo se encuentra lo parecido entre millones sin mirarlo todo? Organizando los vectores antes de que llegue la pregunta.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="12-busqueda-vectorial">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 12 de 26</p>
+  <h1>Búsqueda vectorial</h1>
+  <p class="pregunta">¿Cómo se encuentra lo parecido entre millones sin mirarlo todo? Organizando los vectores antes de que llegue la pregunta.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/05-embeddings.html">Embeddings</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Tienes un millón de párrafos convertidos en vectores y una pregunta. La forma segura de encontrar los diez más parecidos es compararla con el millón. Funciona, y para unos miles es lo mejor que puedes hacer. Con cien millones y mil preguntas por segundo, no.</p>
+<p>Piensa en cómo buscas una calle en una ciudad que no conoces. No recorres todas: vas al barrio y miras allí. A cambio aceptas un riesgo pequeño, que la calle esté justo al otro lado de la linde.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Hay 6.000 vectores. ¿Cuántas comparaciones hacen falta para encontrar casi siempre los diez más cercanos?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Unas 3.000, la mitad</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Unas 1.000</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Unas 200</span></label></div><div class="respuesta"><p>Con un grafo HNSW bastan 157 para acertar el 98 %, y 219 para acertarlos todos en esta prueba. Y la ventaja crece con el tamaño: con el doble de vectores hacen falta muy pocas comparaciones más.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<p>La búsqueda pasa a ser <strong>aproximada</strong>. Su calidad se mide con el <strong>recall</strong>: de los diez vecinos verdaderos, cuántos ha encontrado.</p>
+<h3 id="ivf-mirar-solo-en-los-barrios-cercanos">IVF: mirar solo en los barrios cercanos</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/12-ivf-claro.svg" alt="Seis grupos de puntos, cada uno con su centroide. La consulta compara primero con los centroides y busca solo en las dos celdas más cercanas; las otras cuatro no se miran." width="640" height="386" loading="lazy"><img class="solo-oscuro" src="../diagramas/12-ivf-oscuro.svg" alt="Seis grupos de puntos, cada uno con su centroide. La consulta compara primero con los centroides y busca solo en las dos celdas más cercanas; las otras cuatro no se miran." width="640" height="386" loading="lazy"></div></figure>
+<p>Se agrupan los vectores en celdas con k-medias. Al buscar se compara la pregunta con los centros, se eligen las celdas más próximas y solo se mira dentro. El número de celdas que se visitan, las <strong>sondas</strong>, regula el equilibrio entre rapidez y acierto.</p>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Busca en unas celdas y no en todas.</p>
+<figure class="lamina" data-lab="vectores"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h3 id="hnsw-autopistas-y-calles">HNSW: autopistas y calles</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/12-hnsw-claro.svg" alt="Tres capas de un grafo. La búsqueda entra por la capa superior, que tiene pocos nodos, avanza hacia el más cercano a la consulta, baja de capa y repite hasta encontrar el vecino en la capa cero, que tiene todos." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/12-hnsw-oscuro.svg" alt="Tres capas de un grafo. La búsqueda entra por la capa superior, que tiene pocos nodos, avanza hacia el más cercano a la consulta, baja de capa y repite hasta encontrar el vecino en la capa cero, que tiene todos." width="640" height="440" loading="lazy"></div></figure>
+<p>Cada vector es un nodo unido a sus vecinos. Se entra por una capa superior con pocos nodos y saltos largos, se avanza siempre hacia el más parecido y se va bajando de capa hasta la inferior, que los tiene todos. El ajuste <code>ef</code> dice cuántos candidatos se mantienen vivos en la búsqueda.</p>
+<ia-animacion nombre="hnsw" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/hnsw.gif" alt="Noventa puntos en tres niveles. La búsqueda entra por el nivel con pocos puntos, salta hacia la consulta, baja de nivel y termina junto al punto más cercano."></noscript>
+<h3 id="ocupar-menos">Ocupar menos</h3>
+<p>Un vector de 1.024 números de 32 bits son 4 KB. Un millón, 4 GB en memoria. Hay dos formas de adelgazar:</p>
+<ul>
+<li><strong>int8</strong>: cada número en un byte. Cuatro veces menos y casi sin pérdida.</li>
+<li><strong>Binario</strong>: solo el signo, un bit. Treinta y dos veces menos. Se usa para una criba rápida y luego se reordenan los finalistas con los vectores originales.</li>
+</ul>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/12-busqueda-vectorial/indices.py</code></pre>
+<p>La búsqueda IVF, una vez hechas las celdas, son cuatro líneas (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/12-busqueda-vectorial/indices.py"><code>indices.py</code></a>):</p>
+<pre tabindex="0"><code>cerca = np.argsort(-(self.C @ q))[:sondas]
+ids = np.concatenate([self.listas[c] <span class="cod-k">for</span> c <span class="cod-k">in</span> cerca])
+mejores = ids[np.argsort(-(self.X[ids] @ q))[:k]]
+<span class="cod-k">return</span> mejores, len(ids) + len(self.C)</code></pre>
+<p>6.000 vectores de 48 dimensiones, buscando los diez más cercanos:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Índice</th>
+<th class="num" scope="col">Recall</th>
+<th class="num" scope="col">Comparaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exacta</td>
+<td class="num">100 %</td>
+<td class="num">6.000</td>
+</tr>
+<tr>
+<td>IVF, 1 sonda</td>
+<td class="num">90 %</td>
+<td class="num">170</td>
+</tr>
+<tr>
+<td>IVF, 4 sondas</td>
+<td class="num">100 %</td>
+<td class="num">399</td>
+</tr>
+<tr>
+<td>HNSW, ef = 10</td>
+<td class="num">98 %</td>
+<td class="num">157</td>
+</tr>
+<tr>
+<td>HNSW, ef = 40</td>
+<td class="num">100 %</td>
+<td class="num">219</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Compresión</th>
+<th class="num" scope="col">Recall</th>
+<th class="num" scope="col">Tamaño</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>float32</td>
+<td class="num">100 %</td>
+<td class="num">1.125 KB</td>
+</tr>
+<tr>
+<td>int8</td>
+<td class="num">97 %</td>
+<td class="num">281 KB</td>
+</tr>
+<tr>
+<td>Binario, reordena 10</td>
+<td class="num">28 %</td>
+<td class="num">35 KB</td>
+</tr>
+<tr>
+<td>Binario, reordena 100</td>
+<td class="num">96 %</td>
+<td class="num">35 KB</td>
+</tr>
+</tbody>
+</table></div>
+<p>El 28 % es la lección de la tabla: la versión binaria sola no sirve. Con cien finalistas reordenados, sí. Los originales siguen haciendo falta, pero pueden vivir en disco.</p>
+<p>Para un proyecto real: hasta unos cien mil vectores, NumPy y búsqueda exacta. Si ya tienes PostgreSQL, <code>pgvector</code>. Más allá, FAISS como biblioteca o una base dedicada como Qdrant, Weaviate o Milvus.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Rápido y equivocado se parece a rápido.</strong> Un índice aproximado no avisa cuando se deja algo. Mide el recall comparándolo con la búsqueda exacta sobre una muestra de tus preguntas.</p>
+<p><strong>Los filtros rompen los índices.</strong> «Lo más parecido, pero solo de 2024 y en español» puede dejar al grafo sin caminos. Cada base lo resuelve a su manera, y conviene probarlo.</p>
+<p><strong>Borrar no es gratis.</strong> En HNSW, quitar un nodo deja agujeros, así que muchas bases solo lo marcan como borrado y hay que reconstruir de vez en cuando.</p>
+<p><strong>Siempre devuelve algo.</strong> Los diez más cercanos existen aunque ninguno venga al caso. Hace falta un umbral o un paso posterior que diga «aquí no está».</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Dibuja el recall frente al número de comparaciones para IVF con 20, 80 y 320 celdas. ¿Cuál es la mejor curva?</p>
+<details><summary>Pista</summary><p>Con muchas celdas cada una es pequeña, pero hay más centros que comparar. Una regla habitual es usar un número de celdas cercano a la raíz del número de vectores.</p></details>
+</li>
+<li>
+<p>Genera los vectores sin grupos (<code>0.6</code> por un número muy grande). ¿Qué les pasa a los índices?</p>
+<details><summary>Pista</summary><p>Al azar puro, en muchas dimensiones, todos los puntos quedan casi a la misma distancia. Los embeddings reales sí tienen estructura, y los índices viven de ella.</p></details>
+</li>
+<li>
+<p>Combina IVF e int8: guarda las celdas comprimidas y reordena los 50 mejores con los originales.</p>
+<details><summary>Pista</summary><p>Es la forma de <code>buscar_binario</code>, cambiando la distancia de Hamming por el producto con los vectores int8.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1603.09320">Efficient and robust approximate nearest neighbor search using HNSW graphs</a> (Malkov y Yashunin, 2016). Uno de los índices más usados hoy.</li>
+<li><a href="https://arxiv.org/abs/2401.08281">The Faiss library</a> (Douze y otros, 2024). Un buen repaso de todas las opciones y sus compromisos.</li>
+<li><a href="https://arxiv.org/abs/2210.07316">MTEB</a> (Muennighoff y otros, 2022). Cómo se comparan los modelos de embeddings.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/12-busqueda-vectorial">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="11-prompting.html"><span>Anterior</span><b>Prompting y salidas estructuradas</b></a><a href="13-rag.html"><span>Siguiente</span><b>RAG</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/vectores.js"></script>
+</body></html>

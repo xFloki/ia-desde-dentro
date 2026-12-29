@@ -46,7 +46,7 @@ El célebre **word2vec** llega a un resultado muy parecido por otro camino: entr
 
 ### Medir el parecido
 
-La medida habitual es el **coseno** del ángulo entre los dos vectores. Vale 1 si apuntan en la misma dirección y 0 si no tienen nada que ver. No depende de la longitud, que suele reflejar solo lo frecuente que es la palabra.
+La medida habitual es el **coseno** del ángulo entre los dos vectores. Vale 1 si apuntan en la misma dirección, 0 si son perpendiculares y −1 si apuntan en sentidos opuestos. No depende de la longitud, que suele reflejar solo lo frecuente que es la palabra.
 
 $$\cos(a, b) = \frac{a \cdot b}{\lVert a\rVert\,\lVert b\rVert}$$
 
@@ -128,5 +128,5 @@ En la práctica se usa un modelo ya entrenado. El laboratorio de arriba funciona
 ## Para saber más
 
 - [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781) (Mikolov y otros, 2013). El artículo de word2vec.
-- [Improving Distributional Similarity with Lessons Learned from Word Embeddings](https://aclanthology.org/Q15-1016/) (Levy, Goldberg y Dagan, 2015). Por qué contar bien iguala a las redes. La receta de este módulo sigue sus consejos.
+- [Improving Distributional Similarity with Lessons Learned from Word Embeddings](https://aclanthology.org/Q15-1016/) (Levy, Goldberg y Dagan, 2015). Por qué contar bien, con los ajustes adecuados, puede igualar a las redes. La receta de este módulo sigue sus consejos.
 - [Sentence-BERT](https://arxiv.org/abs/1908.10084) (Reimers y Gurevych, 2019). El paso de palabras a frases enteras.

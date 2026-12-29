@@ -1,0 +1,422 @@
+"""Genera la web de docs/ a partir de los README de los módulos.
+
+    pip install -e ".[web]"
+    python herramientas/construir_web.py
+    python -m http.server -d docs
+
+Los README mandan: lo que se lee en GitHub y en la web sale del mismo texto. Aquí solo se
+traducen las marcas (preguntas, diagramas, animaciones y laboratorios) a piezas interactivas.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import posixpath
+import re
+import textwrap
+import unicodedata
+from pathlib import Path
+
+import markdown
+from latex2mathml.converter import convert as a_mathml
+
+RAIZ = Path(__file__).resolve().parents[1]
+DOCS = RAIZ / "docs"
+PLANTILLAS = RAIZ / "herramientas" / "web"
+GITHUB = "https://github.com/xFloki/ia-desde-dentro"
+WEB = "https://xfloki.github.io/ia-desde-dentro/"
+TEMARIO = json.loads((PLANTILLAS / "temario.json").read_text(encoding="utf-8"))
+
+
+def sin_tildes(texto: str) -> str:
+    plano = unicodedata.normalize("NFD", texto).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", plano.lower()).strip("-")
+
+
+def sin_etiquetas(texto: str) -> str:
+    return re.sub(r"<[^>]+>", "", texto)
+
+
+# ---------------------------------------------------------------- código con color
+
+CLAVES = ("and as assert async await break class continue def del elif else except finally for from "
+          "if import in is lambda not or pass raise return try while with yield None True False").split()
+PIEZAS = re.compile(
+    r"(?P<c>#[^\n]*)|(?P<s>[rfb]?\"\"\".*?\"\"\"|[rfb]?\"[^\"\n]*\"|[rfb]?'[^'\n]*')"
+    r"|(?P<n>\b\d[\d_.]*(?:e-?\d+)?\b)|(?P<k>\b(?:" + "|".join(CLAVES) + r")\b)", re.S)
+
+
+def colorear(codigo: str) -> str:
+    salida, fin = [], 0
+    for m in PIEZAS.finditer(codigo):
+        salida.append(html.escape(codigo[fin:m.start()], quote=False))
+        texto = html.escape(m[0], quote=False)
+        salida.append(texto if m["s"] else f'<span class="cod-{m.lastgroup}">{texto}</span>')
+        fin = m.end()
+    return "".join(salida) + html.escape(codigo[fin:], quote=False)
+
+
+# ---------------------------------------------------------------- de README a HTML
+
+class Pagina:
+    """Convierte un Markdown del repositorio. `carpeta` es donde está; `base`, cómo se vuelve a docs/."""
+
+    def __init__(self, carpeta: str, base: str = "../"):
+        self.carpeta, self.base = carpeta, base
+        self.guardado: list[str] = []
+        self.labs: list[str] = []
+        self.animaciones = 0
+        self.preguntas = 0
+
+    # Los trozos especiales se sustituyen por una palabra clave y se devuelven al final.
+    def guardar(self, trozo: str) -> str:
+        self.guardado.append(trozo)
+        return f"QZBLOQUE{len(self.guardado) - 1}ZQ"
+
+    def enlace(self, url: str) -> str:
+        if url.startswith(WEB):
+            return self.base + url[len(WEB):]
+        if re.match(r"[a-z]+:|#", url):
+            return url
+        ruta, _, ancla = url.partition("#")
+        destino = posixpath.normpath(posixpath.join(self.carpeta, ruta))
+        if not (RAIZ / destino).exists():
+            raise SystemExit(f"Enlace roto en {self.carpeta}: {url}")
+        almohadilla = "#" + sin_tildes(ancla) if ancla else ""
+        if m := re.fullmatch(r"modulos/([^/]+)(/README\.md)?", destino):
+            return f"{self.base}modulos/{m[1]}.html{almohadilla}"
+        if m := re.fullmatch(r"guias/([^/]+)\.md", destino):
+            return f"{self.base}guias/{m[1]}.html{almohadilla}"
+        if destino.startswith("docs/") and not destino.endswith(".md"):
+            return self.base + destino[5:]
+        tipo = "tree" if (RAIZ / destino).is_dir() else "blob"
+        return f"{GITHUB}/{tipo}/main/{destino}" + ("#" + ancla if ancla else "")
+
+    def bloque_codigo(self, m: re.Match) -> str:
+        sangria, lenguaje, codigo = m[1], m[2], textwrap.dedent(m[3])
+        if lenguaje == "bash":
+            trozo = f'<pre class="terminal" tabindex="0"><code>{html.escape(codigo.rstrip(), quote=False)}</code></pre>'
+        elif lenguaje == "python":
+            trozo = f'<pre tabindex="0"><code>{colorear(codigo.rstrip())}</code></pre>'
+        else:
+            trozo = f'<pre tabindex="0"><code>{html.escape(codigo.rstrip(), quote=False)}</code></pre>'
+        return f"\n{sangria}{self.guardar(trozo)}\n"
+
+    def formula(self, m: re.Match) -> str:
+        return "\n\n" + self.guardar(
+            '<div class="formula" tabindex="0" role="group" aria-label="Fórmula">'
+            f"{a_mathml(m[1].strip(), display='block')}</div>") + "\n\n"
+
+    def diagrama(self, m: re.Match) -> str:
+        nombre = re.search(r"diagramas/([\w-]+)-claro\.svg", m[0])[1]
+        alt = re.search(r'alt="([^"]*)"', m[0])[1]
+        ruta = f"{self.base}diagramas/{nombre}"
+        ancho, alto = medidas(DOCS / "diagramas" / f"{nombre}-claro.svg")
+        def imagen(tema):
+            return (f'<img class="solo-{tema}" src="{ruta}-{tema}.svg" alt="{alt}" width="{ancho}" '
+                    f'height="{alto}" loading="lazy">')
+        return "\n\n" + self.guardar(
+            f'<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama">'
+            f"{imagen('claro')}{imagen('oscuro')}</div></figure>") + "\n\n"
+
+    def animacion(self, m: re.Match) -> str:
+        self.animaciones += 1
+        imagen = re.search(r'alt="([^"]*)" src="[^"]*?(animaciones/gif/[^"]+)"', m[2])
+        ident = ' id="animacion"' if self.animaciones == 1 else ""
+        return "\n\n" + self.guardar(
+            f'<ia-animacion nombre="{m[1]}"{ident}></ia-animacion>'
+            f'<noscript><img src="{self.base}{imagen[2]}" alt="{imagen[1]}"></noscript>') + "\n\n"
+
+    def laboratorio(self, m: re.Match) -> str:
+        self.labs.append(m[1])
+        frase = re.search(r"\*\*Laboratorio\.\*\* \[([^\]]+)\]", m[2])[1]
+        return (f"\n\n### Laboratorio\n\n{frase}.\n\n" + self.guardar(
+            f'<figure class="lamina" data-lab="{m[1]}"><p>Este laboratorio necesita JavaScript.</p></figure>')
+            + "\n\n")
+
+    def pregunta(self, m: re.Match) -> str:
+        self.preguntas += 1
+        nombre, cuerpo = f"p{self.preguntas}", m[2]
+        enunciado = re.search(r"\*\*(.+?)\*\*\s*\n", cuerpo)[1]
+        opciones = re.findall(r"^- \*\*([A-E])\.\*\* (.+)$", cuerpo, re.M)
+        letra, respuesta = re.search(
+            r"<summary>[^<]*</summary>\s*\*\*([A-E])\.\*\*\s*(.+?)\s*</details>", cuerpo, re.S).groups()
+        if letra not in dict(opciones):
+            raise SystemExit(f"{self.carpeta}: la respuesta {letra} no está entre las opciones")
+        filas = "".join(
+            f'<label class="opcion"><input type="radio" name="{nombre}" value="{a.lower()}">'
+            f"<span>{self.en_linea(t)}</span></label>" for a, t in opciones)
+        final = m[1].strip() == "final"
+        intro = "" if final else "Antes de seguir, apuesta. "
+        revela = ' data-revela="al-acertar"' if final else ""
+        return "\n\n" + self.guardar(
+            f'<fieldset class="pregunta-caja" data-correcta="{letra.lower()}"{revela}>'
+            f"<legend>{intro}{self.en_linea(enunciado)}</legend>"
+            f'<div class="opciones">{filas}</div>'
+            f'<div class="respuesta">{self.convertir(respuesta)}</div></fieldset>') + "\n\n"
+
+    def desplegable(self, m: re.Match) -> str:
+        cuerpo = self.convertir(textwrap.dedent(m[3]))
+        return f"{m[1]}{self.guardar(f'<details><summary>{m[2]}</summary>{cuerpo}</details>')}"
+
+    def en_linea(self, texto: str) -> str:
+        return re.sub(r"^<p>|</p>$", "", self.convertir(texto).strip())
+
+    def convertir(self, texto: str) -> str:
+        texto = re.sub(r"^( *)```(\w*)\n(.*?)^ *```[ ]*$", self.bloque_codigo, texto, flags=re.S | re.M)
+        # Lo que va entre comillas invertidas no se toca: puede llevar $ o < >.
+        texto = re.sub(r"(?<!`)`([^`\n]+)`(?!`)",
+                       lambda m: self.guardar(f"<code>{html.escape(m[1], quote=False)}</code>"), texto)
+        texto = re.sub(r"\$\$(.+?)\$\$", self.formula, texto, flags=re.S)
+        texto = re.sub(r"(?<![\\$\w])\$([^$\n]+?)\$(?!\d)", lambda m: self.guardar(a_mathml(m[1])), texto)
+        texto = re.sub(r"<!-- pregunta: (\w+) -->(.*?)<!-- /pregunta -->", self.pregunta, texto, flags=re.S)
+        texto = re.sub(r"<!-- animacion: ([\w-]+) -->(.*?)<!-- /animacion -->", self.animacion, texto, flags=re.S)
+        texto = re.sub(r"<!-- laboratorio: ([\w-]+) -->(.*?)<!-- /laboratorio -->", self.laboratorio, texto, flags=re.S)
+        texto = re.sub(r"<picture>.*?</picture>", self.diagrama, texto, flags=re.S)
+        texto = re.sub(r"^( *)<details><summary>(.*?)</summary>(.*?)</details>", self.desplegable, texto,
+                       flags=re.S | re.M)
+        # Avisos de GitHub: > [!IMPORTANT]
+        texto = re.sub(r"^> \[!\w+\]\n", "", texto, flags=re.M)
+        # Python-Markdown pide cuatro espacios en las listas; GitHub se conforma con dos o tres.
+        texto = re.sub(r"^ {2,3}(?=\S)", "    ", texto, flags=re.M)
+
+        cuerpo = markdown.markdown(texto, extensions=["tables", "sane_lists"])
+        cuerpo = re.sub(r'(<a href=")([^"]+)"', lambda m: f'{m[1]}{self.enlace(html.unescape(m[2]))}"', cuerpo)
+        cuerpo = re.sub(r"<table>.*?</table>", lambda m: tabla(m[0]), cuerpo, flags=re.S)
+        while "QZBLOQUE" in cuerpo:
+            cuerpo = re.sub(r"<p>QZBLOQUE(\d+)ZQ</p>", self.devolver_bloque, cuerpo)
+            cuerpo = re.sub(r"QZBLOQUE(\d+)ZQ", lambda m: self.guardado[int(m[1])], cuerpo)
+        return cuerpo
+
+    def devolver_bloque(self, m: re.Match) -> str:
+        trozo = self.guardado[int(m[1])]
+        return f"<p>{trozo}</p>" if trozo.startswith(("<code", "<math")) else trozo
+
+
+def medidas(svg: Path) -> tuple[int, int]:
+    caja = re.search(r'viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"', svg.read_text(encoding="utf-8")[:2000])
+    return round(float(caja[1])), round(float(caja[2]))
+
+
+NUMERO = re.compile(r"[-+−×~≈<>]?\s*[\d.,]+(\s*(%|s|ms|×|x|MB|GB|KB|M|€|\$|min|h|bits?))?|[-–—]")
+
+
+def tabla(texto: str) -> str:
+    """Envuelve la tabla para que se desplace sola y alinea las columnas de cifras."""
+    filas = re.findall(r"<tr>(.*?)</tr>", texto, re.S)
+    celdas = [re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", f, re.S) for f in filas]
+    cifras = {i for i in range(len(celdas[0]))
+              if len(celdas) > 1 and all(NUMERO.fullmatch(sin_etiquetas(c[i]).strip()) for c in celdas[1:])}
+    def fila(m):
+        i = -1
+        def celda(c):
+            nonlocal i
+            i += 1
+            clase = ' class="num"' if i in cifras else ""
+            alcance = ' scope="col"' if c[1] == "th" else ""
+            return f"<{c[1]}{clase}{alcance}>"
+        return re.sub(r"<(th|td)[^>]*>", celda, m[0])
+    texto = re.sub(r"<tr>.*?</tr>", fila, texto, flags=re.S)
+    return f'<div class="tabla" tabindex="0" role="group" aria-label="Tabla">{texto}</div>'
+
+
+# ---------------------------------------------------------------- páginas
+
+def poner_ids(cuerpo: str) -> tuple[str, list[tuple[str, str]]]:
+    vistos, indice = set(), []
+    def titulo(m):
+        ident = base = sin_tildes(html.unescape(sin_etiquetas(m[2])))
+        n = 2
+        while ident in vistos:
+            ident, n = f"{base}-{n}", n + 1
+        vistos.add(ident)
+        if m[1] == "2" or ident == "laboratorio":
+            indice.append((ident, sin_etiquetas(m[2])))
+        return f'<h{m[1]} id="{ident}">{m[2]}</h{m[1]}>'
+    return re.sub(r"<h([23])>(.*?)</h\1>", titulo, cuerpo, flags=re.S), indice
+
+
+def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estilos=(), guiones=()) -> str:
+    def nav(destino, texto, extra=""):
+        aqui = ' aria-current="page"' if destino == actual else ""
+        return f'<a href="{base}{destino}"{extra}{aqui}>{texto}</a>'
+    css = "".join(f'<link rel="stylesheet" href="{base}estilo/{e}.css">' for e in ("tokens", "componentes", *estilos))
+    js = "".join(f'<script type="module" src="{base}{g}"></script>' for g in ("js/web.js", *guiones))
+    datos = (f' data-base="{base}"' if base else "") + (f' data-modulo="{modulo}"' if modulo else "")
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content="{html.escape(descripcion)}">
+<meta property="og:title" content="{titulo}"><meta property="og:description" content="{html.escape(descripcion)}">
+<script>try{{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}}catch{{}}</script>
+<link rel="icon" href="{base}estilo/icono.svg">{css}
+</head>
+<body{datos}>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  {nav("index.html", "ia desde dentro", ' class="marca"')}
+  <a href="{base}index.html#temario" data-abre-temario>Temario</a>
+  {nav("laboratorios.html", "Laboratorios")}
+  {nav("glosario.html", "Glosario")}
+  <a class="solo-ancho" href="{GITHUB}">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+{contenido}
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="{GITHUB}/issues">cuéntalo en GitHub</a>.</p></div></footer>
+{js}
+</body></html>
+"""
+
+
+def leer_modulos() -> list[dict]:
+    modulos = []
+    for ruta in sorted((RAIZ / "modulos").glob("*/README.md")):
+        texto = ruta.read_text(encoding="utf-8")
+        cabecera, resto = texto.split("\n## ", 1)
+        partes = [p.strip() for p in cabecera.split("\n\n") if p.strip()]
+        numero, titulo = re.match(r"# (\d+) · (.+)", partes[0]).groups()
+        modulos.append(dict(
+            slug=ruta.parent.name, n=int(numero), titulo=titulo, entradilla=partes[1],
+            pregunta=re.search(r"¿[^?]+\?", partes[1])[0], previo=partes[2] if len(partes) > 2 else "",
+            cuerpo="## " + resto, lab=(re.findall(r"<!-- laboratorio: (\w+)", resto) or [None])[0]))
+    return modulos
+
+
+def pagina_modulo(m: dict, modulos: list[dict]) -> str:
+    p = Pagina(f"modulos/{m['slug']}")
+    cuerpo, indice = poner_ids(p.convertir(m["cuerpo"]))
+    entradilla = p.convertir(m["entradilla"]).replace("<p>", '<p class="pregunta">', 1)
+    previo = p.convertir(m["previo"]).replace("<p>", '<p class="ficha">', 1) if m["previo"] else ""
+    vecinos = []
+    for rotulo, i in (("Anterior", m["n"] - 2), ("Siguiente", m["n"])):
+        if 0 <= i < len(modulos):
+            v = modulos[i]
+            vecinos.append(f'<a href="{v["slug"]}.html"><span>{rotulo}</span><b>{v["titulo"]}</b></a>')
+    contenido = f"""<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo {m["n"]} de {len(modulos)}</p>
+  <h1>{m["titulo"]}</h1>
+  {entradilla}{previo}
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
+<article class="cuerpo">
+{cuerpo}
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="{GITHUB}/tree/main/modulos/{m["slug"]}">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho">{"".join(vecinos)}</div></nav>"""
+    guiones = (["animaciones/animaciones.js"] if p.animaciones else []) + [f"labs/{x}.js" for x in p.labs]
+    return armazon(f"{m['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
+                   m["slug"], estilos=["labs"] if p.labs else [], guiones=guiones)
+
+
+def pagina_guia(ruta: Path) -> str:
+    titulo, resto = ruta.read_text(encoding="utf-8").split("\n", 1)
+    titulo = titulo.removeprefix("# ").strip()
+    p = Pagina("guias")
+    entradilla, _, cuerpo = resto.strip().partition("\n\n")
+    cuerpo, indice = poner_ids(p.convertir(cuerpo))
+    contenido = f"""<header class="cabecera"><div class="ancho"><p class="numero">Guía</p><h1>{titulo}</h1>
+{p.convertir(entradilla).replace("<p>", '<p class="pregunta">', 1)}</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En esta guía"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
+<article class="cuerpo">{cuerpo}</article></div>"""
+    return armazon(f"{titulo} | ia desde dentro", sin_etiquetas(p.convertir(entradilla)), contenido, "../")
+
+
+def pagina_glosario(modulos: list[dict]) -> str:
+    por_slug = {m["slug"]: m for m in modulos}
+    terminos = json.loads((PLANTILLAS / "glosario.json").read_text(encoding="utf-8"))
+    grupos: dict[str, list] = {}
+    for t in sorted(terminos, key=lambda t: sin_tildes(t["termino"])):
+        grupos.setdefault(sin_tildes(t["termino"])[0].upper(), []).append(t)
+    secciones = []
+    for letra, lista in grupos.items():
+        filas = []
+        for t in lista:
+            m = por_slug[t["modulo"]]
+            ingles = t.get("ingles", "")
+            otro = f' <span class="ingles" lang="en">{html.escape(ingles)}</span>' if ingles and ingles.lower() != t["termino"].lower() else ""
+            filas.append(f'<div id="{sin_tildes(t["termino"])}"><dt>{html.escape(t["termino"])}{otro}</dt><dd>{html.escape(t["definicion"])} '
+                         f'<a href="modulos/{m["slug"]}.html">Módulo&nbsp;{m["n"]}, {m["titulo"]}</a></dd></div>')
+        clave = letra.lower()
+        secciones.append(f'<section class="letra-glosario" aria-labelledby="letra-{clave}"><h2 id="letra-{clave}">{letra}</h2>'
+                         f'<dl>{"".join(filas)}</dl></section>')
+    contenido = f"""<header class="cabecera"><div class="ancho"><h1>Glosario</h1><p class="pregunta">Cada término en una o dos frases, con el módulo donde se explica a fondo.</p></div></header>
+<div class="ancho glosario">
+<label class="control buscador" hidden>Buscar un término<input id="buscar" type="search" autocomplete="off" spellcheck="false"></label>
+<p id="cuantos" role="status"></p>
+{"".join(secciones)}
+</div>"""
+    return armazon("Glosario | ia desde dentro", "Definiciones cortas en español de los términos de inteligencia artificial que usa el curso.",
+                   contenido, actual="glosario.html", guiones=["js/glosario.js"])
+
+
+def pagina_laboratorios(modulos: list[dict]) -> str:
+    textos = json.loads((PLANTILLAS / "laboratorios.json").read_text(encoding="utf-8"))
+    miniaturas = PLANTILLAS / "miniaturas"
+    filas = []
+    for m in modulos:
+        if m["lab"]:
+            titulo, frase = textos[m["lab"]]
+            dibujo = (miniaturas / f'{m["lab"]}.svg').read_text(encoding="utf-8").strip()
+            filas.append(f'<li><a href="modulos/{m["slug"]}.html#laboratorio">{dibujo}<b>{titulo}</b></a><p>{frase}</p>'
+                         f'<p class="de">Del módulo {m["n"]}, {m["titulo"]}</p></li>')
+    contenido = f"""<header class="cabecera"><div class="ancho"><h1>Laboratorios</h1><p class="pregunta">{len(filas)} sitios donde tocar un control y ver qué cambia. Todo se calcula en tu navegador.</p></div></header>
+<ul class="ancho labs">{"".join(filas)}</ul>"""
+    return armazon("Laboratorios | ia desde dentro", f"{len(filas)} laboratorios interactivos de inteligencia artificial que funcionan en el navegador.",
+                   contenido, actual="laboratorios.html")
+
+
+def pagina_portada(modulos: list[dict]) -> str:
+    contenido = (PLANTILLAS / "portada.html").read_text(encoding="utf-8")
+    bloques = "".join(
+        f'<div class="bloque"><div><h3>{nombre}</h3><p>{resumen}</p></div><ul class="modulos">'
+        + "".join(f'<li><a href="modulos/{m["slug"]}.html"><span class="n">{m["n"]:02}</span><span class="t">{m["titulo"]}</span>'
+                  f'<span class="q">{m["pregunta"]}</span></a></li>' for m in modulos[a - 1:b]) + "</ul></div>"
+        for nombre, resumen, a, b in TEMARIO["bloques"])
+    contenido = contenido.replace("{{modulos}}", str(len(modulos))).replace("{{bloques}}", bloques)
+    return armazon("ia desde dentro: aprende inteligencia artificial construyéndola",
+                   f"{len(modulos)} módulos en español con explicaciones, laboratorios interactivos y código que se ejecuta en tu ordenador, sin claves ni servicios externos.",
+                   contenido, actual="index.html", estilos=["portada"], guiones=["js/portada.js", "js/visor.js"])
+
+
+def temario_js(modulos: list[dict]) -> str:
+    bloques = [[nombre, resumen, [[m["slug"], m["titulo"], m["pregunta"]] for m in modulos[a - 1:b]]]
+               for nombre, resumen, a, b in TEMARIO["bloques"]]
+    return ("// Lo escribe herramientas/construir_web.py a partir de los README.\n"
+            f"export const BLOQUES = {json.dumps(bloques, ensure_ascii=False, indent=1)};\n"
+            f"export const RUTAS = {json.dumps(TEMARIO['rutas'], ensure_ascii=False, indent=1)};\n")
+
+
+def temario_readme(modulos: list[dict]) -> str:
+    trozos = []
+    for nombre, resumen, a, b in TEMARIO["bloques"]:
+        filas = "\n".join(f'| {m["n"]} | [{m["titulo"]}](modulos/{m["slug"]}/README.md) | {m["pregunta"]} |' for m in modulos[a - 1:b])
+        trozos.append(f"### {nombre}\n\n{resumen}\n\n| | Módulo | Pregunta |\n|---|---|---|\n{filas}\n")
+    return "\n".join(trozos)
+
+
+def main():
+    modulos = leer_modulos()
+    paginas = {f"modulos/{m['slug']}.html": pagina_modulo(m, modulos) for m in modulos}
+    paginas |= {f"guias/{g.stem}.html": pagina_guia(g) for g in sorted((RAIZ / "guias").glob("*.md"))}
+    paginas |= {"index.html": pagina_portada(modulos), "glosario.html": pagina_glosario(modulos),
+                "laboratorios.html": pagina_laboratorios(modulos), "js/temario.js": temario_js(modulos), ".nojekyll": ""}
+    for nombre, texto in paginas.items():
+        destino = DOCS / nombre
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(texto, encoding="utf-8", newline="\n")
+    readme = RAIZ / "README.md"
+    texto = re.sub(r"(<!-- temario -->\n).*?(<!-- /temario -->)",
+                   lambda m: f"{m[1]}\n{temario_readme(modulos)}\n{m[2]}", readme.read_text(encoding="utf-8"), flags=re.S)
+    readme.write_text(texto, encoding="utf-8", newline="\n")
+    print(f"{len(paginas) - 2} páginas en {DOCS.relative_to(RAIZ)}/")
+
+
+if __name__ == "__main__":
+    main()

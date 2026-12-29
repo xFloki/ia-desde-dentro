@@ -6,7 +6,7 @@ Conviene haber leído antes [Transformer](../07-transformer/README.md).
 
 ## La idea
 
-Un modelo con 32 cabezas de atención conversa sobre un documento de 100.000 tokens. Solo para recordar lo que ha leído, sin contar sus pesos, necesita 52 GB de memoria. No cabe en una tarjeta gráfica normal, y es una sola conversación.
+Un modelo con 32 cabezas de atención conversa sobre un documento de 100.000 tokens. Solo para recordar lo que ha leído, sin contar sus pesos, necesita 52 GB de memoria (32 capas, 32 cabezas de 128 números y 16 bits por número). No cabe en una tarjeta gráfica normal, y es una sola conversación.
 
 De problemas así salen las mejoras de los últimos años. Ninguna cambia la idea de fondo: cada una ataca un coste concreto.
 
@@ -32,7 +32,7 @@ El GPT del módulo 7 suma un vector distinto por posición, y si el texto es má
 
 $$\langle R_i\,q,\; R_j\,k\rangle = \langle q,\; R_{j-i}\,k\rangle$$
 
-Aquí $R_i$ es el giro que toca a la posición $i$, $q$ una consulta y $k$ una clave. Dos palabras separadas por cuatro posiciones se relacionan igual al principio que en la página cien.
+Aquí $R_i$ es el giro que toca a la posición $i$, $q$ una consulta y $k$ una clave. Dos palabras separadas por cuatro posiciones se relacionan igual al principio que en la página cien. Eso no basta para leer textos mucho más largos que los del entrenamiento: suele hacer falta ajustar los giros.
 
 ### GQA: compartir la memoria
 
@@ -102,7 +102,7 @@ Mira qué experto se elige a lo largo del eje: `2222222222222222 111111111111111
 
 ## Dónde falla
 
-**La ventana larga no es atención larga.** Que quepan 100.000 tokens no significa que los use bien. Lo que está en medio se recuerda peor que lo del principio y lo del final.
+**La ventana larga no es atención larga.** Que quepan 100.000 tokens no significa que los use bien. En muchos modelos, lo que está en medio se recuerda peor que lo del principio y lo del final.
 
 **El MoE ahorra cálculo, no memoria.** Los expertos parados también tienen que estar cargados.
 

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprendizaje por refuerzo | ia desde dentro</title>
+<meta name="description" content="¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.">
+<meta property="og:title" content="Aprendizaje por refuerzo | ia desde dentro"><meta property="og:description" content="¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="19-refuerzo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 19 de 26</p>
+  <h1>Aprendizaje por refuerzo</h1>
+  <p class="pregunta">¿Cómo se aprende sin que nadie dé la respuesta correcta? Probando, recibiendo un premio o un castigo, y repitiendo más lo que salió bien.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/02-redes-neuronales.html">Redes neuronales</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Sueltas a un agente en un laberinto. No tiene mapa. Solo sabe que llegar a la meta da un punto, que hay una trampa que quita otro y que cada paso cuesta un poquito. Los primeros intentos son un desastre. Tras unos cientos, va directo a la salida.</p>
+<p>Nadie le ha enseñado el camino. Le han dicho <strong>qué</strong> se quiere conseguir y no <strong>cómo</strong>. Es una forma de aprender muy potente, y muy literal: hará exactamente lo que premies, aunque no sea lo que querías.</p>
+<fieldset class="pregunta-caja" data-correcta="a"><legend>Antes de seguir, apuesta. Hay un premio de 0,2 cerca y uno de 1 más lejos. Un agente que siempre repite lo mejor que conoce, ¿cuántas veces de 20 aprende a ir al grande?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>0</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>10</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>20</span></label></div><div class="respuesta"><p>Encuentra el pequeño y se conforma. Con un 90 % de movimientos al azar al principio, encuentra el grande las 20 veces. Sin explorar no hay nada mejor que descubrir.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/19-bucle-de-refuerzo-claro.svg" alt="El agente observa un estado y elige una acción. El entorno devuelve el nuevo estado y una recompensa, y el agente ajusta su política para conseguir más recompensa a largo plazo." width="640" height="326" loading="lazy"><img class="solo-oscuro" src="../diagramas/19-bucle-de-refuerzo-oscuro.svg" alt="El agente observa un estado y elige una acción. El entorno devuelve el nuevo estado y una recompensa, y el agente ajusta su política para conseguir más recompensa a largo plazo." width="640" height="326" loading="lazy"></div></figure>
+<h3 id="q-learning-ponerle-nota-a-cada-decision">Q-learning: ponerle nota a cada decisión</h3>
+<p>Se guarda una tabla <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math>: cuánto premio espero <strong>en total</strong> si en la situación <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> hago <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> y después actúo bien. Tras cada movimiento se corrige un poco:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02190;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003B7;</mi><mspace width="0.167em" /><mo minsize="1.2em" maxsize="1.2em">[</mo><mi>r</mi><mo>&#x0002B;</mo><mi>&#x003B3;</mi><msub><mo>max</mo><mrow><msup><mi>a</mi><mi>&#x02032;</mi></msup></mrow></msub><mi>Q</mi><mo stretchy="false">&#x00028;</mo><msup><mi>s</mi><mi>&#x02032;</mi></msup><mo>&#x0002C;</mo><msup><mi>a</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>Q</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo></mrow></math></div>
+<p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> es el premio recibido, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>s</mi><mi>&#x02032;</mi></msup></mrow></math> la nueva situación, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math> la tasa de aprendizaje y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B3;</mi></mrow></math> (algo menor que 1) hace que un premio lejano valga menos que uno inmediato. El corchete es la <strong>sorpresa</strong>: lo que ha pasado menos lo que esperaba.</p>
+<p>La información viaja hacia atrás. Primero aprende la casilla pegada a la meta, luego la anterior, y así hasta la salida.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/19-valores-en-laberinto-claro.svg" alt="Laberinto de cuatro filas por cinco columnas con muros. El valor de cada casilla es 0,9 elevado a los pasos que la separan de la casilla vecina a la meta, y la flecha indica la mejor acción." width="640" height="358" loading="lazy"><img class="solo-oscuro" src="../diagramas/19-valores-en-laberinto-oscuro.svg" alt="Laberinto de cuatro filas por cinco columnas con muros. El valor de cada casilla es 0,9 elevado a los pasos que la separan de la casilla vecina a la meta, y la flecha indica la mejor acción." width="640" height="358" loading="lazy"></div></figure>
+<ia-animacion nombre="refuerzo" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/refuerzo.gif" alt="Un agente recorre un laberinto al azar hasta encontrar el premio. El valor del premio se propaga hacia atrás partida a partida hasta marcar el mejor camino."></noscript>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Enseña a un agente a salir del laberinto.</p>
+<figure class="lamina" data-lab="refuerzo"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h3 id="gradiente-de-politica-subir-lo-que-salio-bien">Gradiente de política: subir lo que salió bien</h3>
+<p>Cuando hay demasiadas situaciones para una tabla, una red decide directamente. Prueba una acción y, si salió mejor de lo esperado, sube su probabilidad:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003B8;</mi><mo>&#x02190;</mo><mi>&#x003B8;</mi><mo>&#x0002B;</mo><mi>&#x003B7;</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mo>&#x02207;</mo><mi>&#x003B8;</mi></msub><mi>log</mi><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>La política <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mi>&#x003B8;</mi></msub></mrow></math> es la red, y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> es la <strong>línea base</strong>, lo que se esperaba. Sin ella, si todos los premios son positivos, todo lo que hagas parece bueno.</p>
+<h3 id="con-modelos-de-lenguaje">Con modelos de lenguaje</h3>
+<p>Cambia «laberinto» por «problema» y «movimiento» por «respuesta». <strong>GRPO</strong> hace que el modelo escriba varias respuestas a la misma pregunta, las puntúa con un verificador y usa la media del grupo como línea base. Las que superan la media se refuerzan.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/23-grpo-claro.svg" alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." width="640" height="380" loading="lazy"><img class="solo-oscuro" src="../diagramas/23-grpo-oscuro.svg" alt="El modelo genera cuatro respuestas a un problema. Dos aciertan y reciben recompensa 1, y dos fallan y reciben 0. La media es 0,5, así que las buenas valen más 0,5 y se refuerzan, y las malas menos 0,5 y se debilitan." width="640" height="380" loading="lazy"></div></figure>
+<p>Así se entrenan muchos de los modelos que <a href="../modulos/23-razonamiento.html">razonan</a>.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/19-refuerzo/refuerzo.py
+python modulos/19-refuerzo/grpo.py</code></pre>
+<p>Todo Q-learning son dos líneas de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/19-refuerzo/refuerzo.py"><code>refuerzo.py</code></a>:</p>
+<pre tabindex="0"><code>objetivo = r <span class="cod-k">if</span> fin <span class="cod-k">else</span> r + descuento * Q[s2].max()
+Q[s][a] += lr * (objetivo - Q[s][a])</code></pre>
+<p>Tras 600 intentos sale del laberinto en 13 pasos. Con el pasillo de los dos premios:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th class="num" scope="col">Movimientos al azar al empezar</th>
+<th scope="col">Encuentra el premio grande</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">0 %</td>
+<td>0 de 20</td>
+</tr>
+<tr>
+<td class="num">30 %</td>
+<td>3 de 20</td>
+</tr>
+<tr>
+<td class="num">60 %</td>
+<td>7 de 20</td>
+</tr>
+<tr>
+<td class="num">90 %</td>
+<td>20 de 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>La línea base se prueba con cuatro opciones que dan entre 9 y 10 puntos. La mejor es la tercera:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Probabilidad que acaba dando a cada opción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin línea base</td>
+<td>0,20 · 0,25 · 0,30 · 0,25</td>
+</tr>
+<tr>
+<td>Con línea base</td>
+<td>0,00 · 0,05 · <strong>0,90</strong> · 0,05</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/19-refuerzo/grpo.py"><code>grpo.py</code></a> enseña a sumar sin decir nunca la solución, solo si ha acertado. Pasa del 5 % al 93 %. Después se repite con un verificador que tiene un fallo, y premia de más una respuesta tramposa:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Verificador</th>
+<th class="num" scope="col">Recompensa final</th>
+<th class="num" scope="col">Sumas correctas</th>
+<th class="num" scope="col">Usa la trampa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correcto</td>
+<td class="num">0,95</td>
+<td class="num">93 %</td>
+<td class="num">0 %</td>
+</tr>
+<tr>
+<td>Con un agujero</td>
+<td class="num">1,20</td>
+<td class="num">0 %</td>
+<td class="num">100 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si solo miras la recompensa, el segundo entrenamiento parece un éxito.</p>
+<p>Para proyectos reales, Gymnasium aporta los entornos, Stable-Baselines3 los algoritmos clásicos y TRL la parte de modelos de lenguaje.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Hace trampas.</strong> Se llama pirateo de la recompensa. El agente no entiende la intención, solo el número. Mide siempre lo que te importa por otro camino distinto de la recompensa.</p>
+<p><strong>Necesita muchísimos intentos.</strong> En un simulador es barato. Con un robot o con clientes de verdad, no.</p>
+<p><strong>Los premios escasos no enseñan.</strong> Si solo hay premio al final de cien pasos correctos, puede no encontrarlo jamás. Se ayuda con premios intermedios, que a su vez abren nuevas trampas.</p>
+<p><strong>Es inestable.</strong> El mismo código con otra semilla puede funcionar o no. Un resultado con una sola semilla no dice nada.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Haz que cada paso cueste 0,1 en vez de 0,01. ¿Cambia el camino? ¿Y si cuesta 0?</p>
+<details><summary>Pista</summary><p>Con el coste a cero, el descuento sigue empujando a llegar pronto. Con un coste muy alto, puede salirle a cuenta tirarse a la trampa.</p></details>
+</li>
+<li>
+<p>En <code>reinforce</code>, sustituye la línea base por el premio máximo visto hasta ahora. ¿Funciona mejor o peor?</p>
+<details><summary>Pista</summary><p>Casi todas las ventajas pasan a ser negativas, así que el modelo aprende sobre todo qué no hacer.</p></details>
+</li>
+<li>
+<p>Tapa el agujero de <code>grpo.py</code> sin tocar el verificador: detecta durante el entrenamiento que algo va mal.</p>
+<details><summary>Pista</summary><p>Guarda 20 preguntas con su solución y mide el acierto real cada cierto número de pasos. Si la recompensa sube y el acierto baja, para.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://doi.org/10.1007/BF00992698">Q-learning</a> (Watkins y Dayan, 1992). La demostración de que la tabla converge.</li>
+<li><a href="https://doi.org/10.1007/BF00992696">Simple Statistical Gradient-Following Algorithms</a> (Williams, 1992). REINFORCE.</li>
+<li><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a> (Schulman y otros, 2017). El caballo de batalla de muchos años.</li>
+<li><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> (Shao y otros, 2024). Donde se presenta GRPO.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/19-refuerzo">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="18-multimodal.html"><span>Anterior</span><b>Modelos multimodales</b></a><a href="20-evaluacion.html"><span>Siguiente</span><b>Evaluación</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/refuerzo.js"></script>
+</body></html>

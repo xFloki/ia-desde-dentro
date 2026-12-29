@@ -37,7 +37,7 @@ $$x_t = \sqrt{\bar\alpha_t}\;x_0 + \sqrt{1-\bar\alpha_t}\;\varepsilon$$
 
 Aquí $x_0$ es el dato limpio, $\varepsilon$ ruido al azar y $\bar\alpha_t$ dice cuánta señal queda: casi 1 al principio, casi 0 al final.
 
-**Entrenar** es pedir a la red que adivine ese ruido. La pérdida completa es esta:
+**Entrenar** es pedir a la red que adivine ese ruido. La pérdida que se usa en la práctica es esta:
 
 $$L = \lVert \varepsilon - \text{red}(x_t, t) \rVert^2$$
 
@@ -64,7 +64,7 @@ Muchos modelos recientes usan una versión más directa. Se une cada punto de ru
 
 $$x_t = (1-t)\,\varepsilon + t\,x_0 \qquad \text{objetivo} = x_0 - \varepsilon$$
 
-Generar es dejarse llevar por la corriente. Como los caminos son casi rectos, hacen falta pocos pasos.
+Generar es dejarse llevar por la corriente. Como los caminos son bastante rectos, suelen hacer falta menos pasos. No son rectas perfectas: donde se cruzan muchas parejas, la red aprende la velocidad media y el camino se curva.
 
 ### Guiar con un texto
 
@@ -76,7 +76,7 @@ El número $g$ es la **guía**. Es el ajuste que en muchos generadores se llama 
 
 ### Antes, y alrededor
 
-Dos familias anteriores siguen vivas. Un **VAE** comprime la imagen en un código del que se puede sortear. Hoy casi todos los generadores de imágenes trabajan dentro de un código así, que es mucho más pequeño que los píxeles: se llama difusión latente.
+Dos familias anteriores siguen vivas. Un **VAE** comprime la imagen en un código del que se puede sortear. Hoy muchos generadores de imágenes trabajan dentro de un código así, que es mucho más pequeño que los píxeles: se llama difusión latente.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/17-vae-oscuro.svg">
@@ -103,7 +103,7 @@ En vez de imágenes se generan puntos en el plano con forma de dos medias lunas.
 perdida = ((red(con_tiempo(ensuciar(x0, t, ruido), t)) - ruido) ** 2).mean()
 ```
 
-La calidad se mide con la distancia de cada punto generado al dato real más próximo. Cuanto menor, mejor:
+La calidad se mide con la distancia de cada punto generado al dato real más próximo. Cuanto menor, mejor, aunque no lo dice todo: un modelo que repitiera siempre el mismo punto real sacaría un cero.
 
 | Puntos | Distancia |
 |---|---|
@@ -135,7 +135,7 @@ Para imágenes de verdad, la biblioteca habitual es `diffusers`, de Hugging Face
 
 **Cuenta mal y escribe mal.** Aprende qué aspecto tienen las cosas, no reglas. Los modelos actuales han mejorado mucho en manos y letras, pero el motivo de fondo sigue ahí.
 
-**Reproduce lo que vio.** Si pides «una persona al mando de una empresa», saldrá lo que abundaba en sus datos. Y puede devolver casi copias de imágenes repetidas en el entrenamiento, con lo que eso supone para los derechos de autor.
+**Reproduce lo que vio.** Si pides «una persona al mando de una empresa», saldrá lo que abundaba en sus datos. Y puede devolver [casi copias](https://arxiv.org/abs/2301.13188) de imágenes repetidas en el entrenamiento, con lo que eso supone para los derechos de autor.
 
 **Medir la calidad es difícil.** En dos dimensiones basta una distancia. Con imágenes, las métricas automáticas no siempre coinciden con lo que ve la gente.
 

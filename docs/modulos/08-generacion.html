@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generación de texto | ia desde dentro</title>
+<meta name="description" content="¿Cómo se pasa de probabilidades a una frase? Sorteando una letra tras otra, con un sorteo que se puede trucar.">
+<meta property="og:title" content="Generación de texto | ia desde dentro"><meta property="og:description" content="¿Cómo se pasa de probabilidades a una frase? Sorteando una letra tras otra, con un sorteo que se puede trucar.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="08-generacion">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 8 de 26</p>
+  <h1>Generación de texto</h1>
+  <p class="pregunta">¿Cómo se pasa de probabilidades a una frase? Sorteando una letra tras otra, con un sorteo que se puede trucar.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/07-transformer.html">Transformer</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#compruebalo">Compruébalo</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>El modelo no escribe. Lo único que hace es mirar un texto y repartir probabilidades entre las letras que podrían venir. Después de «don Quijot» no tiene dudas: «e», al 100 %. Después de «don » apuesta un 92 % a la «Q», pero deja algo para la «F» y la «B», porque también hay otros dones en el libro.</p>
+<p>El texto lo escribe quien elige a partir de esas probabilidades. Con el mismo modelo, una forma de elegir da bucles, otra da prosa y otra da ruido.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Si eligiéramos siempre la letra más probable, ¿qué saldría?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>El mejor texto posible</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Un texto que se queda dando vueltas</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>El Quijote, copiado letra a letra</span></label></div><div class="respuesta"><p>Sale «…de la mano a la cabeza de la mano a la mano a la cabeza de la mano…». Lo más probable en cada paso lleva una y otra vez al mismo sitio, y de ahí no se sale sin azar.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/08-bucle-autorregresivo-claro.svg" alt="El contexto entra en el modelo, que da probabilidades. Se elige un token, se añade al contexto y se repite hasta que sale el token de fin o se alcanza el límite." width="640" height="306" loading="lazy"><img class="solo-oscuro" src="../diagramas/08-bucle-autorregresivo-oscuro.svg" alt="El contexto entra en el modelo, que da probabilidades. Se elige un token, se añade al contexto y se repite hasta que sale el token de fin o se alcanza el límite." width="640" height="306" loading="lazy"></div></figure>
+<p>Generar es un bucle: dar el texto al modelo, elegir un token, añadirlo al final y volver a empezar.</p>
+<ia-animacion nombre="generacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/generacion.gif" alt="Un modelo puntúa siete continuaciones para una frase. Las puntuaciones pasan a probabilidades según la temperatura, se descarta la cola, un sorteo elige una palabra y el proceso se repite."></noscript>
+<h3 id="la-temperatura">La temperatura</h3>
+<p>El modelo da a cada opción una puntuación sin límites, su <strong>logit</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow></math>. Para volverla probabilidad se divide entre la temperatura <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> y se aplica softmax:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>&#x0002F;</mo><mi>T</mi></mrow></msup></mrow></mfrac></mrow></math></div>
+<p>Con <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> menor que 1, las diferencias se agrandan y gana casi siempre la favorita. Con <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> mayor que 1 se encogen, y las opciones raras empiezan a salir. El orden no cambia nunca.</p>
+<h3 id="recortar-la-cola">Recortar la cola</h3>
+<p>Hay muchas letras muy improbables, y sumadas pesan. De vez en cuando sale una, y a partir de ahí el texto descarrila. Para evitarlo se quitan opciones antes del sorteo:</p>
+<ul>
+<li><strong>Top-k</strong> conserva las <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> más probables, siempre el mismo número.</li>
+<li><strong>Top-p</strong> conserva las primeras que juntas suman <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>. Si el modelo está seguro deja una o dos; si duda, deja muchas.</li>
+<li><strong>Min-p</strong> conserva las que llegan al menos a una fracción de la favorita.</li>
+</ul>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/08-muestreo-claro.svg" alt="Tres pasos: las probabilidades del modelo; con temperatura 0,7 se concentran en las opciones altas; con top-k igual a 3 se descartan las demás y se reparte de nuevo la probabilidad. Al final se sortea una palabra." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/08-muestreo-oscuro.svg" alt="Tres pasos: las probabilidades del modelo; con temperatura 0,7 se concentran en las opciones altas; con top-k igual a 3 se descartan las demás y se reparte de nuevo la probabilidad. Al final se sortea una palabra." width="640" height="440" loading="lazy"></div></figure>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Cambia la temperatura y los recortes.</p>
+<figure class="lamina" data-lab="generacion"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/08-generacion/muestreo.py</code></pre>
+<p>Todos los ajustes caben en la función <code>filtrar</code> de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/08-generacion/muestreo.py"><code>muestreo.py</code></a>. El recorte por top-p son dos líneas:</p>
+<pre tabindex="0"><code>antes = np.cumsum(p[orden]) - p[orden]
+vale[orden[antes &gt;= top_p]] = <span class="cod-k">False</span></code></pre>
+<p>La misma semilla, el mismo comienzo («Respondió Sancho») y distintos ajustes:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Ajuste</th>
+<th class="num" scope="col">Trozos repetidos</th>
+<th scope="col">Lo que escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T = 0</td>
+<td class="num">45 %</td>
+<td>…de la mano a la cabeza de la mano a la mano a la cabeza…</td>
+</tr>
+<tr>
+<td>T = 0,7</td>
+<td class="num">2 %</td>
+<td>…que se lo haré de ser otra mucho que había de hacer estado…</td>
+</tr>
+<tr>
+<td>T = 1</td>
+<td class="num">0 %</td>
+<td>…tan nos de contañía pienso y escogido aguardamente canar…</td>
+</tr>
+<tr>
+<td>T = 1,6</td>
+<td class="num">0 %</td>
+<td>…Muyos yo tan signacio. —, si así nombre, hubiese —dijo…</td>
+</tr>
+<tr>
+<td>T = 1,6 y top-p 0,8</td>
+<td class="num">1 %</td>
+<td>…tan nos en coronísimo con más lanza? / — Yo también pago…</td>
+</tr>
+</tbody>
+</table></div>
+<p>El recorte rescata en parte a la temperatura alta: vuelven a salir palabras reales.</p>
+<p>Ojo al usarlo con modelos comerciales: algunos ya no aceptan estos ajustes y gestionan el muestreo por su cuenta. Mira la documentación del tuyo.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Temperatura 0 no garantiza la misma respuesta.</strong> En un servidor real, el orden en que se agrupan las peticiones cambia los redondeos y, de vez en cuando, la letra ganadora.</p>
+<p><strong>La temperatura baja no vuelve veraz al modelo.</strong> Lo vuelve más repetible. Si lo más probable es falso, lo dirá casi siempre.</p>
+<p><strong>Un paso no se puede deshacer.</strong> Si sale una letra desafortunada, el modelo tiene que seguir desde ahí. No hay borrador.</p>
+<p><strong>Lo improbable no es lo creativo.</strong> Subir la temperatura da sorpresa, y la mayoría de las sorpresas son ruido.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Añade una penalización por repetición: resta algo al logit de las letras que ya han salido en las últimas 20. ¿Desaparecen los bucles con T = 0?</p>
+<details><summary>Pista</summary><p>Con letras sueltas penalizas también las vocales, que tienen que repetirse. Prueba a penalizar secuencias de cinco letras en vez de letras.</p></details>
+</li>
+<li>
+<p>Dibuja la entropía de cada paso al generar. ¿En qué puntos duda más el modelo?</p>
+<details><summary>Pista</summary><p>La función <code>entropia</code> ya está escrita. Mira lo que pasa al principio de cada palabra y compáralo con el final.</p></details>
+</li>
+<li>
+<p>Escribe una búsqueda en haz: conserva los cuatro textos con mayor probabilidad total en cada paso. ¿Es mejor el resultado?</p>
+<details><summary>Pista</summary><p>Suma logaritmos en vez de multiplicar probabilidades. Verás que encuentra textos más probables y también más repetitivos.</p></details>
+</li>
+</ol>
+<h2 id="compruebalo">Compruébalo</h2>
+<fieldset class="pregunta-caja" data-correcta="c" data-revela="al-acertar"><legend>Con top-p = 0,8, ¿cuántas letras quedan en juego?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p2" value="a"><span>Siempre el 80 % del vocabulario</span></label><label class="opcion"><input type="radio" name="p2" value="b"><span>Siempre 8</span></label><label class="opcion"><input type="radio" name="p2" value="c"><span>Depende de lo seguro que esté el modelo</span></label></div><div class="respuesta"><p>Se conservan las más probables hasta sumar 0,8. Después de «don Quijot» queda una. Al empezar una palabra pueden quedar diez.</p></div></fieldset>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1904.09751">The Curious Case of Neural Text Degeneration</a> (Holtzman y otros, 2019). Presenta top-p y explica por qué lo más probable aburre.</li>
+<li><a href="https://arxiv.org/abs/2407.01082">Turning Up the Heat: Min-p Sampling</a> (Nguyen y otros, 2024). Un recorte pensado para temperaturas altas.</li>
+<li><a href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a> (Kalai y otros, 2025). Por qué un modelo prefiere inventar a decir que no lo sabe.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/08-generacion">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="07-transformer.html"><span>Anterior</span><b>Transformer</b></a><a href="09-ajuste-fino.html"><span>Siguiente</span><b>Ajuste fino</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/generacion.js"></script>
+</body></html>

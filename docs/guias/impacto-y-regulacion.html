@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impacto y regulación | ia desde dentro</title>
+<meta name="description" content="Un modelo puede funcionar bien y aun así hacer daño: trata peor a un grupo, revela datos privados o decide algo que nadie puede recurrir. Esta guía explica los problemas principales y qué exige la ley europea. Es material didáctico, no asesoramiento legal. Fechas comprobadas el 28 de diciembre de 2026.">
+<meta property="og:title" content="Impacto y regulación | ia desde dentro"><meta property="og:description" content="Un modelo puede funcionar bien y aun así hacer daño: trata peor a un grupo, revela datos privados o decide algo que nadie puede recurrir. Esta guía explica los problemas principales y qué exige la ley europea. Es material didáctico, no asesoramiento legal. Fechas comprobadas el 28 de diciembre de 2026.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho"><p class="numero">Guía</p><h1>Impacto y regulación</h1>
+<p class="pregunta">Un modelo puede funcionar bien y aun así hacer daño: trata peor a un grupo, revela datos privados o decide algo que nadie puede recurrir. Esta guía explica los problemas principales y qué exige la ley europea. Es material didáctico, no asesoramiento legal. Fechas comprobadas el 28 de diciembre de 2026.</p></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En esta guía"><ol><li><a href="#sesgo-medir-antes-de-opinar">Sesgo: medir antes de opinar</a></li><li><a href="#privacidad">Privacidad</a></li><li><a href="#energia">Energía</a></li><li><a href="#reglamento-europeo-de-ia">Reglamento europeo de IA</a></li><li><a href="#preguntas-antes-de-publicar-algo-con-ia">Preguntas antes de publicar algo con IA</a></li></ol></nav>
+<article class="cuerpo"><h2 id="sesgo-medir-antes-de-opinar">Sesgo: medir antes de opinar</h2>
+<p>Un modelo aprende de datos históricos, con sus injusticias incluidas. Quitar la columna «sexo» u «origen» no basta, porque otras columnas (código postal, estudios) la delatan.</p>
+<p>Además, «justo» significa varias cosas, y no siempre caben juntas. En <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/guias/equidad.py">este experimento</a> la misma puntuación está bien calibrada en los dos grupos y se aplica el mismo umbral:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Grupo</th>
+<th class="num" scope="col">Tasa base</th>
+<th class="num" scope="col">Falsos positivos</th>
+<th class="num" scope="col">Falsos negativos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td class="num">40 %</td>
+<td class="num">19 %</td>
+<td class="num">50 %</td>
+</tr>
+<tr>
+<td>B</td>
+<td class="num">60 %</td>
+<td class="num">50 %</td>
+<td class="num">19 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>El grupo B sufre muchos más falsos positivos y el A muchos más falsos negativos. No es un error del código: cuando las tasas base difieren, y salvo casos extremos como un predictor perfecto, no se pueden igualar a la vez la calibración y las tasas de error (<a href="https://arxiv.org/abs/1609.05807">Kleinberg y otros, 2016</a>). Elegir qué criterio importa es una decisión de personas.</p>
+<p><strong>Qué hacer:</strong> medir los errores por grupo, no solo el acierto medio, y documentarlo en una <a href="https://arxiv.org/abs/1810.03993">ficha del modelo</a> y una <a href="https://arxiv.org/abs/1803.09010">ficha de los datos</a>.</p>
+<h2 id="privacidad">Privacidad</h2>
+<p>Los modelos de lenguaje pueden memorizar fragmentos de sus datos de entrenamiento y <a href="https://arxiv.org/abs/2012.07805">repetirlos si se les pregunta de cierta forma</a>. Las repeticiones agravan el problema, y por eso <a href="https://arxiv.org/abs/2107.06499">deduplicar los datos</a> ayuda.</p>
+<p><strong>Qué hacer:</strong> no entrenar con datos personales que no hagan falta. En un RAG, comprobar los permisos al buscar, no después de generar. Si hay datos personales, el RGPD se aplica igual que siempre.</p>
+<h2 id="energia">Energía</h2>
+<p>Los centros de datos consumieron unos 415 TWh en 2024, alrededor del 1,5 % de la electricidad mundial, y la Agencia Internacional de la Energía proyectaba en 2025 <a href="https://www.iea.org/reports/energy-and-ai/executive-summary">unos 945 TWh para 2030</a>. Son <strong>todos</strong> los centros de datos, no solo la IA. La incertidumbre es grande: para 2035 sus escenarios van de 700 a 1700 TWh.</p>
+<p><strong>Qué hacer:</strong> usar el modelo más pequeño que resuelva la tarea, reutilizar cachés y no repetir cálculos. Son las técnicas del <a href="../modulos/21-inferencia.html">módulo 21</a>.</p>
+<h2 id="reglamento-europeo-de-ia">Reglamento europeo de IA</h2>
+<p>El <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Reglamento (UE) 2024/1689</a> regula el <strong>uso</strong> según su riesgo, no la técnica. En julio de 2026 lo modificó el <a href="https://eur-lex.europa.eu/legal-content/EN-ES/TXT/?uri=CELEX%3A32026R1744">Reglamento (UE) 2026/1744</a>, el «ómnibus digital», que retrasó las obligaciones de alto riesgo.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Riesgo</th>
+<th scope="col">Ejemplos</th>
+<th scope="col">Qué implica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inaceptable</td>
+<td>Puntuación social; reconocimiento de emociones en el trabajo o la escuela</td>
+<td>Prohibido, con excepciones tasadas</td>
+</tr>
+<tr>
+<td>Alto</td>
+<td>Filtrar currículums, puntuar exámenes, conceder créditos</td>
+<td>Permitido con obligaciones estrictas</td>
+</tr>
+<tr>
+<td>Transparencia</td>
+<td>Chatbots, ultrafalsificaciones, contenido generado</td>
+<td>Hay que avisar o marcar</td>
+</tr>
+<tr>
+<td>Mínimo</td>
+<td>Filtros de spam, videojuegos</td>
+<td>Sin obligaciones nuevas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los modelos de uso general tienen reglas propias.</p>
+<h3 id="cuando-se-aplica-cada-cosa">Cuándo se aplica cada cosa</h3>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Fecha</th>
+<th scope="col">Qué se aplica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 de febrero de 2025</td>
+<td>Primeras prohibiciones y alfabetización en IA</td>
+</tr>
+<tr>
+<td>2 de agosto de 2025</td>
+<td>Gobernanza y modelos de uso general</td>
+</tr>
+<tr>
+<td>2 de agosto de 2026</td>
+<td>Aplicación general, incluida la transparencia</td>
+</tr>
+<tr>
+<td>2 de diciembre de 2026</td>
+<td>Prohibición de sistemas que generan contenido sexual no consentido o de abuso infantil. Fin del plazo de gracia para marcar contenido generado</td>
+</tr>
+<tr>
+<td>2 de diciembre de 2027</td>
+<td>Alto riesgo por su uso (anexo III)</td>
+</tr>
+<tr>
+<td>2 de agosto de 2028</td>
+<td>Alto riesgo dentro de productos regulados (anexo I)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fuentes: <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">Comisión Europea</a> y, para el plazo del marcado, <a href="https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/">Consejo de la UE</a>.</p>
+<p>Muchos artículos anteriores a julio de 2026 dicen que el alto riesgo se aplica desde agosto de 2026. Ya no es así.</p>
+<p>Las multas llegan a 35 millones de euros o el 7 % de la facturación mundial por prácticas prohibidas, y a 15 millones o el 3 % por otras obligaciones; se aplica la cifra mayor, o la menor si es una pyme (<a href="https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act">Comisión Europea</a>).</p>
+<h3 id="en-espana">En España</h3>
+<p>La Agencia Española de Supervisión de la IA (AESIA) publica <a href="https://aesia.digital.gob.es/es/guias">guías prácticas gratuitas</a>. No son vinculantes, pero sirven de mapa. Para empezar: la <a href="https://aesia.digital.gob.es/storage/media/01-guia-introductoria-al-reglamento-de-ia.pdf">guía introductoria</a> y la de <a href="https://aesia.digital.gob.es/storage/media/02-guia-practica-y-ejemplos-para-entender-el-reglamento-de-ia.pdf">ejemplos prácticos</a>.</p>
+<h2 id="preguntas-antes-de-publicar-algo-con-ia">Preguntas antes de publicar algo con IA</h2>
+<ol>
+<li>¿A quién perjudica un error, y puede esa persona reclamar?</li>
+<li>¿Has medido los errores por grupo?</li>
+<li>¿Sabe el usuario que habla con una IA?</li>
+<li>¿Qué datos personales entran, dónde se guardan y quién los ve?</li>
+<li>¿En qué nivel de riesgo cae este uso?</li>
+<li>¿Quién puede apagarlo?</li>
+</ol></article></div>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script>
+</body></html>

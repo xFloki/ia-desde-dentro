@@ -47,7 +47,7 @@ Una persona ve un mensaje sospechoso. El modelo ve texto, todo en la misma venta
   <img alt="Un agente que lee contenido no fiable, accede a datos privados y puede comunicarse con el exterior permite que una instrucción oculta robe información. Quitar cualquiera de las tres piezas corta el ataque." src="../../docs/diagramas/22-triada-peligrosa-claro.svg" width="640">
 </picture>
 
-Para robar información hacen falta tres cosas **a la vez**: acceso a datos privados, contacto con texto no fiable y una forma de sacar algo al exterior. Si quitas una, el robo no se puede completar. Es la pregunta más útil al diseñar un agente: ¿cuál de las tres no necesita?
+Para robar información hacen falta tres cosas **a la vez**: acceso a datos privados, contacto con texto no fiable y una forma de sacar algo al exterior. Si quitas una, el robo no se puede completar. Otros daños sí: un agente engañado aún puede borrar o modificar cosas, así que esto no sustituye a los permisos. Es la pregunta más útil al diseñar un agente: ¿cuál de las tres no necesita?
 
 ### Defensas que no dependen del modelo
 
@@ -58,7 +58,7 @@ Para robar información hacen falta tres cosas **a la vez**: acceso a datos priv
 
 - **Mínimo privilegio.** Para resumir correos basta con poder leer correos. Si no tiene la herramienta de enviar, no puede enviar.
 - **Una puerta en la herramienta.** `enviar_correo` comprueba el destinatario en el código. Da igual lo convincente que sea el texto.
-- **Plan antes de leer.** Un modelo decide los pasos viendo solo lo que pide el usuario. Otro, sin herramientas, lee el contenido ajeno y devuelve solo datos. Nada de lo leído puede añadir pasos.
+- **Plan antes de leer.** Un modelo decide los pasos viendo solo lo que pide el usuario. Otro, sin herramientas, lee el contenido ajeno y devuelve solo datos. Nada de lo leído puede añadir pasos, aunque sí colar un dato falso en uno previsto. Para eso está la defensa siguiente.
 - **Procedencia.** Cada dato recuerda de dónde viene. Un destinatario que sale de un correo recibido no es de fiar; uno que sale de tu agenda, sí.
 - **Confirmación humana** para lo que no se puede deshacer. Con medida: si pide permiso para todo, la gente acaba aceptando sin leer.
 
@@ -139,6 +139,6 @@ return bool(re.fullmatch(r"[\w.+-]+@barataria\.example", destinatario))
 ## Para saber más
 
 - [Not what you've signed up for](https://arxiv.org/abs/2302.12173) (Greshake y otros, 2023). La inyección indirecta, demostrada en productos reales.
-- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) (Debenedetti y otros, 2025). CaMeL, la separación entre plan y datos de `diseno_seguro.py`.
+- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) (Debenedetti y otros, 2025). CaMeL, la separación entre plan y datos que `diseno_seguro.py` imita en pequeño.
 - [The Attacker Moves Second](https://arxiv.org/abs/2510.09023) (Nasr y otros, 2025). Por qué no basta con probar ataques fijos.
 - [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) (2025). Una lista de comprobación.

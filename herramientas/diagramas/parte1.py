@@ -1,5 +1,6 @@
 """Mapa del curso y módulos 01 a 10."""
 from math import exp
+
 from lienzo import Lienzo
 
 D = {}
@@ -257,7 +258,7 @@ def coseno():
     L = Lienzo("Similitud coseno", "Importa hacia dónde apunta el vector, no lo largo que es.", 362,
                "Vectores en dos dimensiones. Gato y perro forman un ángulo pequeño y su coseno es alto; gato y tren forman "
                "un ángulo grande y su coseno es bajo. Es un ejemplo ilustrativo.")
-    from math import cos, sin, radians
+    from math import cos, radians, sin
     ox, oy = 66, 306
     L.linea(ox, 92, ox, oy); L.linea(ox, oy, 350, oy)
     def fin(ang, r): return ox + r * cos(radians(ang)), oy - r * sin(radians(ang))
@@ -328,7 +329,7 @@ def transformer():
     L.texto(612 - 196, 256, "Bloque × N", 17, peso=700, ancla="start")
     s2 = L.circulo(cx, 256, 15, "+", tam=17); ff = L.caja(x, 292, w, 42, "Red densa (MLP)"); n2 = L.caja(x, 350, w, 32, "Normalización", papel="neutro", tam=14)
     s1 = L.circulo(cx, 412, 15, "+", tam=17); at = L.caja(x, 446, w, 42, "Atención causal"); n1 = L.caja(x, 502, w, 32, "Normalización", papel="neutro", tam=14)
-    e = L.caja(x, 572, w, 46, "Embedding + posición"); 
+    e = L.caja(x, 572, w, 46, "Embedding + posición") 
     for a, b in ((o, p), (s2, o), (ff, s2), (n2, ff), (s1, n2), (at, s1), (n1, at), (e, n1)): L.flecha(a.a(), b.b())
     # conexiones residuales
     L.flecha((cx, 553), (56, 553), (56, 412), s1.i()); L.flecha((cx, 390), (56, 390), (56, 256), s2.i())

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG avanzado | ia desde dentro</title>
+<meta name="description" content="¿Qué hacer cuando la respuesta está repartida en varios sitios, o cuando el buscador trae lo que no es? Añadir piezas, de una en una, y quedarse solo con las que mejoran la medida.">
+<meta property="og:title" content="RAG avanzado | ia desde dentro"><meta property="og:description" content="¿Qué hacer cuando la respuesta está repartida en varios sitios, o cuando el buscador trae lo que no es? Añadir piezas, de una en una, y quedarse solo con las que mejoran la medida.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../" data-modulo="14-rag-avanzado">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 14 de 26</p>
+  <h1>RAG avanzado</h1>
+  <p class="pregunta">¿Qué hacer cuando la respuesta está repartida en varios sitios, o cuando el buscador trae lo que no es? Añadir piezas, de una en una, y quedarse solo con las que mejoran la medida.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/13-rag.html">RAG</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#antes-de-nada-hace-falta">Antes de nada: ¿hace falta?</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>«¿Quién dirige al equipo que mantiene Clavileño?» Un documento dice que Clavileño lo mantiene el equipo Rocinante. Otro, que el equipo Rocinante lo dirige Sansón Carrasco. Ninguno responde solo, y el segundo ni siquiera menciona Clavileño, así que es fácil que el buscador no lo traiga, o que no se sepa que es el que hace falta.</p>
+<p>El RAG básico hace una búsqueda y confía. El avanzado busca en varios pasos, comprueba y corrige. Hay muchas técnicas, y la tentación es ponerlas todas. Este módulo mide unas cuantas para enseñar que alguna, a veces, empeora las cosas.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Antes de seguir, apuesta. Pegar el título del documento a cada trozo mejora la búsqueda por frases del 64 % al 71 %. ¿Y con párrafos enteros?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Mejora todavía más</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Se queda igual</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Empeora</span></label></div><div class="respuesta"><p>Baja del 93 % al 86 %. Una frase suelta necesita contexto. Un párrafo ya lo lleva, y el título solo hace que todos los trozos del mismo documento se parezcan más entre sí. Son 14 preguntas, así que la diferencia es una sola respuesta: motivo de más para medir en tu caso.</p></div></fieldset>
+<h2 id="antes-de-nada-hace-falta">Antes de nada: ¿hace falta?</h2>
+<p>Si toda tu documentación cabe en el contexto del modelo, prueba primero a ponerla entera. Anthropic lo recomendaba en 2024 para menos de unos 200.000 tokens, unas 500 páginas. Es más simple y no se puede perder nada en la búsqueda. El RAG gana cuando hay mucho texto, cuando cambia a menudo o cuando no todo el mundo puede ver todo.</p>
+<h2 id="como-funciona">Cómo funciona</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/14-rag-avanzado-claro.svg" alt="La pregunta se reescribe o se expande con HyDE, se busca con palabras y vectores, se reordena, se diversifica con MMR y se genera la respuesta. Si falta información, se vuelve a buscar." width="640" height="434" loading="lazy"><img class="solo-oscuro" src="../diagramas/14-rag-avanzado-oscuro.svg" alt="La pregunta se reescribe o se expande con HyDE, se busca con palabras y vectores, se reordena, se diversifica con MMR y se genera la respuesta. Si falta información, se vuelve a buscar." width="640" height="434" loading="lazy"></div></figure>
+<h3 id="darle-contexto-a-cada-trozo">Darle contexto a cada trozo</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/14-contexto-en-trozos-claro.svg" alt="El trozo dice que los ingresos crecieron un 3 por ciento, sin decir de quién. Al añadir que es del informe de Acme del segundo trimestre, la búsqueda ya puede encontrarlo." width="640" height="326" loading="lazy"><img class="solo-oscuro" src="../diagramas/14-contexto-en-trozos-oscuro.svg" alt="El trozo dice que los ingresos crecieron un 3 por ciento, sin decir de quién. Al añadir que es del informe de Acme del segundo trimestre, la búsqueda ya puede encontrarlo." width="640" height="326" loading="lazy"></div></figure>
+<p>Antes de indexar, se añade a cada trozo de dónde viene. Lo mínimo es el título. Lo más elaborado, una frase escrita por un modelo que sitúe el trozo dentro del documento.</p>
+<h3 id="reordenar">Reordenar</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/14-reordenar-claro.svg" alt="De un millón de trozos, una búsqueda vectorial rápida deja cien. Un modelo de reordenación, más lento, lee cada uno junto a la pregunta y deja cinco para el prompt." width="640" height="324" loading="lazy"><img class="solo-oscuro" src="../diagramas/14-reordenar-oscuro.svg" alt="De un millón de trozos, una búsqueda vectorial rápida deja cien. Un modelo de reordenación, más lento, lee cada uno junto a la pregunta y deja cinco para el prompt." width="640" height="324" loading="lazy"></div></figure>
+<p>La primera búsqueda es rápida porque comprime cada trozo en un único vector. Una segunda etapa, más lenta y fina, mira solo a los finalistas. Una forma de hacerlo es la <strong>interacción tardía</strong> de ColBERT: cada palabra de la pregunta busca su mejor pareja en el trozo, y se suman esas notas:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo>&#x0002C;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi></mrow></munder><msub><mo>max</mo><mrow><mi>j</mi></mrow></msub><mspace width="0.278em" /><msub><mi>q</mi><mi>i</mi></msub><mo>&#x000B7;</mo><msub><mi>d</mi><mi>j</mi></msub></mrow></math></div>
+<p>Los <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>q</mi><mi>i</mi></msub></mrow></math> son los vectores de cada palabra de la pregunta y los <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>d</mi><mi>j</mi></msub></mrow></math>, los de cada palabra del trozo.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/14-maxsim-claro.svg" alt="Tabla de parecidos entre las palabras precio, billete, tren y las palabras coste, del, pasaje, ferroviario. El máximo de cada fila es 0,8, 0,9 y 0,7, y la puntuación del trozo es su suma: 2,4. Valores de ejemplo." width="640" height="366" loading="lazy"><img class="solo-oscuro" src="../diagramas/14-maxsim-oscuro.svg" alt="Tabla de parecidos entre las palabras precio, billete, tren y las palabras coste, del, pasaje, ferroviario. El máximo de cada fila es 0,8, 0,9 y 0,7, y la puntuación del trozo es su suma: 2,4. Valores de ejemplo." width="640" height="366" loading="lazy"></div></figure>
+<ia-animacion nombre="fusion-busquedas" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/fusion-busquedas.gif" alt="Dos listas de resultados, una por palabras y otra por significado, se funden en una sola según la posición que ocupa cada documento, y un modelo reordena los primeros."></noscript>
+<h3 id="no-repetirse">No repetirse</h3>
+<p>Si tres trozos dicen lo mismo, dos sobran. <strong>MMR</strong> elige cada vez el que mejor equilibra ser relevante y ser distinto de los ya elegidos.</p>
+<h3 id="varios-saltos">Varios saltos</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/14-multisalto-claro.svg" alt="La respuesta no está en un solo texto. Hay que seguir tres relaciones de un grafo: Frankenstein fue escrita por Mary Shelley, que nació en Londres, que está en Inglaterra." width="640" height="324" loading="lazy"><img class="solo-oscuro" src="../diagramas/14-multisalto-oscuro.svg" alt="La respuesta no está en un solo texto. Hay que seguir tres relaciones de un grafo: Frankenstein fue escrita por Mary Shelley, que nació en Londres, que está en Inglaterra." width="640" height="324" loading="lazy"></div></figure>
+<p>Un <strong>grafo</strong> une los trozos que mencionan la misma entidad. Se encuentra el primero, se ve que habla de «Rocinante» y se salta a los demás que lo nombran. Otra opción, muy usada, es dar el buscador como herramienta a un <a href="../modulos/15-agentes.html">agente</a> y que haga él las búsquedas que necesite.</p>
+<h3 id="mejorar-la-pregunta">Mejorar la pregunta</h3>
+<p>La pregunta también se puede arreglar: reescribirla con el contexto de la conversación («¿y en París?»), partirla en varias, o pedir al modelo una respuesta inventada y buscar textos que se le parezcan. Esto último se llama HyDE, y funciona porque una respuesta falsa se parece más a la verdadera que la pregunta.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/14-rag-avanzado/avanzado.py
+python modulos/14-rag-avanzado/reordenar.py</code></pre>
+<p>Reordenar solo ayuda si el trozo bueno ha llegado hasta ahí. En <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/14-rag-avanzado/reordenar.py"><code>reordenar.py</code></a> la primera búsqueda es léxica, y se varía cuántos candidatos pasan:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Candidatos</th>
+<th class="num" scope="col">Contienen el dato</th>
+<th class="num" scope="col">Acierto en 1 antes</th>
+<th class="num" scope="col">Después de reordenar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td class="num">57 %</td>
+<td class="num">50 %</td>
+<td class="num">57 %</td>
+</tr>
+<tr>
+<td>10</td>
+<td class="num">64 %</td>
+<td class="num">50 %</td>
+<td class="num">64 %</td>
+</tr>
+<tr>
+<td>32 (todos)</td>
+<td class="num">100 %</td>
+<td class="num">50 %</td>
+<td class="num">79 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Toda la nota de ColBERT es una línea. El código usa la media en vez de la suma, y para una misma pregunta el orden no cambia:</p>
+<pre tabindex="0"><code>afinidad = self.V[pregunta] @ self.V[pasaje].T
+<span class="cod-k">return</span> float(afinidad.max(<span class="cod-n">1</span>).mean())</code></pre>
+<p>En <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/14-rag-avanzado/avanzado.py"><code>avanzado.py</code></a>, al buscar «¿cuántos días de vacaciones tengo?» entre frases con copias repetidas, el orden por relevancia trae tres veces la misma. Con MMR trae los 26 días, el máximo de 30 por motivos fiscales y cómo se solicitan. Y el grafo responde a la pregunta de Clavileño: salta por «Rocinante» y llega a Sansón Carrasco.</p>
+<p>En producción, el reordenador suele ser un modelo específico (un <em>cross-encoder</em>), y los grafos los construye un LLM que extrae entidades y relaciones.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Cada pieza suma retraso y errores.</strong> Reescribir, buscar, reordenar y comprobar son cuatro llamadas. Quien pregunta espera a las cuatro.</p>
+<p><strong>Un grafo mal extraído inventa caminos.</strong> Si «Rocinante» es a la vez un equipo, un caballo y una sala de reuniones, el salto lleva a cualquier parte.</p>
+<p><strong>Los vectores tienen un techo.</strong> Con una dimensión fija hay combinaciones de documentos que ningún vector de consulta puede devolver juntos. No se arregla solo con un modelo mejor: hacen falta más dimensiones u otro tipo de búsqueda.</p>
+<p><strong>Optimizar para 14 preguntas.</strong> Con tan pocas, una sola respuesta mueve la nota siete puntos. Antes de adoptar algo de este módulo, junta al menos cien preguntas reales.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>En <code>reordenar.py</code>, cambia la primera búsqueda por la semántica. ¿Sigue mereciendo la pena reordenar?</p>
+<details><summary>Pista</summary><p>Crea el recuperador con <code>Precalculados()</code> y usa <code>modo="semantico"</code>. Parte de un 93 %, así que queda poco margen.</p></details>
+</li>
+<li>
+<p>Haz que el grafo dé dos saltos (<code>saltos=2</code>). ¿Cuántos trozos trae? ¿Cuántos sirven?</p>
+<details><summary>Pista</summary><p>Las entidades que salen en todas partes, como el nombre de la empresa, conectan todo con todo. Prueba a ignorar las que aparecen en más de cuatro trozos.</p></details>
+</li>
+<li>
+<p>Mide MMR con distintos valores de <code>equilibrio</code>. ¿Cuándo empieza a traer cosas que no vienen al caso?</p>
+<details><summary>Pista</summary><p>Con 1 solo cuenta la relevancia y con 0 solo la diversidad. El valor útil depende de lo repetitivos que sean tus documentos.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://www.anthropic.com/news/contextual-retrieval">Contextual Retrieval</a> (Anthropic, 2024). Contexto en los trozos, búsqueda híbrida y reordenador, medidos uno a uno.</li>
+<li><a href="https://arxiv.org/abs/2004.12832">ColBERT</a> (Khattab y Zaharia, 2020). La interacción tardía.</li>
+<li><a href="https://arxiv.org/abs/2404.16130">From Local to Global: A Graph RAG Approach</a> (Edge y otros, 2024). Grafos para preguntas sobre todo el corpus.</li>
+<li><a href="https://arxiv.org/abs/2508.21038">On the Theoretical Limitations of Embedding-Based Retrieval</a> (Weller y otros, 2025). El techo de los vectores.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/14-rag-avanzado">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="13-rag.html"><span>Anterior</span><b>RAG</b></a><a href="15-agentes.html"><span>Siguiente</span><b>Agentes</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+</body></html>

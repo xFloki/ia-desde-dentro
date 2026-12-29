@@ -51,7 +51,7 @@ Con otras 100 preguntas del mismo tipo, el resultado habría sido otro. El **boo
 
 ### Comparar con las mismas preguntas
 
-Si haces a los dos sistemas las **mismas** preguntas y restas caso a caso, desaparece el ruido de que unas preguntas sean más difíciles que otras. Es gratis y equivale a tener muchos más datos.
+Si haces a los dos sistemas las **mismas** preguntas y restas caso a caso, desaparece el ruido de que unas preguntas sean más difíciles que otras. Es gratis y, si los dos suelen fallar en las mismas preguntas, equivale a tener muchos más datos.
 
 ### Un modelo como juez
 
@@ -66,7 +66,7 @@ Para eso último, el porcentaje de acuerdo engaña. Si el 85 % de las respuestas
 
 $$\kappa = \frac{p_{\text{observado}} - p_{\text{azar}}}{1 - p_{\text{azar}}}$$
 
-Vale 0 si no aporta nada y 1 si coincide siempre.
+Vale 1 si coincide siempre, 0 si coincide lo mismo que por azar, y es negativa si coincide menos.
 
 ## En el código
 
@@ -127,7 +127,7 @@ Estos experimentos usan sistemas y jueces simulados, para poder conocer la verda
 
    <details><summary>Pista</summary>
 
-   Adapta `detectar_mejora`. Para distinguir una diferencia tres o cuatro veces menor hacen falta del orden de diez veces más casos.
+   Adapta `detectar_mejora`. Los casos necesarios crecen con el cuadrado: para una diferencia cuatro veces menor hacen falta unas dieciséis veces más.
 
    </details>
 

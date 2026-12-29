@@ -44,6 +44,12 @@ Comparar cada documento con todos los demás es imposible. **MinHash** resume ca
   <img alt="Curva esquemática del error según el tamaño del modelo con un presupuesto de cómputo fijo. Con pocos parámetros el modelo se queda corto; con demasiados, no hay cómputo para suficientes datos. El mínimo está entre los dos extremos." src="../../docs/diagramas/26-repartir-el-computo-claro.svg" width="640">
 </picture>
 
+<!-- animacion: escala -->
+<img alt="Una barra de longitud fija se reparte entre parámetros y datos. La curva de error es alta en los dos extremos y tiene el mínimo en medio. Con más presupuesto, el mínimo baja y se desplaza hacia modelos mayores." src="../../docs/animaciones/gif/escala.gif" width="640">
+
+[Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/26-preentrenamiento-y-escala.html#animacion)
+<!-- /animacion -->
+
 Las **leyes de escala** dicen que la pérdida baja como una potencia del cómputo $C$:
 
 $$L(C) \approx L_\infty + a\,C^{-b}$$
@@ -57,7 +63,7 @@ Aquí $L_\infty$ es lo que no se puede bajar, porque el propio lenguaje es en pa
   <img alt="Paralelismo de datos: cada GPU tiene el modelo entero y ve datos distintos. De tubería: cada GPU tiene unas capas y pasa el resultado a la siguiente. De tensores: cada capa se parte entre las GPU." src="../../docs/diagramas/26-paralelismo-claro.svg" width="640">
 </picture>
 
-Ningún modelo grande cabe en una GPU, y entrenarlo en una llevaría siglos. Se combinan tres repartos: por datos, por capas y por trozos de cada capa. Buena parte de la ingeniería consiste en que las máquinas no pasen el tiempo esperándose.
+Ningún modelo grande cabe en una GPU, y entrenarlo en una llevaría décadas o siglos. Se combinan tres repartos: por datos, por capas y por trozos de cada capa. Buena parte de la ingeniería consiste en que las máquinas no pasen el tiempo esperándose.
 
 ## En el código
 
@@ -93,7 +99,7 @@ También se ha entrenado el GPT del Quijote en cinco tamaños, 1.500 pasos cada 
 | 112.448 | 1,60 |
 | 353.184 | 1,57 |
 
-Fíjate en el último salto. Con el triple de parámetros casi no mejora: el modelo ha crecido y los pasos de entrenamiento no. Son cinco puntos muy pequeños, así que ilustran la idea y no demuestran nada.
+Fíjate en el último salto. Con el triple de parámetros casi no mejora. Lo más probable es que le falten pasos: el modelo ha crecido y el entrenamiento no. Son cinco puntos muy pequeños, así que ilustran la idea y no demuestran nada.
 
 Y unas cuentas gruesas con la regla de los 20 tokens, suponiendo 1.000 GPU a buen rendimiento:
 
@@ -117,11 +123,11 @@ En la práctica se tarda más, por los fallos, las esperas y porque se entrena c
 
 ## Ejercicios
 
-1. En `escala.py`, haz que cada parámetro cueste el doble que cada dato. ¿Hacia dónde se mueve el reparto ideal?
+1. En `escala.py`, haz que el coste crezca con el cuadrado de los parámetros: `d = int(30 * presupuesto / n**2)`. ¿Hacia dónde se mueve el reparto ideal?
 
    <details><summary>Pista</summary>
 
-   Cambia la línea `d = int(presupuesto / n)`. La forma del óptimo se mantiene, y se desplaza hacia modelos más pequeños.
+   Los modelos grandes se quedan con muchos menos datos, así que el óptimo se desplaza hacia modelos más pequeños con más datos por parámetro. Salta los tamaños en los que `d` sea menor que `n`.
 
    </details>
 
@@ -145,5 +151,6 @@ En la práctica se tarda más, por los fallos, las esperas y porque se entrena c
 
 - [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361) (Kaplan y otros, 2020). Las primeras curvas.
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) (Hoffmann y otros, 2022). Chinchilla.
+- [Chinchilla Scaling: A Replication Attempt](https://arxiv.org/abs/2404.10102) (Besiroglu y otros, 2024). Rehace las cuentas del anterior y corrige sus constantes. La animación usa estas.
 - [The FineWeb Datasets](https://arxiv.org/abs/2406.17557) (Penedo y otros, 2024). Cómo se limpia la web, con cada decisión medida.
 - [Deduplicating Training Data Makes Language Models Better](https://arxiv.org/abs/2107.06499) (Lee y otros, 2021). Por qué importan las copias.

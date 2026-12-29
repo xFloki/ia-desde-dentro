@@ -6,7 +6,7 @@ Conviene haber leído antes [RAG](../13-rag/README.md).
 
 ## La idea
 
-«¿Quién dirige al equipo que mantiene Clavileño?» Un documento dice que Clavileño lo mantiene el equipo Rocinante. Otro, que el equipo Rocinante lo dirige Sansón Carrasco. Ninguno responde solo, y el segundo ni siquiera menciona Clavileño, así que ningún buscador lo traerá.
+«¿Quién dirige al equipo que mantiene Clavileño?» Un documento dice que Clavileño lo mantiene el equipo Rocinante. Otro, que el equipo Rocinante lo dirige Sansón Carrasco. Ninguno responde solo, y el segundo ni siquiera menciona Clavileño, así que es fácil que el buscador no lo traiga, o que no se sepa que es el que hace falta.
 
 El RAG básico hace una búsqueda y confía. El avanzado busca en varios pasos, comprueba y corrige. Hay muchas técnicas, y la tentación es ponerlas todas. Este módulo mide unas cuantas para enseñar que alguna, a veces, empeora las cosas.
 
@@ -100,7 +100,7 @@ Reordenar solo ayuda si el trozo bueno ha llegado hasta ahí. En [`reordenar.py`
 | 10 | 64 % | 50 % | 64 % |
 | 32 (todos) | 100 % | 50 % | 79 % |
 
-Toda la nota de ColBERT es una línea:
+Toda la nota de ColBERT es una línea. El código usa la media en vez de la suma, y para una misma pregunta el orden no cambia:
 
 ```python
 afinidad = self.V[pregunta] @ self.V[pasaje].T
@@ -117,7 +117,7 @@ En producción, el reordenador suele ser un modelo específico (un *cross-encode
 
 **Un grafo mal extraído inventa caminos.** Si «Rocinante» es a la vez un equipo, un caballo y una sala de reuniones, el salto lleva a cualquier parte.
 
-**Los vectores tienen un techo.** Con una dimensión fija hay combinaciones de documentos que ningún vector de consulta puede devolver juntos. No se arregla con un modelo mejor, sino con otro tipo de búsqueda.
+**Los vectores tienen un techo.** Con una dimensión fija hay combinaciones de documentos que ningún vector de consulta puede devolver juntos. No se arregla solo con un modelo mejor: hacen falta más dimensiones u otro tipo de búsqueda.
 
 **Optimizar para 14 preguntas.** Con tan pocas, una sola respuesta mueve la nota siete puntos. Antes de adoptar algo de este módulo, junta al menos cien preguntas reales.
 

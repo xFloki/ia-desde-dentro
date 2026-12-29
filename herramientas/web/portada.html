@@ -1,0 +1,29 @@
+<section class="cabecera portada" aria-labelledby="titulo"><div class="ancho">
+  <h1 id="titulo">La inteligencia artificial se entiende mejor por dentro</h1>
+  <div class="visor" id="visor">
+    <p class="visor-frase"><span class="oculto">Texto escrito hasta ahora: </span><span id="frase">En un lugar de la </span></p>
+    <ul class="candidatas" id="candidatas" aria-label="Letras candidatas y su probabilidad"><li>Aquí un modelo elige letras. Necesita JavaScript y cargar 360 KB.</li></ul>
+    <div class="visor-lado">
+      <p id="explica">Este GPT lo ha entrenado el módulo 7 con el Quijote. Es diminuto, funciona en tu navegador y solo sabe hacer una cosa: repartir probabilidad entre las letras que pueden venir después. Elige una.</p>
+      <div class="fila"><button class="boton" id="solo" type="button" disabled aria-pressed="false">Que siga solo</button><button class="boton" id="reiniciar" type="button" disabled>Empezar de nuevo</button></div>
+    </div>
+  </div>
+  <p class="todo" id="todo"></p>
+</div></section>
+
+<section class="ancho temario" id="temario" aria-labelledby="t-temario">
+  <h2 id="t-temario">{{modulos}} módulos, de una recta a un agente</h2>
+  <p class="entrada">Cada módulo responde a una pregunta con una explicación, un laboratorio para tocar y un programa que puedes ejecutar. Puedes ir en orden o elegir una ruta.</p>
+  <div class="segmentos" role="group" aria-label="Rutas" id="rutas"></div>
+  <p class="ruta-lectura" id="ruta-lectura" role="status"></p>
+  <div id="bloques">{{bloques}}</div>
+</section>
+
+<section class="ancho ejecutar" aria-labelledby="t-ejecutar">
+  <div><h2 id="t-ejecutar">Todo se ejecuta en tu ordenador</h2>
+  <p>El código es Python con NumPy, sin claves ni descargas de modelos. Las redes, el tokenizador, el buscador y el agente están escritos aquí, así que puedes abrirlos, cambiarlos y ver qué se rompe.</p></div>
+  <pre class="terminal"><code>$ git clone https://github.com/xFloki/ia-desde-dentro
+$ cd ia-desde-dentro
+$ pip install -e .
+$ python modulos/08-generacion/muestreo.py</code></pre>
+</section>

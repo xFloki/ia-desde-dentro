@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arquitecturas clásicas | ia desde dentro</title>
+<meta name="description" content="¿Por qué una imagen y una frase piden redes distintas? Porque una arquitectura es una forma de contarle a la red lo que ya sabes del problema.">
+<meta property="og:title" content="Arquitecturas clásicas | ia desde dentro"><meta property="og:description" content="¿Por qué una imagen y una frase piden redes distintas? Porque una arquitectura es una forma de contarle a la red lo que ya sabes del problema.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="03-arquitecturas-clasicas">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 3 de 26</p>
+  <h1>Arquitecturas clásicas</h1>
+  <p class="pregunta">¿Por qué una imagen y una frase piden redes distintas? Porque una arquitectura es una forma de contarle a la red lo que ya sabes del problema.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/02-redes-neuronales.html">Redes neuronales</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Entrenas una red para distinguir cruces de cuadrados, pero solo le enseñas figuras en la mitad izquierda de la imagen. Luego le pones una a la derecha. Tú la reconoces sin pensar: una cruz es una cruz esté donde esté. La red densa del módulo anterior no lo sabe, porque cada píxel tiene sus propios pesos y los de la derecha nunca vieron una cruz.</p>
+<p>Una <strong>red convolucional</strong> usa el mismo detector en toda la imagen, así que lo que aprende en un sitio vale en todos.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. La red densa tiene 8.290 parámetros y la convolucional 226. ¿Cuál acierta más con figuras en la zona que ninguna vio al entrenar?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>La densa, porque tiene más capacidad</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>La convolucional</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Las dos fallan por igual</span></label></div><div class="respuesta"><p>La convolucional acierta el 100 % y la densa el 81 %. Tener la estructura adecuada valió más que tener 36 veces más parámetros.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="imagenes-convolucion">Imágenes: convolución</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/03-red-convolucional-claro.svg" alt="Una imagen pasa por una convolución que produce mapas de rasgos, un agrupamiento que los reduce y una capa densa que da la clase. El filtro mira una ventana de tres por tres píxeles." width="640" height="408" loading="lazy"><img class="solo-oscuro" src="../diagramas/03-red-convolucional-oscuro.svg" alt="Una imagen pasa por una convolución que produce mapas de rasgos, un agrupamiento que los reduce y una capa densa que da la clase. El filtro mira una ventana de tres por tres píxeles." width="640" height="408" loading="lazy"></div></figure>
+<p>Un <strong>filtro</strong> es una plantilla pequeña, aquí de 5×5 números. Se desliza por la imagen y en cada posición mide cuánto se parece ese trozo a la plantilla:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>m</mi><mrow><mi>f</mi><mo>&#x0002C;</mo><mi>c</mi></mrow></msub><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></munder><msub><mi>x</mi><mrow><mi>f</mi><mo>&#x0002B;</mo><mi>i</mi><mo>&#x0002C;</mo><mspace width="0.278em" /><mi>c</mi><mo>&#x0002B;</mo><mi>j</mi></mrow></msub><mspace width="0.278em" /><msub><mi>w</mi><mrow><mi>i</mi><mo>&#x0002C;</mo><mi>j</mi></mrow></msub></mrow></math></div>
+<p>Los índices <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> son la fila y la columna de la ventana, y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math> los pesos del filtro, que se aprenden. Varios filtros dan varios mapas. Después se resume quedándose con el máximo de cada mapa, que responde a la pregunta «¿aparece esto en algún sitio?».</p>
+<ia-animacion nombre="convolucion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/convolucion.gif" alt="Un filtro de tres por tres recorre una imagen de un siete, multiplica y suma en cada posición y forma un mapa que después se resume quedándose con los máximos."></noscript>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Pasa un filtro por tu propio dibujo.</p>
+<figure class="lamina" data-lab="convolucion"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h3 id="secuencias-memoria">Secuencias: memoria</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/03-red-recurrente-claro.svg" alt="Las palabras el, gato y duerme entran una a una en la misma celda. Cada celda recibe además el estado oculto anterior y produce el siguiente estado y una salida." width="640" height="354" loading="lazy"><img class="solo-oscuro" src="../diagramas/03-red-recurrente-oscuro.svg" alt="Las palabras el, gato y duerme entran una a una en la misma celda. Cada celda recibe además el estado oculto anterior y produce el siguiente estado y una salida." width="640" height="354" loading="lazy"></div></figure>
+<p>Una <strong>red recurrente</strong> lee la secuencia de uno en uno y lleva una memoria <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math> que actualiza en cada paso: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>tanh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>t</mi></msub><mspace width="0.167em" /><mi>W</mi><mo>&#x0002B;</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mspace width="0.167em" /><mi>U</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Vale para cualquier longitud con los mismos pesos.</p>
+<p>El problema es que la memoria se reescribe entera en cada paso. Tras muchos pasos apenas queda rastro del principio. La solución de las redes LSTM y GRU son las <strong>puertas</strong>, números entre 0 y 1 que la propia red calcula. Esta es la de la GRU, simplificada:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>z</mi><mi>t</mi></msub><mspace width="0.167em" /><msub><mover><mrow><mi>h</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub></mrow></math></div>
+<p>Con <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> la memoria pasa intacta, y el gradiente también.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/03-puerta-recurrente-claro.svg" alt="En una GRU, la puerta z, entre 0 y 1, pondera el estado anterior por uno menos z y el estado candidato por z. La suma es el nuevo estado. Si z es 0, la memoria pasa intacta." width="640" height="342" loading="lazy"><img class="solo-oscuro" src="../diagramas/03-puerta-recurrente-oscuro.svg" alt="En una GRU, la puerta z, entre 0 y 1, pondera el estado anterior por uno menos z y el estado candidato por z. La suma es el nuevo estado. Si z es 0, la memoria pasa intacta." width="640" height="342" loading="lazy"></div></figure>
+<h3 id="comprimir-autoencoder">Comprimir: autoencoder</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/03-autoencoder-claro.svg" alt="La entrada de ocho valores pasa por un codificador hasta un código de dos valores y un decodificador la reconstruye. La pérdida compara la reconstrucción con la entrada." width="640" height="366" loading="lazy"><img class="solo-oscuro" src="../diagramas/03-autoencoder-oscuro.svg" alt="La entrada de ocho valores pasa por un codificador hasta un código de dos valores y un decodificador la reconstruye. La pérdida compara la reconstrucción con la entrada." width="640" height="366" loading="lazy"></div></figure>
+<p>Si obligas a una red a reconstruir su entrada pasando por un cuello muy estrecho, tiene que descubrir qué es lo esencial. Aquí los datos son cuadrados blancos en una imagen de 256 píxeles. Con dos números basta, porque un cuadrado queda descrito por su fila y su columna. Esta idea reaparece en los <a href="../modulos/05-embeddings.html">embeddings</a> y en la <a href="../modulos/17-difusion.html">difusión latente</a>.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/03-arquitecturas-clasicas/arquitecturas.py</code></pre>
+<p>Convolucionar es recortar todas las ventanas y multiplicarlas por la misma matriz. Por eso la capa convolucional de <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/03-arquitecturas-clasicas/arquitecturas.py"><code>arquitecturas.py</code></a> es una capa lineal normal aplicada a cada recorte:</p>
+<pre tabindex="0"><code>mapas = self.filtro(Tensor(ventanas(x, self.k))).relu()  <span class="cod-c"># (n, posiciones, filtros)</span></code></pre>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Experimento</th>
+<th scope="col">Sin la estructura adecuada</th>
+<th scope="col">Con ella</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figuras en una zona nunca vista</td>
+<td>densa, 81 %</td>
+<td>CNN, 100 %</td>
+</tr>
+<tr>
+<td>Recordar el primer símbolo tras 40 pasos</td>
+<td>recurrente simple, 45 %</td>
+<td>con puerta, 100 %</td>
+</tr>
+<tr>
+<td>Reconstruir 256 píxeles desde 2 números</td>
+<td>imagen media, error 0,057</td>
+<td>autoencoder, error 0,017</td>
+</tr>
+</tbody>
+</table></div>
+<p>El 45 % de la recurrente simple es, en la práctica, tirar una moneda: solo hay dos respuestas posibles.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>La estructura también limita.</strong> La red convolucional de este módulo resume con un máximo global, así que sabe que hay una cruz pero no dónde. Para localizar objetos hay que conservar los mapas.</p>
+<p><strong>La recurrencia no se puede paralelizar.</strong> El paso 100 necesita el 99, que necesita el 98. Con secuencias largas eso desaprovecha las GPU, y es una de las razones por las que el <a href="../modulos/07-transformer.html">transformer</a> la desplazó.</p>
+<p><strong>La puerta ayuda, no hace milagros.</strong> Toda la historia tiene que caber en un vector de tamaño fijo. La <a href="../modulos/06-atencion.html">atención</a> nació para quitar ese cuello de botella.</p>
+<p><strong>Con muchos datos, menos estructura puede ganar.</strong> Los transformers de visión no llevan la convolución incorporada y, entrenados con cientos de millones de imágenes, la igualan o la superan.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Cambia el máximo global de la CNN por la media de cada mapa. ¿Sigue acertando igual?</p>
+<details><summary>Pista</summary><p>La figura ocupa una sola ventana entre 144. Piensa cuánto pesa en una media y cuánto en un máximo.</p></details>
+</li>
+<li>
+<p>Alarga el ruido de la tarea de memoria de 40 a 150 pasos. ¿Hasta dónde aguanta la red con puerta?</p>
+<details><summary>Pista</summary><p>Mira la línea <code>self.g.b.datos -= 2.0</code>. Con un valor más negativo la memoria se conserva más por defecto.</p></details>
+</li>
+<li>
+<p>Entrena el autoencoder con un cuello de 1 y de 8 números. ¿Mejora de 2 a 8?</p>
+<details><summary>Pista</summary><p>Los datos solo tienen dos grados de libertad. Con uno falta sitio; con ocho sobra, y la mejora que veas vendrá de que es más fácil de entrenar.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://gwern.net/doc/ai/nn/cnn/1998-lecun.pdf">Gradient-Based Learning Applied to Document Recognition</a> (LeCun y otros, 1998). La red convolucional que leía cheques.</li>
+<li><a href="https://www.bioinf.jku.at/publications/older/3504.pdf">Long Short-Term Memory</a> (Hochreiter y Schmidhuber, 1997). La primera memoria con puertas.</li>
+<li><a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a> (He y otros, 2015). La suma residual que permitió pasar de 20 capas a más de 100.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/03-arquitecturas-clasicas">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="02-redes-neuronales.html"><span>Anterior</span><b>Redes neuronales</b></a><a href="04-tokenizacion.html"><span>Siguiente</span><b>Tokenización</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/convolucion.js"></script>
+</body></html>

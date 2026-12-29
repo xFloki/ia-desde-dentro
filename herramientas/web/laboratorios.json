@@ -1,0 +1,50 @@
+{
+  "gradiente": [
+    "Descenso de gradiente",
+    "Elige el tamaño del paso y mira si la bola llega al fondo o sale disparada."
+  ],
+  "red": [
+    "Frontera de decisión",
+    "Añade neuronas hasta que la red consiga separar dos espirales."
+  ],
+  "convolucion": [
+    "Convolución",
+    "Pasa un filtro por una imagen y descubre qué busca."
+  ],
+  "tokenizador": [
+    "Tokenizador",
+    "Escribe una frase y cuenta en cuántos trozos la parte un modelo."
+  ],
+  "embeddings": [
+    "Mapa de palabras",
+    "Busca una palabra y mira quién le queda cerca."
+  ],
+  "gpt": [
+    "Un GPT que leyó el Quijote",
+    "Ponlo a escribir y mira a qué letras atiende en cada paso."
+  ],
+  "vectores": [
+    "Búsqueda vectorial",
+    "Mira en menos zonas para ir más rápido y comprueba qué se te escapa."
+  ],
+  "rag": [
+    "RAG paso a paso",
+    "Trocea un documento, busca en él y lee lo que recibe el modelo."
+  ],
+  "agente": [
+    "Traza de un agente",
+    "Sigue sus decisiones una a una y luego intenta engañarlo."
+  ],
+  "difusion": [
+    "Del ruido a la forma",
+    "Quita ruido poco a poco hasta que aparezca un dibujo."
+  ],
+  "refuerzo": [
+    "Laberinto",
+    "Pon premios y castigos, y mira qué camino aprende."
+  ],
+  "generacion": [
+    "Temperatura y recortes",
+    "Cambia el sorteo y lee cómo se nota en el texto."
+  ]
+}

@@ -55,7 +55,7 @@ El modelo propone y el código decide. Si la respuesta no cumple el esquema, se 
   <img alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." src="../../docs/diagramas/11-decodificacion-restringida-claro.svg" width="640">
 </picture>
 
-Se puede ir más lejos. En cada paso, el programa sabe qué letras mantendrían un JSON válido. Se pone a cero la probabilidad de las demás y se sortea entre las que quedan. El formato pasa a ser imposible de romper. Es lo que hacen por dentro las salidas estructuradas que ofrecen muchos proveedores.
+Se puede ir más lejos. En cada paso, el programa sabe qué letras mantendrían un JSON válido. Se pone a cero la probabilidad de las demás y se sortea entre las que quedan. El formato no se puede romper, salvo que la respuesta se corte por llegar al límite de longitud. Es lo que hacen por dentro las salidas estructuradas que ofrecen muchos proveedores.
 
 <!-- animacion: salida-estructurada -->
 <img alt="Antes de cada elección del modelo, un esquema tacha las fichas que romperían el formato. El modelo elige entre las que quedan y el JSON se completa ficha a ficha." src="../../docs/animaciones/gif/salida-estructurada.gif" width="640">

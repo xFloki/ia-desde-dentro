@@ -60,7 +60,7 @@ Para muchas cosas no hay una respuesta correcta que copiar, pero sí es fácil d
 
 $$L = -\log\,\sigma\Big(\beta\,\big[\Delta(\text{preferida}) - \Delta(\text{rechazada})\big]\Big)$$
 
-Aquí $\Delta$ es cuánto ha subido la probabilidad (en logaritmo) de una respuesta respecto al modelo original, $\sigma$ es la función sigmoide y $\beta$ dice cuánto cuesta alejarse de ese original. Con esta clase de entrenamiento un modelo que continúa textos se vuelve un asistente.
+Aquí $\Delta$ es cuánto ha subido la probabilidad (en logaritmo) de una respuesta respecto al modelo original, $\sigma$ es la función sigmoide y $\beta$ dice cuánto cuesta alejarse de ese original. Para convertir un modelo que continúa textos en un asistente se le enseñan primero ejemplos de buenas respuestas, y después se afina con preferencias como estas.
 
 ### ¿Ajustar, pedir o buscar?
 
@@ -93,7 +93,7 @@ def __call__(self, x):
 | Ajuste completo | 356.256 (100 %) | 1,85 | 3,25 |
 | LoRA, rango 4 | 18.432 (5 %) | 1,59 | 3,09 |
 
-LoRA generaliza mejor aquí porque tiene menos margen para memorizar nueve recetas. En su texto se nota que ha memorizado menos: «Corta el calabaza y córtala en deja reposar…». El ajuste completo, en cambio, recita frases enteras de las recetas.
+LoRA generaliza mejor aquí, probablemente porque tiene menos margen para memorizar nueve recetas. En su texto se nota que ha memorizado menos: «Corta el calabaza y córtala en deja reposar…». El ajuste completo, en cambio, recita frases enteras de las recetas.
 
 [`dpo.py`](dpo.py) parte de un modelo que imita a internet y usa 2.000 comparaciones entre parejas de respuestas:
 
@@ -109,7 +109,7 @@ Para modelos reales se usan bibliotecas como PEFT y TRL, de Hugging Face, y una 
 
 ## Dónde falla
 
-**No sirve para meter datos.** Enseñarle hechos nuevos con ajuste fino funciona mal y puede aumentar las invenciones. Para eso está la búsqueda.
+**No sirve para meter datos.** Enseñarle hechos nuevos con ajuste fino funciona mal y [puede aumentar las invenciones](https://arxiv.org/abs/2405.05904). Para eso está la búsqueda.
 
 **Aprende lo que premias, no lo que quieres.** Fíjate en la tabla de DPO: con β = 0,5 el «no lo sé» baja del 3 % al 2,5 %, aunque es una respuesta valorada. La probabilidad que gana la mejor sale de todas las demás. Si a la gente le gustan las respuestas largas y seguras, tendrás un modelo largo y seguro.
 

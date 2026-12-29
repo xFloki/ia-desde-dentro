@@ -44,7 +44,7 @@ El método más usado se llama **BPE** (*byte pair encoding*) y se cuenta en una
 
 Para tokenizar un texto nuevo se aplican las mismas fusiones **en el mismo orden** en que se aprendieron. Deshacerlo es trivial: cada token sabe qué bytes representa.
 
-Partir de bytes, y no de letras, garantiza que ningún texto se quede fuera. A cambio, los caracteres que no son ASCII ocupan varios: la «í» son dos bytes, y un emoji, cuatro o más.
+Partir de bytes, y no de letras, garantiza que ningún texto se quede fuera. A cambio, los caracteres que no son ASCII ocupan varios: la «í» suele ocupar dos bytes, y la mayoría de los emojis, cuatro o más.
 
 <!-- laboratorio: tokenizador -->
 **Laboratorio.** [Trocea cualquier frase](https://xfloki.github.io/ia-desde-dentro/modulos/04-tokenizacion.html#laboratorio)
@@ -125,6 +125,6 @@ Para trabajar de verdad se usa el tokenizador que trae cada modelo (con `tokeniz
 
 ## Para saber más
 
-- [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909) (Sennrich y otros, 2015). El artículo que llevó BPE a los modelos de lenguaje.
+- [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909) (Sennrich y otros, 2015). El artículo que llevó BPE al procesamiento del lenguaje, para traducir. Los modelos de lenguaje lo adoptaron después.
 - [SentencePiece](https://arxiv.org/abs/1808.06226) (Kudo y Richardson, 2018). Tokenizar sin suponer que los espacios separan palabras.
 - [Byte Latent Transformer](https://arxiv.org/abs/2412.09871) (Pagnoni y otros, 2024). Cómo podría ser un modelo sin tokenizador.

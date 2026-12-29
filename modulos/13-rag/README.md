@@ -41,7 +41,7 @@ La respuesta está en el manual de teletrabajo: 45 euros al mes para electricida
 
 **2. Buscar.** Hay dos familias:
 
-- **Léxica**, con BM25. Cuenta palabras compartidas, dando más valor a las raras. Imbatible con nombres propios, códigos y siglas.
+- **Léxica**, con BM25. Cuenta palabras compartidas, dando más valor a las raras. Muy buena con nombres propios, códigos y siglas.
 - **Semántica**, con embeddings. Encuentra lo que se dice de otra manera.
 
 **3. Fusionar.** Para usar las dos hay que mezclar listas cuyas notas no son comparables. **RRF** ignora las notas y mira solo el puesto:
@@ -95,7 +95,7 @@ Los embeddings son de E5 pequeño multilingüe y vienen ya calculados, para que 
 
 ## Dónde falla
 
-**Si no lo encuentra, no hay modelo que lo arregle.** La mayoría de los fallos de un RAG son de búsqueda. Evalúa esa parte por separado, como en la tabla, antes de tocar el prompt.
+**Si no lo encuentra, no hay modelo que lo arregle.** Muchos fallos de un RAG son de búsqueda. Evalúa esa parte por separado, como en la tabla, antes de tocar el prompt.
 
 **Los trozos vecinos se separan.** «Este límite no se aplica a directivos» no significa nada si el límite quedó en el trozo anterior. El [módulo 14](../14-rag-avanzado/README.md) ataca este problema.
 

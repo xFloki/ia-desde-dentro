@@ -6,7 +6,7 @@ Conviene haber leído antes [Aprender de datos](../01-aprender-de-datos/README.m
 
 ## La idea
 
-Dos espirales entrelazadas, una de puntos azules y otra de puntos rojos. Ninguna recta las separa: la mejor acierta un 69 %. Una red neuronal pequeña llega al 100 %, porque puede **doblar el espacio** hasta que las espirales queden a lados distintos.
+Dos espirales entrelazadas, una de puntos azules y otra de puntos rojos. Ninguna recta las separa: la que encuentra el programa acierta un 69 %. Una red neuronal pequeña llega al 100 %, porque puede **doblar el espacio** hasta que las espirales queden a lados distintos.
 
 Una neurona hace muy poco: multiplica cada entrada por un peso, suma, y pasa el resultado por una función curva. Lo interesante es apilarlas. La primera capa dibuja bordes rectos, la segunda los combina en curvas y la siguiente combina curvas.
 
@@ -98,7 +98,7 @@ El programa termina dibujando en la terminal la frontera que ha aprendido la red
 
 **El punto de partida importa.** Si todos los pesos empiezan iguales, todas las neuronas de una capa reciben el mismo gradiente y nunca se diferencian. Hay que empezar con números al azar.
 
-**No sabe que no sabe.** Lejos de los puntos de entrenamiento la red responde con la misma seguridad. Fíjate en las esquinas del dibujo: nunca hubo datos ahí y aun así elige color.
+**No sabe que no sabe.** Lejos de los puntos de entrenamiento la red puede responder con la misma seguridad, o con más. Fíjate en las esquinas del dibujo: nunca hubo datos ahí y aun así elige color.
 
 **Puede memorizar cualquier cosa.** Una red grande aprende incluso etiquetas puestas al azar. Que baje la pérdida de entrenamiento no demuestra nada por sí solo.
 

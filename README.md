@@ -37,6 +37,75 @@ El último comando pone a escribir al GPT del Quijote. Para ver la web en tu ord
 </picture>
 
 <!-- temario -->
+
+### Fundamentos
+
+Cómo aprende una máquina, desde una recta hasta una red con memoria.
+
+| | Módulo | Pregunta |
+|---|---|---|
+| 1 | [Aprender de datos](modulos/01-aprender-de-datos/README.md) | ¿Qué significa que una máquina aprenda? |
+| 2 | [Redes neuronales](modulos/02-redes-neuronales/README.md) | ¿Cómo sabe cada peso de una red hacia dónde moverse? |
+| 3 | [Arquitecturas clásicas](modulos/03-arquitecturas-clasicas/README.md) | ¿Por qué una imagen y una frase piden redes distintas? |
+
+### Lenguaje
+
+Un modelo de lenguaje desmontado pieza a pieza, y vuelto a montar.
+
+| | Módulo | Pregunta |
+|---|---|---|
+| 4 | [Tokenización](modulos/04-tokenizacion/README.md) | ¿En qué trozos lee un modelo de lenguaje, y por qué el español suele costarle más? |
+| 5 | [Embeddings](modulos/05-embeddings/README.md) | ¿Cómo se convierte el significado en coordenadas? |
+| 6 | [Atención](modulos/06-atencion/README.md) | ¿Cómo decide una palabra a cuáles de las demás mirar? |
+| 7 | [Transformer](modulos/07-transformer/README.md) | ¿Qué hace falta para que un GPT funcione de principio a fin? |
+| 8 | [Generación de texto](modulos/08-generacion/README.md) | ¿Cómo se pasa de probabilidades a una frase? |
+| 9 | [Ajuste fino](modulos/09-ajuste-fino/README.md) | ¿Cómo se especializa un modelo sin entrenarlo desde cero? |
+| 10 | [Arquitecturas modernas](modulos/10-arquitecturas-modernas/README.md) | ¿Qué ha cambiado desde el primer transformer? |
+
+### Construir con LLM
+
+De llamar a un modelo a darle documentos, herramientas y compañeros.
+
+| | Módulo | Pregunta |
+|---|---|---|
+| 11 | [Prompting y salidas estructuradas](modulos/11-prompting/README.md) | ¿Cómo se consigue una respuesta que un programa pueda leer? |
+| 12 | [Búsqueda vectorial](modulos/12-busqueda-vectorial/README.md) | ¿Cómo se encuentra lo parecido entre millones sin mirarlo todo? |
+| 13 | [RAG](modulos/13-rag/README.md) | ¿Cómo responde un modelo con documentos que nunca ha visto? |
+| 14 | [RAG avanzado](modulos/14-rag-avanzado/README.md) | ¿Qué hacer cuando la respuesta está repartida en varios sitios, o cuando el buscador trae lo que no es? |
+| 15 | [Agentes](modulos/15-agentes/README.md) | ¿Qué convierte a un modelo que habla en uno que actúa? |
+| 16 | [MCP y sistemas multiagente](modulos/16-mcp-y-multiagente/README.md) | ¿Cómo se conectan los modelos con herramientas y entre sí? |
+
+### Más allá del texto
+
+Imágenes, varios sentidos a la vez y aprender a base de recompensas.
+
+| | Módulo | Pregunta |
+|---|---|---|
+| 17 | [Difusión y modelos generativos](modulos/17-difusion/README.md) | ¿Cómo sale una imagen del ruido? |
+| 18 | [Modelos multimodales](modulos/18-multimodal/README.md) | ¿Cómo comparten espacio una foto y su descripción? |
+| 19 | [Aprendizaje por refuerzo](modulos/19-refuerzo/README.md) | ¿Cómo se aprende sin que nadie dé la respuesta correcta? |
+
+### Llevarlo a producción
+
+Medirlo, abaratarlo y que no te la cuelen.
+
+| | Módulo | Pregunta |
+|---|---|---|
+| 20 | [Evaluación](modulos/20-evaluacion/README.md) | ¿Cómo sabes si un cambio ha mejorado algo? |
+| 21 | [Inferencia eficiente](modulos/21-inferencia/README.md) | ¿Dónde se va el tiempo al generar, y cómo se recupera? |
+| 22 | [Seguridad](modulos/22-seguridad/README.md) | ¿Qué puede salir mal cuando un modelo lee texto ajeno? |
+
+### Fronteras
+
+Lo que más se está moviendo: razonar, mirar dentro, escuchar y crecer.
+
+| | Módulo | Pregunta |
+|---|---|---|
+| 23 | [Modelos que razonan](modulos/23-razonamiento/README.md) | ¿Por qué responde mejor un modelo si le dejas pensar? |
+| 24 | [Interpretabilidad](modulos/24-interpretabilidad/README.md) | ¿Qué está pasando ahí dentro? |
+| 25 | [Voz y audio](modulos/25-audio/README.md) | ¿Cómo pasa una voz a ser texto? |
+| 26 | [Preentrenamiento y escala](modulos/26-preentrenamiento-y-escala/README.md) | ¿De dónde sale un modelo grande? |
+
 <!-- /temario -->
 
 Además, hay una guía de [impacto y regulación](guias/impacto-y-regulacion.md) y un [proyecto final](guias/proyecto-final.md) que junta varios módulos.

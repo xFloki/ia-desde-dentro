@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajuste fino | ia desde dentro</title>
+<meta name="description" content="¿Cómo se especializa un modelo sin entrenarlo desde cero? Se parte de lo que ya sabe y se le enseña un poco más, tocando lo mínimo.">
+<meta property="og:title" content="Ajuste fino | ia desde dentro"><meta property="og:description" content="¿Cómo se especializa un modelo sin entrenarlo desde cero? Se parte de lo que ya sabe y se le enseña un poco más, tocando lo mínimo.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../" data-modulo="09-ajuste-fino">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 9 de 26</p>
+  <h1>Ajuste fino</h1>
+  <p class="pregunta">¿Cómo se especializa un modelo sin entrenarlo desde cero? Se parte de lo que ya sabe y se le enseña un poco más, tocando lo mínimo.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/08-generacion.html">Generación de texto</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Tenemos un modelo que solo ha leído el Quijote. Si le pides que siga «Corta », escribe «la boca, y así como a lo más de aquello que había merced…». Le enseñamos nueve recetas de cocina en menos de un minuto y ahora escribe:</p>
+<blockquote>
+<p>Corta el calabacín, la berenjena, el pimiento y la cebolla en dados. Sofríe la cebolla en aceite de oliva.</p>
+</blockquote>
+<p>Con nueve recetas nadie aprende castellano. Lo aprendió leyendo a Cervantes, y el ajuste solo cambió el tema. Eso es el <strong>ajuste fino</strong>: aprovechar un entrenamiento caro para muchos usos baratos.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Después de aprender cocina, ¿cómo se le da el Quijote?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Igual que antes, porque lo nuevo se suma a lo viejo</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Peor</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Mejor, porque ha leído más</span></label></div><div class="respuesta"><p>Su pérdida con el Quijote pasa de 1,40 a 3,25. Los pesos son los mismos para todo: al moverlos hacia la cocina se alejan de Cervantes. Se llama <strong>olvido catastrófico</strong>.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="lora-anadir-en-lugar-de-cambiar">LoRA: añadir en lugar de cambiar</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/09-lora-claro.svg" alt="La entrada x pasa por la matriz congelada W y, en paralelo, por dos matrices pequeñas A y B entrenables de rango r. Las dos salidas se suman. Con d igual a 4096 y r igual a 8, W tiene 16,8 millones de números y A más B 65.536." width="640" height="444" loading="lazy"><img class="solo-oscuro" src="../diagramas/09-lora-oscuro.svg" alt="La entrada x pasa por la matriz congelada W y, en paralelo, por dos matrices pequeñas A y B entrenables de rango r. Las dos salidas se suman. Con d igual a 4096 y r igual a 8, W tiene 16,8 millones de números y A más B 65.536." width="640" height="444" loading="lazy"></div></figure>
+<p>En vez de tocar la matriz <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>, se congela y se le suma una corrección hecha con dos matrices estrechas:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>x</mi><mspace width="0.167em" /><mi>W</mi><mo>&#x0002B;</mo><mi>s</mi><mspace width="0.278em" /><mi>x</mi><mspace width="0.167em" /><mi>A</mi><mspace width="0.167em" /><mi>B</mi></mrow></math></div>
+<p>Si <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> mide <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x000D7;</mo><mi>d</mi></mrow></math>, entonces <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> mide <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x000D7;</mo><mi>r</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> mide <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x000D7;</mo><mi>d</mi></mrow></math>, con <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math> muy pequeño. El número <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> regula cuánto pesa la corrección. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> empieza a cero, así que al principio el modelo se comporta exactamente igual.</p>
+<p>La ventaja es práctica. La corrección ocupa muy poco, se entrena con mucha menos memoria y puedes tener veinte especialidades sobre un único modelo base. Y si solo usas una, sumas <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi><mspace width="0.167em" /><mi>A</mi><mspace width="0.167em" /><mi>B</mi></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> y no cuesta nada al generar.</p>
+<ia-animacion nombre="lora" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/lora.gif" alt="Una matriz grande de pesos queda congelada. A su lado, dos matrices estrechas se multiplican para formar una corrección del mismo tamaño que se suma a la original."></noscript>
+<h3 id="aprender-de-preferencias">Aprender de preferencias</h3>
+<p>Para muchas cosas no hay una respuesta correcta que copiar, pero sí es fácil decir cuál de dos gusta más. Con eso trabaja <strong>DPO</strong>:</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/09-dpo-claro.svg" alt="Cada ejemplo tiene una pregunta, una respuesta preferida y otra rechazada. El modelo que se entrena y una copia congelada de referencia puntúan ambas, y la pérdida DPO actualiza solo el modelo entrenado." width="640" height="366" loading="lazy"><img class="solo-oscuro" src="../diagramas/09-dpo-oscuro.svg" alt="Cada ejemplo tiene una pregunta, una respuesta preferida y otra rechazada. El modelo que se entrena y una copia congelada de referencia puntúan ambas, y la pérdida DPO actualiza solo el modelo entrenado." width="640" height="366" loading="lazy"></div></figure>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>log</mi><mspace width="0.167em" /><mi>&#x003C3;</mi><mo minsize="1.623em" maxsize="1.623em">(</mo><mi>&#x003B2;</mi><mspace width="0.167em" /><mo minsize="1.2em" maxsize="1.2em">[</mo><mi>&#x00394;</mi><mo stretchy="false">&#x00028;</mo><mtext>preferida</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>&#x00394;</mi><mo stretchy="false">&#x00028;</mo><mtext>rechazada</mtext><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">]</mo><mo minsize="1.623em" maxsize="1.623em">)</mo></mrow></math></div>
+<p>Aquí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi></mrow></math> es cuánto ha subido la probabilidad (en logaritmo) de una respuesta respecto al modelo original, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> es la función sigmoide y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math> dice cuánto cuesta alejarse de ese original. Para convertir un modelo que continúa textos en un asistente se le enseñan primero ejemplos de buenas respuestas, y después se afina con preferencias como estas.</p>
+<h3 id="ajustar-pedir-o-buscar">¿Ajustar, pedir o buscar?</h3>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Necesitas…</th>
+<th scope="col">Prueba primero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que siga unas instrucciones o un formato</td>
+<td>Un buen <a href="../modulos/11-prompting.html">prompt</a></td>
+</tr>
+<tr>
+<td>Que conozca tus documentos, que cambian</td>
+<td><a href="../modulos/13-rag.html">RAG</a></td>
+</tr>
+<tr>
+<td>Un tono o una tarea muy repetida, con cientos de ejemplos</td>
+<td>Ajuste fino</td>
+</tr>
+<tr>
+<td>Un modelo pequeño que imite a uno grande en una tarea</td>
+<td>Destilación: ajuste fino con respuestas del grande, si su licencia lo permite</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/09-ajuste-fino/lora.py
+python modulos/09-ajuste-fino/dpo.py</code></pre>
+<p>LoRA es una capa que envuelve a otra (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/09-ajuste-fino/lora.py"><code>lora.py</code></a>):</p>
+<pre tabindex="0"><code><span class="cod-k">def</span> __call__(self, x):
+    <span class="cod-k">return</span> self.base(x) + x @ self.A @ self.B * self.escala</code></pre>
+<p>150 pasos con nueve recetas. La pérdida se mide con recetas que no ha visto:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Modelo</th>
+<th scope="col">Parámetros que se entrenan</th>
+<th class="num" scope="col">Pérdida en recetas</th>
+<th class="num" scope="col">Pérdida en el Quijote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>0</td>
+<td class="num">2,64</td>
+<td class="num">1,40</td>
+</tr>
+<tr>
+<td>Ajuste completo</td>
+<td>356.256 (100 %)</td>
+<td class="num">1,85</td>
+<td class="num">3,25</td>
+</tr>
+<tr>
+<td>LoRA, rango 4</td>
+<td>18.432 (5 %)</td>
+<td class="num">1,59</td>
+<td class="num">3,09</td>
+</tr>
+</tbody>
+</table></div>
+<p>LoRA generaliza mejor aquí, probablemente porque tiene menos margen para memorizar nueve recetas. En su texto se nota que ha memorizado menos: «Corta el calabaza y córtala en deja reposar…». El ajuste completo, en cambio, recita frases enteras de las recetas.</p>
+<p><a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/09-ajuste-fino/dpo.py"><code>dpo.py</code></a> parte de un modelo que imita a internet y usa 2.000 comparaciones entre parejas de respuestas:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Tipo de respuesta</th>
+<th class="num" scope="col">Antes</th>
+<th class="num" scope="col">β = 2</th>
+<th class="num" scope="col">β = 0,5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correcta y breve</td>
+<td class="num">15 %</td>
+<td class="num">34 %</td>
+<td class="num">80 %</td>
+</tr>
+<tr>
+<td>Correcta pero interminable</td>
+<td class="num">30 %</td>
+<td class="num">38 %</td>
+<td class="num">17 %</td>
+</tr>
+<tr>
+<td>«No lo sé» cuando no lo sabe</td>
+<td class="num">3 %</td>
+<td class="num">4 %</td>
+<td class="num">3 %</td>
+</tr>
+<tr>
+<td>Invención dicha con seguridad</td>
+<td class="num">40 %</td>
+<td class="num">21 %</td>
+<td class="num">1 %</td>
+</tr>
+<tr>
+<td>Grosera</td>
+<td class="num">12 %</td>
+<td class="num">4 %</td>
+<td class="num">0 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para modelos reales se usan bibliotecas como PEFT y TRL, de Hugging Face, y una GPU.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>No sirve para meter datos.</strong> Enseñarle hechos nuevos con ajuste fino funciona mal y <a href="https://arxiv.org/abs/2405.05904">puede aumentar las invenciones</a>. Para eso está la búsqueda.</p>
+<p><strong>Aprende lo que premias, no lo que quieres.</strong> Fíjate en la tabla de DPO: con β = 0,5 el «no lo sé» baja del 3 % al 2,5 %, aunque es una respuesta valorada. La probabilidad que gana la mejor sale de todas las demás. Si a la gente le gustan las respuestas largas y seguras, tendrás un modelo largo y seguro.</p>
+<p><strong>LoRA también olvida.</strong> En la literatura olvida menos que el ajuste completo, y a cambio aprende menos. Aquí la diferencia es pequeña, 3,09 frente a 3,25.</p>
+<p><strong>Se envejece dos veces.</strong> Cuando sale un modelo base mejor, tu ajuste no se traslada. Guarda los datos y la evaluación, que es lo que se reutiliza.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Prueba rangos de 1, 2, 8 y 32. ¿A partir de cuál LoRA empieza a recitar las recetas?</p>
+<details><summary>Pista</summary><p>Compara la pérdida en las recetas de entrenamiento con la de las recetas de prueba. Cuando se separan, está memorizando.</p></details>
+</li>
+<li>
+<p>Reduce el olvido mezclando en cada lote mitad recetas y mitad Quijote. ¿Cuánto aprende y cuánto olvida ahora?</p>
+<details><summary>Pista</summary><p>Se llama repaso. Tienes que concatenar dos llamadas a <code>lote</code>, una con cada texto.</p></details>
+</li>
+<li>
+<p>En DPO, invierte el 20 % de las comparaciones, como si la gente se equivocara. ¿Qué β resiste mejor?</p>
+<details><summary>Pista</summary><p>Con etiquetas ruidosas conviene no alejarse mucho del punto de partida.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a> (Hu y otros, 2021). El método de este módulo.</li>
+<li><a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a> (Ouyang y otros, 2022). Cómo se pasó de GPT-3 a un asistente.</li>
+<li><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization</a> (Rafailov y otros, 2023). Preferencias sin modelo de recompensa aparte.</li>
+<li><a href="https://arxiv.org/abs/2405.09673">LoRA Learns Less and Forgets Less</a> (Biderman y otros, 2024). La comparación cuidadosa entre ambos.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/09-ajuste-fino">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="08-generacion.html"><span>Anterior</span><b>Generación de texto</b></a><a href="10-arquitecturas-modernas.html"><span>Siguiente</span><b>Arquitecturas modernas</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+</body></html>

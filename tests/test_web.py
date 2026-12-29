@@ -1,0 +1,69 @@
+"""La web: enlaces, marcas y que lo publicado salga de los README actuales."""
+
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[1]
+DOCS = RAIZ / "docs"
+PAGINAS = sorted(p for p in DOCS.rglob("*.html") if "pruebas" not in p.parts)
+
+
+@pytest.mark.parametrize("pagina", PAGINAS, ids=lambda p: str(p.relative_to(DOCS)))
+def test_enlaces_internos(pagina):
+    texto = pagina.read_text(encoding="utf-8")
+    for url in re.findall(r'(?:href|src)="([^"]+)"', texto):
+        if re.match(r"[a-z]+:", url):
+            continue
+        ruta, _, ancla = url.partition("#")
+        destino = (pagina.parent / ruta).resolve() if ruta else pagina
+        assert destino.exists(), f"{url} no existe"
+        if ancla:
+            assert f'id="{ancla}"' in destino.read_text(encoding="utf-8"), f"falta el ancla {url}"
+    assert not re.search(r"<!-- /?(pregunta|animacion|laboratorio)|QZBLOQUE|\$\$", texto)
+
+
+def test_enlaces_de_los_markdown():
+    for md in [*RAIZ.glob("*.md"), *RAIZ.glob("modulos/*/README.md"), *RAIZ.glob("guias/*.md")]:
+        texto = re.sub(r"```.*?```|`[^`]*`", "", md.read_text(encoding="utf-8"), flags=re.S)
+        for url in re.findall(r"\]\(([^)\s]+)\)|(?:src|srcset)=\"([^\"]+)\"", texto):
+            url = url[0] or url[1]
+            if not re.match(r"[a-z]+:|#", url):
+                assert (md.parent / url.split("#")[0]).exists(), f"{md.relative_to(RAIZ)}: {url}"
+
+
+def test_la_web_esta_al_dia():
+    pytest.importorskip("markdown")
+    pytest.importorskip("latex2mathml")
+    import sys
+    sys.path.insert(0, str(RAIZ / "herramientas"))
+    import construir_web as w
+    modulos = w.leer_modulos()
+    for m in modulos:
+        actual = (DOCS / "modulos" / f"{m['slug']}.html").read_text(encoding="utf-8")
+        assert actual == w.pagina_modulo(m, modulos), f"{m['slug']}: ejecuta herramientas/construir_web.py"
+    assert (DOCS / "js" / "temario.js").read_text(encoding="utf-8") == w.temario_js(modulos)
+
+
+def test_el_gpt_del_navegador_dice_lo_mismo(modulo, tmp_path):
+    """El mismo texto por el GPT de Python y por el de JavaScript."""
+    if not shutil.which("node"):
+        pytest.skip("hace falta Node")
+    guion = tmp_path / "prueba.mjs"
+    guion.write_text(f"""
+import fs from "fs";
+globalThis.fetch = async u => {{ const b = fs.readFileSync(u); return {{ json: async () => JSON.parse(b), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) }}; }};
+const m = await import({json.dumps((DOCS / 'js' / 'modelo-gpt.js').as_uri())});
+console.log(JSON.stringify([...m.softmax(m.lectura("En un lugar de la ").logits)]));
+""", encoding="utf-8")
+    js = np.array(json.loads(subprocess.run(["node", guion], capture_output=True, text=True, check=True).stdout))
+    t = modulo("modulos/07-transformer/transformer.py")
+    modelo, vocab = t.GPT.cargar(RAIZ / "datos" / "gpt-quijote.npz")
+    z = modelo(vocab.codificar("En un lugar de la ")[None]).datos[0, -1]
+    p = np.exp(z - z.max())
+    assert np.abs(js - p / p.sum()).max() < 0.02  # la diferencia es la cuantización a 8 bits

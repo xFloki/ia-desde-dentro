@@ -6,7 +6,7 @@ Se agradece todo: avisar de una errata, decir «esta parte no la entiendo», mej
 
 ```bash
 pip install -e ".[dev,web]"
-pytest                                   # un par de minutos
+pytest                                   # unos segundos
 ruff check .
 python herramientas/construir_web.py     # regenera docs/ a partir de los README
 ```

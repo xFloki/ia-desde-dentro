@@ -1,6 +1,7 @@
 """Módulos 11 a 22."""
 import random
-from math import cos, exp, pi, sin, sqrt
+from math import cos, pi, sin, sqrt
+
 from lienzo import Lienzo
 from parte1 import _ficha
 
@@ -291,7 +292,7 @@ def vae():
                "La imagen pasa por el codificador, que da una media y una desviación. Se sortea un código z con ruido, y el "
                "decodificador reconstruye. La pérdida suma el error de reconstrucción y la divergencia KL.")
     a = L.caja(28, 100, 92, 60, "Imagen", papel="datos"); b = L.caja(154, 100, 114, 60, "Codificador", tam=15); c = L.caja(302, 100, 72, 60, "μ, σ", tam=18)
-    d = L.caja(408, 100, 90, 60, "z", "μ + σ·ε"); 
+    d = L.caja(408, 100, 90, 60, "z", "μ + σ·ε") 
     e = L.caja(396, 204, 114, 54, "Decodificador", tam=14); f = L.caja(230, 204, 114, 54, "Copia", papel="salida")
     r = L.caja(546, 110, 66, 40, "ruido ε", papel="neutro", tam=14)
     for p, q in ((a.d(), b.i()), (b.d(), c.i()), (c.d(), d.i()), (r.i(), d.d()), (d.b(), e.a()), (e.i(), f.d())): L.flecha(p, q)

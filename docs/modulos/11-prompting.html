@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompting y salidas estructuradas | ia desde dentro</title>
+<meta name="description" content="¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.">
+<meta property="og:title" content="Prompting y salidas estructuradas | ia desde dentro"><meta property="og:description" content="¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+</head>
+<body data-base="../" data-modulo="11-prompting">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 11 de 26</p>
+  <h1>Prompting y salidas estructuradas</h1>
+  <p class="pregunta">¿Cómo se consigue una respuesta que un programa pueda leer? Se pide con claridad, se comprueba con código y, si hace falta, se le impide al modelo escribir algo no válido.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/08-generacion.html">Generación de texto</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Tienes miles de reseñas y quieres una tabla con producto, sentimiento y puntuación. Le pides JSON al modelo y contesta:</p>
+<blockquote>
+<p>Claro, aquí tienes: {"producto": "auriculares", "sentimiento": "malo", "puntuacion": 9}</p>
+</blockquote>
+<p>Es amable y no sirve. Tu programa no espera el «Claro, aquí tienes», el sentimiento «malo» no está en la lista y la puntuación máxima era 5. Una persona lo entendería. Un programa se rompe, o peor, lo guarda.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Se obliga al modelo a elegir entre «Sancho», «Rocinante» y «Figura», sin poder escribir nada más. ¿Qué garantiza eso?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Que la respuesta es correcta</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Que la respuesta es una de las tres</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Que el modelo entiende la pregunta</span></label></div><div class="respuesta"><p>Solo garantiza la forma. En el programa de este módulo, a «Subió sobre » responde «Sancho». Es una opción válida, y está mal.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<h3 id="un-prompt-es-una-especificacion">Un prompt es una especificación</h3>
+<p>Lo que mejor funciona se parece a un buen encargo a alguien listo que acaba de llegar:</p>
+<ol>
+<li><strong>Qué quieres y para qué.</strong> «Extraes datos de reseñas para un panel de calidad».</li>
+<li><strong>El formato exacto</strong>, con el esquema delante.</li>
+<li><strong>Uno o varios ejemplos</strong>, que incluyan algún caso dudoso.</li>
+<li><strong>Los datos, separados de las instrucciones</strong>, por ejemplo entre etiquetas <code>&lt;resena&gt;</code>.</li>
+</ol>
+<p>Lo estable va primero y lo que cambia al final. Es más claro y además más barato, porque muchos proveedores cobran menos por un principio repetido (lo verás en <a href="../modulos/21-inferencia.html">Inferencia</a>).</p>
+<h3 id="validar-y-reintentar">Validar y reintentar</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/11-validar-y-reintentar-claro.svg" alt="La plantilla con los datos va al LLM. Un validador comprueba la respuesta con un esquema. Si es válida, sale el JSON; si no, el mensaje de error vuelve al LLM; tras varios intentos se usa un plan B." width="640" height="346" loading="lazy"><img class="solo-oscuro" src="../diagramas/11-validar-y-reintentar-oscuro.svg" alt="La plantilla con los datos va al LLM. Un validador comprueba la respuesta con un esquema. Si es válida, sale el JSON; si no, el mensaje de error vuelve al LLM; tras varios intentos se usa un plan B." width="640" height="346" loading="lazy"></div></figure>
+<p>El modelo propone y el código decide. Si la respuesta no cumple el esquema, se le devuelve el error concreto. «El sentimiento debe ser positivo, neutro o negativo» se corrige a la primera. «Está mal» no.</p>
+<h3 id="decodificacion-restringida">Decodificación restringida</h3>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/11-decodificacion-restringida-claro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"><img class="solo-oscuro" src="../diagramas/11-decodificacion-restringida-oscuro.svg" alt="Tras escribir la clave edad en un JSON, el modelo propone treinta, 30, comillas y 3. La gramática solo permite números: las demás opciones quedan a cero y la probabilidad se reparte entre 30 y 3." width="640" height="374" loading="lazy"></div></figure>
+<p>Se puede ir más lejos. En cada paso, el programa sabe qué letras mantendrían un JSON válido. Se pone a cero la probabilidad de las demás y se sortea entre las que quedan. El formato no se puede romper, salvo que la respuesta se corte por llegar al límite de longitud. Es lo que hacen por dentro las salidas estructuradas que ofrecen muchos proveedores.</p>
+<ia-animacion nombre="salida-estructurada" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/salida-estructurada.gif" alt="Antes de cada elección del modelo, un esquema tacha las fichas que romperían el formato. El modelo elige entre las que quedan y el JSON se completa ficha a ficha."></noscript>
+<h3 id="pensar-antes-de-responder">Pensar antes de responder</h3>
+<p>Para tareas con varios pasos ayuda pedir el razonamiento antes del resultado, y no después: el modelo escribe de izquierda a derecha, y lo ya escrito le sirve de apoyo. Muchos modelos actuales lo hacen solos. El <a href="../modulos/23-razonamiento.html">módulo 23</a> mide por qué funciona.</p>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/11-prompting/prompting.py            # modelo simulado, sin red
+python modulos/11-prompting/prompting.py --claude   # con un modelo real</code></pre>
+<p>El modelo simulado se equivoca a propósito la primera vez, para enseñar el ciclo (<a href="https://github.com/xFloki/ia-desde-dentro/blob/main/modulos/11-prompting/prompting.py"><code>prompting.py</code></a>):</p>
+<pre tabindex="0"><code>intento 1: Claro, aquí tienes: {"producto": "auriculares", "sentimiento": "malo", "puntuacion": 9}
+   -&gt; 'sentimiento' debe ser uno de ['positivo', 'neutro', 'negativo']; 'puntuacion' fuera de rango
+intento 2: {"producto": "auriculares", "sentimiento": "negativo", "puntuacion": 2}
+   -&gt; válido</code></pre>
+<p>La restricción de letras es una suma. Lo prohibido recibe <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mo>&#x0221E;</mo></mrow></math>:</p>
+<pre tabindex="0"><code>mascara = np.full(len(logits), -np.inf)
+<span class="cod-k">for</span> c <span class="cod-k">in</span> permitidos:
+    mascara[vocab.a_id[c]] = <span class="cod-n">0</span>
+escrito += vocab.letras[int(np.argmax(logits + mascara))]</code></pre>
+<p>Aplicada al GPT del Quijote, eligiendo entre tres palabras:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Comienzo</th>
+<th scope="col">Elige</th>
+<th scope="col">¿Tiene sentido?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—Señor —respondió</td>
+<td>Sancho</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>el Caballero de la Triste</td>
+<td>Figura</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Subió sobre</td>
+<td>Sancho</td>
+<td>No: tocaba Rocinante</td>
+</tr>
+</tbody>
+</table></div>
+<p>En producción, usa las salidas estructuradas de tu proveedor o una biblioteca como Outlines, y Pydantic para validar. Consulta cómo conectar un modelo real en el <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/README.md#con-un-modelo-de-verdad">README principal</a>.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>Un JSON válido puede ser mentira.</strong> El esquema comprueba tipos, no hechos. Hay que evaluar aparte si el contenido es correcto.</p>
+<p><strong>Forzar el formato puede empeorar la respuesta.</strong> Si el primer campo es <code>resultado</code>, el modelo tiene que decidir antes de pensar. Pon el razonamiento delante.</p>
+<p><strong>Los prompts se rompen solos.</strong> Al cambiar de modelo, lo que funcionaba deja de hacerlo. Guarda el prompt en el repositorio, con su versión y sus casos de prueba.</p>
+<p><strong>Delimitar no es blindar.</strong> Las etiquetas ayudan al modelo a distinguir datos de órdenes, pero un texto malicioso puede engañarlo igual. Está en <a href="../modulos/22-seguridad.html">Seguridad</a>.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Añade al esquema un campo <code>cita</code> y valida que ese texto aparece tal cual en la reseña. ¿Qué tipo de invención detecta?</p>
+<details><summary>Pista</summary><p>Es una comprobación de una línea, <code>dato["cita"] in resena</code>, y caza buena parte de lo inventado.</p></details>
+</li>
+<li>
+<p>Haz que <code>elegir_opcion</code> devuelva también la probabilidad de cada opción. ¿Cuánto dudaba con «Subió sobre»?</p>
+<details><summary>Pista</summary><p>La probabilidad de una palabra es el producto de las de sus letras. Al comparar palabras de distinta longitud, piensa si quieres la suma o la media de los logaritmos.</p></details>
+</li>
+<li>
+<p>Escribe diez reseñas difíciles (irónicas, mixtas, sin producto) y mide cuántas acierta un modelo real con cero, dos y cinco ejemplos en el prompt.</p>
+<details><summary>Pista</summary><p>Diez casos dan una idea, no una conclusión. El <a href="../modulos/20-evaluacion.html">módulo 20</a> enseña cuánto te puedes fiar.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting</a> (Wei y otros, 2022). Pedir los pasos intermedios.</li>
+<li><a href="https://arxiv.org/abs/2307.09702">Efficient Guided Generation for Large Language Models</a> (Willard y Louf, 2023). Cómo restringir la salida sin perder velocidad.</li>
+<li><a href="https://arxiv.org/abs/2507.19457">GEPA</a> (Agrawal y otros, 2025). Prompts que se mejoran de forma automática contra una evaluación.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/11-prompting">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="10-arquitecturas-modernas.html"><span>Anterior</span><b>Arquitecturas modernas</b></a><a href="12-busqueda-vectorial.html"><span>Siguiente</span><b>Búsqueda vectorial</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script>
+</body></html>

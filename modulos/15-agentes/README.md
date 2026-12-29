@@ -19,7 +19,7 @@ Un **agente** es un modelo dentro de un bucle. Lee la situación, elige una herr
 
 <details><summary>Respuesta</summary>
 
-**C.** Los aciertos se multiplican: 0,95 elevado a 20 es 0,36. Si cada paso se comprueba y se puede repetir una vez, sube al 95 %. Verificar vale más que un modelo un poco mejor.
+**C.** Los aciertos se multiplican: 0,95 elevado a 20 es 0,36. Si cada paso se comprueba sin equivocarse y se puede repetir una vez, sube al 95 %. Verificar vale más que un modelo un poco mejor.
 
 </details>
 <!-- /pregunta -->
@@ -60,14 +60,14 @@ Muchas veces no hace falta un agente. Si sabes los pasos de antemano, escríbelo
 
 ### El contexto es un recurso
 
-En cada vuelta el modelo relee **todo** lo anterior. Con veinte herramientas que devuelven 1.500 tokens cada una, lo que se lee en total no son 30.000 tokens, sino diez veces más.
+En cada vuelta el modelo relee **todo** lo anterior. Con veinte llamadas que devuelven 1.500 tokens cada una, lo que se lee en total no son 30.000 tokens, sino diez veces más.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/15-compactar-contexto-oscuro.svg">
   <img alt="Antes, la ventana de contexto está casi llena de instrucciones, pasos antiguos y pasos recientes. Después, los pasos antiguos se sustituyen por un resumen corto y queda espacio libre." src="../../docs/diagramas/15-compactar-contexto-claro.svg" width="640">
 </picture>
 
-Para que no se desborde se recortan los resultados antiguos, se toman notas fuera del contexto o se resume lo hecho.
+Para que no se desborde se recortan los resultados antiguos, se toman notas fuera del contexto o se resume lo hecho. Ojo: cambiar el historial invalida la [caché de prefijo](../21-inferencia/README.md), así que conviene hacerlo de vez en cuando y no en cada vuelta.
 
 ### Habilidades
 

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redes neuronales | ia desde dentro</title>
+<meta name="description" content="¿Cómo sabe cada peso de una red hacia dónde moverse? Con la regla de la cadena, aplicada de atrás hacia delante.">
+<meta property="og:title" content="Redes neuronales | ia desde dentro"><meta property="og:description" content="¿Cómo sabe cada peso de una red hacia dónde moverse? Con la regla de la cadena, aplicada de atrás hacia delante.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/labs.css">
+</head>
+<body data-base="../" data-modulo="02-redes-neuronales">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca">ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho">
+  <p class="numero">Módulo 2 de 26</p>
+  <h1>Redes neuronales</h1>
+  <p class="pregunta">¿Cómo sabe cada peso de una red hacia dónde moverse? Con la regla de la cadena, aplicada de atrás hacia delante.</p><p class="ficha">Conviene haber leído antes <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a>.</p>
+</div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En este módulo"><ol><li><a href="#la-idea">La idea</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#laboratorio">Laboratorio</a></li><li><a href="#en-el-codigo">En el código</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#ejercicios">Ejercicios</a></li><li><a href="#para-saber-mas">Para saber más</a></li></ol></nav>
+<article class="cuerpo">
+<h2 id="la-idea">La idea</h2>
+<p>Dos espirales entrelazadas, una de puntos azules y otra de puntos rojos. Ninguna recta las separa: la que encuentra el programa acierta un 69 %. Una red neuronal pequeña llega al 100 %, porque puede <strong>doblar el espacio</strong> hasta que las espirales queden a lados distintos.</p>
+<p>Una neurona hace muy poco: multiplica cada entrada por un peso, suma, y pasa el resultado por una función curva. Lo interesante es apilarlas. La primera capa dibuja bordes rectos, la segunda los combina en curvas y la siguiente combina curvas.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Apilas diez capas pero quitas la función curva que hay entre ellas. ¿Qué consigues?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Una red más profunda, algo menos precisa</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Lo mismo que con una sola capa</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Una red que no se puede entrenar</span></label></div><div class="respuesta"><p>Multiplicar por una matriz y luego por otra equivale a multiplicar por una sola. Sin la función curva (la activación), diez capas valen por una y vuelves a tener una recta.</p></div></fieldset>
+<h2 id="como-funciona">Cómo funciona</h2>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/02-perceptron-multicapa-claro.svg" alt="Red con dos entradas, dos capas ocultas de cuatro neuronas y una salida. Cada neurona se conecta con todas las de la capa siguiente. El número de neuronas es solo un ejemplo." width="640" height="390" loading="lazy"><img class="solo-oscuro" src="../diagramas/02-perceptron-multicapa-oscuro.svg" alt="Red con dos entradas, dos capas ocultas de cuatro neuronas y una salida. Cada neurona se conecta con todas las de la capa siguiente. El número de neuronas es solo un ejemplo." width="640" height="390" loading="lazy"></div></figure>
+<p>Cada capa calcula</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mspace width="0.167em" /><mi>W</mi><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>donde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> es lo que entra, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> la matriz de pesos, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> el sesgo y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C3;</mi></mrow></math> la <strong>activación</strong>, por ejemplo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>tanh</mi></mrow></math> o ReLU, que deja pasar lo positivo y anula lo negativo.</p>
+<h3 id="repartir-la-culpa">Repartir la culpa</h3>
+<p>La red se equivoca y hay miles de pesos. ¿Cuánta culpa tiene cada uno? La <strong>retropropagación</strong> lo calcula con una sola pasada hacia atrás. Si la pérdida depende de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> y <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> depende de <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi></mrow></math>, las derivadas se multiplican:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Fórmula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><mi>w</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><mi>s</mi></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>s</mi></mrow><mrow><mo>&#x02202;</mo><mi>w</mi></mrow></mfrac></mrow></math></div>
+<p>Con números se ve mejor. Cada nodo solo necesita saber dos cosas: qué gradiente le llega y cómo depende su salida de sus entradas.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama"><img class="solo-claro" src="../diagramas/02-retropropagacion-claro.svg" alt="Grafo de cálculo con w=0,5, x=2 y b=1. Hacia delante: el producto da 1, la suma 2 y la pérdida (s−5)² da 9. Hacia atrás: el gradiente de s es −6, el de b −6, el de w −12 y el de x −3." width="640" height="392" loading="lazy"><img class="solo-oscuro" src="../diagramas/02-retropropagacion-oscuro.svg" alt="Grafo de cálculo con w=0,5, x=2 y b=1. Hacia delante: el producto da 1, la suma 2 y la pérdida (s−5)² da 9. Hacia atrás: el gradiente de s es −6, el de b −6, el de w −12 y el de x −3." width="640" height="392" loading="lazy"></div></figure>
+<ia-animacion nombre="retropropagacion" id="animacion"></ia-animacion><noscript><img src="../animaciones/gif/retropropagacion.gif" alt="Una red de cinco neuronas calcula su salida hacia delante, el error vuelve hacia atrás repartiéndose por las conexiones y los pesos se corrigen."></noscript>
+<p>La gracia es el precio. Calcular el gradiente de <strong>todos</strong> los pesos cuesta más o menos lo mismo que un par de pasadas hacia delante, haya mil o mil millones.</p>
+<h3 id="laboratorio">Laboratorio</h3>
+<p>Entrena una red y mira cómo dobla el plano.</p>
+<figure class="lamina" data-lab="red"><p>Este laboratorio necesita JavaScript.</p></figure>
+<h2 id="en-el-codigo">En el código</h2>
+<pre class="terminal" tabindex="0"><code>python modulos/02-redes-neuronales/red.py</code></pre>
+<p>Todo el repositorio se entrena con un motor propio, <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/minia/tensor.py"><code>minia/tensor.py</code></a>, de unas 200 líneas. Es una versión pequeña de lo que hacen PyTorch o JAX: cada operación recuerda de dónde viene y cómo repartir el gradiente hacia atrás. Así es la multiplicación:</p>
+<pre tabindex="0"><code><span class="cod-k">def</span> __mul__(self, otro):
+    otro = a_tensor(otro)
+
+    <span class="cod-k">def</span> repartir(g):
+        self._sumar_grad(g * otro.datos)
+        otro._sumar_grad(g * self.datos)
+
+    <span class="cod-k">return</span> self._nuevo(self.datos * otro.datos, (self, otro), repartir)</code></pre>
+<p>El método <code>backward()</code> ordena las operaciones de la última a la primera y llama a <code>repartir</code> en cada una.</p>
+<p>¿Cómo saber que el motor no miente? Se mueve cada número un poquito, se mira cuánto cambia la pérdida y se compara con el gradiente calculado. La diferencia máxima es 0,0009, lo esperable con números de 32 bits. Si alguna vez escribes una operación nueva, haz esta comprobación antes que nada.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th scope="col">Modelo</th>
+<th class="num" scope="col">Acierto en puntos nuevos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin capas ocultas</td>
+<td class="num">69 %</td>
+</tr>
+<tr>
+<td>Dos capas de 32 neuronas</td>
+<td class="num">100 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>El programa termina dibujando en la terminal la frontera que ha aprendido la red.</p>
+<h2 id="donde-falla">Dónde falla</h2>
+<p><strong>El gradiente se apaga o explota.</strong> Al multiplicar muchas derivadas seguidas, el resultado tiende a cero o a infinito. Por eso las redes profundas usan ReLU, pesos iniciales de tamaño controlado, normalización y conexiones residuales. Las verás juntas en el <a href="../modulos/07-transformer.html">módulo 07</a>.</p>
+<p><strong>El punto de partida importa.</strong> Si todos los pesos empiezan iguales, todas las neuronas de una capa reciben el mismo gradiente y nunca se diferencian. Hay que empezar con números al azar.</p>
+<p><strong>No sabe que no sabe.</strong> Lejos de los puntos de entrenamiento la red puede responder con la misma seguridad, o con más. Fíjate en las esquinas del dibujo: nunca hubo datos ahí y aun así elige color.</p>
+<p><strong>Puede memorizar cualquier cosa.</strong> Una red grande aprende incluso etiquetas puestas al azar. Que baje la pérdida de entrenamiento no demuestra nada por sí solo.</p>
+<h2 id="ejercicios">Ejercicios</h2>
+<ol>
+<li>
+<p>Añade a <code>Tensor</code> la operación seno, con su gradiente, y compruébala con <code>comprobar_gradiente</code>.</p>
+<details><summary>Pista</summary><p>La derivada del seno es el coseno. Copia la estructura de <code>exp</code> o de <code>tanh</code>.</p></details>
+</li>
+<li>
+<p>¿Cuál es la red más pequeña que separa las espirales? Prueba una capa de 8, 16 y 64 neuronas, y dos capas de 8.</p>
+<details><summary>Pista</summary><p>Cuenta parámetros con <code>n_parametros()</code>. Compara redes de tamaño parecido y distinta profundidad, y repite con varias semillas antes de sacar conclusiones.</p></details>
+</li>
+<li>
+<p>Cambia Adam por descenso de gradiente puro. ¿Cuántos pasos más necesitas?</p>
+<details><summary>Pista</summary><p>Basta con <code>p.datos -= lr * p.grad</code> para cada parámetro, y después poner <code>p.grad = None</code>. Tendrás que volver a buscar la tasa de aprendizaje.</p></details>
+</li>
+</ol>
+<h2 id="para-saber-mas">Para saber más</h2>
+<ul>
+<li><a href="https://doi.org/10.1038/323533a0">Learning representations by back-propagating errors</a> (Rumelhart, Hinton y Williams, 1986). El artículo que popularizó la retropropagación. Son cuatro páginas.</li>
+<li><a href="https://arxiv.org/abs/1611.03530">Understanding deep learning requires rethinking generalization</a> (Zhang y otros, 2016). El experimento de las etiquetas al azar.</li>
+<li><a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization</a> (Kingma y Ba, 2014). El optimizador que usan casi todos los módulos de este curso.</li>
+</ul>
+<p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/02-redes-neuronales">Ver el código de este módulo</a></p>
+</article></div>
+<nav class="final" aria-label="Módulos vecinos"><div class="ancho"><a href="01-aprender-de-datos.html"><span>Anterior</span><b>Aprender de datos</b></a><a href="03-arquitecturas-clasicas.html"><span>Siguiente</span><b>Arquitecturas clásicas</b></a></div></nav>
+</main>
+<footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/red.js"></script>
+</body></html>

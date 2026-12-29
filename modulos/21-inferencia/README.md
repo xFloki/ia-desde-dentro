@@ -19,7 +19,7 @@ Entrenar un modelo se hace una vez. Usarlo, millones. Por eso buena parte del in
 
 <details><summary>Respuesta</summary>
 
-**B.** Idéntico, si se hace bien. El grande comprueba cada letra y descarta la primera que él no habría elegido. En la prueba de abajo hacen falta 22 pasadas en vez de 76 para el mismo texto exacto.
+**B.** Idéntico, si se elige siempre la letra más probable. El grande comprueba cada letra y descarta la primera que él no habría elegido. Si además hay sorteo, el texto puede ser otro, pero las probabilidades son exactamente las del grande. En la prueba de abajo hacen falta 22 pasadas en vez de 76 para el mismo texto exacto.
 
 </details>
 <!-- /pregunta -->
@@ -69,7 +69,7 @@ Cuando además hay sorteo, comprobar no es tan simple. Se acepta la propuesta $x
 
 $$\min\left(1, \frac{p(x)}{q(x)}\right)$$
 
-donde $p$ es la probabilidad que le da el modelo grande y $q$ la del pequeño. Si se rechaza, se sortea entre lo que falta, $\max(p - q, 0)$. Así el resultado sigue exactamente la distribución del grande.
+donde $p$ es la probabilidad que le da el modelo grande y $q$ la del pequeño. Si se rechaza, se sortea entre lo que falta, $\max(p - q, 0)$, reescalado para que sume 1, y se descarta el resto del borrador. Así el resultado sigue exactamente la distribución del grande.
 
 ### Muchas peticiones a la vez
 

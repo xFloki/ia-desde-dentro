@@ -46,7 +46,13 @@ Que una cabeza mire mucho a un sitio no prueba que importe. Para saberlo se apag
   <img alt="Secuencia K, 7, M, 2, K. En la segunda K, la cabeza busca dónde apareció antes K, mira al símbolo que la siguió, el 7, y lo propone como siguiente." src="../../docs/diagramas/24-cabeza-de-induccion-claro.svg" width="640">
 </picture>
 
-Un modelo puede aprender algo de la propia conversación, sin entrenarse. El mecanismo más sencillo que lo permite son dos piezas encadenadas: la primera anota junto a cada letra cuál la precedía, y la segunda busca dónde apareció antes la letra actual y copia la que vino después. Con una sola capa no se puede.
+<!-- animacion: induccion -->
+<img alt="En una secuencia de símbolos, una primera capa anota junto a cada uno cuál lo precedía. La segunda busca la nota que coincide con el símbolo actual y copia el símbolo que la lleva." src="../../docs/animaciones/gif/induccion.gif" width="640">
+
+[Verla paso a paso, a tu ritmo](https://xfloki.github.io/ia-desde-dentro/modulos/24-interpretabilidad.html#animacion)
+<!-- /animacion -->
+
+Un modelo puede aprender algo de la propia conversación, sin entrenarse. El mecanismo más sencillo que lo permite son dos piezas encadenadas: la primera anota junto a cada letra cuál la precedía, y la segunda busca dónde apareció antes la letra actual y copia la que vino después. Con una sola capa no se puede montar este mecanismo, aunque sí aprovechar pistas parciales.
 
 ### Superposición: más ideas que neuronas
 
@@ -57,7 +63,7 @@ Un modelo puede aprender algo de la propia conversación, sin entrenarse. El mec
 
 Lo cómodo sería que cada neurona significara una cosa. Casi nunca pasa. Si hay 20 conceptos que rara vez coinciden y solo 5 números para guardarlos, compensa apretarlos en direcciones que se estorban un poco. Por eso una neurona se activa con cosas que no tienen nada que ver.
 
-Para deshacer la mezcla se entrena un **autoencoder disperso**: una capa mucho más ancha, obligada a usar pocas casillas a la vez. Cada casilla suele corresponder a algo reconocible.
+Para deshacer la mezcla se entrena un **autoencoder disperso**: una capa mucho más ancha, obligada a usar pocas casillas a la vez. Muchas casillas corresponden a algo reconocible, y otras no.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/24-autoencoder-disperso-oscuro.svg">

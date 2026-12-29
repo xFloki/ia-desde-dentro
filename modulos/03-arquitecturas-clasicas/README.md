@@ -58,7 +58,7 @@ Los índices $f$ y $c$ son la fila y la columna de la ventana, y $w$ los pesos d
 
 Una **red recurrente** lee la secuencia de uno en uno y lleva una memoria $h$ que actualiza en cada paso: $h_t = \tanh(x_t\,W + h_{t-1}\,U)$. Vale para cualquier longitud con los mismos pesos.
 
-El problema es que la memoria se reescribe entera en cada paso. Tras 40 pasos no queda rastro del principio. La solución de las redes LSTM y GRU es una **puerta** $z$, un número entre 0 y 1 que la propia red calcula:
+El problema es que la memoria se reescribe entera en cada paso. Tras muchos pasos apenas queda rastro del principio. La solución de las redes LSTM y GRU son las **puertas**, números entre 0 y 1 que la propia red calcula. Esta es la de la GRU, simplificada:
 
 $$h_t = (1 - z_t)\,h_{t-1} + z_t\,\tilde{h}_t$$
 

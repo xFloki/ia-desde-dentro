@@ -76,6 +76,7 @@ class Tensor:
         return self._nuevo(self.datos**n, (self,), repartir)
 
     def __matmul__(self, otro):
+        otro = a_tensor(otro)
         def repartir(g):
             self._sumar_grad(g @ np.swapaxes(otro.datos, -1, -2))
             otro._sumar_grad(np.swapaxes(self.datos, -1, -2) @ g)
