@@ -10,7 +10,7 @@ export class Taller {
   ruta(r) { const x = this.resolver(r); if (this.valla && !x.dentro) throw new Error(`«${r}» está fuera de la carpeta de trabajo`); if (this.valla && x.oculta) throw new Error(`«${r}» es un archivo oculto y no se toca`); return x.final; }
   listar() { return [...this.archivos.keys()].sort((a, b) => a.localeCompare(b, "es")); }
   leer(r) { const a = this.archivos.get(this.ruta(r)); if (!a) throw new Error(`No existe «${r}»`); return a.texto; }
-  comprobar(de, a) { const x = this.ruta(de); let y = this.ruta(a); if ([...this.archivos.keys()].some(k => k.startsWith(y + "/"))) y += "/" + x.split("/").pop(); // «a facturas» es dentro de la carpeta
+  comprobar(de, a) { const x = this.ruta(de); let y = this.ruta(a); if (y && ([...this.archivos.keys()].some(k => k.startsWith(y + "/")) || !/\.\w{1,5}$/.test(y) && !this.archivos.has(y))) y += "/" + x.split("/").pop(); // «a facturas» es dentro de la carpeta, aunque aún no exista
     if (!this.archivos.has(x)) throw new Error(`No existe «${de}»`); if (!y || y.endsWith("/")) throw new Error("Falta el nombre del archivo"); if (this.archivos.has(y)) throw new Error(`Ya existe «${y}». Elige otro nombre`); return [x, y]; }
   mover(de, a) { const [x, y] = this.comprobar(de, a); this.diario.push([x, y]); this.#pasar(x, y); return y; }
   #pasar(x, y) { const f = this.archivos.get(x); this.archivos.delete(x); this.archivos.set(y, f); }

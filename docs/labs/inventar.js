@@ -28,7 +28,7 @@ const atras = rango("El camino, paso a paso", { min: 0, max: 1, valor: 1, format
 const vista = segmentos("Qué se ve", [["hay", "Lo que hay"], ["cree", "Lo que cree que saldrá"]], "hay", () => V.pintar());
 const pasos = rango("En cuántos pasos", { min: 1, max: 50, valor: 30, ayuda: "Con uno solo tiene que adivinarlo todo de golpe." }, () => inventar());
 const empuje = rango("Cuánto insiste en la cifra", { min: 0, max: 8, paso: .5, valor: 2, formato: v => num(v, 1), ayuda: "En 0 dibuja la que quiera. Muy alto: claras, pero todas parecidas." }, () => inventar());
-const respeto = rango("Cuánto respeta tu dibujo", { min: .1, max: .9, paso: .05, valor: .4, formato: v => num(v), ayuda: "Poco: solo le sirve de idea. Mucho: apenas lo toca." }, () => { if (trazos.length) inventar(); });
+const respeto = rango("Cuánto respeta tu dibujo", { min: .1, max: .9, paso: .05, valor: .2, formato: v => num(v), ayuda: "Poco: solo le sirve de idea. Mucho: apenas lo toca." }, () => { if (trazos.length) inventar(); });
 L.controles.append(el("div", { className: "ancho-total" }, cual.nodo), cajaN, cajaM, cajaD, fila(ya), atras.nodo, el("div", { className: "control" }, "Qué se ve", vista.nodo), el("div", { className: "detalle" }, pasos.nodo), el("div", { className: "detalle" }, empuje.nodo), respeto.nodo);
 
 const mira = () => limitar(k, 0, guion.length - 1), parar = () => { cancelAnimationFrame(corre); corre = 0; ya.textContent = guion.length ? "Inventar otra vez" : "Inventar"; };
@@ -53,7 +53,7 @@ function pintar() {
   if (mira() < guion.length - 1) return L.leer(mira() ? `Paso ${mira()} de ${guion.length - 1}. La red no pinta trazos: decide para cada punto cuánto de lo que hay es ruido, y quita un poco.` : modo === "dibujo" ? "Tu dibujo, con ruido encima." : "Así empieza: ruido puro, sin ningún número escondido.");
   const visto = `Otra red, la que lee cifras, ve ${lee.length > 1 ? lee.slice(0, -1).join(", ") + " y " + lee.at(-1) : `un ${lee[0]}`}.`;
   if (modo === "mezcla") return L.leer(`Tres intentos a medio camino entre un ${cifraA.value} y un ${cifraB.value}. ${visto}`);
-  if (modo === "dibujo") return L.leer(`Tres versiones de tu dibujo, con letra de otra persona. ${visto}`);
+  if (modo === "dibujo") return L.leer(`Tres versiones de tu dibujo, con letra de otra persona. ${visto}${lee.every(c => c === +cifraC.value) ? "" : ` Le habías pedido un ${cifraC.value}: si tu dibujo se parece a otra cifra, baja «Cuánto respeta tu dibujo».`}`);
   const bien = lee.join("") === numero.value; L.leer(bien || !empuje.valor ? `Nadie ha escrito nunca estas cifras. ${visto}` : `${visto} Le habías pedido ${numero.value}: también se equivoca al dibujar.`);
 }
 function deDibujo() {

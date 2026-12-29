@@ -32,6 +32,7 @@
 <pre class="terminal" tabindex="0"><code>python proyectos/inventa-cifras/inventar.py 2026              # cuatro cifras que nadie ha escrito
 python proyectos/inventa-cifras/inventar.py 7 --pelicula      # cómo sale del ruido
 python proyectos/inventa-cifras/inventar.py --examen          # ¿se reconocen? ¿son copias?</code></pre>
+<p>El examen tarda unos dos minutos y la primera vez descarga las cifras de MNIST (11 MB).</p>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p><strong>Aprende a limpiar, no a dibujar.</strong> Se coge una cifra de verdad, se le echa una cantidad cualquiera de ruido y se le pide a la red que diga qué parte es ruido. Nada más. Con 60.000 cifras hay ejemplos de sobra, y la respuesta correcta se conoce siempre, porque el ruido lo hemos puesto nosotros.</p>
 <p><strong>Para inventar se le hace trampa.</strong> Se le da una imagen que es <em>solo</em> ruido y se le dice que dentro hay un 7. Señala como ruido lo que menos se parece a un 7. Se quita un poco, se le vuelve a preguntar, y así treinta veces. Cada vez hay algo más de 7 y ella lo ve más claro. En el laboratorio, «Lo que cree que saldrá» enseña su apuesta en cada momento: al principio es una mancha, porque aún caben muchos sietes.</p>
@@ -114,7 +115,7 @@ python proyectos/inventa-cifras/inventar.py --examen          # ¿se reconocen? 
 </ul>
 <p>Cifras: <a href="https://huggingface.co/datasets/ylecun/mnist">MNIST</a>, de Yann LeCun y Corinna Cortes.</p>
 <p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/inventa-cifras">Ver el código de este proyecto</a></p></article></div>
-<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 11 proyectos</b></a><a href="lee-tu-letra.html"><span>Siguiente proyecto</span><b>Lee tu letra</b></a></div></nav>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 12 proyectos</b></a><a href="lee-tu-letra.html"><span>Siguiente proyecto</span><b>Lee tu letra</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/inventar.js"></script>

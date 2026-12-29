@@ -88,7 +88,7 @@ P.c.addEventListener("keydown", e => { const i = TECLAS.indexOf(e.key.toLowerCas
 const cual = segmentos("Qué compone", [["6/8", "Una giga"], ["4/4", "Una danza"], ["3/4", "Un vals"]], "6/8", () => { otra(); });
 const ya = boton("Tocar", () => corre ? parar() : (dejar(), tocar()), true), mia = boton("Empezar yo", () => graba ? (dejar(), notas.length ? (toca = -1, tocar()) : otra()) : empezarYo());
 const bajar = boton("Descargar el audio", guardar);
-const T = rango("Atrevimiento", { min: .3, max: 1.5, paso: .1, valor: .9, formato: x => num(x, 1), ayuda: "Bajo: se repite. Alto: se pierde." }), regla = segmentos("Contar los compases", [["si", "Con una regla"], ["no", "Que cuente ella"]], "si", () => otra()), ritmo = rango("Velocidad", { min: .5, max: 1.4, paso: .1, valor: 1, formato: x => "×" + num(x, 1) });
+const T = rango("Atrevimiento", { min: .3, max: 1.5, paso: .1, valor: .9, formato: x => num(x, 1), ayuda: "Bajo: se repite. Alto: se pierde." }), regla = segmentos("Contar los compases", [["si", "Con una regla"], ["no", "Que cuente él"]], "si", () => otra()), ritmo = rango("Velocidad", { min: .5, max: 1.4, paso: .1, valor: 1, formato: x => "×" + num(x, 1) });
 L.controles.append(el("div", { className: "control ancho-total" }, "Qué compone", cual.nodo), fila(ya, boton("Otra distinta", () => { otra(); tocar(); }), mia, bajar), el("div", { className: "detalle" }, T.nodo), el("div", { className: "detalle" }, ritmo.nodo), el("div", { className: "control detalle" }, "Contar los compases", regla.nodo));
 L.vista.append(el("div", { className: "detalle" }, leyenda([[1, "Del GPT, y en las teclas, lo que dudaba"], [4, "Tuyas"], ["marcador", "Suena ahora"]])));
 const listo = () => { mia.disabled = graba && notas.length < 3; };

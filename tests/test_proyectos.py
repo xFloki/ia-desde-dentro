@@ -453,3 +453,21 @@ def test_componer_igual_en_python_y_en_el_navegador(modulo, tmp_path):
                  f"console.log(JSON.stringify([...m.lectura({json.dumps(''.join(c.vocab.letras[i] for i in ids))}).logits]))")
     p, q = (np.exp(v - np.max(v)) / np.exp(v - np.max(v)).sum() for v in (z, np.array(js)))
     np.testing.assert_allclose(q, p, atol=0.05)  # allí, en 8 bits
+
+
+def test_serpiente_igual_en_python_y_en_el_navegador(modulo, tmp_path):
+    m = modulo("proyectos/serpiente-que-aprende/serpiente.py")
+    rng = np.random.default_rng(0)
+    casos = []
+    for _ in range(30):
+        j = m.Juego(rng)
+        for g in rng.integers(0, 3, int(rng.integers(0, 12))):
+            if j.vivo:
+                j.mover(int(g))
+        if j.vivo:
+            casos.append(dict(cuerpo=[list(p) for p in j.cuerpo], rumbo=j.rumbo, comida=list(j.comida), estado=j.estado()))
+    js = en_node(tmp_path, f"const m = await import('{(RAIZ / 'docs/js/serpiente.js').as_uri()}'), casos = {json.dumps([{k: c[k] for k in ('cuerpo', 'rumbo', 'comida')} for c in casos])};"
+                 "console.log(JSON.stringify(casos.map(c => { const j = new m.Juego(Math.random); Object.assign(j, c); return j.estado(); })))")
+    assert js == [c["estado"] for c in casos] and len(casos) > 10
+    cerebro, comidas = m.entrenar(400, np.random.default_rng(1))
+    assert np.mean(comidas[-100:]) > 5 * max(np.mean(comidas[:20]), 0.5)  # aprende

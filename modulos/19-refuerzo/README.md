@@ -10,6 +10,8 @@ Sueltas a un agente en un laberinto. No tiene mapa. Solo sabe que llegar a la me
 
 Nadie le ha enseñado el camino. Le han dicho **qué** se quiere conseguir y no **cómo**. Es una forma de aprender muy potente, y muy literal: hará exactamente lo que premies, aunque no sea lo que querías.
 
+El proyecto [La serpiente que aprende](../../proyectos/serpiente-que-aprende/README.md) usa esta misma idea en un juego de verdad, y puedes verla aprender en la web.
+
 <!-- pregunta: apuesta -->
 **Hay un premio de 0,2 cerca y uno de 1 más lejos. Un agente que siempre repite lo mejor que conoce, ¿cuántas veces de 20 aprende a ir al grande?**
 

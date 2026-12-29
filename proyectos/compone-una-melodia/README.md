@@ -16,6 +16,8 @@ python proyectos/compone-una-melodia/componer.py 3/4 --semilla 5    # un vals
 python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe música? ¿copia?
 ```
 
+La primera vez descarga las partituras (0,6 MB). El examen tarda un par de minutos.
+
 ## Cómo funciona
 
 **La música se escribe como un texto.** Cada nota es una palabra que dice su altura y lo que dura: `67:12` es un Sol que dura una negra. También son palabras los acordes, la barra que separa los compases y «fin». Una canción es una lista de esas palabras. Aquí son los tokens del [módulo 4](../../modulos/04-tokenizacion/README.md), elegidos a mano.

@@ -32,6 +32,7 @@
 <pre class="terminal" tabindex="0"><code>python proyectos/compone-una-melodia/componer.py                    # una giga, en melodia.wav
 python proyectos/compone-una-melodia/componer.py 3/4 --semilla 5    # un vals
 python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe música? ¿copia?</code></pre>
+<p>La primera vez descarga las partituras (0,6 MB). El examen tarda un par de minutos.</p>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p><strong>La música se escribe como un texto.</strong> Cada nota es una palabra que dice su altura y lo que dura: <code>67:12</code> es un Sol que dura una negra. También son palabras los acordes, la barra que separa los compases y «fin». Una canción es una lista de esas palabras. Aquí son los tokens del <a href="../modulos/04-tokenizacion.html">módulo 4</a>, elegidos a mano.</p>
 <p><strong>Y un GPT aprende a seguir textos.</strong> Lee las últimas 96 fichas y reparte probabilidad entre las 183 que conoce. Se sortea una, se añade y se repite. La red es la del <a href="../modulos/07-transformer.html">módulo 7</a>: no sabe que lo que lee es música. En el laboratorio, el piano enseña cuánta probabilidad da a cada tecla antes de tocar.</p>
@@ -103,7 +104,7 @@ python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe mú
 </ul>
 <p>Partituras: <a href="https://github.com/jukedeck/nottingham-dataset">Nottingham Music Database</a>, reunida por Eric Foxley y corregida por Jukedeck. El programa las descarga; no se incluyen en el repositorio. Los pesos de la red sí.</p>
 <p class="fila cierre"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/proyectos/compone-una-melodia">Ver el código de este proyecto</a></p></article></div>
-<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 11 proyectos</b></a><a href="ensena-tus-gestos.html"><span>Siguiente proyecto</span><b>Enséñale tus gestos</b></a></div></nav>
+<nav class="final" aria-label="Más proyectos"><div class="ancho"><a href="../index.html#t-proyectos"><span>Todos</span><b>Los 12 proyectos</b></a><a href="ensena-tus-gestos.html"><span>Siguiente proyecto</span><b>Enséñale tus gestos</b></a></div></nav>
 </main>
 <footer class="pie"><div class="ancho"><p>Proyecto abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/componer.js"></script>

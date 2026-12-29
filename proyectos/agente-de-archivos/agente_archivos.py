@@ -105,7 +105,7 @@ class Taller:
             a, b = self.sin_enlaces(origen), self.sin_enlaces(destino)
             if not a.is_file():
                 raise FileNotFoundError(f"no existe el archivo '{origen}'")
-            if b.is_dir():
+            if b.is_dir() or (not b.suffix and not b.exists()):  # «a facturas» es dentro de la carpeta, aunque aún no exista
                 b = b / a.name
             if b.exists():
                 raise FileExistsError(f"ya existe '{self.nombre(b)}'. Elige otro nombre")

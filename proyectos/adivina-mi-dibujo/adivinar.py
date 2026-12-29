@@ -13,6 +13,7 @@ import argparse
 import json
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -175,11 +176,21 @@ def examen(red):
         print(f"   acierto en {nombre:<30}{(dice[filas] == y[filas]).mean():.1%}   ({filas.sum()} dibujos)")
 
 
+def sencillo(texto: str) -> str:
+    """«Árbol» y «arbol» son lo mismo."""
+    return unicodedata.normalize("NFD", texto.strip().lower()).encode("ascii", "ignore").decode()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--entrenar", type=float, metavar="MINUTOS")
-    ap.add_argument("--ver", choices=NOMBRES, metavar="COSA", help="enseña tres dibujos de una cosa")
+    ap.add_argument("--ver", metavar="COSA", help="enseña tres dibujos de una cosa: gato, árbol…")
     a = ap.parse_args()
+    if a.ver:
+        sin_tildes = {sencillo(n): n for n in NOMBRES}
+        if sencillo(a.ver) not in sin_tildes:
+            ap.error(f"no conoce «{a.ver}». Conoce: {', '.join(NOMBRES)}")
+        a.ver = sin_tildes[sencillo(a.ver)]
     if a.entrenar:
         entrenar(a.entrenar)
     red = Red.cargar()

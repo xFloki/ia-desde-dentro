@@ -16,6 +16,8 @@ python proyectos/inventa-cifras/inventar.py 7 --pelicula      # cómo sale del r
 python proyectos/inventa-cifras/inventar.py --examen          # ¿se reconocen? ¿son copias?
 ```
 
+El examen tarda unos dos minutos y la primera vez descarga las cifras de MNIST (11 MB).
+
 ## Cómo funciona
 
 **Aprende a limpiar, no a dibujar.** Se coge una cifra de verdad, se le echa una cantidad cualquiera de ruido y se le pide a la red que diga qué parte es ruido. Nada más. Con 60.000 cifras hay ejemplos de sobra, y la respuesta correcta se conoce siempre, porque el ruido lo hemos puesto nosotros.
