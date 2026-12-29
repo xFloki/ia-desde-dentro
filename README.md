@@ -53,7 +53,7 @@ pip install -e .
 python modulos/08-generacion/muestreo.py
 ```
 
-En Windows, si guardas la salida de un programa en un archivo, define antes `PYTHONUTF8=1` para que las tildes salgan bien.
+En Windows, guardar la salida en un archivo (`python programa.py > salida.txt`) funciona desde `cmd`. En PowerShell 5, ejecuta antes `[Console]::OutputEncoding = [Text.Encoding]::UTF8` en esa ventana, o las tildes y los símbolos saldrán cambiados.
 
 El último comando pone a escribir al GPT del Quijote.
 
