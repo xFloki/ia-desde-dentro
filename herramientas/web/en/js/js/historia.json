@@ -42,5 +42,7 @@
  "${Math.round(p * 100)} % para «${m}»": "${Math.round(p * 100)}% for \"${m}\"",
  "Manos": "Hands",
  "Cerradura": "Lock",
- "Ha intentado usar ${d[0]} con ${d[1].destinatario} y la puerta no lo ha dejado.": "It tried to use ${d[0]} with ${d[1].destinatario} and the door did not let it."
+ "Ha intentado usar ${d[0]} con ${d[1].destinatario} y la puerta no lo ha dejado.": "It tried to use ${d[0]} with ${d[1].destinatario} and the door did not let it.",
+ "código:.map(x => x.pieza)": ".map(x => ({ Voz: \"Voice\", Examen: \"Exam\", Significado: \"Meaning\", Buscador: \"Search\", Puntería: \"Aim\", Citas: \"Citations\", Oído: \"Ear\", Memoria: \"Memory\", Manos: \"Hands\", Enchufe: \"Socket\" })[x.pieza])",
+ "código:the class \"${d[0]}\"": "the class \"${{ pregunta: \"question\", queja: \"complaint\", charla: \"small talk\" }[d[0]] ?? d[0]}\""
 }

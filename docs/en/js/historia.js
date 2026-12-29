@@ -23,7 +23,7 @@ const T = {
     compara: ["Meaning", d => `The most similar document is "${d}".`],
     busca: ["Search", d => d.map(([t, p], i) => `${i + 1}. ${t}: ${p}`)],
     cita: ["Citations", d => `It is in "${d[0]}": ${d[1]}`],
-    distingue: ["Ear", d => `It thinks this belongs to the class "${d[0]}", with ${Math.round(d[1] * 100)}% certainty.`],
+    distingue: ["Ear", d => `It thinks this belongs to the class "${{ pregunta: "question", queja: "complaint", charla: "small talk" }[d[0]] ?? d[0]}", with ${Math.round(d[1] * 100)}% certainty.`],
     recuerda: ["Memory", d => d.map(([m, p]) => `${Math.round(p * 100)}% for "${m}"`)],
     actua: ["Hands", d => d.map(([h, a, r], i) => `${i + 1}. ${h}(${Object.values(a).join(", ")}): ${r}`)],
     desconfia: ["Lock", d => `It tried to use ${d[0]} with ${d[1].destinatario} and the door did not let it.`],
@@ -118,7 +118,7 @@ if (ficha) {
   const contar = async () => {
     habla.contar(puesta() ? T.puesta(nombre()) : T.falta(nombre()));
     try { await cargar(); } catch { return; }
-    const faltan = piezas.capitulos.slice(0, c.n - 1).filter(x => !tuya(x.id)).map(x => x.pieza);
+    const faltan = piezas.capitulos.slice(0, c.n - 1).filter(x => !tuya(x.id)).map(x => ({ Voz: "Voice", Examen: "Exam", Significado: "Meaning", Buscador: "Search", Puntería: "Aim", Citas: "Citations", Oído: "Ear", Memoria: "Memory", Manos: "Hands", Enchufe: "Socket" })[x.pieza]);
     if (faltan.length) habla.contar(`${puesta() ? T.puesta(nombre()) : T.falta(nombre())} ${T.prestadas(faltan.join(", "))}`);
   };
   montarEditor(document.querySelector("[data-pieza-editor]"), {
