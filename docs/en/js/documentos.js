@@ -1,5 +1,5 @@
 // El buscador y el copista de proyectos/chat-con-documentos, en JavaScript.
-const VACIAS = new Set("a al con cual cuando cuanto de del el en es esta la las lo los me mi no o para por que quien se si sin su un una y ya hay hago hace hacer puedo tengo the an of to in is are and or what which who how when where do does did can my your it on for with at".split(" "));
+const VACIAS = new Set("a about an and are at be by can do does for from get have how i if in is it me my no of on or that the there this to what when which who will with you your".split(" "));
 export const palabras = t => (t.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").match(/[a-z]+-\d+|[a-z]+|\d+/g) ?? []).filter(p => !VACIAS.has(p)).map(p => p.length > 4 ? p.replace(/(es|s)$/, "") : p);
 export class BM25 {
   constructor(textos, k1 = 1.5, b = .75) {

@@ -30,34 +30,34 @@ const buscar = (q, ef) => {
 };
 // Mapa de preguntas: en cada casilla del plano, ¿la búsqueda encuentra de verdad el más cercano?
 const M = 48, mapas = {}, mapa = (ef) => (mapas[ef] ??= [...Array(M * M)].map((_, k) => { const b = buscar([((k % M) + 0.5) / M, (Math.floor(k / M) + 0.5) / M], ef); return b.hallado !== b.real; }));
-const fallos = (ef) => { const k = mapa(ef).filter(Boolean).length; return k ? (k / (M * M) < 0.001 ? 'menos del 0,1 % del plano' : `el ${num((100 * k) / (M * M), 1)}% del plano`) : 'aquí no queda ninguna'; };
+const fallos = (ef) => { const k = mapa(ef).filter(Boolean).length; return k ? (k / (M * M) < 0.001 ? 'less than 0.1% of the plane' : `${num((100 * k) / (M * M), 1)}% of the plane`) : 'there are none left here'; };
 const saltos = (c) => c.length - 1;
 
 export default {
-  titulo: 'Búsqueda con HNSW',
-  entradilla: 'Cómo se encuentra el vector más parecido entre millones sin compararlos todos.',
-  descripcion: 'Noventa puntos en tres niveles. La búsqueda entra por el nivel con pocos puntos, salta hacia la consulta, baja de nivel y termina junto al punto más cercano.',
-  controles: [{ id: 'q', tipo: 'libre', valor: [0.2, 0.72] }, { id: 'ef', etiqueta: 'Candidatos que se guardan abajo', tipo: 'opciones', valor: '1', opciones: [['1', '1 (solo el mejor)'], ['3', '3'], ['8', '8']] }],
+  titulo: 'Search with HNSW',
+  entradilla: 'How the most similar vector is found among millions without comparing them all.',
+  descripcion: 'Ninety points on three levels. The search enters at the level with few points, jumps towards the query, goes down a level and ends next to the closest point.',
+  controles: [{ id: 'q', tipo: 'libre', valor: [0.2, 0.72] }, { id: 'ef', etiqueta: 'Candidates kept at the bottom', tipo: 'opciones', valor: '1', opciones: [['1', '1 (only the best)'], ['3', '3'], ['8', '8']] }],
   reto: {
-    texto: 'Encuentra una pregunta con la que la búsqueda falle incluso guardando 3 candidatos.',
-    bien: 'Ahí el punto bueno está cerca en el plano, pero no en la red: para llegar hay que alejarse primero, y con tres candidatos ese rodeo se descarta. Con más candidatos es más fácil que se explore.',
+    texto: 'Find a question for which the search fails even when it keeps 3 candidates.',
+    bien: 'There the right point is close on the plane, but not in the network: to reach it you have to move away first, and with three candidates that detour is discarded. With more candidates it is easier for it to be explored.',
     solucion: { q: [0.36, 0.26], ef: '3' }, paso: 6, logrado: (v, d) => d.falla3,
   },
   preparar: ({ q, ef }) => { const b = buscar(q, +ef), c = buscar(q, 3); return { q, ef: +ef, ...b, falla: b.D[b.hallado] > b.D[b.real], falla3: c.D[c.hallado] > c.D[c.real] }; },
   pasos: (v, d) => [
-    { titulo: 'Compararlo con todos funciona, pero tarda', dur: 2.6, texto: 'Cada punto es un documento convertido en vector y la estrella es la pregunta. Medir la distancia a los 90 da la respuesta exacta. Con cien millones de documentos, hacerlo en cada pregunta sería demasiado lento.', pista: 'Arrastra la estrella: haría falta medirlo todo otra vez.' },
-    { titulo: 'Se construye una red por niveles', dur: 2.8, texto: 'Todos los puntos están en el nivel de abajo, unidos a sus vecinos. Unos pocos suben al siguiente, y menos aún al último. Es como un mapa con autopistas, carreteras y calles.' },
-    { titulo: 'Se empieza por las autopistas', dur: 2.8, texto: `Arriba hay 6 puntos con enlaces largos. Desde el de entrada se salta siempre al vecino más cercano a la estrella${saltos(d.ruta[2]) ? `. Aquí ${saltos(d.ruta[2]) === 1 ? 'basta un salto' : `son ${saltos(d.ruta[2])} saltos`}` : ', y aquí ya se está en el mejor'}. Cuando ninguno mejora, se baja.`, pista: 'Arrastra la estrella y mira cómo cambia la ruta.' },
-    { titulo: 'Se baja y se afina', dur: 2.8, texto: `En el nivel intermedio se continúa desde el mismo punto, con más vecinos y saltos más cortos. ${!saltos(d.ruta[1]) ? 'Aquí ninguno mejora, así que se sigue bajando.' : `Aquí ${saltos(d.ruta[1]) === 1 ? 'hay un salto' : `hay ${saltos(d.ruta[1])} saltos`} más.`}`, pista: 'Arrastra la estrella y mira dónde se retoma la búsqueda.' },
-    { titulo: 'Se termina en las calles', dur: 2.8, texto: `En el nivel de abajo ${saltos(d.ruta[0]) ? 'quedan los últimos saltos' : 'ya no hace falta saltar'}. Se han medido ${d.vistos} distancias en vez de 90. ${!d.falla ? 'El punto encontrado es de verdad el más cercano.' : 'Pero el punto encontrado no es el más cercano de verdad: se ha quedado atascado cerca.'}`, pista: 'Arrastra la estrella. Las líneas rojas son las distancias que se miden en este nivel.' },
-    { titulo: 'Rápido a cambio de no ser exacto', dur: 1.8, texto: `Ir siempre al mejor vecino puede acabar en un callejón. Por eso los índices reales guardan varios candidatos a la vez: suelen acertar más y tardan más. En rojo, las preguntas que fallan con ${d.ef === 1 ? 'uno solo' : d.ef}: ${fallos(d.ef)}.`, pista: d.ef === 8 ? 'Baja el número de candidatos y mira cómo vuelven los fallos.' : 'Cambia el número de candidatos y lleva la estrella a una mancha roja.' },
+    { titulo: 'Comparing it with all of them works, but is slow', dur: 2.6, texto: 'Each point is a document turned into a vector and the star is the question. Measuring the distance to all 90 gives the exact answer. With a hundred million documents, doing that for every question would be too slow.', pista: 'Drag the star: everything would have to be measured again.' },
+    { titulo: 'A network is built in levels', dur: 2.8, texto: 'All the points are on the bottom level, linked to their neighbours. A few go up to the next one, and fewer still to the last. It is like a map with motorways, roads and streets.' },
+    { titulo: 'It starts on the motorways', dur: 2.8, texto: `At the top there are 6 points with long links. From the entry point it always jumps to the neighbour closest to the star${saltos(d.ruta[2]) ? `. Here ${saltos(d.ruta[2]) === 1 ? 'one jump is enough' : `it takes ${saltos(d.ruta[2])} jumps`}` : ', and here it is already at the best one'}. When none improves, it goes down.`, pista: 'Drag the star and see how the route changes.' },
+    { titulo: 'It goes down and refines', dur: 2.8, texto: `On the middle level it continues from the same point, with more neighbours and shorter jumps. ${!saltos(d.ruta[1]) ? 'None improves here, so it keeps going down.' : `Here ${saltos(d.ruta[1]) === 1 ? 'there is one jump' : `there are ${saltos(d.ruta[1])} jumps`} more.`}`, pista: 'Drag the star and see where the search picks up again.' },
+    { titulo: 'It ends on the streets', dur: 2.8, texto: `On the bottom level ${saltos(d.ruta[0]) ? 'the last jumps remain' : 'there is no need to jump any more'}. ${d.vistos} distances have been measured instead of 90. ${!d.falla ? 'The point it found really is the closest.' : 'But the point it found is not really the closest: it got stuck nearby.'}`, pista: 'Drag the star. The red lines are the distances measured on this level.' },
+    { titulo: 'Fast in exchange for not being exact', dur: 1.8, texto: `Always going to the best neighbour can end in a dead end. That is why real indexes keep several candidates at once: they usually get it right more often and take longer. In red, the questions that fail with ${d.ef === 1 ? 'just one' : d.ef}: ${fallos(d.ef)}.`, pista: d.ef === 8 ? 'Lower the number of candidates and see how the failures come back.' : 'Change the number of candidates and take the star to a red patch.' },
   ],
   alto: (W) => (W < 560 ? 3 * 190 + 40 : Math.min(330, W / 3 + 60)),
   dibujar(g, { W, H, f, d }) {
     const est = W < 560, l = est ? Math.min(W - 72, 260) : (W - 36) / 3 - 6, hh = est ? 158 : H - 74;
     const caja = (n) => (est ? [68, 28 + (n ? (2 - n) * 192 : 384 * tramo(f(1), 0, 0.3))] : [6 + (2 - n) * (l + 18), 30]);
     const P = (n, i) => { const [x, y] = caja(n), p = Array.isArray(i) ? i : PTS[i]; return [x + 10 + p[0] * (l - 20), y + 10 + p[1] * (hh - 20)]; };
-    const NOMBRES = ['Nivel 0: todos', 'Nivel 1: algunos', 'Nivel 2: muy pocos'], p1 = tramo(f(1), 0.3, 0.7), fase = [f(4), f(3), f(2)];
+    const NOMBRES = ['Level 0: all of them', 'Level 1: some', 'Level 2: very few'], p1 = tramo(f(1), 0.3, 0.7), fase = [f(4), f(3), f(2)];
     const estrella = (x, y, a) => { const ps = []; for (let k = 0; k < 10; k++) { const R = k % 2 ? 4.5 : 11, t = -Math.PI / 2 + (k * Math.PI) / 5; ps.push([x + R * Math.cos(t), y + R * Math.sin(t)]); } g.camino(ps, { cerrar: true, relleno: 'marcador', color: 'marcadorTinta', grosor: 1.5, alfa: a }); };
     for (let n = 0; n < NIV; n++) {
       const [x, y] = caja(n), a = n ? p1 : 1, act = fase[n] > 0 && (n === 0 || fase[n - 1] === 0);
@@ -84,7 +84,7 @@ export default {
       estrella(...P(n, d.q), n ? tramo(f(1), 0.6, 1) : 1);
       // La bajada: el mismo punto en el nivel siguiente
       if (n < 2 && fase[n] > 0 && fase[n] < 0.3) { const A = P(n + 1, cam[0]), B = P(n, cam[0]); g.linea(...A, ...B, { color: 'd2', raya: [5, 5], grosor: 2, alfa: 1 - fase[n] / 0.3 }); }
-      if (f(0) === 1 && n === (f(2) === 1 && f(3) === 0 ? 2 : f(3) === 1 && f(4) === 0 ? 1 : 0)) g.asa(...P(n, d.q), 'q', (px, py) => [(px - x - 10) / (l - 20), (py - y - 10) / (hh - 20)].map((z) => +limitar(z).toFixed(3)), { r: 17, paso: 5, etiqueta: 'La pregunta, sobre el plano de documentos' });
+      if (f(0) === 1 && n === (f(2) === 1 && f(3) === 0 ? 2 : f(3) === 1 && f(4) === 0 ? 1 : 0)) g.asa(...P(n, d.q), 'q', (px, py) => [(px - x - 10) / (l - 20), (py - y - 10) / (hh - 20)].map((z) => +limitar(z).toFixed(3)), { r: 17, paso: 5, etiqueta: 'The question, on the plane of documents' });
     }
     // Fuerza bruta: las 90 distancias, una barra cada una
     const pf = 1 - tramo(f(1), 0, 0.25), xb = 6, wb = est ? W - 12 : 2 * l + 6, yb = est ? 330 : H - 48, hb = est ? 80 : hh - 62, y = est && f(1) === 0 ? 206 : H - 18;
@@ -92,14 +92,14 @@ export default {
       const c = Math.min(1, f(0) / 0.9) * N, max = Math.max(...d.D), paso = wb / N;
       d.D.forEach((z, i) => i < c && g.caja(xb + i * paso, yb - hb * (z / max), paso - 1.2, hb * (z / max), { relleno: f(0) >= 0.95 && i === d.real ? 'd5' : 'd4', alfaRelleno: f(0) >= 0.95 && i !== d.real ? 0.45 : 0.85, radio: 1, alfa: pf }));
       g.linea(xb, yb + 1, xb + wb, yb + 1, { color: 'lineaFuerte', alfa: pf });
-      if (f(0) === 1) g.nota(xb, yb - hb, wb, hb, `Una barra por documento. La menor distancia es ${num(d.D[d.real])} y la mayor, ${num(max)}, en un plano de lado 1.`);
-      if (!est) g.texto('Fuerza bruta: se miden todas las distancias y gana la menor.', xb, 46, { tam: 15, peso: 600, alfa: pf }); else g.texto('Fuerza bruta: todas las distancias.', xb, 232, { tam: 14, color: 'suave', alfa: pf });
+      if (f(0) === 1) g.nota(xb, yb - hb, wb, hb, `One bar per document. The smallest distance is ${num(d.D[d.real])} and the largest, ${num(max)}, on a plane with sides of 1.`);
+      if (!est) g.texto('Brute force: all the distances are measured and the smallest wins.', xb, 46, { tam: 15, peso: 600, alfa: pf }); else g.texto('Brute force: all the distances.', xb, 232, { tam: 14, color: 'suave', alfa: pf });
     }
-    if (f(1) === 0) g.texto(`Distancias medidas: ${Math.floor(Math.min(1, f(0) / 0.9) * N)} de ${N}`, 6, y, { peso: 600, alfa: tramo(f(0), 0, 0.2) });
+    if (f(1) === 0) g.texto(`Distances measured: ${Math.floor(Math.min(1, f(0) / 0.9) * N)} of ${N}`, 6, y, { peso: 600, alfa: tramo(f(0), 0, 0.2) });
     else if (f(4) >= 1) {
-      const x = 6 + g.ancho(`Distancias medidas: ${d.vistos} de ${N}`, { peso: 600 }) + 14, w = est ? W - x - 6 : 200;
-      g.texto(`Distancias medidas: ${d.vistos} de ${N}`, 6, y, { peso: 600 }); g.caja(x, y - 6, w, 12, { relleno: 'd4', alfaRelleno: 0.16, radio: 4 }); g.caja(x, y - 6, (w * d.vistos) / N, 12, { relleno: 'd4', radio: 4 });
-      if (!est) g.texto(d.falla ? 'No ha encontrado el más cercano' : 'Ha encontrado el más cercano', W - 6, y, { alin: 'right', peso: 600, color: d.falla ? 'mal' : 'd5' });
+      const x = 6 + g.ancho(`Distances measured: ${d.vistos} of ${N}`, { peso: 600 }) + 14, w = est ? W - x - 6 : 200;
+      g.texto(`Distances measured: ${d.vistos} of ${N}`, 6, y, { peso: 600 }); g.caja(x, y - 6, w, 12, { relleno: 'd4', alfaRelleno: 0.16, radio: 4 }); g.caja(x, y - 6, (w * d.vistos) / N, 12, { relleno: 'd4', radio: 4 });
+      if (!est) g.texto(d.falla ? 'It has not found the closest' : 'It has found the closest', W - 6, y, { alin: 'right', peso: 600, color: d.falla ? 'mal' : 'd5' });
     }
   },
 };

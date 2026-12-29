@@ -24,18 +24,18 @@ const territorio = (C, j) => C.reduce((P, c, i) => {
 }, [[0, 0], [1, 0], [1, 1], [0, 1]]);
 
 export default {
-  titulo: 'Agrupar con k-medias',
-  entradilla: 'Cómo encuentra grupos un ordenador cuando nadie le ha dicho cuáles son.',
-  descripcion: 'Puntos sin etiquetar. Se colocan centros al azar, cada punto elige el más cercano, cada centro se mueve a la media de los suyos y se repite hasta que nada cambia. Con un mal comienzo, se queda atascado en un reparto peor.',
-  controles: [{ id: 'k', etiqueta: 'Número de grupos', tipo: 'opciones', valor: '3', opciones: ['2', '3', '4', '5'].map((x) => [x, x]) }, { id: 'centros', tipo: 'libre', valor: null }],
-  reto: { texto: 'Con tres grupos, mueve los comienzos hasta que el resultado se quede atascado en una suma mayor de 2,5.', bien: 'Dos centros se han repartido un montón y el tercero carga con dos. Moverse un poco ya no mejora nada, así que ahí se queda.', solucion: { k: '3', centros: JUNTOS }, paso: 4, logrado: (v, d) => d.k === 3 && d.fin > 2.5 },
+  titulo: 'Grouping with k-means',
+  entradilla: 'How a computer finds groups when nobody has told it what they are.',
+  descripcion: 'Unlabelled points. Centres are placed at random, each point chooses the closest one, each centre moves to the average of its points, and it repeats until nothing changes. With a bad start, it gets stuck in a worse split.',
+  controles: [{ id: 'k', etiqueta: 'Number of groups', tipo: 'opciones', valor: '3', opciones: ['2', '3', '4', '5'].map((x) => [x, x]) }, { id: 'centros', tipo: 'libre', valor: null }],
+  reto: { texto: 'With three groups, move the starting positions until the result gets stuck at a sum greater than 2.5.', bien: 'Two centres have shared one cluster and the third is saddled with two. Moving a little no longer improves anything, so it stays there.', solucion: { k: '3', centros: JUNTOS }, paso: 4, logrado: (v, d) => d.k === 3 && d.fin > 2.5 },
   preparar: ({ k, centros }) => { const ini = centros?.length === +k ? centros : INI[k], h = correr(ini); return { ini, k: +k, h, fin: h.at(-1).s }; },
   pasos: (v, d) => [
-    { titulo: 'Puntos sin etiquetas', dur: 2, texto: `Son ${PTS.length} puntos, por ejemplo clientes según cuánto compran y cada cuánto. Nadie ha dicho qué grupos hay. A simple vista se ven tres.` },
-    { titulo: 'Se colocan centros al azar', dur: 2, texto: `Hay que decidir de antemano cuántos grupos se buscan. Aquí son ${d.k}, y sus centros empiezan en cualquier sitio. El color del fondo marca qué centro queda más cerca.`, pista: 'Arrastra los centros y mira cómo cambia el reparto.' },
-    { titulo: 'Cada punto elige y cada centro se mueve', dur: 4, texto: 'Cada punto se apunta al centro más cercano. Después cada centro va a la media de los suyos. Al moverse, algunos puntos quedan más cerca de otro.' },
-    { titulo: 'Se repite hasta que nada cambia', dur: Math.min(8, 1.5 + d.h.length), texto: `En ${d.h.length} vueltas ningún punto cambia de grupo. La suma de distancias al cuadrado, que mide lo apretados que están, baja de ${num(d.h[0].s)} a ${num(d.fin)}. ${d.k === 3 ? 'Prueba con otro número de grupos.' : d.k < 3 ? 'Dos montones han tenido que compartir centro.' : 'Con más centros suele bajar más, aunque se haya partido un montón por la mitad.'}`, pista: 'Arrastra los comienzos: el recorrido se recalcula entero.' },
-    { titulo: 'Un mal comienzo se atasca', dur: 5, texto: `Mismos puntos y tres centros, pero dos empiezan en el mismo montón. También se detiene, con ${num(MALO.at(-1).s)} en vez de ${num(BUENO.at(-1).s)}, y nada le avisa de que hay algo mejor. Por eso se prueba con varios comienzos y se elige el de menor suma.` },
+    { titulo: 'Points without labels', dur: 2, texto: `There are ${PTS.length} points, for example customers by how much they buy and how often. Nobody has said what groups there are. By eye, you can see three.` },
+    { titulo: 'Centres are placed at random', dur: 2, texto: `You have to decide in advance how many groups to look for. Here there are ${d.k}, and their centres start anywhere. The background colour marks which centre is closest.`, pista: 'Drag the centres and see how the split changes.' },
+    { titulo: 'Each point chooses and each centre moves', dur: 4, texto: 'Each point signs up with the closest centre. Then each centre goes to the average of its points. As they move, some points end up closer to another one.' },
+    { titulo: 'It repeats until nothing changes', dur: Math.min(8, 1.5 + d.h.length), texto: `After ${d.h.length} rounds no point changes group. The sum of squared distances, which measures how tightly packed they are, falls from ${num(d.h[0].s)} to ${num(d.fin)}. ${d.k === 3 ? 'Try a different number of groups.' : d.k < 3 ? 'Two clusters have had to share a centre.' : 'With more centres it usually falls further, even if a cluster has been split down the middle.'}`, pista: 'Drag the starting positions: the whole path is recalculated.' },
+    { titulo: 'A bad start gets stuck', dur: 5, texto: `The same points and three centres, but two start in the same cluster. It stops too, at ${num(MALO.at(-1).s)} instead of ${num(BUENO.at(-1).s)}, and nothing warns it that there is something better. That is why several starts are tried and the one with the smallest sum is chosen.` },
   ],
   alto: (W) => (W < 560 ? 440 : 390),
   dibujar(g, { W, H, f, d }) {
@@ -60,16 +60,16 @@ export default {
     // Los comienzos se pueden arrastrar
     if (f(1) === 1 && !malo && (f(2) === 0 || f(3) === 1)) d.ini.forEach((c, j) => {
       if (f(3) === 1) g.caja(X(c) - 6, Y(c) - 6, 12, 12, { color: COL[j], relleno: 'panel', grosor: 3, radio: 3 });
-      g.asa(X(c), Y(c), 'centros', (x, y) => d.ini.map((z, i) => (i === j ? [Math.min(1, Math.max(0, (x - 2) / w)), Math.min(1, Math.max(0, 1 - (y - 10) / h))] : z)), { r: f(3) === 1 ? 13 : 21, etiqueta: `Comienzo del centro ${j + 1}` });
+      g.asa(X(c), Y(c), 'centros', (x, y) => d.ini.map((z, i) => (i === j ? [Math.min(1, Math.max(0, (x - 2) / w)), Math.min(1, Math.max(0, 1 - (y - 10) / h))] : z)), { r: f(3) === 1 ? 13 : 21, etiqueta: `Start of centre ${j + 1}` });
     });
     // Panel
     if (f(2) > 0) {
       const xp = est ? 6 : w + 34, y0 = est ? h + 38 : 24, pw = est ? W * 0.5 : W - xp - 14, a = tramo(f(2), 0.1, 0.3), yb = est ? y0 + 92 : y0 + 210, hh = est ? 58 : 130, M = Math.max(d.h[0].s, malo ? MALO[0].s : 0), n = Math.max(d.h.length, malo ? MALO.length : 0) - 1 || 1;
-      g.texto(`Vuelta ${k + 1}`, xp, y0, { tam: 20, peso: 700, alfa: a }); g.texto('Distancias al cuadrado', xp, y0 + (est ? 22 : 32), { tam: 14, color: 'suave', alfa: a });
+      g.texto(`Round ${k + 1}`, xp, y0, { tam: 20, peso: 700, alfa: a }); g.texto('Squared distances', xp, y0 + (est ? 22 : 32), { tam: 14, color: 'suave', alfa: a });
       g.linea(xp, yb, xp + pw, yb, { color: 'lineaFuerte', alfa: a }); const P = (s, i) => [xp + 5 + (i / n) * (pw - 10), yb - (s.s / M) * hh];
       const ps = S.slice(0, k + 1).map(P); g.camino(ps, { color: malo ? 'mal' : 'd4', grosor: 3, alfa: a }); ps.forEach(([x, y]) => g.circulo(x, y, 4.5, { relleno: malo ? 'mal' : 'd4', alfa: a }));
-      const yy = est ? y0 + 42 : yb + 40, xx = est ? xp + pw + 22 : xp; g.texto(`Ahora: ${num(E.s)}`, xx, yy, { tam: 17, peso: 600, alfa: a });
-      if (malo) { const b = tramo(f(4), 0.85, 1); g.linea(xp, yb - (BUENO.at(-1).s / M) * hh, xp + pw, yb - (BUENO.at(-1).s / M) * hh, { color: 'd5', grosor: 2.5, raya: [6, 5], alfa: b }); g.texto(`Mejor: ${num(BUENO.at(-1).s)}`, xx, yy + 28, { tam: 17, peso: 600, alfa: b }); }
+      const yy = est ? y0 + 42 : yb + 40, xx = est ? xp + pw + 22 : xp; g.texto(`Now: ${num(E.s)}`, xx, yy, { tam: 17, peso: 600, alfa: a });
+      if (malo) { const b = tramo(f(4), 0.85, 1); g.linea(xp, yb - (BUENO.at(-1).s / M) * hh, xp + pw, yb - (BUENO.at(-1).s / M) * hh, { color: 'd5', grosor: 2.5, raya: [6, 5], alfa: b }); g.texto(`Best: ${num(BUENO.at(-1).s)}`, xx, yy + 28, { tam: 17, peso: 600, alfa: b }); }
     }
   },
 };

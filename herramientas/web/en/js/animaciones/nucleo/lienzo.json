@@ -1,0 +1,3 @@
+{
+ "código:.toFixed(dec).replace('.', ',')": ".toFixed(dec)"
+}

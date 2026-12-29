@@ -57,7 +57,7 @@ class IAAnimacion extends HTMLElement {
     const nombre = this.getAttribute('nombre');
     this.cargando = true;
     try {
-      if (!CATALOGO[nombre]) throw new Error(`No existe la animación «${nombre}».`);
+      if (!CATALOGO[nombre]) throw new Error(`There is no animation called "${nombre}".`);
       const modulo = await import(new URL(`./escenas/${nombre}.js`, import.meta.url));
       if (nombre !== this.getAttribute('nombre')) return;
       this.escena = modulo.default;
@@ -65,7 +65,7 @@ class IAAnimacion extends HTMLElement {
     } catch (error) {
       console.error(error);
       this.shadowRoot.replaceChildren(h('style', { textContent: ESTILO }),
-        h('p', { className: 'aviso', textContent: 'No se ha podido cargar esta animación. Recarga la página para volver a intentarlo.' }));
+        h('p', { className: 'aviso', textContent: 'This animation could not be loaded. Reload the page to try again.' }));
     } finally { this.cargando = false; }
   }
 
@@ -87,10 +87,10 @@ class IAAnimacion extends HTMLElement {
     this.pista = h('p', { className: 'pista', hidden: true });
     const explicacion = h('div', { className: 'explicacion', 'aria-live': 'polite' }, this.titulo, this.texto, this.pista);
 
-    this.bAtras = h('button', { type: 'button', textContent: 'Anterior' });
+    this.bAtras = h('button', { type: 'button', textContent: 'Previous' });
     this.bPlay = h('button', { type: 'button', className: 'segundo' });
     this.bSigue = h('button', { type: 'button', className: 'principal' });
-    this.barra = h('input', { type: 'range', min: 0, step: 0.001, 'aria-label': 'Momento de la animación' });
+    this.barra = h('input', { type: 'range', min: 0, step: 0.001, 'aria-label': 'Moment in the animation' });
     this.marcas = h('div', { className: 'marcas' });
 
     const ajustes = h('div', { className: 'ajustes' });
@@ -140,7 +140,7 @@ class IAAnimacion extends HTMLElement {
       (this.controles ??= {})[c.id] = (v) => { s.value = v; };
       return h('div', { className: 'ajuste' }, etiqueta, s);
     }
-    const formato = c.formato ?? ((x) => String(x).replace('.', ','));
+    const formato = c.formato ?? ((x) => String(x));
     const salida = h('output', { htmlFor: id, textContent: formato(c.valor) });
     const r = h('input', { type: 'range', id, min: c.min, max: c.max, step: c.paso, value: c.valor });
     r.addEventListener('input', () => this.cambiar(c.id, +r.value), senal);
@@ -176,12 +176,12 @@ class IAAnimacion extends HTMLElement {
   // ---- Reto: algo que conseguir tocando la animación. La escena dice cuándo está logrado y da una solución.
   crearReto(senal) {
     const reto = this.escena.reto;
-    this.bVolver = h('button', { type: 'button', textContent: 'Restablecer', hidden: true });
+    this.bVolver = h('button', { type: 'button', textContent: 'Reset', hidden: true });
     this.bVolver.addEventListener('click', () => { this.pausar(); this.raiz.focus({ preventScroll: true }); this.poner(Object.fromEntries(this.escena.controles.map((c) => [c.id, c.valor]))); }, senal);
     this.retoDom = null;
     if (!reto) return (this.escena.controles ?? []).some((c) => c.tipo === 'libre') ? [h('div', { className: 'reto' }, this.bVolver)] : [];
     this.retoTexto = h('p', { 'aria-live': 'polite' });
-    this.bVer = h('button', { type: 'button', textContent: 'Ver una solución' });
+    this.bVer = h('button', { type: 'button', textContent: 'See a solution' });
     this.bVer.addEventListener('click', () => { this.pausar(); this.poner({ ...this.valores, ...reto.solucion }, true); if (reto.paso) this.ir(reto.paso); }, senal);
     this.retoDom = h('div', { className: 'reto' }, this.retoTexto, h('div', {}, this.bVer, this.bVolver));
     this.escribirReto(false);
@@ -190,7 +190,7 @@ class IAAnimacion extends HTMLElement {
   escribirReto(logrado) {
     this.logrado = logrado;
     const r = this.escena.reto;
-    this.retoTexto.replaceChildren(h('strong', { textContent: logrado ? 'Conseguido.' : 'Reto.' }), h('mark', { textContent: logrado ? r.bien : r.texto }));
+    this.retoTexto.replaceChildren(h('strong', { textContent: logrado ? 'Done!' : 'Challenge.' }), h('mark', { textContent: logrado ? r.bien : r.texto }));
     this.bVer.hidden = logrado;
     this.retoDom.classList.remove('logrado');
     if (logrado) { this.retoDom.offsetWidth; this.retoDom.classList.add('logrado'); }
@@ -346,11 +346,11 @@ class IAAnimacion extends HTMLElement {
   ir(T) {
     this.T = limitar(T, 0, this.n);
     this.barra.value = this.T;
-    this.barra.setAttribute('aria-valuetext', `Paso ${this.paso + 1} de ${this.n}`);
+    this.barra.setAttribute('aria-valuetext', `Step ${this.paso + 1} of ${this.n}`);
     this.barra.style.setProperty('--p', `${(100 * this.T) / this.n}%`);
     if (this.escrito !== this.paso) {
       const p = this.pasos[this.paso];
-      this.numero.textContent = `Paso ${this.paso + 1} de ${this.n}`;
+      this.numero.textContent = `Step ${this.paso + 1} of ${this.n}`;
       this.titulo.textContent = p.titulo;
       this.texto.textContent = p.texto.replaceAll(' %', '\u00a0%');
       this.pista.hidden = !p.pista; this.pista.textContent = p.pista ?? '';
@@ -358,8 +358,8 @@ class IAAnimacion extends HTMLElement {
     }
     const fin = this.T >= this.n;
     this.bAtras.disabled = this.T <= 1;
-    this.bSigue.textContent = fin ? 'Empezar de nuevo' : 'Siguiente paso';
-    this.bPlay.textContent = this.reproduciendo && this.hasta === this.n ? 'Pausar' : 'Reproducir';
+    this.bSigue.textContent = fin ? 'Start again' : 'Next step';
+    this.bPlay.textContent = this.reproduciendo && this.hasta === this.n ? 'Pause' : 'Play';
     this.bPlay.hidden = this.quieto.matches;
     this.pintar();
   }

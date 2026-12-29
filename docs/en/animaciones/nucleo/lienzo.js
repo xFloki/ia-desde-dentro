@@ -10,7 +10,7 @@ export const turno = (p, i, n, solape = 0.5) => {
   const d = 1 / (1 + (n - 1) * (1 - solape));
   return suave(limitar((p - i * d * (1 - solape)) / d));
 };
-export const num = (x, dec = 2) => (Math.abs(x) < 0.5 * 10 ** -dec ? 0 : x).toFixed(dec).replace('.', ',').replace('-', '−');
+export const num = (x, dec = 2) => (Math.abs(x) < 0.5 * 10 ** -dec ? 0 : x).toFixed(dec).replace('-', '−');
 export const softmax = (z, t = 1) => {
   const m = Math.max(...z), e = z.map((x) => Math.exp((x - m) / t)), s = e.reduce((a, b) => a + b, 0);
   return e.map((x) => x / s);

@@ -1,25 +1,25 @@
 import { num, tramo, limitar, mezcla } from '../nucleo/lienzo.js';
 
-const FICHAS = ['El', 'faro', 'avisa', 'a', 'los', 'barcos', 'de', 'noche', 'con', 'luz'], MAX = FICHAS.length;
-const CARDINAL = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'], ORDINAL = ['', '', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava', 'novena', 'décima', 'undécima'];
+const FICHAS = ['The', 'beacon', 'warns', 'all', 'the', 'ships', 'at', 'night', 'with', 'light'], MAX = FICHAS.length;
+const CARDINAL = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], ORDINAL = ['', '', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh'];
 // Tamaño por token de un modelo con 32 capas y claves y valores de 128 números, según los grupos y los bytes por número.
 const porToken = (grupos, bytes) => 2 * 32 * grupos * 128 * bytes;
-const miles = (n) => (n < 10000 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0')), suma = (n) => (n * (n + 1)) / 2;
+const miles = (n) => (n < 1000 ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, ',')), suma = (n) => (n * (n + 1)) / 2;
 const peso = (gb) => (gb < 0.095 ? `${num(gb * 1000, 0)} MB` : `${num(gb, 1)} GB`);
 
 export default {
-  titulo: 'La caché de claves y valores',
-  entradilla: 'Por qué la primera palabra tarda y las siguientes salen deprisa.',
-  descripcion: 'Una escalera de casillas muestra el trabajo de generar cada token. Sin caché se recalcula todo en cada paso; con caché solo se calcula la casilla nueva.',
+  titulo: 'The key and value cache',
+  entradilla: 'Why the first word takes a while and the next ones come out quickly.',
+  descripcion: 'A staircase of cells shows the work of generating each token. Without a cache everything is recalculated at every step; with a cache only the new cell is calculated.',
   controles: [{ id: 'n', tipo: 'libre', valor: 8 }, { id: 'cambio', tipo: 'libre', valor: null }, { id: 'm', tipo: 'libre', valor: 1000 }, { id: 'grupos', tipo: 'libre', valor: 8 }, { id: 'bytes', tipo: 'libre', valor: 2 }],
-  reto: { texto: 'En el paso con caché, alarga la frase a diez tokens y cambia una palabra ya escrita que obligue a recalcular exactamente tres.', bien: 'Cambiar una palabra estropea lo guardado desde ella hasta el final, porque las siguientes ya la habían mirado. Lo anterior sigue valiendo. Por eso en una petición conviene poner delante lo que no cambia.', solucion: { n: 10, cambio: 7 }, paso: 3, logrado: (v) => v.n === 10 && v.cambio === 7 },
+  reto: { texto: 'In the cache step, lengthen the sentence to ten tokens and change a word already written that forces exactly three to be recalculated.', bien: 'Changing a word spoils what was stored from it to the end, because the later ones had already looked at it. What came before is still valid. That is why in a request it pays to put first whatever does not change.', solucion: { n: 10, cambio: 7 }, paso: 3, logrado: (v) => v.n === 10 && v.cambio === 7 },
   preparar: ({ n, cambio, m, grupos, bytes }) => ({ n, cambio: cambio != null && cambio < n ? cambio : null, m, sin: suma(m), B: porToken(grupos, bytes) }),
   pasos: (v, { n, cambio, m, sin, B }) => [
-    { titulo: 'Cada token mira a todos los anteriores', dur: 2.4, texto: 'Para escribir el siguiente token, la atención necesita la clave y el valor de cada token previo. La duda es si hay que volver a calcularlos.', pista: 'Arrastra la esquina de la escalera para alargar o acortar la frase.' },
-    { titulo: 'Sin caché se repite el trabajo', dur: 5, texto: `Cada fila es un paso. En cada uno se recalculan las claves y valores de toda la frase, aunque las de «El» no hayan cambiado. En ${CARDINAL[n]} pasos son ${suma(n)} cálculos.`, pista: 'Arrastra la esquina y mira cómo crece el trabajo.' },
-    { titulo: 'Con caché se guarda lo hecho', dur: 5, texto: cambio == null ? `Las claves y los valores de un token no dependen de los que vienen después, así que se guardan. En cada paso se calcula solo el token nuevo y lo demás se lee. Son ${n} cálculos.` : `Si después se cambia «${FICHAS[cambio]}», lo guardado deja de valer desde ahí, porque ${cambio === n - 1 ? 'es la última y nadie más la había mirado' : 'las palabras siguientes ya la habían mirado'}. ${n - cambio === 1 ? 'Se recalcula 1 token' : `Se recalculan ${n - cambio} tokens`} y ${cambio === 1 ? 'se aprovecha 1' : `se aprovechan ${cambio}`}.`, pista: 'Toca la columna de una palabra para cambiarla, o arrastra la esquina.' },
-    { titulo: 'La diferencia se dispara', dur: 2.6, texto: `Para escribir ${miles(m)} tokens, sin caché son ${miles(sin)} cálculos y con caché, ${miles(m)}. Por eso se nota una espera al principio, mientras se procesa la petición entera, y luego el texto fluye.`, pista: 'Arrastra el punto por la curva.' },
-    { titulo: 'El precio es la memoria', dur: 2.6, texto: `Un modelo de 32 capas como el del dibujo guarda ${miles(B / 1024)} KB por token. Con 8000 tokens son ${peso((B * 8000) / 1e9)} por conversación, y por eso se investigan tantas formas de reducirla: compartir claves, comprimir o descartar.`, pista: 'Toca los grupos o los bytes y mira cuánta memoria se ahorra.' },
+    { titulo: 'Each token looks at all the earlier ones', dur: 2.4, texto: 'To write the next token, attention needs the key and the value of every previous token. The question is whether they have to be calculated again.', pista: 'Drag the corner of the staircase to lengthen or shorten the sentence.' },
+    { titulo: 'Without a cache the work is repeated', dur: 5, texto: `Each row is a step. At each one the keys and values of the whole sentence are recalculated, even though those of "The" have not changed. Over ${CARDINAL[n]} steps that is ${suma(n)} calculations.`, pista: 'Drag the corner and see how the work grows.' },
+    { titulo: 'With a cache what has been done is stored', dur: 5, texto: cambio == null ? `The keys and values of a token do not depend on the ones that come later, so they are stored. At each step only the new token is calculated and the rest is read. That is ${n} calculations.` : `If "${FICHAS[cambio]}" is changed later, what was stored is no longer valid from there on, because ${cambio === n - 1 ? 'it is the last one and nobody else had looked at it' : 'the following words had already looked at it'}. ${n - cambio === 1 ? '1 token is recalculated' : `${n - cambio} tokens are recalculated`} and ${cambio === 1 ? '1 is reused' : `${cambio} are reused`}.`, pista: 'Tap a word\'s column to change it, or drag the corner.' },
+    { titulo: 'The gap shoots up', dur: 2.6, texto: `To write ${miles(m)} tokens, without a cache it takes ${miles(sin)} calculations and with a cache, ${miles(m)}. That is why you notice a wait at the beginning, while the whole request is processed, and then the text flows.`, pista: 'Drag the point along the curve.' },
+    { titulo: 'The price is memory', dur: 2.6, texto: `A 32-layer model like the one in the drawing stores ${miles(B / 1024)} KB per token. With 8,000 tokens that is ${peso((B * 8000) / 1e9)} per conversation, which is why so many ways of reducing it are being studied: sharing keys, compressing or discarding.`, pista: 'Tap the groups or the bytes and see how much memory is saved.' },
   ],
   alto: (W) => (W < 560 ? 520 : 440),
   dibujar(g, { W, H, f, v, d }) {
@@ -41,7 +41,7 @@ export default {
       }
       if (nPasos && s < N) g.caja(x0 - 3, y0 + (filas - 1) * l - 3, l * filas + 3, l + 3, { color: 'tinta', grosor: 2.5, radio: 4, alfa: viva });
       const yn = y0 + N * l;
-      if (!nPasos) { const y = yn - l / 2 - 1; g.caja(x0 - 3, yn - l - 3, l * N + 3, l + 3, { color: 'tinta', grosor: 2.5, radio: 4, alfa: tramo(p0, 0.8, 1) }); if (!est) g.texto(`para escribir la ${ORDINAL[N + 1]}, hacen falta las ${CARDINAL[N]}`, x0 + N * l + 40, y, { tam: 15, alfa: tramo(p0, 0.8, 1) }); }
+      if (!nPasos) { const y = yn - l / 2 - 1; g.caja(x0 - 3, yn - l - 3, l * N + 3, l + 3, { color: 'tinta', grosor: 2.5, radio: 4, alfa: tramo(p0, 0.8, 1) }); if (!est) g.texto(`to write the ${ORDINAL[N + 1]}, you need all ${CARDINAL[N]}`, x0 + N * l + 40, y, { tam: 15, alfa: tramo(p0, 0.8, 1) }); }
       // Fila extra: qué se salva de la caché si se cambia una palabra
       if (pc > 0) {
         for (let j = 0; j < N; j++) (j < cambio ? lee : calcula)(x0 + j * l, yn + 9, pc);
@@ -49,20 +49,20 @@ export default {
       }
       if (f(3) === 0 && (f(2) === 1 || (f(2) === 0 && f(1) === 1) || (f(1) === 0 && p0 === 1))) {
         const xa = x0 + N * l + 11, ya = yn - l / 2 - 1;
-        g.circulo(xa, ya, 8, { relleno: 'd4', color: 'panel' }); g.asa(xa, ya, 'n', (px) => limitar(Math.round((px - 11 - x0) / l), 2, MAX), { eje: 'x', r: 12, paso: l, etiqueta: `Tokens escritos: ${N}` });
-        if (cache) for (let j = 0; j < N; j++) g.zona(x0 + j * l - 1.5, 22, l, yn - 22 + (pc > 0 ? 9 + l : 0), 'cambio', (z) => (z === j ? null : j), { etiqueta: `Cambiar «${FICHAS[j]}»`, puesto: cambio === j });
+        g.circulo(xa, ya, 8, { relleno: 'd4', color: 'panel' }); g.asa(xa, ya, 'n', (px) => limitar(Math.round((px - 11 - x0) / l), 2, MAX), { eje: 'x', r: 12, paso: l, etiqueta: `Tokens written: ${N}` });
+        if (cache) for (let j = 0; j < N; j++) g.zona(x0 + j * l - 1.5, 22, l, yn - 22 + (pc > 0 ? 9 + l : 0), 'cambio', (z) => (z === j ? null : j), { etiqueta: `Change "${FICHAS[j]}"`, puesto: cambio === j });
       }
       const xl = est ? x0 : x0 + MAX * l + 52, yl = est ? y0 + N * l + (pc > 0 ? l + 26 : 22) : 86, wb = est ? W - 160 : W - xl - 120;
       if (nPasos) {
-        const nombre = cache ? 'Con caché' : 'Sin caché', total = suma(MAX), sinC = cache ? suma(N) : calc;
-        g.texto(nombre, xl, yl, { tam: 18, peso: 700, alfa: viva }); g.texto(`${calc} cálculos`, est ? xl + 110 : xl, est ? yl : yl + 32, { tam: est ? 18 : 28, peso: 600, alfa: viva });
+        const nombre = cache ? 'With cache' : 'No cache', total = suma(MAX), sinC = cache ? suma(N) : calc;
+        g.texto(nombre, xl, yl, { tam: 18, peso: 700, alfa: viva }); g.texto(`${calc} calculations`, est ? xl + 110 : xl, est ? yl : yl + 32, { tam: est ? 18 : 28, peso: 600, alfa: viva });
         const y2 = est ? yl + 28 : yl + 74, x2 = est ? xl + 110 : xl + 120;
-        g.caja(xl, y2 - 9, 18, 18, { relleno: 'd2', radio: 3, alfa: viva }); g.texto('se calcula', xl + 26, y2, { alfa: viva });
-        if (cache) { g.caja(x2, y2 - 9, 18, 18, { relleno: 'd3', alfaRelleno: 0.3, color: 'd3', grosor: 1.5, radio: 3, alfa: viva }); g.texto('se lee de la caché', x2 + 26, y2, { alfa: viva }); }
+        g.caja(xl, y2 - 9, 18, 18, { relleno: 'd2', radio: 3, alfa: viva }); g.texto('calculated', xl + 26, y2, { alfa: viva });
+        if (cache) { g.caja(x2, y2 - 9, 18, 18, { relleno: 'd3', alfaRelleno: 0.3, color: 'd3', grosor: 1.5, radio: 3, alfa: viva }); g.texto('read from the cache', x2 + 26, y2, { alfa: viva }); }
         // Las dos cuentas a la misma escala
         const y3 = y2 + (est ? 34 : 56), barra = (t, z, y) => { g.texto(t, xl, y, { tam: 14, peso: 600, alfa: viva }); g.caja(xl + 80, y - 9, Math.max(1, (z / total) * wb), 18, { relleno: 'd2', radio: 3, alfa: viva }); g.texto(String(z), xl + 88 + (z / total) * wb, y, { tam: 14, peso: 600, alfa: viva }); };
-        barra('Sin caché', sinC, y3); if (cache) barra('Con caché', calc, y3 + (est ? 26 : 32));
-        if (!est && pc > 0) g.parrafo(`${N} de escribir la frase y ${N - cambio} de cambiar «${FICHAS[cambio]}».`, xl, y3 + 68, W - xl - 8, { tam: 14, color: 'suave', alfa: pc * viva });
+        barra('No cache', sinC, y3); if (cache) barra('With cache', calc, y3 + (est ? 26 : 32));
+        if (!est && pc > 0) g.parrafo(`${N} from writing the sentence and ${N - cambio} from changing "${FICHAS[cambio]}".`, xl, y3 + 68, W - xl - 8, { tam: 14, color: 'suave', alfa: pc * viva });
       }
     }
     if (a4 > 0) {
@@ -71,20 +71,20 @@ export default {
       if (a > 0) {
         const X = est ? 14 : 60, Y = H - 60, w = W - X - (est ? 14 : 130), h = Y - 40, q = tramo(f(3), 0.2, 1), u = (d.m / 1000) * q, ps = [], px = X + u * w, py = Y - u * u * h;
         const curva = (hasta) => [...Array(51)].map((_, i) => { const t = (i / 50) * hasta; return [X + t * w, Y - t * t * h]; });
-        g.linea(X, Y, X + w, Y, { color: 'lineaFuerte', alfa: a }); g.texto('Cálculos de claves y valores', X, 14, { tam: 13, color: 'suave', alfa: a });
-        g.texto('0', X, Y + 16, { tam: 13, color: 'suave', alfa: a }); g.texto('1000 tokens escritos', X + w, Y + 16, { alin: 'right', tam: 13, color: 'suave', alfa: a });
+        g.linea(X, Y, X + w, Y, { color: 'lineaFuerte', alfa: a }); g.texto('Calculations of keys and values', X, 14, { tam: 13, color: 'suave', alfa: a });
+        g.texto('0', X, Y + 16, { tam: 13, color: 'suave', alfa: a }); g.texto('1,000 tokens written', X + w, Y + 16, { alin: 'right', tam: 13, color: 'suave', alfa: a });
         if (q === 1 && d.m < 1000) g.camino(curva(1), { color: 'd2', grosor: 2, raya: [4, 6], alfa: 0.5 * a });
         g.camino([...curva(u), [px, Y]], { cerrar: true, relleno: 'd2', alfaRelleno: 0.13, alfa: a }); g.camino(curva(u), { color: 'd2', grosor: 3, alfa: a }); g.linea(X, Y - 1, px, Y - 3, { color: 'd3', grosor: 4, alfa: a });
         const b = tramo(f(3), 0.85, 1) * a, dcha = !est && px < X + w - 60 ? px + 24 : X + w + 22, junto = est || px < X + w - 60, xt = est ? limitar(px - 22, 74, W) : dcha, al = est ? 'right' : 'left', yt = junto ? limitar(py, 42, Y - (est ? 88 : 84)) : 42;
-        g.texto(miles(d.sin), xt, yt, { peso: 700, tam: 17, alfa: b, alin: al, halo: true }); g.texto('sin caché', xt, yt + 20, { tam: 14, color: 'suave', alfa: b, alin: al, halo: true });
-        const xc = est ? limitar(px, 74, X + w) : dcha; g.texto(miles(d.m), xc, Y - (est ? 40 : 34), { peso: 700, tam: 17, alfa: b, alin: al, halo: est }); g.texto('con caché', xc, Y - (est ? 20 : 14), { tam: 14, color: 'suave', alfa: b, alin: al, halo: true });
-        if (!est && u > 0.55) g.texto('trabajo repetido', X + u * w * 0.76, Y - u * u * h * 0.24, { alin: 'center', tam: 15, peso: 600, alfa: b });
+        g.texto(miles(d.sin), xt, yt, { peso: 700, tam: 17, alfa: b, alin: al, halo: true }); g.texto('without a cache', xt, yt + 20, { tam: 14, color: 'suave', alfa: b, alin: al, halo: true });
+        const xc = est ? limitar(px, 74, X + w) : dcha; g.texto(miles(d.m), xc, Y - (est ? 40 : 34), { peso: 700, tam: 17, alfa: b, alin: al, halo: est }); g.texto('with a cache', xc, Y - (est ? 20 : 14), { tam: 14, color: 'suave', alfa: b, alin: al, halo: true });
+        if (!est && u > 0.55) g.texto('repeated work', X + u * w * 0.76, Y - u * u * h * 0.24, { alin: 'center', tam: 15, peso: 600, alfa: b });
         g.circulo(px, py, 8, { relleno: 'd2', color: 'panel', alfa: b });
-        if (f(3) === 1 && f(4) === 0) g.asa(px, py, 'm', (x) => limitar(Math.round(((x - X) / w) * 100) * 10, 100, 1000), { eje: 'x', r: 13, paso: w / 20, etiqueta: `Tokens escritos: ${d.m}` });
+        if (f(3) === 1 && f(4) === 0) g.asa(px, py, 'm', (x) => limitar(Math.round(((x - X) / w) * 100) * 10, 100, 1000), { eje: 'x', r: 13, paso: w / 20, etiqueta: `Tokens written: ${d.m}` });
       }
       if (p4 > 0) {
-        const xs = [[1000, '1000 tokens'], [8000, '8000 tokens'], [32000, '32 000 tokens'], [128000, '128 000 tokens']], m = 17.5, xi = est ? 4 : 130, w = W - xi - 74, y1 = est ? 66 : 54, sep = est ? 66 : 54, base = porToken(8, 2);
-        g.texto('Memoria de la caché para una conversación', 4, 16, { tam: 14, color: 'suave', alfa: p4 });
+        const xs = [[1000, '1,000 tokens'], [8000, '8,000 tokens'], [32000, '32,000 tokens'], [128000, '128,000 tokens']], m = 17.5, xi = est ? 4 : 130, w = W - xi - 74, y1 = est ? 66 : 54, sep = est ? 66 : 54, base = porToken(8, 2);
+        g.texto('Cache memory for one conversation', 4, 16, { tam: 14, color: 'suave', alfa: p4 });
         xs.forEach(([n, s], i) => {
           const gb = (n * d.B) / 1e9, gb0 = (n * base) / 1e9, y = y1 + i * sep, q = tramo(f(4), 0.2 + i * 0.1, 0.6 + i * 0.1);
           g.texto(s, 4, est ? y - 22 : y, { tam: 15, peso: 600, alfa: p4 });
@@ -101,8 +101,8 @@ export default {
             if (pz === 1) g.zona(x, yy, wo, 34, id, z, { etiqueta: `${t}: ${s}`, puesto: si, nota });
           });
         };
-        fila('grupos', est ? 'Grupos de claves y valores' : 'Grupos de claves y valores por capa', [[8, '8', 'Varias cabezas de atención comparten cada grupo.'], [4, '4', 'Con la mitad de grupos, la mitad de memoria.'], [1, '1', 'Todas las cabezas comparten las mismas claves. Ahorra mucho, pero el modelo suele perder calidad.']], yo);
-        fila('bytes', 'Bytes por número', [[2, '2 bytes', 'Los números tal como los calcula el modelo.'], [1, '1 byte', 'Comprimidos a la mitad, con un poco menos de precisión.']], yo + (est ? 68 : 48));
+        fila('grupos', est ? 'Groups of keys and values' : 'Groups of keys and values per layer', [[8, '8', 'Several attention heads share each group.'], [4, '4', 'With half the groups, half the memory.'], [1, '1', 'All the heads share the same keys. It saves a lot, but the model usually loses quality.']], yo);
+        fila('bytes', 'Bytes per number', [[2, '2 bytes', 'The numbers just as the model calculates them.'], [1, '1 byte', 'Compressed to half, with slightly less precision.']], yo + (est ? 68 : 48));
       }
     }
   },

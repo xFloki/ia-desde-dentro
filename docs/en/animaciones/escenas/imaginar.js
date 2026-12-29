@@ -27,18 +27,18 @@ const preparar = ({ h, salida, bandera: META }) => {
 const cien = (x) => num(100 * x, 1);
 
 export default {
-  titulo: 'Imaginar antes de moverse',
-  entradilla: 'Cómo planifica un agente con un modelo del mundo que ha aprendido él mismo.',
-  descripcion: 'Un barco aprende a predecir qué pasa tras cada acción. Imagina muchos planes sin moverse, elige el mejor, da un solo paso y vuelve a imaginar. Cuanto más lejos imagina, más se aparta de la realidad.',
-  controles: [{ id: 'h', etiqueta: 'Pasos que imagina', tipo: 'opciones', valor: '12', opciones: [['3', '3'], ['12', '12'], ['16', '16']] }, { id: 'salida', tipo: 'libre', valor: SALIDA }, { id: 'bandera', tipo: 'libre', valor: BANDERA }],
-  reto: { texto: 'Haz que llegue imaginando solo 3 pasos, con la salida y la bandera separadas más de 70.', bien: 'Con pocos pasos solo ve lo que tiene cerca. Si acercarse a la bandera en línea recta ya sirve, le basta; si hay que rodear algo, no.', solucion: { h: '3', salida: [0.1, 0.1], bandera: [0.92, 0.12] }, paso: 4, logrado: (v, d) => d.H === 3 && d.llega && dist(d.INI, d.META) > 0.7 },
+  titulo: 'Imagining before moving',
+  entradilla: 'How an agent plans with a model of the world that it has learned by itself.',
+  descripcion: 'A boat learns to predict what happens after each action. It imagines many plans without moving, chooses the best, takes a single step and imagines again. The further ahead it imagines, the more it drifts from reality.',
+  controles: [{ id: 'h', etiqueta: 'Steps it imagines', tipo: 'opciones', valor: '12', opciones: [['3', '3'], ['12', '12'], ['16', '16']] }, { id: 'salida', tipo: 'libre', valor: SALIDA }, { id: 'bandera', tipo: 'libre', valor: BANDERA }],
+  reto: { texto: 'Get it to arrive imagining only 3 steps, with the start and the flag more than 70 apart.', bien: 'With few steps it only sees what is close by. If moving towards the flag in a straight line is enough, it will do; if something has to be avoided, it will not.', solucion: { h: '3', salida: [0.1, 0.1], bandera: [0.92, 0.12] }, paso: 4, logrado: (v, d) => d.H === 3 && d.llega && dist(d.INI, d.META) > 0.7 },
   preparar,
   pasos: (v, d) => [
-    { titulo: 'Probar y apuntar', dur: 3, texto: `Un barco quiere llegar a la bandera sin tocar las rocas. Hay corrientes que no conoce. Primero hace ${EXP.length} movimientos al azar y apunta dónde estaba, qué hizo y dónde acabó.`, pista: 'Arrastra el barco o la bandera para cambiar el viaje.' },
-    { titulo: 'Aprender a predecir', dur: 2.6, texto: `Con esos apuntes ajusta un modelo: «si estoy aquí y hago esto, acabaré allí». En un paso falla ${cien(ERR1)} de media, en un mapa de 100 de lado. El modelo es sencillo y no capta del todo las corrientes.` },
-    { titulo: 'Imaginar muchos planes', dur: 3.4, texto: `Sin moverse, imagina ${NP} planes de ${d.H} pasos con su modelo. Descarta los que chocan y prefiere los que acaban cerca de la bandera. Equivocarse aquí no cuesta nada.`, pista: 'Mueve el barco o la bandera y volverá a imaginar.' },
-    { titulo: 'Un paso y volver a imaginar', dur: 8, texto: `Del mejor plan hace solo el primer paso, mira dónde está de verdad y vuelve a imaginar. ${d.llega ? `Llega en ${d.V.length} pasos` : d.choque ? (d.fuera ? 'Aquí la corriente lo saca del mapa' : 'Aquí acaba chocando con las rocas') : `Tras ${d.V.length} pasos no ha llegado${d.H < 5 ? ': imagina tan poco que no ve cómo rodear las rocas' : ': entre los planes que imagina no hay ninguno bueno'}`}. Corregir a cada paso evita que los fallos se junten.`, pista: 'Mueve la salida o la bandera y repite el viaje entero.' },
-    { titulo: 'Imaginar lejos sale mal', dur: 3.4, texto: `Imagina ahora ${NL} planes de ${PL} pasos y sigue el mejor a ciegas. En su cabeza ${d.cabeza ? 'llega' : 'se acerca'}. En la realidad ${d.TOPE < 0 ? (d.cerca > 0.1 ? 'se desvía' : 'queda cerca') : `choca en el paso ${d.TOPE}`}: la separación pasa de ${cien(d.ERR[1])} a ${cien(d.ERR[d.FIN])}. Cada predicción arrastra el error de la anterior.` },
+    { titulo: 'Trying and taking notes', dur: 3, texto: `A boat wants to reach the flag without touching the rocks. There are currents it does not know about. First it makes ${EXP.length} moves at random and notes where it was, what it did and where it ended up.`, pista: 'Drag the boat or the flag to change the journey.' },
+    { titulo: 'Learning to predict', dur: 2.6, texto: `With those notes it fits a model: "if I am here and I do this, I will end up there". Over one step it is off by ${cien(ERR1)} on average, on a map with sides of 100. The model is simple and does not fully capture the currents.` },
+    { titulo: 'Imagining many plans', dur: 3.4, texto: `Without moving, it imagines ${NP} plans of ${d.H} steps with its model. It discards the ones that crash and prefers the ones that end near the flag. Being wrong here costs nothing.`, pista: 'Move the boat or the flag and it will imagine again.' },
+    { titulo: 'One step, and imagine again', dur: 8, texto: `It carries out only the first step of the best plan, looks at where it really is and imagines again. ${d.llega ? `It arrives in ${d.V.length} steps` : d.choque ? (d.fuera ? 'Here the current takes it off the map' : 'Here it ends up hitting the rocks') : `After ${d.V.length} steps it has not arrived${d.H < 5 ? ': it imagines so few steps that it cannot see how to get round the rocks' : ': none of the plans it imagines is any good'}`}. Correcting at every step keeps the errors from piling up.`, pista: 'Move the start or the flag and repeat the whole journey.' },
+    { titulo: 'Imagining far ahead goes wrong', dur: 3.4, texto: `Now it imagines ${NL} plans of ${PL} steps and follows the best one blindly. In its head it ${d.cabeza ? 'arrives' : 'gets closer'}. In reality it ${d.TOPE < 0 ? (d.cerca > 0.1 ? 'drifts off' : 'ends up close') : `crashes at step ${d.TOPE}`}: the gap goes from ${cien(d.ERR[1])} to ${cien(d.ERR[d.FIN])}. Each prediction carries over the error of the one before.` },
   ],
   alto: (W) => (W < 560 ? W + 110 : 390),
   dibujar(g, { W, H, f, d }) {
@@ -52,12 +52,12 @@ g.camino(ROCAS.map(P), { color: 'lineaFuerte', grosor: 2 * RR * L, alfa: 0.45 })
     const ex = 1 - tramo(f(2), 0, 0.12);
     if (ex > 0) EXP.forEach((e, i) => { const q = turno(f(0), i, EXP.length, 0.9), am = (z) => [e.s[0] + 1.6 * (z[0] - e.s[0]), e.s[1] + 1.6 * (z[1] - e.s[1])], A = P(e.s); g.circulo(...A, 2.5, { relleno: 'd1', alfa: q * ex }); g.flecha(...A, ...P(am(e.z)), { color: 'd1', grosor: 2, punzon: 6, p: q, alfa: q * ex }); const b = turno(f(1), i, EXP.length, 0.9) * ex; if (b > 0) g.linea(...A, ...P(am(modelo(e.s, e.a))), { color: 'd2', grosor: 2, raya: [3, 3], alfa: b }); });
     const xp = est ? 6 : L + 36, y0 = est ? L + 34 : 30, wp = W - xp - 8, ley = (i, c, t, a, raya) => { const y = y0 + i * 30; g.linea(xp, y, xp + 24, y, { color: c, grosor: 3, raya: raya ?? [], alfa: a }); g.texto(t, xp + 34, y, { tam: 15, alfa: a }); };
-    if (ex > 0 && f(0) > 0) { ley(0, 'd1', 'lo que pasó', tramo(f(0), 0.2, 0.5) * ex); ley(1, 'd2', 'lo que predice', tramo(f(1), 0, 0.3) * ex, [4, 4]); g.texto('movimientos ampliados', xp, y0 + 62, { tam: 13, color: 'suave', alfa: tramo(f(0), 0.2, 0.5) * ex }); }
+    if (ex > 0 && f(0) > 0) { ley(0, 'd1', 'what happened', tramo(f(0), 0.2, 0.5) * ex); ley(1, 'd2', 'what it predicts', tramo(f(1), 0, 0.3) * ex, [4, 4]); g.texto('moves, enlarged', xp, y0 + 62, { tam: 13, color: 'suave', alfa: tramo(f(0), 0.2, 0.5) * ex }); }
     const abanico = (V, a, q, me) => { if (a <= 0) return; g.c.save(); g.c.beginPath(); g.c.rect(3, 6, L, L); g.c.clip(); V.im.F.forEach((p, i) => { const e = limitar(q * 1.6 - (i / NP) * 0.6), n = Math.max(2, Math.ceil(e * (d.H + 1))); if (e > 0) linea(p.t.slice(0, n), { color: 'd2', grosor: 1, alfa: 0.28 * a }); }); if (me > 0) linea(V.im.m.t, { color: 'marcador', grosor: 7, alfa: me * a }), linea(V.im.m.t, { color: 'd2', grosor: 3, alfa: me * a }); g.c.restore(); };
     if (f(2) > 0 && f(3) === 0) {
       const a = tramo(f(2), 0, 0.12); abanico(d.V[0], a, tramo(f(2), 0.1, 0.65), tramo(f(2), 0.75, 1));
-      g.texto(`${Math.round(NP * tramo(f(2), 0.1, 0.65))} planes`, xp, y0, { tam: 22, peso: 700, alfa: a }); g.texto(`de ${d.H} pasos, imaginados`, est ? xp + 112 : xp, est ? y0 : y0 + 30, { tam: 15, color: 'suave', alfa: a });
-      const b = tramo(f(2), 0.75, 1), y = est ? y0 + 32 : y0 + 76; g.linea(xp, y, xp + 24, y, { color: 'marcador', grosor: 8, alfa: b }); g.linea(xp, y, xp + 24, y, { color: 'd2', grosor: 3, alfa: b }); g.texto('el mejor', xp + 34, y, { tam: 15, peso: 600, alfa: b });
+      g.texto(`${Math.round(NP * tramo(f(2), 0.1, 0.65))} plans`, xp, y0, { tam: 22, peso: 700, alfa: a }); g.texto(`of ${d.H} steps, imagined`, est ? xp + 112 : xp, est ? y0 : y0 + 30, { tam: 15, color: 'suave', alfa: a });
+      const b = tramo(f(2), 0.75, 1), y = est ? y0 + 32 : y0 + 76; g.linea(xp, y, xp + 24, y, { color: 'marcador', grosor: 8, alfa: b }); g.linea(xp, y, xp + 24, y, { color: 'd2', grosor: 3, alfa: b }); g.texto('the best', xp + 34, y, { tam: 15, peso: 600, alfa: b });
     }
     let pos = INI;
     if (f(3) > 0 && f(4) < 0.15) {
@@ -65,16 +65,16 @@ g.camino(ROCAS.map(P), { color: 'lineaFuerte', grosor: 2 * RR * L, alfa: 0.45 })
       if (f(3) < 1) abanico(V, a * (1 - 0.7 * m), 1, 1);
       pos = [V.s[0] + (V.z[0] - V.s[0]) * m, V.s[1] + (V.z[1] - V.s[1]) * m];
       linea([...d.V.slice(0, k + 1).map((z) => z.s), pos], { color: 'd5', grosor: 4, alfa: a }); d.V.slice(0, k + 1).forEach((z) => g.circulo(...P(z.s), 3.5, { relleno: 'd5', alfa: a }));
-      g.texto(`Paso ${k + 1}`, xp, y0, { tam: 22, peso: 700, alfa: a }); g.linea(est ? xp + 110 : xp, est ? y0 : y0 + 38, (est ? xp + 110 : xp) + 24, est ? y0 : y0 + 38, { color: 'd5', grosor: 4, alfa: a }); g.texto('camino real', (est ? xp + 110 : xp) + 34, est ? y0 : y0 + 38, { tam: 15, alfa: a });
-      g.texto(`Planes imaginados: ${(k + 1) * NP}`, xp, est ? y0 + 32 : y0 + 74, { tam: 15, color: 'suave', alfa: a });
+      g.texto(`Step ${k + 1}`, xp, y0, { tam: 22, peso: 700, alfa: a }); g.linea(est ? xp + 110 : xp, est ? y0 : y0 + 38, (est ? xp + 110 : xp) + 24, est ? y0 : y0 + 38, { color: 'd5', grosor: 4, alfa: a }); g.texto('real path', (est ? xp + 110 : xp) + 34, est ? y0 : y0 + 38, { tam: 15, alfa: a });
+      g.texto(`Plans imagined: ${(k + 1) * NP}`, xp, est ? y0 + 32 : y0 + 74, { tam: 15, color: 'suave', alfa: a });
       if (a < 1) pos = d.fin;
     }
     if (f(4) > 0) {
       const a = tramo(f(4), 0.1, 0.2), s = tramo(f(4), 0.2, 0.95) * PL, n = Math.min(FIN, Math.floor(s)), av = (t) => { const z = Math.min(s, t.length - 1), n = Math.floor(z), o = t.slice(0, n + 1); if (z > n) o.push([0, 1].map((e) => t[n][e] + (t[n + 1][e] - t[n][e]) * (z - n))); return o; }, I = av(A), R = av(B);
       for (let i = 1; i <= n; i++) g.linea(...P(A[i]), ...P(B[i]), { color: 'mal', grosor: 1.5, alfa: 0.6 * a });
       linea(I, { color: 'd2', grosor: 3, raya: [6, 5], alfa: a }); linea(R, { color: 'd5', grosor: 4, alfa: a }); g.circulo(...P(I.at(-1)), 7, { color: 'd2', grosor: 3, relleno: 'panel', alfa: a }); pos = R.at(-1);
-      const bx = est ? xp + 150 : xp, by = est ? y0 + 64 : y0 + 250, bw = est ? W - bx - 12 : wp - 20, bh = est ? 54 : 130, M = Math.max(...ERR); ley(0, 'd2', 'imaginado', a, [6, 5]); ley(1, 'd5', 'real', a);
-      g.texto(est ? 'Separación' : 'Separación en cada paso', bx, by - bh - (est ? 14 : 22), { tam: 14, color: 'suave', alfa: a }); g.linea(bx, by, bx + bw, by, { color: 'lineaFuerte', alfa: a });
+      const bx = est ? xp + 150 : xp, by = est ? y0 + 64 : y0 + 250, bw = est ? W - bx - 12 : wp - 20, bh = est ? 54 : 130, M = Math.max(...ERR); ley(0, 'd2', 'imagined', a, [6, 5]); ley(1, 'd5', 'real', a);
+      g.texto(est ? 'Gap' : 'Gap at each step', bx, by - bh - (est ? 14 : 22), { tam: 14, color: 'suave', alfa: a }); g.linea(bx, by, bx + bw, by, { color: 'lineaFuerte', alfa: a });
       const ps = ERR.slice(0, n + 1).map((z, i) => [bx + (i / FIN) * bw, by - (z / M) * bh]); g.camino(ps, { color: 'mal', grosor: 3, alfa: a }); if (n > 0) { const [x, y] = ps.at(-1); g.circulo(x, y, 5, { relleno: 'mal', alfa: a }); g.texto(cien(ERR[n]), x - 10, y - 4, { alin: 'right', tam: 16, peso: 700, alfa: a * tramo(f(4), 0.5, 0.7), halo: true }); }
     }
     const cr = TOPE < 0 ? 0 : tramo(f(4), 0.2 + (0.75 * FIN) / PL, 0.95); if (cr > 0) g.circulo(...P(pos), 17, { color: 'mal', grosor: 3.5, alfa: cr });
@@ -82,7 +82,7 @@ g.camino(ROCAS.map(P), { color: 'lineaFuerte', grosor: 2 * RR * L, alfa: 0.45 })
     if ((f(0) === 1 && f(1) === 0) || (f(2) === 1 && f(3) === 0) || (f(3) === 1 && (f(4) === 0 || f(4) === 1))) {
       const mover = (px, py) => { const p = [(px - 3) / L, 1 - (py - 6) / L].map((z) => +limitar(z, 0.06, 0.94).toFixed(3)); return choca(p, 0.04) ? undefined : p; };
       if (f(3) === 1) g.circulo(...P(INI), 6, { relleno: 'panel', color: 'd2', grosor: 3 });
-      g.asa(...P(INI), 'salida', mover, { r: 16, etiqueta: 'Salida del barco' }); g.asa(mx + 5, my - 4, 'bandera', (x, y) => mover(x - 5, y + 4), { r: 20, etiqueta: 'Bandera' });
+      g.asa(...P(INI), 'salida', mover, { r: 16, etiqueta: 'Where the boat starts' }); g.asa(mx + 5, my - 4, 'bandera', (x, y) => mover(x - 5, y + 4), { r: 20, etiqueta: 'Flag' });
     }
   },
 };

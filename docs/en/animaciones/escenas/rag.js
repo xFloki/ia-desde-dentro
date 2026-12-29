@@ -2,22 +2,22 @@ import { num, tramo, turno, coseno, mezcla, limitar } from '../nucleo/lienzo.js'
 
 // Búsqueda real en miniatura: cada trozo se convierte en un vector contando palabras (TF-IDF) y se compara por coseno.
 const TROZOS = [
-  ['Vacaciones', 'Cada persona tiene 23 días de vacaciones al año.'],
-  ['Vacaciones', 'Las vacaciones se piden con 15 días de antelación.'],
-  ['Teletrabajo', 'Se puede teletrabajar hasta tres días por semana.'],
-  ['Teletrabajo', 'La empresa paga la silla y la pantalla de casa.'],
-  ['Gastos', 'Los gastos de viaje se envían antes del día 5.'],
+  ['Holidays', 'Each person has 23 days of holiday a year.'],
+  ['Holidays', 'Holidays are requested 15 days in advance.'],
+  ['Remote work', 'You can work remotely up to three days a week.'],
+  ['Remote work', 'The company pays for the chair and screen at home.'],
+  ['Expenses', 'Travel expenses are sent before the 5th.'],
 ];
 // Pregunta, respuesta escrita a mano y trozo que la contiene. La cuarta pide lo mismo que la primera con otras palabras.
-const NOSE = 'No lo encuentro en los documentos.';
+const NOSE = 'I can\'t find it in the documents.';
 const PREGUNTAS = {
-  a: ['¿Con cuánta antelación se piden las vacaciones?', 'Con 15 días de antelación [2].', 1],
-  b: ['¿La empresa paga la pantalla de casa?', 'Sí, la pantalla y también la silla [4].', 3],
-  c: ['¿Hay servicio de guardería?', NOSE, -1],
-  d: ['¿Cuántos días antes aviso de mi descanso?', 'Con 15 días de antelación [2].', 1],
+  a: ['How far in advance are holidays requested?', '15 days in advance [2].', 1],
+  b: ['Does the company pay for the screen at home?', 'Yes, the screen and also the chair [4].', 3],
+  c: ['Is there a nursery service?', NOSE, -1],
+  d: ['How many days before my break do I tell you?', '15 days in advance [2].', 1],
 };
 const LETRAS = Object.keys(PREGUNTAS), TODOS = [1, 1, 1, 1, 1];
-const VACIAS = new Set('a al con cada cuanta de del el en es hasta hay la las los por que se si tiene y puede antes'.split(' '));
+const VACIAS = new Set('a an and are at be before can do does each far for from has have how i in is it many my of on the there to up you'.split(' '));
 const raiz = (w) => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').slice(0, 6);
 const palabras = (s) => (s.normalize('NFC').match(/[\p{L}\d]+/gu) ?? []).filter((w) => !VACIAS.has(w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
 const raices = (s) => palabras(s).map(raiz), DOCS = TROZOS.map(([t, s]) => raices(`${t} ${s}`)), VOCAB = [...new Set(DOCS.flat())];
@@ -25,17 +25,17 @@ const raices = (s) => palabras(s).map(raiz), DOCS = TROZOS.map(([t, s]) => raice
 const FORMA = VOCAB.map((r) => palabras(TROZOS.flat().join(' ')).find((w) => raiz(w) === r).toLowerCase());
 
 export default {
-  titulo: 'RAG de principio a fin',
-  entradilla: 'Cómo responde un modelo con tus documentos, que nunca vio al entrenarse.',
-  descripcion: 'Unos documentos se trocean y se convierten en vectores. La pregunta se compara con cada trozo, los más parecidos se copian en el prompt y el modelo responde citándolos.',
+  titulo: 'RAG from start to finish',
+  entradilla: 'How a model answers with your documents, which it never saw in training.',
+  descripcion: 'Some documents are cut into chunks and turned into vectors. The question is compared with each chunk, the most similar ones are copied into the prompt, and the model answers citing them.',
   controles: [
-    { id: 'p', etiqueta: 'Pregunta', tipo: 'opciones', valor: 'a', opciones: [['a', 'Antelación de las vacaciones'], ['b', 'Pantalla de casa'], ['c', 'Guardería (no está)'], ['d', 'Aviso del descanso (otras palabras)']] },
-    { id: 'k', etiqueta: 'Trozos que se recuperan', tipo: 'rango', min: 1, max: 3, paso: 1, valor: 2 },
+    { id: 'p', etiqueta: 'Question', tipo: 'opciones', valor: 'a', opciones: [['a', 'Notice for holidays'], ['b', 'Screen at home'], ['c', 'Nursery (not there)'], ['d', 'Notice of the break (other words)']] },
+    { id: 'k', etiqueta: 'Chunks that are retrieved', tipo: 'rango', min: 1, max: 3, paso: 1, valor: 2 },
     { id: 'umbral', tipo: 'libre', valor: 0.05 }, { id: 'indice', tipo: 'libre', valor: TODOS },
   ],
   reto: {
-    texto: 'Pregunta por el descanso, con otras palabras, y consigue que aun así entre en el prompt el trozo que responde.',
-    bien: 'La pregunta solo comparte «días» con los trozos, así que el bueno no queda entre los primeros. Pedir más trozos, o quitar los que estorban, compensa una búsqueda floja.',
+    texto: 'Ask about the break, in other words, and even so get the chunk with the answer into the prompt.',
+    bien: 'The question only shares "days" with the chunks, so the right one does not come out among the first. Asking for more chunks, or removing the ones in the way, makes up for a weak search.',
     solucion: { p: 'd', k: 3, umbral: 0.05, indice: TODOS }, paso: 6, logrado: (v, d) => v.p === 'd' && d.acierta,
   },
   preparar({ p, k, umbral, indice }) {
@@ -49,18 +49,18 @@ export default {
   pasos: (v, d) => {
     const n = d.elegidos.length;
     return [
-      { titulo: 'Los documentos se trocean', dur: 2.4, texto: 'Tres normas internas se parten en trozos de una frase. Se trocea porque un vector resume mejor una idea que un manual entero, y porque luego se pega en el prompt solo lo necesario.' },
-      { titulo: 'Cada trozo se convierte en un vector', dur: 2.6, texto: 'Las casillas de color son las palabras que contiene el trozo. Para que se pueda seguir, aquí el vector solo cuenta palabras; un modelo de embeddings también capta sinónimos.' },
-      { titulo: 'La pregunta pasa por lo mismo', dur: 2.2, texto: d.vq.some(Boolean) ? 'La pregunta se convierte en un vector con la misma receta. Si se usaran recetas distintas, compararlos no tendría sentido.' : 'La pregunta se convierte con la misma receta, pero ninguna de sus palabras aparece en los documentos y su vector queda vacío.', pista: 'Toca la pregunta para cambiarla.' },
-      { titulo: 'Se buscan los trozos más parecidos', dur: 3, texto: n ? `Se calcula el coseno entre la pregunta y cada trozo. Gana el ${d.max[1] + 1}, con ${num(d.max[0])}, y se ${n > 1 ? `recuperan los ${n} mejores` : 'recupera solo ese'}.${n < v.k ? ' Los demás no pasan del umbral.' : ''}` : `${d.max[1] < 0 ? 'No queda ningún trozo en el índice' : d.max[0] > 0 ? 'Ningún trozo supera el umbral' : 'Ningún trozo se parece a la pregunta'}, así que no se recupera nada. Saber que no hay respuesta también es un resultado.`, pista: 'Arrastra el umbral, o toca un trozo para sacarlo del índice.' },
-      { titulo: 'Se monta el prompt', dur: 2.8, texto: `El modelo recibe una instrucción, ${n ? 'los trozos recuperados con su número' : 'el aviso de que no hay trozos'} y la pregunta. No se ha reentrenado nada: el conocimiento viaja en el texto.`, pista: 'Quita un trozo o cambia la pregunta y mira qué entra en el prompt.' },
-      { titulo: 'El modelo responde y cita', dur: 2.6, texto: `${d.acierta ? 'La cita permite comprobar de dónde sale cada dato. Si la búsqueda falla, la respuesta también fallará, y por eso se evalúan por separado.' : d.bueno < 0 ? 'Con la instrucción adecuada, el modelo admite que no lo sabe en vez de inventarse una norma.' : v.indice[d.bueno] ? `La respuesta está en el trozo ${d.bueno + 1}, pero la búsqueda no lo ha recuperado. El modelo no puede usar lo que no le llega.` : `La respuesta estaba en el trozo ${d.bueno + 1}, que ya no está en el índice. El modelo no puede usar lo que no le llega.`} En esta animación la respuesta está escrita de antemano.`, pista: 'Saca del índice el trozo citado y mira qué responde.' },
+      { titulo: 'The documents are cut into chunks', dur: 2.4, texto: 'Three internal rules are split into one-sentence chunks. They are cut up because a vector sums up an idea better than a whole manual, and because then only what is needed goes into the prompt.' },
+      { titulo: 'Each chunk is turned into a vector', dur: 2.6, texto: 'The coloured cells are the words the chunk contains. To make it easy to follow, here the vector only counts words; an embedding model also captures synonyms.' },
+      { titulo: 'The question goes through the same thing', dur: 2.2, texto: d.vq.some(Boolean) ? 'The question is turned into a vector with the same recipe. If different recipes were used, comparing them would make no sense.' : 'The question is converted with the same recipe, but none of its words appears in the documents and its vector is left empty.', pista: 'Tap the question to change it.' },
+      { titulo: 'The most similar chunks are searched for', dur: 3, texto: n ? `The cosine between the question and each chunk is calculated. Number ${d.max[1] + 1} wins, with ${num(d.max[0])}, and the search ${n > 1 ? `retrieves the best ${n}` : 'retrieves only that one'}.${n < v.k ? ' The others do not pass the threshold.' : ''}` : `${d.max[1] < 0 ? 'There are no chunks left in the index' : d.max[0] > 0 ? 'No chunk passes the threshold' : 'No chunk is similar to the question'}, so nothing is retrieved. Knowing that there is no answer is a result too.`, pista: 'Drag the threshold, or tap a chunk to take it out of the index.' },
+      { titulo: 'The prompt is put together', dur: 2.8, texto: `The model receives an instruction, ${n ? 'the retrieved chunks with their numbers' : 'the warning that there are no chunks'} and the question. Nothing has been retrained: the knowledge travels in the text.`, pista: 'Remove a chunk or change the question and see what goes into the prompt.' },
+      { titulo: 'The model answers and cites', dur: 2.6, texto: `${d.acierta ? 'The citation lets you check where each piece of information comes from. If the search fails, the answer will fail too, and that is why they are evaluated separately.' : d.bueno < 0 ? 'With the right instruction, the model admits that it does not know instead of inventing a rule.' : v.indice[d.bueno] ? `The answer is in chunk ${d.bueno + 1}, but the search has not retrieved it. The model cannot use what does not reach it.` : `The answer was in chunk ${d.bueno + 1}, which is no longer in the index. The model cannot use what does not reach it.`} In this animation the answer was written beforehand.`, pista: 'Take the cited chunk out of the index and see what it answers.' },
     ];
   },
   alto: (W) => (W < 560 ? 812 : 446),
   dibujar(g, { W, H, f, v, d }) {
     const est = W < 560, aw = est ? W - 4 : W * 0.5 - 14, alto = est ? 62 : 66, paso = alto + (est ? 7 : 10), y0 = 28, fin = y0 + 5 * paso;
-    g.texto('Documentos troceados', 2, 10, { tam: 13, color: 'suave' });
+    g.texto('Documents in chunks', 2, 10, { tam: 13, color: 'suave' });
     const p0 = tramo(f(0), 0.2, 0.9), pv = f(1), ps = tramo(f(3), 0, 0.7), pe = tramo(f(3), 0.7, 1), cw = Math.min(9, (aw - 100) / VOCAB.length), X = (s) => 18 + s * (aw - 18);
     TROZOS.forEach(([doc, s], i) => {
       // Los trozos del mismo documento empiezan pegados y se separan.
@@ -77,23 +77,23 @@ export default {
       // Vector como tira de casillas; al buscar se encienden las que coinciden con la pregunta
       const yv = y + alto - (est ? 13 : 15);
       VOCAB.forEach((_, k) => { const a = turno(pv, i, 5, 0.6), x = d.V[i][k], igual = x && d.vq[k] && ps > 0.1; g.caja(40 + k * cw, igual ? yv - 2 : yv, cw - 1.5, igual ? 12 : 8, { relleno: igual ? 'd4' : x ? 'd1' : 'linea', radio: 1, alfa: a * alfa }); });
-      if (ps > 0) g.texto(dentro ? num(d.s[i]) : 'fuera', aw - 6, yv + 3, { alin: 'right', tam: 14, peso: 650, alfa: (si ? 1 : 0.8) * ps });
-      if (f(3) === 1) g.zona(2, y, aw, alto, 'indice', (l) => l.map((z, k) => (k === i ? 1 - z : z)), { puesto: !!v.indice[i], etiqueta: `Trozo ${i + 1} en el índice`, nota: !v.indice[i] ? 'Fuera del índice: la búsqueda no lo ve.' : comunes ? `Comparte con la pregunta: ${VOCAB.flatMap((_, k) => (d.V[i][k] && d.vq[k] ? [FORMA[k]] : [])).join(', ')}.` : 'No comparte ninguna palabra con la pregunta.' });
-      else if (f(1) === 1) g.nota(2, y, aw, alto, `Palabras que cuentan: ${VOCAB.flatMap((_, k) => (d.V[i][k] ? [FORMA[k]] : [])).join(', ')}.`);
+      if (ps > 0) g.texto(dentro ? num(d.s[i]) : 'out', aw - 6, yv + 3, { alin: 'right', tam: 14, peso: 650, alfa: (si ? 1 : 0.8) * ps });
+      if (f(3) === 1) g.zona(2, y, aw, alto, 'indice', (l) => l.map((z, k) => (k === i ? 1 - z : z)), { puesto: !!v.indice[i], etiqueta: `Chunk ${i + 1} in the index`, nota: !v.indice[i] ? 'Out of the index: the search does not see it.' : comunes ? `It shares with the question: ${VOCAB.flatMap((_, k) => (d.V[i][k] && d.vq[k] ? [FORMA[k]] : [])).join(', ')}.` : 'It shares no word with the question.' });
+      else if (f(1) === 1) g.nota(2, y, aw, alto, `Words that count: ${VOCAB.flatMap((_, k) => (d.V[i][k] ? [FORMA[k]] : [])).join(', ')}.`);
     });
     if (pe > 0) {
       const xu = X(v.umbral), izq = v.umbral > 0.6;
       g.circulo(xu, fin + 6, 6, { relleno: 'd4', alfa: pe });
-      g.texto(`umbral ${num(v.umbral)}`, limitar(xu, 14, aw) + (izq ? -20 : 20), fin + 6, { alin: izq ? 'right' : 'left', tam: 14, peso: 600, color: 'd4', alfa: pe });
-      if (f(3) === 1) g.asa(xu, fin + 6, 'umbral', (x) => +limitar((x - 18) / (aw - 18), 0.02, 0.95).toFixed(2), { eje: 'x', etiqueta: `Umbral de parecido: ${num(v.umbral)}` });
+      g.texto(`threshold ${num(v.umbral)}`, limitar(xu, 14, aw) + (izq ? -20 : 20), fin + 6, { alin: izq ? 'right' : 'left', tam: 14, peso: 600, color: 'd4', alfa: pe });
+      if (f(3) === 1) g.asa(xu, fin + 6, 'umbral', (x) => +limitar((x - 18) / (aw - 18), 0.02, 0.95).toFixed(2), { eje: 'x', etiqueta: `Similarity threshold: ${num(v.umbral)}` });
     }
 
     // Columna derecha (o parte de abajo): documentos enteros, palabras, pregunta, prompt y respuesta
     const x = est ? 2 : W * 0.5 + 14, w = est ? W - 4 : W * 0.5 - 16, yb = est ? fin + 36 : 10;
     const pd = 1 - tramo(f(1), 0, 0.15);
     if (pd > 0) {
-      g.texto('Documentos enteros', x, yb, { tam: 13, color: 'suave', alfa: pd }); let yd = yb + 14;
-      ['Vacaciones', 'Teletrabajo', 'Gastos'].forEach((doc) => {
+      g.texto('Whole documents', x, yb, { tam: 13, color: 'suave', alfa: pd }); let yd = yb + 14;
+      ['Holidays', 'Remote work', 'Expenses'].forEach((doc) => {
         const ls = TROZOS.map((t, i) => [t[1], i]).filter(([, i]) => TROZOS[i][0] === doc), altos = ls.map(([s]) => g.partir(s, w - 24, { tam: 13 }).length * 17), h = 38 + altos.reduce((a, b) => a + b, 0) + (ls.length - 1) * 12;
         g.caja(x, yd, w, h, { relleno: 'fondo', color: 'lineaFuerte', grosor: 1.5, alfa: pd }); g.texto(doc, x + 12, yd + 16, { tam: 14, peso: 700, alfa: pd }); let yl = yd + 38;
         ls.forEach(([s, i], k) => {
@@ -108,22 +108,22 @@ export default {
     }
     const pp = tramo(f(1), 0.2, 0.5) * (1 - tramo(f(2), 0, 0.2));
     if (pp > 0) {
-      g.texto('Una casilla por palabra. Las raras pesan más.', x, yb, { tam: 13, color: 'suave', alfa: pp });
+      g.texto('One cell per word. Rare ones weigh more.', x, yb, { tam: 13, color: 'suave', alfa: pp });
       const cols = 3, c = (w - 8) / cols, hf = est ? 30 : 38, m = Math.max(...d.idf);
       FORMA.forEach((s, k) => { const xx = x + (k % cols) * (c + 4), y = yb + 16 + Math.floor(k / cols) * hf, a = turno(tramo(f(1), 0.2, 1), k, VOCAB.length, 0.8) * pp; g.caja(xx, y, c, hf - 6, { relleno: 'panel', color: 'linea', grosor: 1, alfa: a }); g.caja(xx, y, (c * d.idf[k]) / m, hf - 6, { relleno: 'd1', alfaRelleno: 0.2, alfa: a }); g.texto(s, xx + 7, y + hf / 2 - 3, { tam: est ? 12 : 13, peso: 600, alfa: a }); });
     }
     const p2 = tramo(f(2), 0.15, 0.55);
-    g.texto('Pregunta', x, yb, { tam: 13, color: 'suave', alfa: p2 });
+    g.texto('Question', x, yb, { tam: 13, color: 'suave', alfa: p2 });
     g.caja(x, yb + 14, w, 52, { relleno: 'd4', alfaRelleno: 0.1, color: 'd4', grosor: 1.5, alfa: p2 });
     g.parrafo(d.q, x + 10, yb + 29, w - 20, { tam: est ? 13 : 14, peso: 600, interlinea: 15, alfa: p2 });
     VOCAB.forEach((_, k) => g.caja(x + 10 + k * cw, yb + 53, cw - 1.5, 8, { relleno: d.vq[k] ? 'd4' : 'linea', radio: 1, alfa: tramo(f(2), 0.5, 0.95) }));
-    if (f(2) === 1) g.zona(x, yb + 14, w, 52, 'p', LETRAS[(LETRAS.indexOf(v.p) + 1) % LETRAS.length], { etiqueta: `Pregunta: ${d.q} Tocar para pasar a la siguiente` });
+    if (f(2) === 1) g.zona(x, yb + 14, w, 52, 'p', LETRAS[(LETRAS.indexOf(v.p) + 1) % LETRAS.length], { etiqueta: `Question: ${d.q} Tap to go to the next one` });
 
     const p4 = tramo(f(4), 0, 0.3), yp = yb + 84, lineas = [], o = { tam: 13, interlinea: 16 };
-    lineas.push(['Responde solo con estos textos y cita el número.', 'tinta', -1]);
+    lineas.push(['Answer only with these texts and cite the number.', 'tinta', -1]);
     d.elegidos.forEach((i) => lineas.push([`[${i + 1}] ${TROZOS[i][1]}`, 'tinta', i]));
-    if (!d.elegidos.length) lineas.push(['(ningún trozo encontrado)', 'suave', -1]);
-    lineas.push([`Pregunta: ${d.q}`, 'tinta', -1]);
+    if (!d.elegidos.length) lineas.push(['(no chunk found)', 'suave', -1]);
+    lineas.push([`Question: ${d.q}`, 'tinta', -1]);
     const altos = lineas.map(([s]) => g.partir(s, w - 20, o).length * 16 + 5), hp = altos.reduce((a, b) => a + b, 0) + 14;
     g.texto('Prompt', x, yp, { tam: 13, color: 'suave', alfa: p4 });
     g.caja(x, yp + 14, w, hp, { color: 'lineaFuerte', relleno: 'fondo', grosor: 1.5, alfa: p4 });
@@ -137,7 +137,7 @@ export default {
       g.parrafo(s, x + 10, yy, w - 20, { ...o, color, alfa: a });
       yy += n;
     });
-    g.texto('Respuesta', x, yr, { tam: 13, color: 'suave', alfa: p5 });
+    g.texto('Answer', x, yr, { tam: 13, color: 'suave', alfa: p5 });
     const cr = d.acierta ? 'd5' : 'lineaFuerte';
     g.caja(x, yr + 12, w, 36, { relleno: cr, alfaRelleno: 0.14, color: cr, grosor: 1.5, alfa: p5 });
     g.texto(d.r.slice(0, Math.round(d.r.length * tramo(f(5), 0.2, 0.9))), x + 10, yr + 30, { tam: est ? 14 : 15, peso: 600 });

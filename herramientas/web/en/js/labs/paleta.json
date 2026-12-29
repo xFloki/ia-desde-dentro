@@ -20,6 +20,5 @@
  "un color": "one colour",
  "${distintos} colores distintos": "${distintos} different colours",
  "${cabecera} ${quien} tenía ${miles(distintos)} colores distintos y ahora ${k.valor}. Cada píxel ya no necesita 24 bits, le bastan ${bits}: ocupa un ${pct(bits / 24)} de lo que ocupaba. Nadie le dijo qué colores buscar.": "${cabecera} In ${quien} there were ${miles(distintos)} different colours and now there are ${k.valor}. Each pixel no longer needs 24 bits, ${bits} are enough: it takes up ${pct(bits / 24)} of what it did. Nobody told it which colours to look for.",
- "código:quien[0].toUpperCase() + quien.slice(1)": "quien",
  "código:nombre[0].toUpperCase() + nombre.slice(1)": "nombre"
 }

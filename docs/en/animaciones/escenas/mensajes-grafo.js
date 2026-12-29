@@ -8,14 +8,14 @@ const LADOS = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 4], [3, 4], [4, 5], [5, 6], [
 // Amistades que se pueden añadir, y en qué punto de la línea va su botón para que no choque con otro.
 const NUEVAS = [[0, 3], [3, 6], [5, 8], [5, 9], [6, 7]], TODAS = [...LADOS, ...NUEVAS], VUELTAS = 40, SITIO = { '5,8': 0.62, '5,9': 0.62, '6,7': 0.38 }, SITIO_EST = { '3,6': 0.35, '5,8': 0.6, '5,9': 0.6, '6,7': 0.42 };
 const clave = (l) => l.join(), abanico = (x) => Math.max(...x) - Math.min(...x);
-const lista = (v) => v.map((i) => NOM[i]).join(', ').replace(/, (\S+)$/, ' y $1');
+const lista = (v) => v.map((i) => NOM[i]).join(', ').replace(/, (\S+)$/, ' and $1');
 
 export default {
-  titulo: 'Mensajes en un grafo',
-  entradilla: 'Cómo aprende una red de los datos que están conectados entre sí.',
-  descripcion: 'Diez personas unidas por amistades. En cada vuelta, cada una mezcla su número con la media de sus vecinos. Tras dos vueltas le llega información de los vecinos de sus vecinos, y tras muchas todas acaban casi iguales.',
-  controles: [{ id: 'n', etiqueta: 'Persona que seguimos', tipo: 'opciones', valor: '4', opciones: NOM.map((x, i) => [String(i), x]) }, { id: 'notas', tipo: 'libre', valor: INI }, { id: 'lados', tipo: 'libre', valor: LADOS.map(clave) }],
-  reto: { texto: 'Sin cambiar los vecinos de E, consigue que en la segunda vuelta le llegue algo de todas las demás personas.', bien: 'En cada vuelta la información avanza una sola amistad. I y J estaban a tres pasos de E, y ahora son vecinas de un vecino suyo. Lo que manda es la distancia dentro del grafo.',
+  titulo: 'Messages in a graph',
+  entradilla: 'How a network learns from data that is connected to other data.',
+  descripcion: 'Ten people linked by friendships. In each round, each one mixes their number with the average of their neighbours. After two rounds they receive information from their neighbours\' neighbours, and after many they all end up almost the same.',
+  controles: [{ id: 'n', etiqueta: 'Person we follow', tipo: 'opciones', valor: '4', opciones: NOM.map((x, i) => [String(i), x]) }, { id: 'notas', tipo: 'libre', valor: INI }, { id: 'lados', tipo: 'libre', valor: LADOS.map(clave) }],
+  reto: { texto: 'Without changing E\'s neighbours, get something from all the other people to reach E in the second round.', bien: 'In each round the information moves along a single friendship. I and J were three steps away from E, and now they are neighbours of one of E\'s neighbours. What counts is the distance within the graph.',
     solucion: { n: '4', lados: [...LADOS, [5, 8], [5, 9]].map(clave) }, paso: 4, logrado: (v, d) => d.i === 4 && d.v.join() === '2,3,5' && d.dos.length === 6 },
   preparar({ n, notas, lados }) {
     const i = +n, L = TODAS.filter((l) => lados.includes(clave(l))), VEC = NOM.map((_, k) => L.filter((l) => l.includes(k)).map(([a, b]) => (a === k ? b : a)).sort((a, b) => a - b));
@@ -29,11 +29,11 @@ export default {
   pasos: (v, d) => {
     const x = d.E[0], n = NOM[d.i], solo = !d.v.length, fin = abanico(d.E[VUELTAS]);
     return [
-      { titulo: 'Cada nodo sabe solo lo suyo', dur: 2.4, texto: 'Diez personas y sus amistades. El número es la nota que pone cada una al cine de terror. Queremos que la red use también con quién se relaciona cada cual.', pista: 'Toca una persona para cambiar su nota.' },
-      { titulo: 'Los vecinos mandan su dato', dur: 2.6, texto: solo ? `${n} no tiene amistades, así que no recibe ningún mensaje. Une a ${n} con alguien o elige a otra persona.` : `${n} recibe un mensaje de ${d.v.length > 1 ? `cada vecino: ${lista(d.v)}. Hace la media, que sale ${num(d.m, 1)}` : `su único vecino, ${lista(d.v)}. La media es su mismo dato, ${num(d.m, 1)}`}. Con la media da igual cuántos vecinos haya o en qué orden lleguen.`, pista: 'Toca una amistad para ponerla o quitarla, o a otra persona para seguirla.' },
-      { titulo: 'Mezcla lo recibido con lo suyo', dur: 2.6, texto: `${solo ? `A ${n} no le llega nada y se queda en ${x[d.i]}. Quien sí tiene amistades se queda` : `${n} se queda con la mitad de lo suyo y la mitad de lo que le llega, y pasa de ${x[d.i]} a ${num(d.E[1][d.i], 1)}. Todas las personas lo hacen a la vez`}${solo ? ' con la mitad de lo suyo y la mitad de lo que recibe' : ''}. En una red de verdad, los pesos de esa mezcla se aprenden.`, pista: 'Cambia amistades y mira qué número le queda.' },
-      { titulo: 'En la segunda vuelta llega más lejos', dur: 3, texto: `${solo ? `${n} sigue sin recibir nada, por muchas vueltas que se den.` : `${n} vuelve a preguntar a sus vecinos, que ya habían mezclado lo de los suyos. ${d.dos.length ? `Así le llega algo de ${lista(d.dos)} sin conocer${d.dos.length > 1 ? 'las' : 'la'}.` : 'Aquí no hay nadie a dos pasos.'}`} Cada vuelta amplía el alcance un paso.`, pista: 'Pon o quita amistades y mira hasta quién llega.' },
-      { titulo: 'Con demasiadas vueltas, todos iguales', dur: 5, texto: `Tras ${VUELTAS} vueltas, la distancia entre la nota más alta y la más baja pasa de ${num(abanico(x), 0)} a ${num(fin, 1)}. ${d.grupos > 1 ? 'Hay grupos sin ninguna amistad entre ellos, y cada uno se va igualando por su cuenta.' : fin > 1.5 ? 'Con tan pocas amistades tardan más, pero siguen acercándose hasta que no se distingan.' : 'Si todos dicen casi lo mismo, ya no se distinguen.'} Por eso estas redes suelen tener pocas capas.`, pista: 'Quita o añade amistades: cambia lo rápido que se igualan.' },
+      { titulo: 'Each node only knows its own data', dur: 2.4, texto: 'Ten people and their friendships. The number is the rating each one gives to horror films. We want the network to use who each person is connected to as well.', pista: 'Tap a person to change their rating.' },
+      { titulo: 'The neighbours send their data', dur: 2.6, texto: solo ? `${n} has no friendships, so ${n} receives no messages. Link them to someone or choose another person.` : `${n} receives a message from ${d.v.length > 1 ? `each neighbour: ${lista(d.v)}. The average is taken, which gives ${num(d.m, 1)}` : `the only neighbour, ${lista(d.v)}. The average is that same number, ${num(d.m, 1)}`}. With the average it makes no difference how many neighbours there are or in what order they arrive.`, pista: 'Tap a friendship to add or remove it, or another person to follow them.' },
+      { titulo: 'What arrives is mixed with what was there', dur: 2.6, texto: `${solo ? `Nothing reaches ${n}, who stays at ${x[d.i]}. Everyone who does have friendships keeps` : `${n} keeps half of the old number and half of what arrives, and goes from ${x[d.i]} to ${num(d.E[1][d.i], 1)}. Everyone does it at once`}${solo ? ' half of their own number and half of what they receive' : ''}. In a real network, the weights of that mixture are learned.`, pista: 'Change friendships and see what number is left.' },
+      { titulo: 'In the second round it comes from further away', dur: 3, texto: `${solo ? `${n} still receives nothing, however many rounds there are.` : `${n} asks the neighbours again, and they had already mixed in what their own neighbours had. ${d.dos.length ? `That way something arrives from ${lista(d.dos)} without knowing them.` : 'There is nobody two steps away here.'}`} Each round extends the reach by one step.`, pista: 'Add or remove friendships and see who it reaches.' },
+      { titulo: 'With too many rounds, everyone is the same', dur: 5, texto: `After ${VUELTAS} rounds, the distance between the highest and the lowest rating goes from ${num(abanico(x), 0)} to ${num(fin, 1)}. ${d.grupos > 1 ? 'There are groups with no friendships between them, and each one evens out on its own.' : fin > 1.5 ? 'With so few friendships they take longer, but they keep getting closer until they cannot be told apart.' : 'If everyone says almost the same thing, they can no longer be told apart.'} That is why these networks usually have few layers.`, pista: 'Remove or add friendships: it changes how fast they even out.' },
     ];
   },
   alto: (W) => (W < 560 ? 480 : 370),
@@ -52,7 +52,7 @@ export default {
         // Botón en el centro de cada amistad: más para poner, menos para quitar
         const u = (est ? SITIO_EST : SITIO)[clave(l)] ?? 0.5, x0 = mezcla(A[0], B[0], u), y0 = mezcla(A[1], B[1], u), z = est ? 24 : 28;
         g.circulo(x0, y0, 8, { relleno: 'fondo', color: 'lineaFuerte', grosor: 1.5 }); g.linea(x0 - 3.5, y0, x0 + 3.5, y0, { color: 'suave', grosor: 2 }); if (!hay) g.linea(x0, y0 - 3.5, x0, y0 + 3.5, { color: 'suave', grosor: 2 });
-        g.zona(x0 - z / 2, y0 - z / 2, z, z, 'lados', (o) => (o.includes(clave(l)) ? o.filter((q) => q !== clave(l)) : [...o, clave(l)]), { redonda: true, puesto: hay, etiqueta: `Amistad entre ${NOM[a]} y ${NOM[b]}: ${hay ? 'puesta' : 'sin poner'}` });
+        g.zona(x0 - z / 2, y0 - z / 2, z, z, 'lados', (o) => (o.includes(clave(l)) ? o.filter((q) => q !== clave(l)) : [...o, clave(l)]), { redonda: true, puesto: hay, etiqueta: `Friendship between ${NOM[a]} and ${NOM[b]}: ${hay ? 'in place' : 'not there'}` });
       }
     });
     // Mensajes que viajan por las amistades: hacia la persona elegida y, en la mezcla, todos a la vez
@@ -68,16 +68,16 @@ export default {
       g.texto(num(x[i], s === 0 ? 0 : 1), px, py, { alin: 'center', tam: est ? 15 : 17, peso: 700, alfa: a });
       const izq = est ? [0, 2, 6, 8].includes(i) : i < 5 && i !== 4, arriba = (est ? POS_EST : POS)[i][1] < 0.3; g.texto(NOM[i], px + (izq ? -1 : 1) * (R + (est ? 10 : 13)), py + (i === 4 && !est ? 12 : arriba ? -6 : 6), { alin: 'center', tam: 14, halo: true, peso: 600, color: 'suave', alfa: a });
       const Z = [px - R, py - R, 2 * R, 2 * R];
-      if (paso === 0) g.zona(...Z, 'notas', (o) => o.map((z, j) => (j === i ? (z + 1) % 11 : z)), { redonda: true, etiqueta: `Nota de ${NOM[i]}: ${d.notas[i]}. Subir uno`, nota: `${NOM[i]} pone un ${d.notas[i]}. Cada toque sube uno, y tras el 10 vuelve al 0.` });
-      else if (paso < 4) g.zona(...Z, 'n', String(i), { redonda: true, puesto: i === d.i, etiqueta: `Seguir a ${NOM[i]}, que tiene ${num(x[i], 1)}` });
+      if (paso === 0) g.zona(...Z, 'notas', (o) => o.map((z, j) => (j === i ? (z + 1) % 11 : z)), { redonda: true, etiqueta: `Rating of ${NOM[i]}: ${d.notas[i]}. Raise it by one`, nota: `${NOM[i]} gives it ${d.notas[i]}. Each tap adds one, and after 10 it goes back to 0.` });
+      else if (paso < 4) g.zona(...Z, 'n', String(i), { redonda: true, puesto: i === d.i, etiqueta: `Follow ${NOM[i]}, who has ${num(x[i], 1)}` });
     });
     // Panel de cuentas
     const X0 = est ? 4 : aw + 2 * R + 58, y0 = est ? 366 : 40, x1 = d.notas, n = NOM[d.i], fuera = 1 - tramo(f(3), 0, 0.15), cabe = (t) => Math.min(18, (18 * (W - X0 - 2)) / g.ancho(t, { tam: 18, peso: 600 }));
     if (f(1) > 0 && fuera > 0) {
       const q = tramo(f(1), 0.7, 0.95) * fuera, q2 = tramo(f(2), 0, 0.3) * fuera, q3 = tramo(f(2), 0.45, 0.8) * fuera, y1 = y0 + (est ? 60 : 78);
-      const t = d.v.length > 1 ? `(${d.v.map((j) => x1[j]).join(' + ')}) / ${d.v.length} = ${num(d.m, 1)}` : d.v.length ? `${x1[d.v[0]]} / 1 = ${num(d.m, 1)}` : 'No le llega nada';
-      g.texto('Media de los vecinos', X0, y0, { tam: 14, color: 'suave', alfa: q }); g.texto(t, X0, y0 + 26, { tam: cabe(t), peso: 600, alfa: q });
-      g.texto(d.v.length ? `Mitad de ${n}, mitad de la media` : `${n} se queda igual`, X0, y1, { tam: 14, color: 'suave', alfa: q2 });
+      const t = d.v.length > 1 ? `(${d.v.map((j) => x1[j]).join(' + ')}) / ${d.v.length} = ${num(d.m, 1)}` : d.v.length ? `${x1[d.v[0]]} / 1 = ${num(d.m, 1)}` : 'Nothing arrives';
+      g.texto('Average of the neighbours', X0, y0, { tam: 14, color: 'suave', alfa: q }); g.texto(t, X0, y0 + 26, { tam: cabe(t), peso: 600, alfa: q });
+      g.texto(d.v.length ? `Half ${n}, half the average` : `${n} stays the same`, X0, y1, { tam: 14, color: 'suave', alfa: q2 });
       g.texto(d.v.length ? `${x1[d.i]} / 2 + ${num(d.m, 1)} / 2 = ${num(E[1][d.i], 1)}` : num(E[1][d.i], 1), X0, y1 + 26, { tam: 18, peso: 600, alfa: q3 });
       if (!est) {
         // La mezcla a la vista: mitad propia y mitad recibida
@@ -87,12 +87,12 @@ export default {
     }
     if (f(3) > 0 && f(4) < 0.1) {
       const q = tramo(f(3), 0.1, 0.3) * (1 - tramo(f(4), 0, 0.1)), nadie = NOM.map((_, j) => j).filter((j) => j !== d.i && !d.v.includes(j) && !d.dos.includes(j));
-      [['d2', 'A un paso', d.v], ['d3', 'A dos pasos', d.dos], ['lineaFuerte', 'Aún no llega', nadie]].forEach(([c, t, v], i) => { const y = y0 + i * (est ? 32 : 64); g.circulo(X0 + 9, y, 8, { color: c, grosor: 3, alfa: q }); g.texto(t, X0 + 26, y, { tam: 15, peso: 600, alfa: q }); g.texto(v.map((j) => NOM[j]).join(', ') || 'nadie', est ? X0 + 130 : X0 + 26, est ? y : y + 24, { tam: 16, color: 'suave', alfa: q }); });
+      [['d2', 'One step away', d.v], ['d3', 'Two steps away', d.dos], ['lineaFuerte', 'Not yet', nadie]].forEach(([c, t, v], i) => { const y = y0 + i * (est ? 32 : 64); g.circulo(X0 + 9, y, 8, { color: c, grosor: 3, alfa: q }); g.texto(t, X0 + 26, y, { tam: 15, peso: 600, alfa: q }); g.texto(v.map((j) => NOM[j]).join(', ') || 'nobody', est ? X0 + 130 : X0 + 26, est ? y : y + 24, { tam: 16, color: 'suave', alfa: q }); });
     }
     if (f(4) > 0) {
       // Una línea por persona: se ve cómo se juntan
       const q = tramo(f(4), 0.05, 0.15), xg = X0 + 22, w = Math.min(230, W - xg - 40), h = est ? 72 : 190, yb = y0 + (est ? 88 : 232), Y = (z) => yb - (z / 10) * h;
-      g.texto(`Vuelta ${Math.round(s)}`, X0, y0 - (est ? 8 : 10), { tam: 18, peso: 700, alfa: q }); g.texto('Nota de cada persona', est ? X0 + 100 : X0, est ? y0 - 8 : y0 + 16, { tam: est ? 13 : 14, color: 'suave', alfa: q });
+      g.texto(`Round ${Math.round(s)}`, X0, y0 - (est ? 8 : 10), { tam: 18, peso: 700, alfa: q }); g.texto('Each person\'s rating', est ? X0 + 100 : X0, est ? y0 - 8 : y0 + 16, { tam: est ? 13 : 14, color: 'suave', alfa: q });
       g.linea(xg, yb, xg + w, yb, { color: 'lineaFuerte', grosor: 1.5, alfa: q }); g.texto('0', xg - 8, yb, { alin: 'right', tam: 13, color: 'suave', alfa: q }); g.texto('10', xg - 8, Y(10), { alin: 'right', tam: 13, color: 'suave', alfa: q });
       const en = (t, i) => { const u = Math.min(VUELTAS - 1, Math.floor(t)); return mezcla(E[u][i], E[u + 1][i], t - u); }, xf = xg + (s / VUELTAS) * w;
       NOM.forEach((_, i) => { const ps = []; for (let t = 0; t < s; t += 0.5) ps.push([xg + (t / VUELTAS) * w, Y(en(t, i))]); ps.push([xf, Y(x[i])]); g.camino(ps, { color: 'd1', grosor: 2, alfa: 0.55 * q }); });

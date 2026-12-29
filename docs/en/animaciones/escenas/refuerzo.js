@@ -27,19 +27,19 @@ const entrenar = ({ muros, meta: META, pozo: POZO, explora }) => {
 };
 
 export default {
-  titulo: 'Aprendizaje por refuerzo',
-  entradilla: 'Cómo se aprende a base de probar, con un premio que solo llega al final.',
-  descripcion: 'Un agente recorre un laberinto al azar hasta encontrar el premio. El valor del premio se propaga hacia atrás partida a partida hasta marcar el mejor camino.',
-  controles: [{ id: 'explora', etiqueta: 'Probar al azar', tipo: 'opciones', valor: 'si', opciones: [['si', 'Mucho al principio, poco después'], ['no', 'Nunca, salvo si duda']] },
+  titulo: 'Reinforcement learning',
+  entradilla: 'How you learn by trying, with a reward that only comes at the end.',
+  descripcion: 'An agent moves through a maze at random until it finds the reward. The value of the reward spreads backwards game by game until it marks the best path.',
+  controles: [{ id: 'explora', etiqueta: 'Trying at random', tipo: 'opciones', valor: 'si', opciones: [['si', 'A lot at first, little later'], ['no', 'Never, unless it hesitates']] },
     { id: 'muros', tipo: 'libre', valor: MUROS }, { id: 'meta', tipo: 'libre', valor: META0 }, { id: 'pozo', tipo: 'libre', valor: POZO0 }],
-  reto: { texto: 'Haz que el agente llegue a la meta por un camino más largo que el más corto posible, y que se quede contento con él.', bien: 'Sin probar cosas nuevas repite el primer camino que le dio premio. Explorar cuesta partidas, pero es la única forma de descubrir que había uno mejor.', solucion: { explora: 'no', muros: [8, 10, 16, 19], meta: [2, 5], pozo: [2, 3] }, paso: 5, logrado: (v, d) => d.llega && d.final.length - 1 > d.corto },
+  reto: { texto: 'Get the agent to reach the goal by a path longer than the shortest possible one, and to settle for it.', bien: 'Without trying new things it repeats the first path that gave it a reward. Exploring costs games, but it is the only way to discover that there was a better one.', solucion: { explora: 'no', muros: [8, 10, 16, 19], meta: [2, 5], pozo: [2, 3] }, paso: 5, logrado: (v, d) => d.llega && d.final.length - 1 > d.corto },
   preparar: entrenar,
   pasos: (v, d) => [
-    { titulo: 'Un mundo con reglas sencillas', dur: 1.8, texto: 'El agente (círculo) puede moverse en cuatro direcciones. Llegar a la meta da +1 y caer en el pozo, −1. Todo lo demás da 0, y él no sabe nada de esto.', pista: 'Arrastra la meta o el pozo, y toca una casilla para poner o quitar un muro.' },
-    { titulo: 'Al principio va dando tumbos', dur: 5, texto: d.exito < 0 ? `Sin información, prueba al azar. En ${PARTIDAS} partidas no llega nunca a la meta, así que no tiene de qué aprender.` : `Sin información, prueba al azar. La primera vez que llega a la meta es en la partida ${d.exito + 1}, después de ${d.rutas[d.exito].length - 1} ${d.rutas[d.exito].length === 2 ? 'movimiento' : 'movimientos'}.` },
-    { titulo: 'El premio deja rastro', dur: 2.6, texto: d.exito < 0 ? 'Como nunca ha encontrado la meta, ninguna casilla sube de valor. Solo aprende, si cae en él, a evitar el pozo.' : 'Solo la casilla desde la que llegó a la meta sube de valor. La próxima vez que pase por la casilla anterior, esta también subirá, porque lleva a un sitio valioso. Y así hacia atrás.' },
-    { titulo: 'El valor se extiende', dur: 7, texto: d.exito < 0 ? `Tras ${PARTIDAS} partidas sigue sin haber ni un solo premio. Un premio que no se encuentra no enseña nada.` : `Tras ${PARTIDAS} partidas, las casillas que llevan a la meta tienen un valor: cuánto premio se espera desde ahí. Con cada paso de distancia se descuenta un 10 %. Las flechas señalan la mejor dirección conocida.`, pista: 'Cambia el laberinto y se juegan otra vez las 150 partidas.' },
-    { titulo: 'Seguir las flechas es la solución', dur: 3, texto: `${!d.llega ? `Yendo siempre a mejor no llega a la meta${d.corto === undefined ? ': los muros no dejan ningún camino seguro.' : ': no ha aprendido bastante.'}` : `Yendo siempre a mejor llega en ${d.final.length - 1} movimientos${d.final.length - 1 > d.corto ? `, aunque había un camino de ${d.corto}` : ' y esquiva el pozo'}.`} ${v.explora === 'si' ? 'Durante el entrenamiento seguía probando al azar de vez en cuando: sin explorar, podría quedarse con el primer camino que encontró.' : 'Durante el entrenamiento no ha explorado: repite lo primero que le funcionó.'}`, pista: 'Mueve la meta, el pozo o los muros y vuelve a aprender desde cero.' },
+    { titulo: 'A world with simple rules', dur: 1.8, texto: 'The agent (circle) can move in four directions. Reaching the goal gives +1 and falling into the pit, −1. Everything else gives 0, and it knows nothing about this.', pista: 'Drag the goal or the pit, and tap a square to add or remove a wall.' },
+    { titulo: 'At first it stumbles about', dur: 5, texto: d.exito < 0 ? `Without information, it tries at random. In ${PARTIDAS} games it never reaches the goal, so it has nothing to learn from.` : `Without information, it tries at random. The first time it reaches the goal is in game ${d.exito + 1}, after ${d.rutas[d.exito].length - 1} ${d.rutas[d.exito].length === 2 ? 'move' : 'moves'}.` },
+    { titulo: 'The reward leaves a trail', dur: 2.6, texto: d.exito < 0 ? 'As it has never found the goal, no square goes up in value. It only learns, if it falls into it, to avoid the pit.' : 'Only the square from which it reached the goal goes up in value. Next time it passes through the square before, that one will go up too, because it leads to a valuable place. And so on backwards.' },
+    { titulo: 'The value spreads', dur: 7, texto: d.exito < 0 ? `After ${PARTIDAS} games there is still not a single reward. A reward that is not found teaches nothing.` : `After ${PARTIDAS} games, the squares that lead to the goal have a value: how much reward is expected from there. Each step of distance takes off 10%. The arrows show the best known direction.`, pista: 'Change the maze and the 150 games are played again.' },
+    { titulo: 'Following the arrows is the solution', dur: 3, texto: `${!d.llega ? `Always moving to the better square, it does not reach the goal${d.corto === undefined ? ': the walls leave no safe path.' : ': it has not learned enough.'}` : `Always moving to the better square, it arrives in ${d.final.length - 1} moves${d.final.length - 1 > d.corto ? `, although there was a path of ${d.corto}` : ' and dodges the pit'}.`} ${v.explora === 'si' ? 'During training it kept trying at random now and then: without exploring, it might stick with the first path it found.' : 'During training it did not explore: it repeats the first thing that worked.'}`, pista: 'Move the goal, the pit or the walls and it learns again from scratch.' },
   ],
   alto: (W) => { const est = W < 560, L = lado(W); return L * F + (est ? 150 : 20); },
   dibujar(g, { W, H, f, d }) {
@@ -53,7 +53,7 @@ export default {
       if (muro) continue;
       if (meta || pozo) {
         g.caja(x + 1, y + 1, L - 3, L - 3, { relleno: meta ? 'marcador' : 'mal', alfaRelleno: meta ? 1 : 0.25, color: meta ? 'marcadorTinta' : 'mal', grosor: 2, radio: 4, alfa: t });
-        g.texto(meta ? 'Meta' : 'Pozo', x + L / 2, y + L / 2 - 9, { alin: 'center', tam: 14, peso: 600, alfa: t, color: meta ? 'marcadorTinta' : 'tinta' }); g.texto(meta ? '+1' : '−1', x + L / 2, y + L / 2 + 10, { alin: 'center', tam: 15, peso: 700, alfa: t, color: meta ? 'marcadorTinta' : 'tinta' });
+        g.texto(meta ? 'Goal' : 'Pit', x + L / 2, y + L / 2 - 9, { alin: 'center', tam: 14, peso: 600, alfa: t, color: meta ? 'marcadorTinta' : 'tinta' }); g.texto(meta ? '+1' : '−1', x + L / 2, y + L / 2 + 10, { alin: 'center', tam: 15, peso: 700, alfa: t, color: meta ? 'marcadorTinta' : 'tinta' });
         continue;
       }
       if (prem > 0 && v > 0.005) {
@@ -80,9 +80,9 @@ export default {
     const bx = est ? x0 + 2 : x0 + L * C + 28, by = y0 + L * F - 26 + (est ? 144 : 0), bw = (est ? W - 8 : W - bx - 6), bh = est ? 70 : L * F - 118, ab = tramo(f(1), 0, 0.15);
     if (ab > 0) {
       const jug = f(2) === 0 ? d.ej + (f(1) === 1 ? 1 : 0) : e, cab = by - bh - (est ? 20 : 72);
-      g.texto(f(4) > 0 ? (d.llega ? `${d.final.length - 1} movimientos` : 'No llega') : f(2) === 0 ? `Partida ${d.ej + 1}` : `Partidas jugadas: ${e}`, bx, cab, { peso: 700, tam: est ? 15 : 16, alfa: ab });
-      if (!est) { g.texto('Movimientos en cada partida', bx, cab + 30, { tam: 13, color: 'suave', alfa: ab }); [['d5', 'meta'], ['mal', 'pozo'], ['lineaFuerte', 'se acaba']].reduce((x, [c, t]) => { g.caja(x, cab + 47, 9, 9, { relleno: c, radio: 1, alfa: ab }); g.texto(t, x + 13, cab + 52, { tam: 13, color: 'suave', alfa: ab }); return x + 25 + g.ancho(t, { tam: 13 }); }, bx); }
-      else g.texto('movimientos', W - 6, cab, { alin: 'right', tam: 13, color: 'suave', alfa: ab });
+      g.texto(f(4) > 0 ? (d.llega ? `${d.final.length - 1} moves` : 'Does not arrive') : f(2) === 0 ? `Game ${d.ej + 1}` : `Games played: ${e}`, bx, cab, { peso: 700, tam: est ? 15 : 16, alfa: ab });
+      if (!est) { g.texto('Moves in each game', bx, cab + 30, { tam: 13, color: 'suave', alfa: ab }); [['d5', 'meta'], ['mal', 'pozo'], ['lineaFuerte', 'it ends']].reduce((x, [c, t]) => { g.caja(x, cab + 47, 9, 9, { relleno: c, radio: 1, alfa: ab }); g.texto(t, x + 13, cab + 52, { tam: 13, color: 'suave', alfa: ab }); return x + 25 + g.ancho(t, { tam: 13 }); }, bx); }
+      else g.texto('moves', W - 6, cab, { alin: 'right', tam: 13, color: 'suave', alfa: ab });
       g.linea(bx, by, bx + bw, by, { color: 'lineaFuerte', grosor: 1.5, alfa: ab });
       const pw = bw / PARTIDAS; for (let i = 0; i < jug; i++) { const h = ((d.rutas[i].length - 1) / 60) * (bh - 6); g.caja(bx + i * pw, by - h, Math.max(1, pw - 0.3), h, { relleno: d.fines[i], radio: 0, alfa: ab }); }
       g.texto('1', bx, by + 14, { tam: 13, color: 'suave', alfa: ab }); g.texto('150', bx + bw, by + 14, { alin: 'right', tam: 13, color: 'suave', alfa: ab });
@@ -90,8 +90,8 @@ export default {
     // El laberinto se puede rehacer
     if ((f(0) === 1 && f(1) === 0) || (f(3) === 1 && (f(4) === 0 || f(4) === 1))) {
       const libre = (a, b) => !es([a, b], INI) && !es([a, b], META) && !es([a, b], POZO);
-      for (let a = 0; a < F; a++) for (let b = 0; b < C; b++) if (libre(a, b)) { const k = clave(a, b), hay = muros.includes(k); g.zona(x0 + b * L + 2, y0 + a * L + 2, L - 5, L - 5, 'muros', (z) => (z.includes(k) ? z.filter((q) => q !== k) : [...z, k]), { puesto: hay, etiqueta: `${hay ? 'Quitar' : 'Poner'} muro en la fila ${a + 1}, columna ${b + 1}` }); }
-      for (const [id, p, t] of [['meta', META, 'Meta'], ['pozo', POZO, 'Pozo']]) { const [x, y] = cen(p); g.asa(x, y, id, (px, py) => { const a = limitar(Math.floor((py - y0) / L), 0, F - 1), b = limitar(Math.floor((px - x0) / L), 0, C - 1); return libre(a, b) && !muros.includes(clave(a, b)) ? [a, b] : undefined; }, { r: L * 0.41, paso: L, etiqueta: `${t}, en la fila ${p[0] + 1}, columna ${p[1] + 1}` }); }
+      for (let a = 0; a < F; a++) for (let b = 0; b < C; b++) if (libre(a, b)) { const k = clave(a, b), hay = muros.includes(k); g.zona(x0 + b * L + 2, y0 + a * L + 2, L - 5, L - 5, 'muros', (z) => (z.includes(k) ? z.filter((q) => q !== k) : [...z, k]), { puesto: hay, etiqueta: `${hay ? 'Remove' : 'Add'} wall in row ${a + 1}, column ${b + 1}` }); }
+      for (const [id, p, t] of [['meta', META, 'Goal'], ['pozo', POZO, 'Pit']]) { const [x, y] = cen(p); g.asa(x, y, id, (px, py) => { const a = limitar(Math.floor((py - y0) / L), 0, F - 1), b = limitar(Math.floor((px - x0) / L), 0, C - 1); return libre(a, b) && !muros.includes(clave(a, b)) ? [a, b] : undefined; }, { r: L * 0.41, paso: L, etiqueta: `${t}, in row ${p[0] + 1}, column ${p[1] + 1}` }); }
     }
   },
 };

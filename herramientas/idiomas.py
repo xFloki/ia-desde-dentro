@@ -231,7 +231,7 @@ def cadenas(js: str):
     return salida
 
 
-def traducir_js(nombre: str, js: str) -> str:
+def traducir_js(nombre: str, js: str, perdidos: list[str] | None = None) -> str:
     textos = {**leer("js/comun.json"), **leer(f"js/{nombre.removesuffix('.js')}.json")}
     salida, fin = [], 0
     for a, b, comilla in cadenas(js):
@@ -246,6 +246,8 @@ def traducir_js(nombre: str, js: str) -> str:
     js = "".join(salida) + js[fin:]
     for es, en in textos.items():
         if es.startswith("código:"):
+            if perdidos is not None and es.removeprefix("código:") not in js:
+                perdidos.append(es.removeprefix("código:"))
             js = js.replace(es.removeprefix("código:"), en)
     js = PORCIENTO.sub("%", js)
     subir = "../" * nombre.count("/")
@@ -309,7 +311,9 @@ def faltan(paginas_en: dict[str, str]) -> list[str]:
     for nombre in nombres_js():
         js = (DOCS / nombre).read_text(encoding="utf-8")
         textos = {**leer("js/comun.json"), **leer(f"js/{nombre.removesuffix('.js')}.json")}
-        lista += [f"{nombre}: ya no está este código: {es[7:150]}" for es in textos if es.startswith("código:") and es[7:] not in js]
+        perdidos: list[str] = []
+        traducir_js(nombre, js, perdidos)
+        lista += [f"{nombre}: ya no está este código: {c[:140]}" for c in perdidos]
         hechas = [(a, b) for a, b, _ in cadenas(js) if js[a + 1:b - 1] in textos]
         for a, b, _ in cadenas(js):
             t = js[a + 1:b - 1]

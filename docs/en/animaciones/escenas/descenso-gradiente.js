@@ -8,32 +8,32 @@ const CURVAS = {
 const N = 12, LEJOS = 40;
 
 export default {
-  titulo: 'Descenso de gradiente',
-  entradilla: 'Cómo encuentra un modelo el peso que menos se equivoca sin probarlos todos.',
-  descripcion: 'Una bola baja por la curva del error dando pasos proporcionales a la pendiente, y al lado se dibuja el error de cada paso.',
-  controles: [{ id: 'tasa', etiqueta: 'Tasa de aprendizaje', tipo: 'opciones', valor: '0.12',
-    opciones: [['0.02', '0,02 (muy pequeña)'], ['0.12', '0,12 (adecuada)'], ['0.9', '0,9 (se pasa de largo)'], ['1.04', '1,04 (diverge)']] },
-    { id: 'curva', etiqueta: 'Curva del error', tipo: 'opciones', valor: 'uno', opciones: [['uno', 'Un solo valle'], ['dos', 'Dos valles']] },
+  titulo: 'Gradient descent',
+  entradilla: 'How a model finds the weight that is least wrong without trying them all.',
+  descripcion: 'A ball goes down the error curve taking steps proportional to the slope, and the error at each step is drawn alongside.',
+  controles: [{ id: 'tasa', etiqueta: 'Learning rate', tipo: 'opciones', valor: '0.12',
+    opciones: [['0.02', '0.02 (very small)'], ['0.12', '0.12 (about right)'], ['0.9', '0.9 (overshoots)'], ['1.04', '1.04 (diverges)']] },
+    { id: 'curva', etiqueta: 'Error curve', tipo: 'opciones', valor: 'uno', opciones: [['uno', 'A single valley'], ['dos', 'Two valleys']] },
     { id: 'inicio', tipo: 'libre', valor: -0.6 }],
-  reto: { texto: 'Elige la curva de dos valles y suelta la bola donde se quede atrapada en el menos profundo.', bien: 'Desde ahí todos los caminos suben, así que la bola no puede saber que al otro lado hay un valle mejor.', solucion: { curva: 'dos', tasa: '0.12', inicio: 0.2 }, paso: 4, logrado: (v, d) => v.curva === 'dos' && d.atrapada },
+  reto: { texto: 'Choose the curve with two valleys and drop the ball where it gets trapped in the shallower one.', bien: 'From there every path goes up, so the ball cannot know that there is a better valley on the other side.', solucion: { curva: 'dos', tasa: '0.12', inicio: 0.2 }, paso: 4, logrado: (v, d) => v.curva === 'dos' && d.atrapada },
   preparar({ tasa, curva, inicio: W0 }) {
     const { E, dE, fondo } = CURVAS[curva], w = [W0];
     for (let i = 0; i < N; i++) w.push(limitar(w[i] - tasa * dE(w[i]), -LEJOS, LEJOS));
     const fin = w[N], quieta = Math.abs(dE(fin)) < 0.3, atrapada = quieta && E(fin) > E(fondo) + 0.8;
     const saltos = w.slice(1).filter((x, i) => (x - fin) * (w[i] - fin) < 0).length;
-    const nota = Math.abs(dE(W0)) < 0.05 ? 'Empieza donde no hay pendiente, así que no se mueve.'
-      : E(fin) > E(W0) ? 'Con una tasa excesiva cada salto cae más lejos que el anterior y el error crece.'
-      : atrapada ? 'Se ha parado en un valle que no es el más hondo, porque a los dos lados el error sube.'
-      : !quieta && saltos < 3 ? 'Con pasos tan pequeños avanza, pero 12 no le bastan para llegar.'
-      : saltos >= 3 ? 'Los pasos son tan grandes que salta de un lado a otro del valle.' : 'Cerca del mínimo la pendiente se aplana y los pasos se acortan solos.';
+    const nota = Math.abs(dE(W0)) < 0.05 ? 'It starts where there is no slope, so it does not move.'
+      : E(fin) > E(W0) ? 'With too large a rate each jump lands further away than the last and the error grows.'
+      : atrapada ? 'It has stopped in a valley that is not the deepest, because the error rises on both sides.'
+      : !quieta && saltos < 3 ? 'With such small steps it makes progress, but 12 are not enough to get there.'
+      : saltos >= 3 ? 'The steps are so large that it jumps from one side of the valley to the other.' : 'Near the minimum the slope flattens and the steps shorten by themselves.';
     return { w, tasa: +tasa, E, dE, W0, fondo, atrapada, nota };
   },
   pasos: (v, { w, tasa, E, dE, W0, nota }) => [
-    { titulo: 'El error forma una curva', dur: 2.2, texto: 'Cada posible valor del peso produce un error distinto. El modelo empieza con un peso cualquiera y quiere llegar al punto más bajo, pero no ve la curva entera: solo sabe dónde está.', pista: 'Arrastra la bola para empezar en otro peso.' },
-    { titulo: 'Se mide la pendiente', dur: 2.2, texto: `En el punto de partida la pendiente vale ${num(dE(W0), 1)}. El signo dice hacia dónde sube el error, así que hay que moverse al revés. El tamaño dice cuánto cambia.`, pista: 'Arrastra la bola y mira cómo cambia la pendiente.' },
-    { titulo: 'Se da un paso cuesta abajo', dur: 2.8, texto: `El peso nuevo es el anterior menos la tasa de aprendizaje por la pendiente: ${num(W0, 1)} − ${num(tasa)} × (${num(dE(W0), 1)}) = ${num(w[1])}.` },
-    { titulo: 'Se repite muchas veces', dur: 6, texto: `Con cada paso se vuelve a medir la pendiente. ${nota}`, pista: 'Arrastra el punto de partida y se recalculan los 12 pasos.' },
-    { titulo: 'La curva de aprendizaje lo resume', dur: 1.8, texto: `Tras 12 pasos el error ha pasado de ${num(E(W0), 1)} a ${num(E(w[N]))}. En un modelo real hay millones de pesos y no se puede dibujar la curva del error, pero esta gráfica de pasos y error sí se mira siempre.` },
+    { titulo: 'The error forms a curve', dur: 2.2, texto: 'Each possible value of the weight produces a different error. The model starts with any weight and wants to reach the lowest point, but it does not see the whole curve: it only knows where it is.', pista: 'Drag the ball to start at another weight.' },
+    { titulo: 'The slope is measured', dur: 2.2, texto: `At the starting point the slope is ${num(dE(W0), 1)}. The sign says which way the error rises, so you have to move the opposite way. The size says how much it changes.`, pista: 'Drag the ball and see how the slope changes.' },
+    { titulo: 'A step is taken downhill', dur: 2.8, texto: `The new weight is the previous one minus the learning rate times the slope: ${num(W0, 1)} − ${num(tasa)} × (${num(dE(W0), 1)}) = ${num(w[1])}.` },
+    { titulo: 'It is repeated many times', dur: 6, texto: `At each step the slope is measured again. ${nota}`, pista: 'Drag the starting point and the 12 steps are recalculated.' },
+    { titulo: 'The learning curve sums it up', dur: 1.8, texto: `After 12 steps the error has gone from ${num(E(W0), 1)} to ${num(E(w[N]))}. In a real model there are millions of weights and the error curve cannot be drawn, but this graph of steps and error is always looked at.` },
   ],
   alto: (W) => (W < 560 ? 480 : 330),
   dibujar(g, { W, H, f, d }) {
@@ -45,7 +45,7 @@ export default {
     // Curva del error
     g.linea(A.x, A.y + A.h, A.x + A.w, A.y + A.h, { grosor: 1.5 });
     g.texto('Error', A.x, A.y - 10, { color: 'suave', tam: 13 });
-    g.texto('Valor del peso', A.x + A.w, A.y + A.h + 16, { color: 'suave', tam: 13, alin: 'right' });
+    g.texto('Value of the weight', A.x + A.w, A.y + A.h + 16, { color: 'suave', tam: 13, alin: 'right' });
     const p0 = tramo(f(0), 0, 0.8), curva = [], bajo = Y(0);
     for (let i = 0; i <= 90 * p0; i++) { const w = lo + ((hi - lo) * i) / 90; if (E(w) <= tope) curva.push([X(w), Y(E(w))]); }
     if (curva.length > 1) g.camino([[curva[0][0], bajo], ...curva, [curva.at(-1)[0], bajo]], { cerrar: true, relleno: 'suave', alfaRelleno: 0.12 });
@@ -65,24 +65,24 @@ export default {
       const m = dE(w), L = 1.05 * pt / Math.max(1, Math.abs(m) / 5);
       g.linea(X(w - L), Y(E(w) - m * L), X(w + L), Y(E(w) + m * L), { color: 'd4', grosor: 3 });
       const der = X(w) < A.x + A.w * (m <= 0 ? 0.62 : 0.4), tx = X(w) + (der ? 20 : -20);
-      if (f(3) === 0 || f(3) === 1) g.texto(`pendiente ${num(m, 1)}`, tx, Math.max(A.y + 8, Y(E(w)) - (f(3) === 1 && Math.abs(m) < 3 ? 26 : 8)), { alin: der ? 'left' : 'right', peso: 600, alfa: pt, halo: true });
+      if (f(3) === 0 || f(3) === 1) g.texto(`slope ${num(m, 1)}`, tx, Math.max(A.y + 8, Y(E(w)) - (f(3) === 1 && Math.abs(m) < 3 ? 26 : 8)), { alin: der ? 'left' : 'right', peso: 600, alfa: pt, halo: true });
     }
     // Flecha del primer paso
     const pf = tramo(f(2), 0, 0.35);
     if (pf > 0 && f(3) === 0 && E(d.w[1]) <= tope) g.flecha(X(d.w[0]), A.y + A.h - 14, X(d.w[1]), A.y + A.h - 14, { color: 'd2', grosor: 2.5, p: pf });
     g.circulo(X(w), Y(Math.min(tope, E(w))), 9, { relleno: 'd2', color: 'fondo', grosor: 2.5, alfa: ver });
-    if (!dentro) g.texto('fuera de la gráfica', limitar(X(w), 80, A.w - 60), A.y + 16, { alin: 'center', color: 'mal', peso: 600 });
-    if (Math.abs(w - d.fondo) > 1.4 || !dentro) g.texto('mínimo', X(d.fondo), Y(E(d.fondo)) + 13, { alin: 'center', color: 'suave', tam: 12, alfa: ver });
+    if (!dentro) g.texto('off the chart', limitar(X(w), 80, A.w - 60), A.y + 16, { alin: 'center', color: 'mal', peso: 600 });
+    if (Math.abs(w - d.fondo) > 1.4 || !dentro) g.texto('minimum', X(d.fondo), Y(E(d.fondo)) + 13, { alin: 'center', color: 'suave', tam: 12, alfa: ver });
 
     if (ver === 1 && (f(2) === 0 || f(3) === 1)) {
       const y = Y(Math.min(tope, E(W0)));
       if (f(3) === 1) g.circulo(X(W0), y, 6, { relleno: 'panel', color: 'd2', grosor: 3 });
-      g.asa(X(W0), y, 'inicio', (x) => { const z = lo + ((x - A.x) / A.w) * (hi - lo), c = +limitar(z, lo, hi).toFixed(2); return E(c) <= tope ? c : undefined; }, { eje: 'x', r: 15, etiqueta: `Peso inicial: ${num(W0, 1)}` });
+      g.asa(X(W0), y, 'inicio', (x) => { const z = lo + ((x - A.x) / A.w) * (hi - lo), c = +limitar(z, lo, hi).toFixed(2); return E(c) <= tope ? c : undefined; }, { eje: 'x', r: 15, etiqueta: `Initial weight: ${num(W0, 1)}` });
     }
 
     // Historial del error
     const pb = tramo(f(2), 0, 0.4), max = limitar(Math.max(...d.w.map(E)), 14, 60);
-    g.texto('Error en cada paso', B.x - 20, B.y - 20, { color: 'suave', tam: 13, alfa: pb });
+    g.texto('Error at each step', B.x - 20, B.y - 20, { color: 'suave', tam: 13, alfa: pb });
     g.linea(B.x, B.y + B.h, B.x + B.w, B.y + B.h, { grosor: 1.5, alfa: pb });
     const px = (k) => B.x + (k / N) * B.w, py = (e) => B.y + B.h - Math.min(1.04, e / max) * B.h, puntos = [];
     for (let k = 0; k <= Math.min(N, Math.floor(avance)); k++) puntos.push([px(k), py(E(d.w[k]))]);

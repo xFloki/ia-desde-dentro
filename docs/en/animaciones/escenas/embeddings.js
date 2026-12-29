@@ -2,10 +2,10 @@ import { num, tramo, turno, mezcla, azar, coseno, punto, limitar } from '../nucl
 
 // Entrenamiento real en miniatura: cada palabra es un vector de 2 números. Las parejas que aparecen
 // juntas en las frases se acercan y las que no, se alejan (pérdida logística, descenso de gradiente).
-const GRUPOS = [['gato', 'perro', 'ratón'], ['pan', 'queso', 'tomate'], ['coche', 'moto', 'camión']];
+const GRUPOS = [['cat', 'dog', 'mouse'], ['bread', 'cheese', 'tomato'], ['car', 'motorbike', 'lorry']];
 const PALABRAS = GRUPOS.flat(), PASOS = 260, n = PALABRAS.length, MOTO = 7;
 // Alguna palabra aparece en contextos de dos grupos: el ratón come queso y el camión reparte pan.
-const EXTRA = [['ratón', 'queso'], ['camión', 'pan']];
+const EXTRA = [['mouse', 'cheese'], ['lorry', 'bread']];
 // Con qué frecuencia comparten frase (0 a 1). Varía entre parejas para que no acaben en el mismo punto.
 const deSerie = (i, j) => {
   const a = PALABRAS[i], b = PALABRAS[j];
@@ -40,25 +40,25 @@ const vecinas = (fin, q, i) => PALABRAS.map((p, j) => ({ q: p, j, c: coseno(q, f
 
 export default {
   titulo: 'Embeddings',
-  entradilla: 'Cómo se convierten las palabras en vectores que guardan parecido.',
-  descripcion: 'Nueve palabras empiezan en puntos al azar de un plano. Al entrenar, las que aparecen en las mismas frases acaban juntas, y el ángulo entre dos vectores mide cuánto se parecen.',
+  entradilla: 'How words are turned into vectors that hold similarity.',
+  descripcion: 'Nine words start at random points on a plane. With training, the ones that appear in the same sentences end up together, and the angle between two vectors measures how similar they are.',
   // La consulta es el número de una palabra o un punto libre del plano.
   controles: [{ id: 'q', tipo: 'libre', valor: 0 }, { id: 'frases', tipo: 'libre', valor: {} }],
   reto: {
-    texto: 'Cambia con quién aparece «moto» en las frases hasta que sus dos vecinas más cercanas sean comida.',
-    bien: 'No bastaba con juntarla con comida: también había que separarla de los vehículos. El vector de una palabra sale solo de la compañía que tiene en los textos.',
+    texto: 'Change which words "motorbike" appears with in the sentences until its two nearest neighbours are food.',
+    bien: 'It was not enough to put it with food: it also had to be separated from the vehicles. A word\'s vector comes only from the company it keeps in the texts.',
     solucion: { q: MOTO, frases: { '6,7': 0, '7,8': 0, '4,7': 0.8 } }, paso: 5, logrado: (v, d) => vecinas(d.r.at(-1), d.r.at(-1)[MOTO], MOTO).slice(0, 2).every((x) => x.j > 2 && x.j < 6),
   },
   preparar({ q, frases }) {
     const r = entrenar(frases), fin = r.at(-1), libre = Array.isArray(q), vq = libre ? q : fin[q], orden = vecinas(fin, vq, libre ? -1 : q), i = libre ? orden[0].j : q;
-    return { r, i, p: PALABRAS[i], libre, vq, orden, nombre: libre ? 'tu consulta' : `«${PALABRAS[i]}»`, antes: coseno(r[0][i], r[0][orden[0].j]) };
+    return { r, i, p: PALABRAS[i], libre, vq, orden, nombre: libre ? 'your query' : `"${PALABRAS[i]}"`, antes: coseno(r[0][i], r[0][orden[0].j]) };
   },
   pasos: (v, { p, orden, antes, i, r, libre, nombre }) => [
-    { titulo: 'Una lista no dice qué se parece', dur: 1.8, texto: 'En una lista, cada palabra es una casilla distinta. Así, gato (1) está igual de lejos de perro (2) que de camión (9). El modelo no tiene de dónde sacar el parecido.' },
-    { titulo: 'Cada palabra recibe un vector al azar', dur: 2.4, texto: `Aquí son dos números, para poder dibujarlos en un plano. «${p}» empieza en (${r[0][i].map((x) => num(x)).join('; ')}). Todavía no significa nada.` },
-    { titulo: 'El entrenamiento las mueve', dur: 7, texto: 'Se leen frases. Si dos palabras salen juntas, sus vectores se acercan un poco; si no, se alejan. Repetido muchas veces, aparecen grupos que nadie ha etiquetado. Aquí está escrito a mano quién sale con quién.', pista: 'Toca una palabra del mapa y cambia con quién comparte frases.' },
-    { titulo: 'El ángulo mide el parecido', dur: 2.6, texto: `La similitud coseno compara la dirección de dos vectores: 1 si apuntan igual, 0 si forman un ángulo recto, −1 si son opuestos. ${libre ? `Lo más parecido a tu consulta es «${orden[0].q}», con ${num(orden[0].c)}.` : `«${p}» y «${orden[0].q}» han pasado de ${num(antes)} a ${num(orden[0].c)}.`}`, pista: 'Toca otra palabra o arrastra la punta de la flecha por el plano.' },
-    { titulo: 'Buscar es ordenar por parecido', dur: 2.6, texto: `Estas son las palabras ordenadas por su cercanía a ${nombre}. Un modelo real usa cientos o miles de dimensiones, donde cabe mucho más matiz que en un plano. Es la base de los buscadores semánticos y de RAG.`, pista: 'Arrastra la flecha: importa hacia dónde apunta, no lo larga que es.' },
+    { titulo: 'A list does not say what is similar', dur: 1.8, texto: 'In a list, each word is a separate slot. So cat (1) is just as far from dog (2) as from lorry (9). The model has nowhere to get the similarity from.' },
+    { titulo: 'Each word receives a random vector', dur: 2.4, texto: `Here it is two numbers, so that they can be drawn on a plane. "${p}" starts at (${r[0][i].map((x) => num(x)).join('; ')}). It does not mean anything yet.` },
+    { titulo: 'Training moves them', dur: 7, texto: 'Sentences are read. If two words appear together, their vectors move a little closer; if not, they move apart. Repeated many times, groups appear that nobody has labelled. Here, who appears with whom is written by hand.', pista: 'Tap a word on the map and change which words it shares sentences with.' },
+    { titulo: 'The angle measures the similarity', dur: 2.6, texto: `Cosine similarity compares the direction of two vectors: 1 if they point the same way, 0 if they form a right angle, −1 if they are opposite. ${libre ? `The most similar to your query is "${orden[0].q}", with ${num(orden[0].c)}.` : `"${p}" and "${orden[0].q}" have gone from ${num(antes)} to ${num(orden[0].c)}.`}`, pista: 'Tap another word or drag the tip of the arrow over the plane.' },
+    { titulo: 'Searching means sorting by similarity', dur: 2.6, texto: `These are the words sorted by how close they are to ${nombre}. A real model uses hundreds or thousands of dimensions, where there is room for much more nuance than on a plane. It is the basis of semantic search engines and of RAG.`, pista: 'Drag the arrow: what matters is where it points, not how long it is.' },
   ],
   alto: (W) => (W < 560 ? 590 : 390),
   dibujar(g, { W, H, f, v, d }) {
@@ -107,7 +107,7 @@ export default {
       g.circulo(x, y, elegida ? 7 : 5, { relleno: elegida ? 'd2' : 'd1', color: 'fondo', grosor: 1.5, alfa: a * p1 });
       g.texto(s, tx, ty, { peso: 600, alfa: a, halo: !elegida, color: elegida ? 'marcadorTinta' : 'tinta' });
       if (p1 < 0.5) g.texto(String(j + 1), x, ty, { alin: 'right', color: 'suave', alfa: a * (1 - 2 * p1) });
-      if (f(2) === 1 && !elegida) g.zona(limitar(tx - 6, 0, W - w - 12), ty - 14, w + 12, 28, 'q', j, { etiqueta: `Elegir «${s}»` });
+      if (f(2) === 1 && !elegida) g.zona(limitar(tx - 6, 0, W - w - 12), ty - 14, w + 12, 28, 'q', j, { etiqueta: `Choose "${s}"` });
     });
     // La consulta: su flecha se puede llevar a cualquier dirección y se engancha al pasar por una palabra
     if (p3 > 0) {
@@ -116,27 +116,27 @@ export default {
       if (f(3) === 1) g.asa(...q, 'q', (x, y) => {
         const px = [limitar(x, 8, L), limitar(y, 8, Lh)], j = PALABRAS.findIndex((_, j) => Math.hypot(pos(j)[0] - px[0], pos(j)[1] - px[1]) < 7);
         return j >= 0 ? j : Math.hypot(px[0] - cx, px[1] - cy) < 12 ? undefined : [+((px[0] - cx) / e).toFixed(3), +((cy - px[1]) / e).toFixed(3)];
-      }, { etiqueta: `Consulta: ${d.nombre}. Lo más parecido es «${d.orden[0].q}»` });
+      }, { etiqueta: `Query: ${d.nombre}. The most similar is "${d.orden[0].q}"` });
     }
 
     // Con quién comparte frases la palabra elegida
     const y0 = est ? 372 : 40, pc = tramo(f(2), 0.9, 1) * (1 - tramo(f(3), 0, 0.15));
-    if (f(2) > 0 && f(3) === 0) g.texto(`Vuelta ${Math.round(t)} de ${PASOS}`, xd + (est ? 4 : 0), y0, { color: 'suave', tam: 14 });
+    if (f(2) > 0 && f(3) === 0) g.texto(`Round ${Math.round(t)} of ${PASOS}`, xd + (est ? 4 : 0), y0, { color: 'suave', tam: 14 });
     if (pc > 0) {
-      g.texto(`«${d.p}» sale en frases con…`, xd + (est ? 4 : 0), y0 + 30, { tam: 15, peso: 600, alfa: pc });
+      g.texto(`"${d.p}" appears in sentences with…`, xd + (est ? 4 : 0), y0 + 30, { tam: 15, peso: 600, alfa: pc });
       const cw = (wd - 12) / 3, ch = est ? 38 : 40;
       PALABRAS.forEach((s, j) => {
         const x = xd + (j % 3) * (cw + 6), y = y0 + 52 + Math.floor(j / 3) * (ch + 8), yo = j === d.i, si = !yo && juntas(v.frases, d.i, j) > 0;
         g.caja(x, y, cw, ch, { relleno: yo ? 'marcador' : si ? 'd1' : 'panel', color: yo ? 'marcadorTinta' : si ? 'd1' : 'lineaFuerte', raya: yo || si ? [] : [4, 4], grosor: 1.5, alfa: pc });
         g.texto(s, x + cw / 2, y + ch / 2, { alin: 'center', tam: 14, peso: 600, color: yo ? 'marcadorTinta' : si ? 'fondo' : 'suave', alfa: pc });
-        if (!yo && f(2) === 1) g.zona(x, y, cw, ch, 'frases', alternar(d.i, j), { puesto: si, etiqueta: `«${d.p}» y «${s}» salen juntas` });
+        if (!yo && f(2) === 1) g.zona(x, y, cw, ch, 'frases', alternar(d.i, j), { puesto: si, etiqueta: `"${d.p}" and "${s}" appear together` });
       });
     }
 
     // Parecidos, a los dos lados del cero
     if (p3 > 0) {
       const x = xd, x0 = x + 70 + (wd - 122) / 2, bw = (wd - 122) / 2, paso = est ? 22 : 35, filas = p4 > 0 ? d.orden : [d.orden[0], d.orden.at(-1)];
-      g.texto(`Parecido con ${d.nombre}`, x, y0 - 14, { tam: 14, color: 'suave', alfa: p3 });
+      g.texto(`Similarity to ${d.nombre}`, x, y0 - 14, { tam: 14, color: 'suave', alfa: p3 });
       filas.forEach((o, i) => {
         const a = p4 > 0 ? turno(p4, i, filas.length) : p3, yy = y0 + 14 + i * paso, l = bw * Math.abs(o.c) * a;
         g.texto(o.q, x, yy, { tam: 15, peso: i ? 450 : 650, alfa: a });

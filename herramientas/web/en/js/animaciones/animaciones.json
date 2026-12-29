@@ -1,0 +1,16 @@
+{
+ "No existe la animación «${nombre}».": "There is no animation called \"${nombre}\".",
+ "No se ha podido cargar esta animación. Recarga la página para volver a intentarlo.": "This animation could not be loaded. Reload the page to try again.",
+ "Anterior": "Previous",
+ "Momento de la animación": "Moment in the animation",
+ "Restablecer": "Reset",
+ "Ver una solución": "See a solution",
+ "Conseguido.": "Done!",
+ "Reto.": "Challenge.",
+ "Paso ${this.paso + 1} de ${this.n}": "Step ${this.paso + 1} of ${this.n}",
+ "Empezar de nuevo": "Start again",
+ "Siguiente paso": "Next step",
+ "Pausar": "Pause",
+ "Reproducir": "Play",
+ "código:String(x).replace('.', ',')": "String(x)"
+}
