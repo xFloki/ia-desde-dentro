@@ -2,6 +2,10 @@
 
 You ask questions to a folder of texts, and each answer comes with the exact sentence that backs it up, checked by the program.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/chat-con-documentos.html"><img src="../../docs/readme/proyectos/chat-con-documentos.gif" width="640" alt="Chat with your documents: Ask your texts and it points to the exact sentence."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: documentos -->

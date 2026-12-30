@@ -2,6 +2,10 @@
 
 A small network that recognises the digits you draw, trained with the course's engine.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/lee-tu-letra.html"><img src="../../docs/readme/proyectos/lee-tu-letra.gif" width="640" alt="Read your handwriting: Write a digit and it reads it."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: letra -->

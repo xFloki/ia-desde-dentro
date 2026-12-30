@@ -2,6 +2,10 @@
 
 A snake that cannot play. Nobody tells it the rules: it only gets a reward when it eats and a punishment when it dies. Game by game, it fills in a table of 216 numbers, and with it ends up playing as well as a rule written by hand.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/serpiente-que-aprende.html"><img src="../../docs/readme/proyectos/serpiente-que-aprende.gif" width="640" alt="The snake that learns: A snake learns to play from rewards alone."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: serpiente -->

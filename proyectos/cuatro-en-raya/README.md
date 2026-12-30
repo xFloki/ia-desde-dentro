@@ -2,6 +2,10 @@
 
 Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/cuatro-en-raya.html"><img src="../../docs/readme/proyectos/cuatro-en-raya.gif" width="640" alt="Cuatro en raya: Juega contra una red que aprendió sola."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: raya -->

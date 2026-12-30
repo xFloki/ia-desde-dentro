@@ -2,6 +2,10 @@
 
 Te pide que dibujes un gato y tienes veinte segundos para que una red pequeña lo reconozca. Mira cada trazo mientras lo haces y va cambiando de opinión.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-mi-dibujo.html"><img src="../../docs/readme/proyectos/adivina-mi-dibujo.gif" width="640" alt="Dibuja y lo adivina: Dibuja, y una red lo adivina antes de que acabes."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: adivina -->

@@ -2,6 +2,10 @@
 
 Ochenta coches que empiezan estrellándose y en unas pocas generaciones dan la vuelta solos, sin que nadie les explique nada.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/coche-que-aprende.html"><img src="../../docs/readme/proyectos/coche-que-aprende.gif" width="640" alt="Coches que aprenden a conducir: Ochenta coches aprenden a dar la vuelta solos."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: coches -->

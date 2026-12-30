@@ -2,6 +2,10 @@
 
 Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/agente-de-archivos.html"><img src="../../docs/readme/proyectos/agente-de-archivos.gif" width="640" alt="Agente de archivos: Un agente ordena tu carpeta, pide permiso y sabe deshacer."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: ordenar -->

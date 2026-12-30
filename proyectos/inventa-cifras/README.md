@@ -2,6 +2,10 @@
 
 Pides un número y una red lo saca de una imagen de puro ruido. Es la idea que hay detrás de los programas que dibujan a partir de una frase, en pequeño y entera.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/inventa-cifras.html"><img src="../../docs/readme/proyectos/inventa-cifras.gif" width="640" alt="Inventa cifras: Una red saca cifras de una imagen de puro ruido."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: inventar -->

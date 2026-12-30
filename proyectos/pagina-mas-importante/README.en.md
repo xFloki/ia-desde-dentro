@@ -2,6 +2,10 @@
 
 Give it a folder of pages that link to each other, such as a website, a wiki or your notes, and it tells you which are the most important. It does not read what they say: it only looks at who links to whom. It is the idea Google started with, PageRank.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/pagina-mas-importante.html"><img src="../../docs/readme/proyectos/pagina-mas-importante.gif" width="640" alt="The most important page: PageRank: which page matters most, without reading it."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: pagerank -->

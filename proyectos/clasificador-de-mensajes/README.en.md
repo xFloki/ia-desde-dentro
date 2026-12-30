@@ -2,6 +2,10 @@
 
 It shares out customer messages among five teams, explains why and warns you when it is unsure.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/clasificador-de-mensajes.html"><img src="../../docs/readme/proyectos/clasificador-de-mensajes.gif" width="640" alt="Message classifier: Routes messages to teams and warns when unsure."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: clasificador -->

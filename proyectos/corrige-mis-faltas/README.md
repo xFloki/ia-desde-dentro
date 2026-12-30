@@ -2,6 +2,10 @@
 
 Escribe con faltas y las corrige mientras escribes. No sabe gramática ni tiene diccionario: ha leído el Quijote y este curso, ha contado cuántas veces sale cada palabra y sabe cómo suele equivocarse la gente. Con eso arregla «tambien», «aprobechar» y «hechar».
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/corrige-mis-faltas.html"><img src="../../docs/readme/proyectos/corrige-mis-faltas.gif" width="640" alt="Corrige mis faltas: Corrige tus faltas sin saber gramática."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: corrector -->

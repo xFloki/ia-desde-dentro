@@ -150,34 +150,108 @@ def boton(texto: str, principal: bool) -> str:
 
 
 WEB = "https://xfloki.github.io/ia-desde-dentro/"
+LISTA = RAIZ / "herramientas" / "web" / "readme.json"
+CARPETAS = {
+    "es": {
+        "proyectos": ("Proyectos", "Dieciocho programas completos que juntan varios módulos. Pulsa el dibujo para probarlo en la web, "
+                      "sin instalar nada, o el nombre para ver su código y cómo funciona."),
+        "modulos": ("Módulos", "Los 33 módulos del curso, en siete bloques. Cada uno responde a una pregunta y tiene su explicación, "
+                    "sus programas, una animación, un laboratorio y ejercicios que se corrigen solos en la web."),
+        "volver": "Volver al inicio",
+    },
+    "en": {
+        "proyectos": ("Projects", "Eighteen complete programs that bring several modules together. Click the picture to try it on the "
+                      "website, with nothing to install, or the name to see its code and how it works."),
+        "modulos": ("Modules", "The 33 modules of the course, in seven blocks. Each one answers a question and has its explanation, its "
+                    "programs, an animation, a lab and exercises that mark themselves on the website."),
+        "volver": "Back to the start",
+    },
+}
 
 
-def galeria(idioma: str, por_fila: int = 2) -> str:
-    """La rejilla de proyectos: GIF que lleva a probarlo en la web, nombre que lleva al código."""
-    lista = json.loads((RAIZ / "herramientas" / "web" / "readme.json").read_text(encoding="utf-8"))["proyectos"]
+def leer(ruta: Path) -> str:
+    return ruta.read_text(encoding="utf-8")
+
+
+def frases() -> list:
+    return json.loads(leer(LISTA))["proyectos"]
+
+
+def titulo_proyecto(slug: str, idioma: str) -> str:
+    readme = "README.md" if idioma == "es" else "README.en.md"
+    return leer(RAIZ / "proyectos" / slug / readme).split("\n", 1)[0].lstrip("# ").strip()
+
+
+def galeria(idioma: str, por_fila: int = 2, raiz: str = "") -> str:
+    """La rejilla de proyectos: GIF que lleva a probarlo en la web, nombre que lleva al código.
+
+    `raiz` es el camino desde el README que la contiene hasta la raíz del repositorio."""
     web = WEB + ("" if idioma == "es" else "en/")
+    readme = "README.md" if idioma == "es" else "README.en.md"
     celdas = []
-    for slug, es, en in lista:
-        readme = "README.md" if idioma == "es" else "README.en.md"
-        titulo = (RAIZ / "proyectos" / slug / readme).read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").strip()
-        frase = es if idioma == "es" else en
-        celdas.append(f'<td width="50%" valign="top"><a href="{web}proyectos/{slug}.html"><img src="docs/readme/proyectos/{slug}.gif" '
-                      f'width="100%" alt="{escape(titulo)}: {escape(frase)}"></a><br><b><a href="proyectos/{slug}/{readme}">{escape(titulo)}</a></b>'
+    for slug, es, en in frases():
+        titulo, frase = titulo_proyecto(slug, idioma), es if idioma == "es" else en
+        celdas.append(f'<td width="50%" valign="top"><a href="{web}proyectos/{slug}.html"><img src="{raiz}docs/readme/proyectos/{slug}.gif" '
+                      f'width="100%" alt="{escape(titulo)}: {escape(frase)}"></a><br><b><a href="{raiz}proyectos/{slug}/{readme}">{escape(titulo)}</a></b>'
                       f'<br>{escape(frase)}</td>')
     # Una tabla por fila: GitHub pinta de gris las filas pares de cada tabla.
     return "\n".join("<table><tr>\n" + "\n".join(celdas[i:i + por_fila]) + "\n</tr></table>" for i in range(0, len(celdas), por_fila))
 
 
-def poner_galeria():
-    for idioma, nombre in (("es", "README.md"), ("en", "README.en.md")):
-        ruta = RAIZ / nombre
-        texto, tabla = ruta.read_text(encoding="utf-8"), galeria(idioma).replace("\\", "\\\\")
-        nuevo = re.sub(r"(<!-- galeria -->\n).*?(<!-- /galeria -->)", rf"\g<1>{tabla}\n\g<2>", texto, flags=re.S)
-        ruta.write_text(nuevo, encoding="utf-8", newline="\n")
+def con_galeria(texto: str, idioma: str) -> str:
+    tabla = galeria(idioma).replace("\\", "\\\\")
+    return re.sub(r"(<!-- galeria -->\n).*?(<!-- /galeria -->)", rf"\g<1>{tabla}\n\g<2>", texto, flags=re.S)
+
+
+def con_gif(texto: str, slug: str, idioma: str) -> str:
+    """El GIF del proyecto, tras la entradilla de su README. La web lo quita: allí está el laboratorio."""
+    web = WEB + ("" if idioma == "es" else "en/")
+    frase = {s: (es, en) for s, es, en in frases()}[slug][0 if idioma == "es" else 1]
+    bloque = (f'<!-- gif -->\n<a href="{web}proyectos/{slug}.html"><img src="../../docs/readme/proyectos/{slug}.gif" width="640" '
+              f'alt="{escape(titulo_proyecto(slug, idioma))}: {escape(frase)}"></a>\n<!-- /gif -->')
+    texto = re.sub(r"\n*<!-- gif -->.*?<!-- /gif -->\n*", "\n\n", texto, flags=re.S)
+    titulo, resto = texto.split("\n", 1)
+    entradilla, _, cuerpo = resto.strip().partition("\n\n")
+    return f"{titulo}\n\n{entradilla}\n\n{bloque}\n\n{cuerpo}\n"
+
+
+def carpeta_proyectos(idioma: str) -> str:
+    t = CARPETAS[idioma]
+    titulo, texto = t["proyectos"]
+    inicio = "../README.md" if idioma == "es" else "../README.en.md"
+    return f"# {titulo}\n\n{texto}\n\n{galeria(idioma, raiz='../').replace('../proyectos/', '')}\n\n[{t['volver']}]({inicio})\n"
+
+
+def carpeta_modulos(idioma: str) -> str:
+    """Lo mismo que el temario de la portada, con los enlaces vistos desde modulos/."""
+    t = CARPETAS[idioma]
+    titulo, texto = t["modulos"]
+    portada = leer(RAIZ / ("README.md" if idioma == "es" else "README.en.md"))
+    temario = re.search(r"<!-- temario -->\n(.*?)<!-- /temario -->", portada, re.S)[1].strip().replace("](modulos/", "](")
+    mapa = "docs/diagramas" if idioma == "es" else "docs/en/diagramas"
+    inicio = "../README.md" if idioma == "es" else "../README.en.md"
+    imagen = (f'<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="../{mapa}/00-mapa-del-curso-oscuro.svg">\n'
+              f'  <img alt="{titulo}" src="../{mapa}/00-mapa-del-curso-claro.svg" width="100%">\n</picture>')
+    return f"# {titulo}\n\n{texto}\n\n{imagen}\n\n{temario}\n\n[{t['volver']}]({inicio})\n"
+
+
+def textos() -> dict[Path, str]:
+    """Todos los Markdown que escribe este programa, con lo que deben contener."""
+    salida = {}
+    for idioma, sufijo in (("es", ""), ("en", ".en")):
+        portada = RAIZ / f"README{sufijo}.md"
+        salida[portada] = con_galeria(leer(portada), idioma)
+        salida[RAIZ / "proyectos" / f"README{sufijo}.md"] = carpeta_proyectos(idioma)
+        salida[RAIZ / "modulos" / f"README{sufijo}.md"] = carpeta_modulos(idioma)
+        for slug, *_ in frases():
+            ruta = RAIZ / "proyectos" / slug / f"README{sufijo}.md"
+            salida[ruta] = con_gif(leer(ruta), slug, idioma)
+    return salida
 
 
 def main():
-    poner_galeria()
+    for ruta, texto in textos().items():
+        ruta.write_text(texto, encoding="utf-8", newline="\n")
     SALIDA.mkdir(parents=True, exist_ok=True)
     inicio, pasos = muestra()
     for idioma, t in TEXTOS.items():

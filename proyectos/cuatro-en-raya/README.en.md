@@ -2,6 +2,10 @@
 
 A network that has learned to play on its own, without seeing human games or any strategy advice. Play against it.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/cuatro-en-raya.html"><img src="../../docs/readme/proyectos/cuatro-en-raya.gif" width="640" alt="Connect Four: Play against a network that taught itself."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: raya -->

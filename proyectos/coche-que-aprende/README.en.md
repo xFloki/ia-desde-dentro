@@ -2,6 +2,10 @@
 
 Eighty cars that start out crashing and within a few generations go round the track on their own, without anyone explaining anything to them.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/coche-que-aprende.html"><img src="../../docs/readme/proyectos/coche-que-aprende.gif" width="640" alt="Cars that learn to drive: Eighty cars learn to lap the track on their own."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: coches -->

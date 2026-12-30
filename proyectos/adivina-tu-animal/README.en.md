@@ -2,6 +2,10 @@
 
 Think of an animal and answer yes or no. The program guesses it in about nine questions, and nobody has told it in what order to ask them: each time it chooses the one it expects to learn most from. If it fails, you tell it which one it was and it learns it.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/adivina-tu-animal.html"><img src="../../docs/readme/proyectos/adivina-tu-animal.gif" width="640" alt="Guess your animal: Think of an animal: it guesses it in about nine questions."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: animal -->

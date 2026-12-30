@@ -2,6 +2,10 @@
 
 You ask for a number and a network brings it out of an image of pure noise. It is the idea behind the programs that draw from a sentence, small and complete.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/inventa-cifras.html"><img src="../../docs/readme/proyectos/inventa-cifras.gif" width="640" alt="Invent digits: A network pulls digits out of pure noise."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: inventar -->

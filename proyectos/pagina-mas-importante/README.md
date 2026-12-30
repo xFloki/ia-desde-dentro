@@ -2,6 +2,10 @@
 
 Dale una carpeta con páginas que se enlazan entre sí, como una web, una wiki o tus apuntes, y te dice cuáles son las más importantes. No lee lo que dicen: solo mira quién enlaza a quién. Es la idea con la que empezó Google, PageRank.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/pagina-mas-importante.html"><img src="../../docs/readme/proyectos/pagina-mas-importante.gif" width="640" alt="La página más importante: PageRank: qué página importa más, sin leerla."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: pagerank -->

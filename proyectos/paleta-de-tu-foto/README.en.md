@@ -2,6 +2,10 @@
 
 Give it a photo and it extracts its main colours. Then it paints it again using only those. Nobody tells it which colours to look for: it groups the pixels that look alike, round after round, and in the lab you can see how it does it.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/paleta-de-tu-foto.html"><img src="../../docs/readme/proyectos/paleta-de-tu-foto.gif" width="640" alt="The palette of your photo: Finds the main colours of your photo."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: paleta -->

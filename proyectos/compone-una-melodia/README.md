@@ -2,6 +2,10 @@
 
 Toca cuatro notas al piano y una red pequeña sigue la canción, con sus acordes. También compone sola. Es el mismo GPT que en este curso escribe letra a letra como el Quijote, sin cambiarle una línea.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/compone-una-melodia.html"><img src="../../docs/readme/proyectos/compone-una-melodia.gif" width="640" alt="Compone una melodía: Toca cuatro notas y un GPT sigue la canción."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: componer -->

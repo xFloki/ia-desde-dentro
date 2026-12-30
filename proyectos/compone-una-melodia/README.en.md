@@ -2,6 +2,10 @@
 
 Play four notes on the piano and a small network carries on with the tune, chords included. It also composes on its own. It is the same GPT that in this course writes letter by letter like *Don Quixote*, without a single line changed.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/compone-una-melodia.html"><img src="../../docs/readme/proyectos/compone-una-melodia.gif" width="640" alt="Compose a melody: Play four notes and a GPT carries on the tune."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: componer -->

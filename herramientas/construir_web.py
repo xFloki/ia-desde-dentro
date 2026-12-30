@@ -387,6 +387,7 @@ def leer_proyectos() -> list[dict]:
     proyectos = []
     for slug in TEMARIO["proyectos"]:
         titulo, resto = idiomas.fuente(RAIZ / "proyectos" / slug / "README.md").read_text(encoding="utf-8").split("\n", 1)
+        resto = re.sub(r"<!-- gif -->.*?<!-- /gif -->", "", resto, flags=re.S)  # el GIF es para GitHub; en la web está el laboratorio
         entradilla, _, cuerpo = resto.strip().partition("\n\n")
         proyectos.append(dict(slug=slug, titulo=titulo.removeprefix("# ").strip(), entradilla=entradilla, cuerpo=cuerpo,
                               lab=(re.findall(r"<!-- laboratorio: ([\w-]+)", cuerpo) or [None])[0]))

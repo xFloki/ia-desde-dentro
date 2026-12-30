@@ -2,6 +2,10 @@
 
 Escribe una frase y adivina en qué idioma está, entre 17, mientras escribes. No sabe ni una palabra de ninguno: solo cuenta qué trozos de letras son típicos de cada uno. «th» suena a inglés, «ñ» a español y «ää» a finés. Si se equivoca, se lo enseñas y aprende al momento.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-el-idioma.html"><img src="../../docs/readme/proyectos/adivina-el-idioma.gif" width="640" alt="Adivina el idioma: Adivina el idioma, entre 17, mientras escribes."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: idiomas -->

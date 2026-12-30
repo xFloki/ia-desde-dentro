@@ -2,6 +2,10 @@
 
 Write a secret message and encrypt it by swapping each letter for another: a for q, b for m... There are more possible keys than stars in the observable universe, and even so this program cracks it in a couple of seconds without knowing the key. All it knows about Spanish is which letter usually follows which, so write your message in Spanish.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/descifra-el-mensaje.html"><img src="../../docs/readme/proyectos/descifra-el-mensaje.gif" width="640" alt="Crack the message: Cracks a cipher without knowing the key."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: cifra -->

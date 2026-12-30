@@ -2,6 +2,10 @@
 
 An agent that tidies a folder without being able to leave it, that asks for permission and knows how to undo what it has done.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/agente-de-archivos.html"><img src="../../docs/readme/proyectos/agente-de-archivos.gif" width="640" alt="File agent: An agent tidies your folder, asks first and can undo."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: ordenar -->

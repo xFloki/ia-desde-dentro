@@ -2,6 +2,10 @@
 
 Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/clasificador-de-mensajes.html"><img src="../../docs/readme/proyectos/clasificador-de-mensajes.gif" width="640" alt="Clasificador de mensajes: Reparte mensajes entre equipos y avisa cuando duda."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: clasificador -->

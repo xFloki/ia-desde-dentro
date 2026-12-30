@@ -2,6 +2,10 @@
 
 Una serpiente que no sabe jugar. Nadie le dice las reglas: solo recibe un premio cuando come y un castigo cuando muere. Partida a partida, rellena una tabla de 216 números, y con ella acaba jugando tan bien como una regla escrita a mano.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/serpiente-que-aprende.html"><img src="../../docs/readme/proyectos/serpiente-que-aprende.gif" width="640" alt="La serpiente que aprende: Una serpiente aprende a jugar solo con premios."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: serpiente -->

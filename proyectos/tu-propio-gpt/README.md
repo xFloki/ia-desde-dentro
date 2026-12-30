@@ -2,6 +2,10 @@
 
 Entrena un modelo de lenguaje con el texto que quieras y descubre si aprende o copia.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/tu-propio-gpt.html"><img src="../../docs/readme/proyectos/tu-propio-gpt.gif" width="640" alt="Tu propio GPT: Entrena un GPT con tu texto y mira si aprende o copia."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: migpt -->

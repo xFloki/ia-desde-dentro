@@ -2,6 +2,10 @@
 
 Make a gesture in front of the camera, press a button, and in a second and a half it has learned it. With three gestures you can play without touching the keyboard.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/ensena-tus-gestos.html"><img src="../../docs/readme/proyectos/ensena-tus-gestos.gif" width="640" alt="Teach it your gestures: Teach it three gestures on camera and play."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: gestos -->

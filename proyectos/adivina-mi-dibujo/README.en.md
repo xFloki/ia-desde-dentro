@@ -2,6 +2,10 @@
 
 It asks you to draw a cat and you have twenty seconds for a small network to recognise it. It looks at every stroke as you make it and keeps changing its mind.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/adivina-mi-dibujo.html"><img src="../../docs/readme/proyectos/adivina-mi-dibujo.gif" width="640" alt="Draw and it guesses: Draw, and a network guesses it before you finish."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: adivina -->

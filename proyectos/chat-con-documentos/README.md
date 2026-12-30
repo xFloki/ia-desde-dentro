@@ -2,6 +2,10 @@
 
 Preguntas a una carpeta de textos y cada respuesta trae la frase exacta que la respalda, comprobada por el programa.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/chat-con-documentos.html"><img src="../../docs/readme/proyectos/chat-con-documentos.gif" width="640" alt="Chat con tus documentos: Pregunta a tus textos y te señala la frase exacta."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: documentos -->

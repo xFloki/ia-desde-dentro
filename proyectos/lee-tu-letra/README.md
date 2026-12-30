@@ -2,6 +2,10 @@
 
 Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/lee-tu-letra.html"><img src="../../docs/readme/proyectos/lee-tu-letra.gif" width="640" alt="Lee tu letra: Escribe una cifra y la reconoce."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: letra -->

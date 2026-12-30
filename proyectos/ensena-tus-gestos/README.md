@@ -2,6 +2,10 @@
 
 Haz un gesto delante de la cámara, pulsa un botón, y en segundo y medio lo ha aprendido. Con tres gestos puedes jugar sin tocar el teclado.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/ensena-tus-gestos.html"><img src="../../docs/readme/proyectos/ensena-tus-gestos.gif" width="640" alt="Enséñale tus gestos: Enséñale tres gestos con la cámara y juega."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: gestos -->

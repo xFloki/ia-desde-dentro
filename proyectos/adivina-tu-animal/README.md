@@ -2,6 +2,10 @@
 
 Piensa en un animal y contesta sí o no. El programa lo adivina en unas nueve preguntas, y nadie le ha dicho en qué orden hacerlas: cada vez elige la que más espera aprender. Si falla, le dices cuál era y lo aprende.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-tu-animal.html"><img src="../../docs/readme/proyectos/adivina-tu-animal.gif" width="640" alt="Adivina tu animal: Piensa en un animal: lo adivina en unas nueve preguntas."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: animal -->

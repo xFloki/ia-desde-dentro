@@ -2,6 +2,10 @@
 
 You write with spelling mistakes, in Spanish, and it corrects them as you type. It knows no grammar and has no dictionary: it has read *Don Quixote* and this course, has counted how many times each word appears and knows how people tend to get things wrong. With that it fixes "tambien", "aprobechar" and "hechar".
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/corrige-mis-faltas.html"><img src="../../docs/readme/proyectos/corrige-mis-faltas.gif" width="640" alt="Fix my spelling: Fixes your spelling without knowing grammar."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: corrector -->

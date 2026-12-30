@@ -2,6 +2,10 @@
 
 Type a sentence and it guesses which language it is in, out of 17, as you type. It does not know a single word of any of them: it only counts which bits of letters are typical of each one. "th" sounds English, "ñ" Spanish and "ää" Finnish. If it gets one wrong, you teach it and it learns on the spot.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/adivina-el-idioma.html"><img src="../../docs/readme/proyectos/adivina-el-idioma.gif" width="640" alt="Guess the language: Guesses the language, out of 17, as you type."></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: idiomas -->

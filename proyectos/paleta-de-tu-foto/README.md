@@ -2,6 +2,10 @@
 
 Dale una foto y saca sus colores principales. Luego la vuelve a pintar usando solo esos. Nadie le dice qué colores buscar: agrupa los píxeles que se parecen, vuelta a vuelta, y en el laboratorio se ve cómo lo hace.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/paleta-de-tu-foto.html"><img src="../../docs/readme/proyectos/paleta-de-tu-foto.gif" width="640" alt="La paleta de tu foto: Saca los colores principales de tu foto."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: paleta -->

@@ -2,6 +2,10 @@
 
 Escribe un mensaje secreto y cífralo cambiando cada letra por otra: la a por la q, la b por la m... Hay más claves posibles que estrellas en el universo observable, y aun así este programa lo descifra en un par de segundos sin conocer la clave. Lo único que sabe de español es qué letra suele ir detrás de cuál.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/proyectos/descifra-el-mensaje.html"><img src="../../docs/readme/proyectos/descifra-el-mensaje.gif" width="640" alt="Descifra el mensaje: Rompe un cifrado sin conocer la clave."></a>
+<!-- /gif -->
+
 ## Pruébalo
 
 <!-- laboratorio: cifra -->

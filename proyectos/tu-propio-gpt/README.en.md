@@ -2,6 +2,10 @@
 
 Train a language model on any text you like and find out whether it learns or copies.
 
+<!-- gif -->
+<a href="https://xfloki.github.io/ia-desde-dentro/en/proyectos/tu-propio-gpt.html"><img src="../../docs/readme/proyectos/tu-propio-gpt.gif" width="640" alt="Your own GPT: Train a GPT on your text: does it learn or copy?"></a>
+<!-- /gif -->
+
 ## Try it
 
 <!-- laboratorio: migpt -->
