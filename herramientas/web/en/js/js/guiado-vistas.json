@@ -1,0 +1,14 @@
+{
+ "Repetir": "Replay",
+ "Pausa": "Pause",
+ "Seguir": "Resume",
+ "Momento": "Moment",
+ "${a} de ${b}": "${a} of ${b}",
+ "Descargar esta imagen": "Download this image",
+ "mi-foto.png": "my-photo.png",
+ "Echar en la columna ${n}": "Drop in column ${n}",
+ "La imagen": "The image",
+ "Los píxeles, colocados según su color": "The pixels, placed by colour",
+ "${y} según ${x}": "${y} by ${x}",
+ "código:.toFixed(1).replace(\".\", \",\")": ".toFixed(1)"
+}

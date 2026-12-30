@@ -5,13 +5,13 @@ import { parar, preparado } from "./python.js";
 import { VISTAS, pizarra } from "./guiado-vistas.js";
 
 const T = {
-  escenario: "Lo que hace tu código", tuyo: "Con tu código", acabado: "Así quedará", quien: "Qué código se ejecuta",
-  muestra: "Esto es lo que tendrás al terminar este paso. Pulsa para tocarlo.", arrancar: "Ponlo en marcha", cargando: "Preparando Python. La primera vez tarda unos segundos.",
-  corriendo: "Calculando…", roto: f => `Tu código aún no llega hasta aquí. ${f}`, lento: "Tarda demasiado. ¿Hay un bucle que no termina?",
-  siguiente: t => `Siguiente: ${t}`, final: "Ver mi proyecto terminado", hecho: "Hecho", jugar: "Jugar", otraPartida: "Jugar otra vez", pausa: "Pausa",
-  arriba: "Arriba", abajo: "Abajo", izquierda: "Izquierda", derecha: "Derecha", borrar: "Borrar el dibujo", quitarFoto: "Volver a la de ejemplo",
-  faltan: n => n === 1 ? "Te falta un paso. Si descargas ya el programa, ese lleva nuestra solución." : `Te faltan ${n} pasos. Si descargas ya el programa, esos llevan nuestra solución.`,
-  tuyoEntero: "Todas las funciones que lleva las has escrito tú.", descargar: "Descargar mi programa", copiar: "Copiar el programa", copiado: "Copiado",
+  escenario: "What your code does", tuyo: "With your code", acabado: "How it will look", quien: "Which code runs",
+  muestra: "This is what you will have after this step. Press to try it.", arrancar: "Start it", cargando: "Getting Python ready. The first time takes a few seconds.",
+  corriendo: "Working it out…", roto: f => `Your code does not get this far yet. ${f}`, lento: "It is taking too long. Is there a loop that never ends?",
+  siguiente: t => `Next: ${t}`, final: "See my finished project", hecho: "Done", jugar: "Play", otraPartida: "Play again", pausa: "Pause",
+  arriba: "Up", abajo: "Down", izquierda: "Left", derecha: "Right", borrar: "Erase the drawing", quitarFoto: "Back to the sample",
+  faltan: n => n === 1 ? "You have one step left. If you download the program now, that one carries our solution." : `You have ${n} steps left. If you download the program now, those carry our solution.`,
+  tuyoEntero: "You wrote every function in it.", descargar: "Download my program", copiar: "Copy the program", copiado: "Copied",
 };
 const taller = document.querySelector("[data-guiado]"), slug = taller.dataset.guiado, otro = document.documentElement.lang === "es" ? "" : "." + document.documentElement.lang;
 const traer = async nombre => { const r = await fetch(new URL(`../../datos/guiados/${nombre}.json`, import.meta.url)); if (!r.ok) throw new Error(nombre); return r.json(); };

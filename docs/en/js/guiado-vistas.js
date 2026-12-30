@@ -10,9 +10,9 @@ const svg = (etiqueta, atributos = {}, ...hijos) => {
 };
 
 export const T = {
-  repetir: "Repetir", pausa: "Pausa", seguir: "Seguir", momento: "Momento", de: (a, b) => `${a} de ${b}`,
-  descargar: "Descargar esta imagen", archivo: "mi-foto.png", columna: n => `Echar en la columna ${n}`,
-  foto: "La imagen", nube: "Los píxeles, colocados según su color", grafica: (y, x) => `${y} según ${x}`,
+  repetir: "Replay", pausa: "Pause", seguir: "Resume", momento: "Moment", de: (a, b) => `${a} of ${b}`,
+  descargar: "Download this image", archivo: "my-photo.png", columna: n => `Drop in column ${n}`,
+  foto: "The image", nube: "The pixels, placed by colour", grafica: (y, x) => `${y} by ${x}`,
 };
 
 // ---------------------------------------------------------------- fotogramas
@@ -124,7 +124,7 @@ function curva(v) {
   s.append(svg("path", { d: `M0 0V${H}H${W}`, class: "eje" }));
   for (const serie of v.series) s.append(svg("path", { d: "M" + serie.valores.map((y, i) => `${X(i).toFixed(1)} ${Y(y).toFixed(1)}`).join("L"), class: "linea" }));
   const punto = v.punto ? [v.punto[0] * W, Y(Math.min(alto, v.punto[1]))] : [X(n - 1), Y(v.series[0].valores.at(-1))]; s.append(svg("circle", { cx: punto[0], cy: punto[1], r: 6, class: "punto" }));
-  const x = svg("text", { x: W, y: H + 24, "text-anchor": "end" }), y = svg("text", { x: 6, y: 12 }); x.textContent = v.x + " →"; y.textContent = v.punto ? "" : alto.toFixed(1).replace(".", ","); s.append(x, y);
+  const x = svg("text", { x: W, y: H + 24, "text-anchor": "end" }), y = svg("text", { x: 6, y: 12 }); x.textContent = v.x + " →"; y.textContent = v.punto ? "" : alto.toFixed(1); s.append(x, y);
   return el("div", {}, ...rotulo(v.y), s);
 }
 function mapas(v) {

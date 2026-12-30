@@ -1,25 +1,25 @@
 {
  "archivo": "mi_serpiente.py",
- "motor": "\"\"\"Una serpiente que aprende sola. Las reglas del juego: las funciones que faltan las escribes tú.\"\"\"\n\nimport random\n\nLADO = 10\nRUMBOS = [(0, -1), (1, 0), (0, 1), (-1, 0)]  # arriba, derecha, abajo, izquierda: lo que cambian x e y\nSIGUE, IZQUIERDA, DERECHA = GIROS = (0, 1, 2)\nRITMO = 0.2     # cuánto cambia la tabla con cada experiencia\nPACIENCIA = 0.9  # cuánto cuenta lo que venga después\n\n\ndef girar(rumbo, giro):\n    return (rumbo + (0, -1, 1)[giro]) % 4\n\n\ndef poner_comida(cuerpo):\n    return random.choice([(x, y) for x in range(LADO) for y in range(LADO) if (x, y) not in cuerpo])\n\n\ndef partida_nueva():\n    cuerpo = [(5, 5), (5, 6), (5, 7)]  # la primera casilla es la cabeza\n    return dict(cuerpo=cuerpo, rumbo=0, comida=poner_comida(cuerpo), comidas=0, hambre=0, viva=True)\n\n\ndef vecina(cuerpo, rumbo, giro):\n    \"\"\"La casilla que pisaría la cabeza si hiciera ese giro.\"\"\"\n    return avanzar(cuerpo[0], girar(rumbo, giro))\n\n\ndef donde(cabeza, rumbo, comida):\n    \"\"\"La comida vista desde la cabeza: (delante 1 o detrás -1, derecha 1 o izquierda -1). Un 0 es a la misma altura.\"\"\"\n    dx, dy = comida[0] - cabeza[0], comida[1] - cabeza[1]\n    fx, fy = RUMBOS[rumbo]\n    signo = lambda n: (n > 0) - (n < 0)  # noqa: E731\n    return signo(dx * fx + dy * fy), signo(dy * fx - dx * fy)\n\n\ndef mover(p, giro):\n    \"\"\"Da un paso y devuelve (ha comido, ha muerto).\"\"\"\n    p[\"rumbo\"] = girar(p[\"rumbo\"], giro)\n    casilla = avanzar(p[\"cuerpo\"][0], p[\"rumbo\"])\n    p[\"hambre\"] += 1\n    choque = choca(casilla, p[\"cuerpo\"]) if \"choca\" in globals() else False\n    if choque or p[\"hambre\"] > LADO * LADO:\n        p[\"viva\"] = False\n        return False, True\n    p[\"cuerpo\"].insert(0, casilla)\n    if casilla != p[\"comida\"]:\n        p[\"cuerpo\"].pop()\n        return False, False\n    p[\"comidas\"], p[\"hambre\"] = p[\"comidas\"] + 1, 0\n    if len(p[\"cuerpo\"]) == LADO * LADO:\n        p[\"viva\"] = False\n    else:\n        p[\"comida\"] = poner_comida(p[\"cuerpo\"])\n    return True, False\n\n\ndef lo_que_ve(p):\n    return mirar(p[\"cuerpo\"], p[\"rumbo\"], p[\"comida\"])\n\n\ndef premio_de_siempre(ha_comido, ha_muerto, se_acerca):\n    return 10 if ha_comido else -10 if ha_muerto else 0\n\n\ndef distancia(p):\n    (x, y), (cx, cy) = p[\"cuerpo\"][0], p[\"comida\"]\n    return abs(x - cx) + abs(y - cy)\n\n\ndef entrenar(tabla, partidas, hechas=0, premiar=premio_de_siempre):\n    \"\"\"Juega y aprende. Al principio prueba mucho al azar; con la experiencia, cada vez menos.\"\"\"\n    comidas = []\n    for n in range(hechas, hechas + partidas):\n        p, explora = partida_nueva(), max(0.01, 0.5 * (1 - n / 200))\n        antes = lo_que_ve(p)\n        while p[\"viva\"]:\n            giro, lejos = elegir(tabla.setdefault(antes, [0, 0, 0]), explora), distancia(p)\n            ha_comido, ha_muerto = mover(p, giro)\n            despues = lo_que_ve(p) if p[\"viva\"] else antes\n            tabla.setdefault(despues, [0, 0, 0])\n            aprender(tabla, antes, giro, premiar(ha_comido, ha_muerto, distancia(p) < lejos), despues, not p[\"viva\"])\n            antes = despues\n        comidas.append(p[\"comidas\"])\n    return comidas\n\n\ndef jugar(tabla, explora=0.0):\n    \"\"\"Una partida entera sin aprender. Devuelve una copia de cada momento.\"\"\"\n    p = partida_nueva()\n    momentos = [dict(p, cuerpo=p[\"cuerpo\"][:])]\n    while p[\"viva\"]:\n        mover(p, elegir(tabla.get(lo_que_ve(p), [0, 0, 0]), explora))\n        momentos.append(dict(p, cuerpo=p[\"cuerpo\"][:]))\n    return momentos",
- "escena": "\"\"\"Lo que comparten las escenas de los proyectos guiados: hablar con la página y empaquetar imágenes.\n\nCada proyecto define `escena(paso, mandos, accion, estado)` y devuelve un diccionario:\n    vistas   lo que se dibuja: tableros, fotos, barras, curvas... (los pinta docs/js/guiado-vistas.js)\n    frase    qué está pasando, en palabras\n    estado   lo que hay que recordar hasta la próxima vez; la página lo guarda y lo devuelve tal cual\n\"\"\"\n\nimport base64\nimport json\n\n\ndef empaquetar(pixeles) -> str:\n    \"\"\"Una matriz de números entre 0 y 255, en texto.\"\"\"\n    return base64.b64encode(np.asarray(pixeles).round().clip(0, 255).astype(np.uint8).tobytes()).decode()\n\n\ndef desempaquetar(texto: str):\n    return np.frombuffer(base64.b64decode(texto), np.uint8)\n\n\ndef escena_json(paso: int, mandos: str, accion: str, estado: str) -> str:\n    return json.dumps(escena(paso, json.loads(mandos), json.loads(accion), json.loads(estado)), ensure_ascii=False)\n\n\ndef dibujar(p, mirando=False):\n    \"\"\"El tablero con su pared alrededor, una letra por casilla.\"\"\"\n    n = LADO + 2\n    casillas = [\"#\" if x in (0, n - 1) or y in (0, n - 1) else \".\" for y in range(n) for x in range(n)]\n\n    def poner(casilla, letra):\n        x, y = casilla[0] + 1, casilla[1] + 1\n        if 0 <= x < n and 0 <= y < n:\n            casillas[y * n + x] = letra\n    if mirando and p[\"viva\"]:\n        for giro in GIROS:\n            casilla = vecina(p[\"cuerpo\"], p[\"rumbo\"], giro)\n            poner(casilla, \"!\" if choca(casilla, p[\"cuerpo\"]) else \"o\")\n    if p[\"viva\"] or p[\"comida\"] not in p[\"cuerpo\"]:\n        poner(p[\"comida\"], \"m\")\n    for casilla in reversed(p[\"cuerpo\"][1:]):\n        if not (mirando and p[\"viva\"] and casilla in [vecina(p[\"cuerpo\"], p[\"rumbo\"], g) for g in GIROS[1:]]):\n            poner(casilla, \"s\")\n    poner(p[\"cuerpo\"][0], \"C\" if p[\"viva\"] else \"X\")\n    return \"\".join(casillas)\n\n\ndef tablero(momentos, mirando=False, ritmo=110, **mas):\n    return dict(tipo=\"tablero\", filas=LADO + 2, columnas=LADO + 2, ritmo=ritmo, fotogramas=[dibujar(p, mirando) for p in momentos],\n                notas=[f\"Comidas: {p['comidas']}\" for p in momentos], etiqueta=\"El tablero de la serpiente\", **mas)\n\n\ndef recortar(momentos, tope=260):\n    return momentos if len(momentos) <= tope else momentos[:tope]\n\n\ndef en_palabras(visto):\n    frente, izquierda, derecha, adelante, lado = visto\n    peligros = [n for n, hay in ((\"delante\", frente), (\"a la izquierda\", izquierda), (\"a la derecha\", derecha)) if hay]\n    comida = [n for n in ({1: \"delante\", -1: \"detrás\"}.get(adelante), {1: \"a la derecha\", -1: \"a la izquierda\"}.get(lado)) if n]\n    return f\"Ve peligro {' y '.join(peligros)}.\" * bool(peligros) + \" \" * bool(peligros) + f\"La comida está {' y '.join(comida)}.\"\n\n\ndef a_mano(paso, accion, estado):\n    \"\"\"Pasos 1 a 3: la llevas tú con las flechas.\"\"\"\n    if estado is None or accion == \"nueva\":\n        random.seed(estado[\"n\"] + 1 if estado else 3)\n        p = {**partida_nueva(), \"n\": estado[\"n\"] + 1 if estado else 3}\n    else:\n        p = {**estado, \"cuerpo\": [tuple(c) for c in estado[\"cuerpo\"]], \"comida\": tuple(estado[\"comida\"])}\n    if isinstance(accion, dict) and p[\"viva\"]:\n        random.seed(p[\"n\"] * 1000 + p[\"comidas\"])\n        quiere = accion.get(\"rumbo\")\n        giro = 0 if quiere is None else {0: 0, 3: 1, 1: 2}.get((quiere - p[\"rumbo\"]) % 4, 0)\n        mover(p, giro)\n    x, y = p[\"cuerpo\"][0]\n    fuera = not (-1 <= x <= LADO and -1 <= y <= LADO)\n    if paso == 1 and fuera:\n        p[\"viva\"] = False\n        frase = \"Se ha ido del tablero: todavía no sabe que hay paredes. Eso lo arreglas en el paso siguiente.\"\n    elif not p[\"viva\"]:\n        frase = \"Se ha muerto de hambre.\" if p[\"hambre\"] > LADO * LADO else f\"Choque. Ha comido {p['comidas']}.\"\n    elif paso == 3:\n        frase = en_palabras(lo_que_ve(p))\n    else:\n        frase = \"Llévala con las flechas del teclado o con los botones.\"\n    return dict(vistas=[tablero([p], paso == 3)], frase=frase, estado=p, vivo=p[\"viva\"])\n\n\ndef leer_tabla(filas):\n    return {tuple(clave): notas for clave, notas in filas}\n\n\ndef media(lista):\n    return sum(lista) / max(1, len(lista))\n\n\ndef con_coma(x, decimales=1):\n    return f\"{x:.{decimales}f}\".replace(\".\", \",\")\n\n\ndef curva(comidas, nombre=\"Comidas por partida\"):\n    \"\"\"Media de cada 10 partidas, para que se vea la tendencia.\"\"\"\n    return dict(tipo=\"curva\", x=\"partidas\", y=nombre, cada=10,\n                series=[dict(nombre=nombre, valores=[media(comidas[i:i + 10]) for i in range(0, len(comidas), 10)])])\n\n\ndef sola(mandos, accion, estado):\n    \"\"\"Paso 4: juega ella, pero todavía no sabe nada.\"\"\"\n    n = (estado or 0) + (accion == \"otra\")\n    random.seed(n)\n    momentos = jugar({}, mandos[\"explora\"] / 100)\n    como = \"de hambre\" if momentos[-1][\"hambre\"] > LADO * LADO else \"chocando\"\n    return dict(vistas=[tablero(recortar(momentos))], estado=n,\n                frase=f\"Ha durado {len(momentos) - 1} pasos, ha comido {momentos[-1]['comidas']} y ha muerto {como}. Su tabla está vacía: aún no sabe nada.\")\n\n\ndef aprendiendo(mandos, accion, estado):\n    \"\"\"Paso 5: entrena, y se ve cómo juega ahora.\"\"\"\n    if estado is None or accion == \"cero\":\n        estado = dict(tabla=[], comidas=[])\n    globals().update(RITMO=mandos[\"ritmo\"] / 100, PACIENCIA=mandos[\"paciencia\"] / 100)\n    tabla, comidas = leer_tabla(estado[\"tabla\"]), estado[\"comidas\"]\n    if accion == \"entrenar\":\n        random.seed(len(comidas))\n        comidas = comidas + entrenar(tabla, 50, len(comidas))\n    random.seed(len(comidas) + 7)\n    momentos = jugar(tabla)\n    frase = (f\"Lleva {len(comidas)} partidas. En las 50 últimas ha comido {con_coma(media(comidas[-50:]))} de media.\" if comidas\n             else \"No ha jugado nunca. Pulsa «Entrenar» y mira cómo cambia.\")\n    vistas = [tablero(recortar(momentos), ritmo=60)] + ([curva(comidas)] if comidas else [])\n    return dict(vistas=vistas, frase=frase, estado=dict(tabla=[[list(k), v] for k, v in tabla.items()], comidas=comidas))\n\n\ndef con_tus_premios(accion, estado):\n    \"\"\"Paso 6: la misma serpiente, educada con otros premios.\"\"\"\n    n = (estado or 0) + (accion == \"otra\")\n    notas, momentos = [], []\n    for premiar in (premio, premio_de_siempre):\n        random.seed(n)\n        tabla = {}\n        entrenar(tabla, 200, premiar=premiar)\n        random.seed(n + 100)\n        partidas = [jugar(tabla) for _ in range(30)]\n        notas.append(media([p[-1][\"comidas\"] for p in partidas]))\n        momentos = momentos or partidas[0]\n    vistas = [tablero(recortar(momentos), ritmo=60),\n              dict(tipo=\"barras\", titulo=\"Comidas por partida, después de 200 partidas de entrenamiento\", elegida=0,\n                   filas=[[nombre, nota, con_coma(nota)] for nombre, nota in zip((\"Con tus premios\", \"Con los del paso 5\"), notas)])]\n    duracion = len(momentos) - 1\n    return dict(vistas=vistas, estado=n, frase=f\"Esta partida ha durado {duracion} pasos y ha comido {momentos[-1]['comidas']}.\")\n\n\ndef escena(paso, mandos, accion, estado):\n    if paso <= 3:\n        return a_mano(paso, accion, estado)\n    if paso == 4:\n        return sola(mandos, accion, estado)\n    return aprendiendo(mandos, accion, estado) if paso == 5 else con_tus_premios(accion, estado)",
- "final": "if __name__ == \"__main__\":\n    tabla = {}\n    for ronda in range(4):\n        comidas = entrenar(tabla, 100, ronda * 100, premio)\n        print(f\"Tras {(ronda + 1) * 100} partidas come {sum(comidas) / len(comidas):.1f} de media.\")\n    ultima = jugar(tabla)[-1]\n    letras = {casilla: \"o\" for casilla in ultima[\"cuerpo\"]} | {ultima[\"cuerpo\"][0]: \"@\", ultima[\"comida\"]: \"*\"}\n    print(\"\\n\".join(\" \".join(letras.get((x, y), \".\") for x in range(LADO)) for y in range(LADO)))\n    print(f\"Una partida suya: ha comido {ultima['comidas']}.\")",
+ "motor": "\"\"\"A snake that teaches itself. The rules of the game: you write the missing functions.\"\"\"\n\nimport random\n\nLADO = 10\nRUMBOS = [(0, -1), (1, 0), (0, 1), (-1, 0)]  # up, right, down, left: how x and y change\nSIGUE, IZQUIERDA, DERECHA = GIROS = (0, 1, 2)\nRITMO = 0.2     # how much the table changes with each experience\nPACIENCIA = 0.9  # how much what comes later counts\n\n\ndef girar(rumbo, giro):\n    return (rumbo + (0, -1, 1)[giro]) % 4\n\n\ndef poner_comida(cuerpo):\n    return random.choice([(x, y) for x in range(LADO) for y in range(LADO) if (x, y) not in cuerpo])\n\n\ndef partida_nueva():\n    cuerpo = [(5, 5), (5, 6), (5, 7)]  # the first square is the head\n    return dict(cuerpo=cuerpo, rumbo=0, comida=poner_comida(cuerpo), comidas=0, hambre=0, viva=True)\n\n\ndef vecina(cuerpo, rumbo, giro):\n    \"\"\"The square the head would step on if it made that turn.\"\"\"\n    return avanzar(cuerpo[0], girar(rumbo, giro))\n\n\ndef donde(cabeza, rumbo, comida):\n    \"\"\"The food seen from the head: (ahead 1 or behind -1, right 1 or left -1). A 0 means level with it.\"\"\"\n    dx, dy = comida[0] - cabeza[0], comida[1] - cabeza[1]\n    fx, fy = RUMBOS[rumbo]\n    signo = lambda n: (n > 0) - (n < 0)  # noqa: E731\n    return signo(dx * fx + dy * fy), signo(dy * fx - dx * fy)\n\n\ndef mover(p, giro):\n    \"\"\"Takes a step and returns (has eaten, has died).\"\"\"\n    p[\"rumbo\"] = girar(p[\"rumbo\"], giro)\n    casilla = avanzar(p[\"cuerpo\"][0], p[\"rumbo\"])\n    p[\"hambre\"] += 1\n    choque = choca(casilla, p[\"cuerpo\"]) if \"choca\" in globals() else False\n    if choque or p[\"hambre\"] > LADO * LADO:\n        p[\"viva\"] = False\n        return False, True\n    p[\"cuerpo\"].insert(0, casilla)\n    if casilla != p[\"comida\"]:\n        p[\"cuerpo\"].pop()\n        return False, False\n    p[\"comidas\"], p[\"hambre\"] = p[\"comidas\"] + 1, 0\n    if len(p[\"cuerpo\"]) == LADO * LADO:\n        p[\"viva\"] = False\n    else:\n        p[\"comida\"] = poner_comida(p[\"cuerpo\"])\n    return True, False\n\n\ndef lo_que_ve(p):\n    return mirar(p[\"cuerpo\"], p[\"rumbo\"], p[\"comida\"])\n\n\ndef premio_de_siempre(ha_comido, ha_muerto, se_acerca):\n    return 10 if ha_comido else -10 if ha_muerto else 0\n\n\ndef distancia(p):\n    (x, y), (cx, cy) = p[\"cuerpo\"][0], p[\"comida\"]\n    return abs(x - cx) + abs(y - cy)\n\n\ndef entrenar(tabla, partidas, hechas=0, premiar=premio_de_siempre):\n    \"\"\"Plays and learns. At first it tries a lot at random; with experience, less and less.\"\"\"\n    comidas = []\n    for n in range(hechas, hechas + partidas):\n        p, explora = partida_nueva(), max(0.01, 0.5 * (1 - n / 200))\n        antes = lo_que_ve(p)\n        while p[\"viva\"]:\n            giro, lejos = elegir(tabla.setdefault(antes, [0, 0, 0]), explora), distancia(p)\n            ha_comido, ha_muerto = mover(p, giro)\n            despues = lo_que_ve(p) if p[\"viva\"] else antes\n            tabla.setdefault(despues, [0, 0, 0])\n            aprender(tabla, antes, giro, premiar(ha_comido, ha_muerto, distancia(p) < lejos), despues, not p[\"viva\"])\n            antes = despues\n        comidas.append(p[\"comidas\"])\n    return comidas\n\n\ndef jugar(tabla, explora=0.0):\n    \"\"\"A whole game without learning. Returns a copy of every moment.\"\"\"\n    p = partida_nueva()\n    momentos = [dict(p, cuerpo=p[\"cuerpo\"][:])]\n    while p[\"viva\"]:\n        mover(p, elegir(tabla.get(lo_que_ve(p), [0, 0, 0]), explora))\n        momentos.append(dict(p, cuerpo=p[\"cuerpo\"][:]))\n    return momentos",
+ "escena": "\"\"\"Lo que comparten las escenas de los proyectos guiados: hablar con la página y empaquetar imágenes.\n\nCada proyecto define `escena(paso, mandos, accion, estado)` y devuelve un diccionario:\n    vistas   lo que se dibuja: tableros, fotos, barras, curvas... (los pinta docs/js/guiado-vistas.js)\n    frase    qué está pasando, en palabras\n    estado   lo que hay que recordar hasta la próxima vez; la página lo guarda y lo devuelve tal cual\n\"\"\"\n\nimport base64\nimport json\n\n\ndef empaquetar(pixeles) -> str:\n    \"\"\"Una matriz de números entre 0 y 255, en texto.\"\"\"\n    return base64.b64encode(np.asarray(pixeles).round().clip(0, 255).astype(np.uint8).tobytes()).decode()\n\n\ndef desempaquetar(texto: str):\n    return np.frombuffer(base64.b64decode(texto), np.uint8)\n\n\ndef escena_json(paso: int, mandos: str, accion: str, estado: str) -> str:\n    return json.dumps(escena(paso, json.loads(mandos), json.loads(accion), json.loads(estado)), ensure_ascii=False)\n\n\ndef dibujar(p, mirando=False):\n    \"\"\"El tablero con su pared alrededor, una letra por casilla.\"\"\"\n    n = LADO + 2\n    casillas = [\"#\" if x in (0, n - 1) or y in (0, n - 1) else \".\" for y in range(n) for x in range(n)]\n\n    def poner(casilla, letra):\n        x, y = casilla[0] + 1, casilla[1] + 1\n        if 0 <= x < n and 0 <= y < n:\n            casillas[y * n + x] = letra\n    if mirando and p[\"viva\"]:\n        for giro in GIROS:\n            casilla = vecina(p[\"cuerpo\"], p[\"rumbo\"], giro)\n            poner(casilla, \"!\" if choca(casilla, p[\"cuerpo\"]) else \"o\")\n    if p[\"viva\"] or p[\"comida\"] not in p[\"cuerpo\"]:\n        poner(p[\"comida\"], \"m\")\n    for casilla in reversed(p[\"cuerpo\"][1:]):\n        if not (mirando and p[\"viva\"] and casilla in [vecina(p[\"cuerpo\"], p[\"rumbo\"], g) for g in GIROS[1:]]):\n            poner(casilla, \"s\")\n    poner(p[\"cuerpo\"][0], \"C\" if p[\"viva\"] else \"X\")\n    return \"\".join(casillas)\n\n\ndef tablero(momentos, mirando=False, ritmo=110, **mas):\n    return dict(tipo=\"tablero\", filas=LADO + 2, columnas=LADO + 2, ritmo=ritmo, fotogramas=[dibujar(p, mirando) for p in momentos],\n                notas=[f\"Meals: {p['comidas']}\" for p in momentos], etiqueta=\"The snake's board\", **mas)\n\n\ndef recortar(momentos, tope=260):\n    return momentos if len(momentos) <= tope else momentos[:tope]\n\n\ndef en_palabras(visto):\n    frente, izquierda, derecha, adelante, lado = visto\n    peligros = [n for n, hay in ((\"ahead\", frente), (\"on the left\", izquierda), (\"on the right\", derecha)) if hay]\n    comida = [n for n in ({1: \"ahead\", -1: \"behind\"}.get(adelante), {1: \"to the right\", -1: \"to the left\"}.get(lado)) if n]\n    return f\"It sees danger {' and '.join(peligros)}.\" * bool(peligros) + \" \" * bool(peligros) + f\"The food is {' and '.join(comida)}.\"\n\n\ndef a_mano(paso, accion, estado):\n    \"\"\"Pasos 1 a 3: la llevas tú con las flechas.\"\"\"\n    if estado is None or accion == \"nueva\":\n        random.seed(estado[\"n\"] + 1 if estado else 3)\n        p = {**partida_nueva(), \"n\": estado[\"n\"] + 1 if estado else 3}\n    else:\n        p = {**estado, \"cuerpo\": [tuple(c) for c in estado[\"cuerpo\"]], \"comida\": tuple(estado[\"comida\"])}\n    if isinstance(accion, dict) and p[\"viva\"]:\n        random.seed(p[\"n\"] * 1000 + p[\"comidas\"])\n        quiere = accion.get(\"rumbo\")\n        giro = 0 if quiere is None else {0: 0, 3: 1, 1: 2}.get((quiere - p[\"rumbo\"]) % 4, 0)\n        mover(p, giro)\n    x, y = p[\"cuerpo\"][0]\n    fuera = not (-1 <= x <= LADO and -1 <= y <= LADO)\n    if paso == 1 and fuera:\n        p[\"viva\"] = False\n        frase = \"It has left the board: it does not know there are walls yet. You will fix that in the next step.\"\n    elif not p[\"viva\"]:\n        frase = \"It has starved.\" if p[\"hambre\"] > LADO * LADO else f\"Crash. Meals eaten: {p['comidas']}.\"\n    elif paso == 3:\n        frase = en_palabras(lo_que_ve(p))\n    else:\n        frase = \"Steer it with the arrow keys or the buttons.\"\n    return dict(vistas=[tablero([p], paso == 3)], frase=frase, estado=p, vivo=p[\"viva\"])\n\n\ndef leer_tabla(filas):\n    return {tuple(clave): notas for clave, notas in filas}\n\n\ndef media(lista):\n    return sum(lista) / max(1, len(lista))\n\n\ndef con_coma(x, decimales=1):\n    return f\"{x:.{decimales}f}\"\n\n\ndef curva(comidas, nombre=\"Meals per game\"):\n    \"\"\"Media de cada 10 partidas, para que se vea la tendencia.\"\"\"\n    return dict(tipo=\"curva\", x=\"games\", y=nombre, cada=10,\n                series=[dict(nombre=nombre, valores=[media(comidas[i:i + 10]) for i in range(0, len(comidas), 10)])])\n\n\ndef sola(mandos, accion, estado):\n    \"\"\"Paso 4: juega ella, pero todavía no sabe nada.\"\"\"\n    n = (estado or 0) + (accion == \"otra\")\n    random.seed(n)\n    momentos = jugar({}, mandos[\"explora\"] / 100)\n    como = \"of hunger\" if momentos[-1][\"hambre\"] > LADO * LADO else \"by crashing\"\n    return dict(vistas=[tablero(recortar(momentos))], estado=n,\n                frase=f\"It lasted {len(momentos) - 1} moves, ate {momentos[-1]['comidas']} times and died {como}. Its table is empty: it knows nothing yet.\")\n\n\ndef aprendiendo(mandos, accion, estado):\n    \"\"\"Paso 5: entrena, y se ve cómo juega ahora.\"\"\"\n    if estado is None or accion == \"cero\":\n        estado = dict(tabla=[], comidas=[])\n    globals().update(RITMO=mandos[\"ritmo\"] / 100, PACIENCIA=mandos[\"paciencia\"] / 100)\n    tabla, comidas = leer_tabla(estado[\"tabla\"]), estado[\"comidas\"]\n    if accion == \"entrenar\":\n        random.seed(len(comidas))\n        comidas = comidas + entrenar(tabla, 50, len(comidas))\n    random.seed(len(comidas) + 7)\n    momentos = jugar(tabla)\n    frase = (f\"It has played {len(comidas)} games. In the last 50 it ate {con_coma(media(comidas[-50:]))} times on average.\" if comidas\n             else \"It has never played. Press “Train” and watch it change.\")\n    vistas = [tablero(recortar(momentos), ritmo=60)] + ([curva(comidas)] if comidas else [])\n    return dict(vistas=vistas, frase=frase, estado=dict(tabla=[[list(k), v] for k, v in tabla.items()], comidas=comidas))\n\n\ndef con_tus_premios(accion, estado):\n    \"\"\"Paso 6: la misma serpiente, educada con otros premios.\"\"\"\n    n = (estado or 0) + (accion == \"otra\")\n    notas, momentos = [], []\n    for premiar in (premio, premio_de_siempre):\n        random.seed(n)\n        tabla = {}\n        entrenar(tabla, 200, premiar=premiar)\n        random.seed(n + 100)\n        partidas = [jugar(tabla) for _ in range(30)]\n        notas.append(media([p[-1][\"comidas\"] for p in partidas]))\n        momentos = momentos or partidas[0]\n    vistas = [tablero(recortar(momentos), ritmo=60),\n              dict(tipo=\"barras\", titulo=\"Meals per game, after 200 training games\", elegida=0,\n                   filas=[[nombre, nota, con_coma(nota)] for nombre, nota in zip((\"With your rewards\", \"With those from step 5\"), notas)])]\n    duracion = len(momentos) - 1\n    return dict(vistas=vistas, estado=n, frase=f\"This game lasted {duracion} moves. Meals eaten: {momentos[-1]['comidas']}.\")\n\n\ndef escena(paso, mandos, accion, estado):\n    if paso <= 3:\n        return a_mano(paso, accion, estado)\n    if paso == 4:\n        return sola(mandos, accion, estado)\n    return aprendiendo(mandos, accion, estado) if paso == 5 else con_tus_premios(accion, estado)",
+ "final": "if __name__ == \"__main__\":\n    tabla = {}\n    for ronda in range(4):\n        comidas = entrenar(tabla, 100, ronda * 100, premio)\n        print(f\"After {(ronda + 1) * 100} games it eats {sum(comidas) / len(comidas):.1f} times on average.\")\n    ultima = jugar(tabla)[-1]\n    letras = {casilla: \"o\" for casilla in ultima[\"cuerpo\"]} | {ultima[\"cuerpo\"][0]: \"@\", ultima[\"comida\"]: \"*\"}\n    print(\"\\n\".join(\" \".join(letras.get((x, y), \".\") for x in range(LADO)) for y in range(LADO)))\n    print(f\"One of its games. Meals eaten: {ultima['comidas']}.\")",
  "pasos": [
   {
    "id": "avanzar",
-   "corto": "Que se mueva",
-   "inicial": "def avanzar(cabeza, rumbo):\n    x, y = cabeza\n    dx, dy = RUMBOS[rumbo]\n    return (x, y)  # así se queda quieta: súmale lo que toca",
+   "corto": "Make it move",
+   "inicial": "def avanzar(cabeza, rumbo):\n    x, y = cabeza\n    dx, dy = RUMBOS[rumbo]\n    return (x, y)  # this way it stays still: add what is needed",
    "solucion": "def avanzar(cabeza, rumbo):\n    x, y = cabeza\n    dx, dy = RUMBOS[rumbo]\n    return (x + dx, y + dy)",
    "pruebas": [
     [
-     "Hacia arriba baja la y",
+     "Going up, y goes down",
      "igual(avanzar((5, 5), 0), (5, 4))"
     ],
     [
-     "Hacia la derecha sube la x",
+     "Going right, x goes up",
      "igual(avanzar((5, 5), 1), (6, 5))"
     ],
     [
-     "Dos pasos hacia abajo",
+     "Two steps down",
      "igual(avanzar(avanzar((2, 2), 2), 2), (2, 4))"
     ]
    ],
@@ -29,33 +29,33 @@
      "ritmo": 230
     }
    ],
-   "pista": "<code>dx</code> y <code>dy</code> dicen cuánto cambia cada coordenada. Hacia arriba, <code>dx</code> es 0 y <code>dy</code> es -1.",
+   "pista": "<code>dx</code> and <code>dy</code> say how much each coordinate changes. Going up, <code>dx</code> is 0 and <code>dy</code> is -1.",
    "lento": false
   },
   {
    "id": "chocar",
-   "corto": "Que choque",
-   "inicial": "def choca(casilla, cuerpo):\n    x, y = casilla\n    fuera = False      # ¿se ha salido de un tablero de LADO x LADO?\n    mordisco = False   # ¿ha pisado su propio cuerpo?\n    return fuera or mordisco",
+   "corto": "Make it crash",
+   "inicial": "def choca(casilla, cuerpo):\n    x, y = casilla\n    fuera = False      # has it left a board of LADO x LADO?\n    mordisco = False   # has it stepped on its own body?\n    return fuera or mordisco",
    "solucion": "def choca(casilla, cuerpo):\n    x, y = casilla\n    fuera = not (0 <= x < LADO and 0 <= y < LADO)\n    mordisco = casilla in cuerpo[:-1]\n    return fuera or mordisco",
    "pruebas": [
     [
-     "Dentro del tablero no choca",
+     "Inside the board it does not crash",
      "igual(choca((5, 4), [(5, 5), (5, 6), (5, 7)]), False)"
     ],
     [
-     "La casilla -1 es pared",
+     "Square -1 is wall",
      "igual(choca((-1, 3), [(0, 3), (1, 3), (2, 3)]), True)"
     ],
     [
-     "La casilla LADO también es pared",
+     "Square LADO is wall too",
      "igual(choca((3, LADO), [(3, LADO - 1), (3, LADO - 2)]), True)"
     ],
     [
-     "Se muerde el cuerpo",
+     "It bites its body",
      "igual(choca((5, 6), [(5, 5), (4, 5), (4, 6), (5, 6), (6, 6)]), True)"
     ],
     [
-     "La cola no cuenta: se está apartando",
+     "The tail does not count: it is moving away",
      "igual(choca((5, 6), [(5, 5), (4, 5), (4, 6), (5, 6)]), False)"
     ]
    ],
@@ -65,25 +65,25 @@
      "ritmo": 230
     }
    ],
-   "pista": "Las casillas van de 0 a <code>LADO - 1</code>. Para el cuerpo, usa <code>in</code> con <code>cuerpo[:-1]</code>: la última casilla no cuenta, porque la cola se aparta a la vez que avanza la cabeza.",
+   "pista": "Squares go from 0 to <code>LADO - 1</code>. For the body, use <code>in</code> with <code>cuerpo[:-1]</code>: the last square does not count, because the tail moves away as the head moves forward.",
    "lento": false
   },
   {
    "id": "mirar",
-   "corto": "Que vea",
-   "inicial": "def mirar(cuerpo, rumbo, comida):\n    peligros = (False, False, False)  # si sigue recto, si gira a la izquierda y si gira a la derecha\n    return (*peligros, *donde(cuerpo[0], rumbo, comida))",
+   "corto": "Make it see",
+   "inicial": "def mirar(cuerpo, rumbo, comida):\n    peligros = (False, False, False)  # if it goes straight, turns left, turns right\n    return (*peligros, *donde(cuerpo[0], rumbo, comida))",
    "solucion": "def mirar(cuerpo, rumbo, comida):\n    peligros = [choca(vecina(cuerpo, rumbo, giro), cuerpo) for giro in GIROS]\n    return (*peligros, *donde(cuerpo[0], rumbo, comida))",
    "pruebas": [
     [
-     "En medio del tablero no hay peligro",
+     "In the middle of the board there is no danger",
      "igual(mirar([(5, 5), (5, 6)], 0, (5, 1)), (False, False, False, 1, 0))"
     ],
     [
-     "Con la pared delante, avisa",
+     "With a wall ahead, it warns",
      "igual(mirar([(5, 0), (5, 1)], 0, (8, 0)), (True, False, False, 0, 1))"
     ],
     [
-     "En una esquina, dos avisos",
+     "In a corner, two warnings",
      "igual(mirar([(0, 0), (0, 1)], 0, (3, 3)), (True, True, False, -1, 1))"
     ]
    ],
@@ -93,25 +93,25 @@
      "ritmo": 230
     }
    ],
-   "pista": "<code>vecina(cuerpo, rumbo, giro)</code> te da la casilla que pisaría con cada giro. Pásasela a tu función <code>choca</code>, una vez por cada giro de <code>GIROS</code>.",
+   "pista": "<code>vecina(cuerpo, rumbo, giro)</code> gives you the square it would step on with each turn. Pass it to your function <code>choca</code>, once for each turn in <code>GIROS</code>.",
    "lento": false
   },
   {
    "id": "elegir",
-   "corto": "Que decida",
-   "inicial": "def elegir(notas, explora):\n    # notas: lo buena que cree que es cada opción, por ejemplo [0.5, -3, 2]\n    # explora: qué parte de las veces prueba al azar, entre 0 y 1\n    return 0",
+   "corto": "Make it decide",
+   "inicial": "def elegir(notas, explora):\n    # notas: how good it thinks each option is, e.g. [0.5, -3, 2]\n    # explora: how often it tries at random, from 0 to 1\n    return 0",
    "solucion": "def elegir(notas, explora):\n    if random.random() < explora:\n        return random.randrange(3)\n    return notas.index(max(notas))",
    "pruebas": [
     [
-     "Sin explorar, la mejor nota",
+     "Without exploring, the best score",
      "igual([elegir([0.5, -3, 2], 0), elegir([4, 1, 2], 0)], [2, 0])"
     ],
     [
-     "Explorando siempre, salen las tres",
+     "Always exploring, all three come up",
      "igual({elegir([9, 0, 0], 1) for _ in range(200)}, {0, 1, 2})"
     ],
     [
-     "Con explora = 0,3, casi siempre la mejor",
+     "With explora = 0.3, almost always the best",
      "n = sum(elegir([0, 5, 0], 0.3) == 1 for _ in range(2000)); assert 1450 < n < 1750"
     ]
    ],
@@ -119,7 +119,7 @@
     {
      "tipo": "deslizador",
      "id": "explora",
-     "nombre": "Cuánto prueba al azar",
+     "nombre": "How much it tries at random",
      "min": 0,
      "max": 100,
      "paso": 5,
@@ -129,32 +129,32 @@
     {
      "tipo": "boton",
      "accion": "otra",
-     "texto": "Otra partida"
+     "texto": "Another game"
     }
    ],
-   "pista": "<code>random.random()</code> da un número entre 0 y 1: si es menor que <code>explora</code>, toca probar con <code>random.randrange(3)</code>. Si no, <code>notas.index(max(notas))</code> es la posición de la nota más alta.",
+   "pista": "<code>random.random()</code> gives a number between 0 and 1: if it is below <code>explora</code>, it is time to try <code>random.randrange(3)</code>. Otherwise, <code>notas.index(max(notas))</code> is the position of the highest score.",
    "lento": false
   },
   {
    "id": "aprender",
-   "corto": "Que aprenda",
-   "inicial": "def aprender(tabla, antes, giro, premio, despues, fin):\n    futuro = 0 if fin else max(tabla[despues])\n    objetivo = premio  # falta el futuro\n    error = objetivo - tabla[antes][giro]\n    # Corrige la nota, pero solo una parte del error.\n    tabla[antes][giro] += 0",
+   "corto": "Make it learn",
+   "inicial": "def aprender(tabla, antes, giro, premio, despues, fin):\n    futuro = 0 if fin else max(tabla[despues])\n    objetivo = premio  # the future is missing\n    error = objetivo - tabla[antes][giro]\n    # Correct the score, but only by part of the error.\n    tabla[antes][giro] += 0",
    "solucion": "def aprender(tabla, antes, giro, premio, despues, fin):\n    futuro = 0 if fin else max(tabla[despues])\n    objetivo = premio + PACIENCIA * futuro\n    error = objetivo - tabla[antes][giro]\n    tabla[antes][giro] += RITMO * error",
    "pruebas": [
     [
-     "Un premio sube la nota de ese giro",
+     "A reward raises the score of that turn",
      "t = {'a': [0, 0, 0], 'b': [0, 0, 0]}; aprender(t, 'a', 1, 10, 'b', True); igual(t['a'], [0, 10 * RITMO, 0])"
     ],
     [
-     "Lo que viene después también cuenta",
+     "What comes next counts too",
      "t = {'a': [0, 0, 0], 'b': [0, 5, 1]}; aprender(t, 'a', 0, 0, 'b', False); igual(t['a'], [RITMO * PACIENCIA * 5, 0, 0])"
     ],
     [
-     "Si ya acierta, no cambia nada",
+     "If it is already right, nothing changes",
      "t = {'a': [10, 0, 0], 'b': [0, 0, 0]}; aprender(t, 'a', 0, 10, 'b', True); igual(t['a'], [10, 0, 0])"
     ],
     [
-     "Con repetirlo, llega al objetivo",
+     "Repeated enough, it reaches the target",
      "t = {'a': [0, 0, 0], 'b': [0, 0, 0]}\nfor _ in range(100):\n    aprender(t, 'a', 2, -10, 'b', True)\nigual(t['a'][2], -10, 0.01)"
     ]
    ],
@@ -162,18 +162,18 @@
     {
      "tipo": "boton",
      "accion": "entrenar",
-     "texto": "Entrenar 50 partidas",
+     "texto": "Train 50 games",
      "principal": true
     },
     {
      "tipo": "boton",
      "accion": "cero",
-     "texto": "Olvidarlo todo"
+     "texto": "Forget everything"
     },
     {
      "tipo": "deslizador",
      "id": "ritmo",
-     "nombre": "Ritmo",
+     "nombre": "Rate",
      "min": 0,
      "max": 100,
      "paso": 5,
@@ -183,7 +183,7 @@
     {
      "tipo": "deslizador",
      "id": "paciencia",
-     "nombre": "Paciencia",
+     "nombre": "Patience",
      "min": 0,
      "max": 95,
      "paso": 5,
@@ -191,21 +191,21 @@
      "unidad": " %"
     }
    ],
-   "pista": "El objetivo es el premio de ahora más <code>PACIENCIA * futuro</code>. Y la tabla se mueve <code>RITMO * error</code>: un paso hacia el objetivo, sin llegar de golpe.",
+   "pista": "The target is the reward now plus <code>PACIENCIA * futuro</code>. And the table moves by <code>RITMO * error</code>: a step towards the target, not all the way at once.",
    "lento": false
   },
   {
    "id": "premios",
-   "corto": "Edúcala tú",
-   "inicial": "def premio(ha_comido, ha_muerto, se_acerca):\n    # Pon tus propios números. ¿Y si acercarse también tiene premio?\n    if ha_comido:\n        return 0\n    if ha_muerto:\n        return 0\n    return 0",
+   "corto": "Raise it your way",
+   "inicial": "def premio(ha_comido, ha_muerto, se_acerca):\n    # Use your own numbers. What if getting closer earns something too?\n    if ha_comido:\n        return 0\n    if ha_muerto:\n        return 0\n    return 0",
    "solucion": "def premio(ha_comido, ha_muerto, se_acerca):\n    if ha_comido:\n        return 10\n    if ha_muerto:\n        return -10\n    return 0.2 if se_acerca else -0.3",
    "pruebas": [
     [
-     "Comer vale más que no hacer nada",
+     "Eating is worth more than doing nothing",
      "assert premio(True, False, True) > premio(False, False, True)"
     ],
     [
-     "Morir es lo peor que le puede pasar",
+     "Dying is the worst that can happen",
      "assert premio(False, True, False) < min(premio(False, False, False), premio(False, False, True))"
     ]
    ],
@@ -213,11 +213,11 @@
     {
      "tipo": "boton",
      "accion": "otra",
-     "texto": "Entrenarla otra vez",
+     "texto": "Train it again",
      "principal": true
     }
    ],
-   "pista": "Empieza por +10 al comer y -10 al morir. Luego prueba con algo pequeño, como 0.2, cuando <code>se_acerca</code>.",
+   "pista": "Start with +10 for eating and -10 for dying. Then try something small, like 0.2, when <code>se_acerca</code> (it gets closer).",
    "lento": true
   }
  ]

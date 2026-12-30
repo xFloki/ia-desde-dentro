@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Una serpiente que aprende sola | ia desde dentro</title>
-<meta name="description" content="Empieza sin saber moverse. En seis pasos le das cuerpo, ojos y memoria, y la dejas jugar hasta que aprende. Nadie le explica las reglas: solo recibe un premio al comer y un castigo al chocar.">
-<meta property="og:title" content="Una serpiente que aprende sola | ia desde dentro"><meta property="og:description" content="Empieza sin saber moverse. En seis pasos le das cuerpo, ojos y memoria, y la dejas jugar hasta que aprende. Nadie le explica las reglas: solo recibe un premio al comer y un castigo al chocar.">
+<title>A snake that teaches itself | ia desde dentro</title>
+<meta name="description" content="It starts out unable to move. In six steps you give it a body, eyes and a memory, and let it play until it learns. Nobody explains the rules: it only gets a reward for eating and a punishment for crashing.">
+<meta property="og:title" content="A snake that teaches itself | ia desde dentro"><meta property="og:description" content="It starts out unable to move. In six steps you give it a body, eyes and a memory, and let it play until it learns. Nobody explains the rules: it only gets a reward for eating and a punishment for crashing.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/guiado.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/guiados/serpiente.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/guiados/serpiente.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/guiados/serpiente.html">
@@ -27,70 +27,70 @@
   <button class="tema" type="button" aria-label="Switch theme"></button>
 </div></header>
 <main id="contenido">
-<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto paso a paso</p><h1>Una serpiente que aprende sola</h1>
-<p class="pregunta">Empieza sin saber moverse. En seis pasos le das cuerpo, ojos y memoria, y la dejas jugar hasta que aprende. Nadie le explica las reglas: solo recibe un premio al comer y un castigo al chocar.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><g style="fill:var(--tinta)"><rect x="40" y="86" width="18" height="18" rx="4"/><rect x="62" y="86" width="18" height="18" rx="4"/><rect x="84" y="86" width="18" height="18" rx="4"/><rect x="84" y="64" width="18" height="18" rx="4"/><rect x="84" y="42" width="18" height="18" rx="4"/></g><rect x="106" y="42" width="18" height="18" rx="4" style="fill:var(--marcador)"/><rect x="152" y="44" width="14" height="14" rx="4" style="fill:var(--dato-2)"/><rect x="186" y="34" width="10" height="11" style="fill:var(--linea-fuerte)"/><rect x="186" y="58" width="40" height="11" style="fill:var(--marcador)"/><rect x="186" y="82" width="18" height="11" style="fill:var(--linea-fuerte)"/><rect x="183" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto paso a paso</p><h1>A snake that teaches itself</h1>
+<p class="pregunta">It starts out unable to move. In six steps you give it a body, eyes and a memory, and let it play until it learns. Nobody explains the rules: it only gets a reward for eating and a punishment for crashing.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><g style="fill:var(--tinta)"><rect x="40" y="86" width="18" height="18" rx="4"/><rect x="62" y="86" width="18" height="18" rx="4"/><rect x="84" y="86" width="18" height="18" rx="4"/><rect x="84" y="64" width="18" height="18" rx="4"/><rect x="84" y="42" width="18" height="18" rx="4"/></g><rect x="106" y="42" width="18" height="18" rx="4" style="fill:var(--marcador)"/><rect x="152" y="44" width="14" height="14" rx="4" style="fill:var(--dato-2)"/><rect x="186" y="34" width="10" height="11" style="fill:var(--linea-fuerte)"/><rect x="186" y="58" width="40" height="11" style="fill:var(--marcador)"/><rect x="186" y="82" width="18" height="11" style="fill:var(--linea-fuerte)"/><rect x="183" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho taller-guiado" data-guiado="serpiente">
-<nav aria-label="Pasos"><ol class="t-pasos"><li><a href="#avanzar"><span class="n">1</span><span>Que se mueva</span></a></li><li><a href="#chocar"><span class="n">2</span><span>Que choque</span></a></li><li><a href="#mirar"><span class="n">3</span><span>Que vea</span></a></li><li><a href="#elegir"><span class="n">4</span><span>Que decida</span></a></li><li><a href="#aprender"><span class="n">5</span><span>Que aprenda</span></a></li><li><a href="#premios"><span class="n">6</span><span>Edúcala tú</span></a></li><li><a href="#final"><span class="n">★</span><span>Ya es tuya</span></a></li></ol></nav>
-<section class="t-paso" id="avanzar"><h2>Que se mueva</h2>
-<div class="t-texto"><p>El tablero es una cuadrícula y la cabeza está en una casilla <code>(x, y)</code>. La <code>x</code> crece hacia la derecha y la <code>y</code>, hacia abajo. El rumbo es un número: 0 arriba, 1 derecha, 2 abajo y 3 izquierda.</p>
-<p>La lista <code>RUMBOS</code> dice cuánto cambian <code>x</code> e <code>y</code> con cada rumbo. Completa <code>avanzar</code> para que devuelva la casilla siguiente.</p></div>
+<nav aria-label="Pasos"><ol class="t-pasos"><li><a href="#avanzar"><span class="n">1</span><span>Make it move</span></a></li><li><a href="#chocar"><span class="n">2</span><span>Make it crash</span></a></li><li><a href="#mirar"><span class="n">3</span><span>Make it see</span></a></li><li><a href="#elegir"><span class="n">4</span><span>Make it decide</span></a></li><li><a href="#aprender"><span class="n">5</span><span>Make it learn</span></a></li><li><a href="#premios"><span class="n">6</span><span>Raise it your way</span></a></li><li><a href="#final"><span class="n">★</span><span>It is yours</span></a></li></ol></nav>
+<section class="t-paso" id="avanzar"><h2>Make it move</h2>
+<div class="t-texto"><p>The board is a grid and the head is on a square <code>(x, y)</code>. <code>x</code> grows to the right and <code>y</code> grows downwards. The heading (<code>rumbo</code>) is a number: 0 up, 1 right, 2 down and 3 left.</p>
+<p>The list <code>RUMBOS</code> says how much <code>x</code> and <code>y</code> change with each heading. Complete <code>avanzar</code> (move forward) so that it returns the next square.</p></div>
 <div class="t-codigo"><div class="editor" data-editor><pre><code>def avanzar(cabeza, rumbo):
     x, y = cabeza
     dx, dy = RUMBOS[rumbo]
-    return (x, y)  # así se queda quieta: súmale lo que toca</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
-<div class="t-juega"><p><strong>Ahora juega tú.</strong> Pulsa «Jugar» y llévala con las flechas. Prueba a salirte del tablero: no pasa nada, porque todavía no sabe qué es una pared.</p></div></section><section class="t-paso" id="chocar"><h2>Que choque</h2>
-<div class="t-texto"><p>Sin peligro no hay nada que aprender. <code>choca</code> tiene que decir si una casilla mata: porque está fuera del tablero o porque ahí está el cuerpo.</p>
-<p>Hay un detalle: la última casilla del cuerpo no cuenta. Cuando la cabeza llega, la cola ya se ha apartado.</p></div>
+    return (x, y)  # this way it stays still: add what is needed</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Now you play.</strong> Press “Play” and steer it with the arrow keys. Try leaving the board: nothing happens, because it does not know what a wall is yet.</p></div></section><section class="t-paso" id="chocar"><h2>Make it crash</h2>
+<div class="t-texto"><p>Without danger there is nothing to learn. <code>choca</code> (does it crash?) has to say whether a square is deadly: because it is off the board or because the body is there.</p>
+<p>One detail: the last square of the body does not count. By the time the head arrives, the tail has moved away.</p></div>
 <div class="t-codigo"><div class="editor" data-editor><pre><code>def choca(casilla, cuerpo):
     x, y = casilla
-    fuera = False      # ¿se ha salido de un tablero de LADO x LADO?
-    mordisco = False   # ¿ha pisado su propio cuerpo?
+    fuera = False      # has it left a board of LADO x LADO?
+    mordisco = False   # has it stepped on its own body?
     return fuera or mordisco</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
-<div class="t-juega"><p><strong>Ahora juega tú.</strong> ¿Cuánto aguantas? Apunta tu mejor partida. Dentro de tres pasos la vas a comparar con la suya.</p></div></section><section class="t-paso" id="mirar"><h2>Que vea</h2>
-<div class="t-texto"><p>La serpiente no va a ver el tablero entero. Le basta con cinco datos: si hay peligro delante, a la izquierda y a la derecha, y hacia dónde queda la comida.</p>
-<p>Con tan poco, todas las situaciones posibles son 72. Así puede aprender de memoria qué hacer en cada una, sin necesitar una red neuronal. Elegir bien qué ve un programa suele ahorrar mucho trabajo después.</p>
-<p>La comida ya te la da <code>donde</code>. Tú rellena los tres peligros.</p></div>
+<div class="t-juega"><p><strong>Now you play.</strong> How long can you last? Write down your best game. Three steps from now you will compare it with the snake's own.</p></div></section><section class="t-paso" id="mirar"><h2>Make it see</h2>
+<div class="t-texto"><p>The snake will not see the whole board. Five facts are enough: whether there is danger ahead, to the left and to the right, and which way the food is.</p>
+<p>With so little, there are only 72 possible situations. That way it can learn by heart what to do in each one, with no need for a neural network. Choosing well what a program sees often saves a lot of work later.</p>
+<p><code>donde</code> (where) already gives you the food. You fill in the three dangers.</p></div>
 <div class="t-codigo"><div class="editor" data-editor><pre><code>def mirar(cuerpo, rumbo, comida):
-    peligros = (False, False, False)  # si sigue recto, si gira a la izquierda y si gira a la derecha
+    peligros = (False, False, False)  # if it goes straight, turns left, turns right
     return (*peligros, *donde(cuerpo[0], rumbo, comida))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
-<div class="t-juega"><p><strong>Ahora juega tú.</strong> Las casillas marcadas son lo que está mirando: aspa si hay peligro y círculo si está libre. Métela en un pasillo de su propio cuerpo. ¿Puede saber que no tiene salida?</p></div></section><section class="t-paso" id="elegir"><h2>Que decida</h2>
-<div class="t-texto"><p>Para cada situación, la serpiente guarda tres notas: seguir recto, girar a la izquierda o girar a la derecha. Lo normal es elegir la más alta.</p>
-<p>Pero si siempre hace lo que ya cree mejor, nunca descubre nada nuevo. Por eso, de vez en cuando, prueba al azar. Ese reparto entre aprovechar y explorar aparece en casi todo lo que aprende por ensayo y error.</p></div>
+<div class="t-juega"><p><strong>Now you play.</strong> The marked squares are what it is looking at: a cross for danger and a circle for a free square. Steer it into a corridor made of its own body. Can it know there is no way out?</p></div></section><section class="t-paso" id="elegir"><h2>Make it decide</h2>
+<div class="t-texto"><p>For each situation, the snake keeps three scores: go straight, turn left or turn right. Normally it picks the highest.</p>
+<p>But if it always does what it already thinks is best, it never discovers anything new. So every now and then it tries something at random. That balance between exploiting and exploring appears in almost everything that learns by trial and error.</p></div>
 <div class="t-codigo"><div class="editor" data-editor><pre><code>def elegir(notas, explora):
-    # notas: lo buena que cree que es cada opción, por ejemplo [0.5, -3, 2]
-    # explora: qué parte de las veces prueba al azar, entre 0 y 1
+    # notas: how good it thinks each option is, e.g. [0.5, -3, 2]
+    # explora: how often it tries at random, from 0 to 1
     return 0</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
-<div class="t-juega"><p><strong>Ahora mira.</strong> Juega ella sola, con todas las notas a cero. Con 0 % de azar va siempre recta hasta la pared. Sube el azar: dura más, pero no va a ninguna parte.</p></div></section><section class="t-paso" id="aprender"><h2>Que aprenda</h2>
-<div class="t-texto"><p>Este es el paso importante. Después de cada movimiento sabe tres cosas: qué hizo, qué premio recibió y en qué situación ha quedado. Con eso corrige su nota.</p>
-<p>La nota nueva apunta al premio de ahora más una parte de lo mejor que espera después. Esa parte es la <code>PACIENCIA</code>: gracias a ella, girar hacia la comida sube de nota aunque el premio llegue cinco pasos más tarde. Y no se cree cada experiencia del todo: solo se acerca un poco, lo que diga <code>RITMO</code>.</p>
-<p>Este método se llama Q-learning. Tienes la explicación completa en <a href="../modulos/19-refuerzo.html">Reinforcement learning</a>.</p></div>
+<div class="t-juega"><p><strong>Now watch.</strong> It plays on its own, with every score at zero. With 0% randomness it always goes straight into the wall. Turn up the randomness: it lasts longer, but gets nowhere.</p></div></section><section class="t-paso" id="aprender"><h2>Make it learn</h2>
+<div class="t-texto"><p>This is the important step. After each move it knows three things: what it did, what reward it got and what situation it is in now. With that it corrects its score.</p>
+<p>The new score aims at the reward it just got plus a share of the best it expects afterwards. That share is <code>PACIENCIA</code> (patience): thanks to it, turning towards the food gains value even if the reward comes five moves later. And it does not fully trust each experience: it only moves a little closer, as much as <code>RITMO</code> (rate) says.</p>
+<p>This method is called Q-learning. The full explanation is in <a href="../modulos/19-refuerzo.html">Reinforcement learning</a>.</p></div>
 <div class="t-codigo"><div class="editor" data-editor><pre><code>def aprender(tabla, antes, giro, premio, despues, fin):
     futuro = 0 if fin else max(tabla[despues])
-    objetivo = premio  # falta el futuro
+    objetivo = premio  # the future is missing
     error = objetivo - tabla[antes][giro]
-    # Corrige la nota, pero solo una parte del error.
+    # Correct the score, but only by part of the error.
     tabla[antes][giro] += 0</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
-<div class="t-juega"><p><strong>Ahora entrénala.</strong> Pulsa «Entrenar» cinco o seis veces y mira cómo cambia su forma de jugar. Después bórralo todo, baja la paciencia a 0 y vuelve a entrenar: solo le importa lo que tiene al lado. ¿Cuánto menos come?</p></div></section><section class="t-paso" id="premios"><h2>Edúcala tú</h2>
-<div class="t-texto"><p>Hasta ahora los premios eran +10 por comer y −10 por morir. Ahora los decides tú, y no hay una única respuesta.</p>
-<p>Lo que premias no siempre es lo que quieres. Si solo castigas la muerte, aprende a dar vueltas sin comer. Si acercarse a la comida vale más que comérsela, le sale a cuenta no llegar nunca. A esto se enfrenta cualquiera que entrena un sistema con recompensas.</p></div>
+<div class="t-juega"><p><strong>Now train it.</strong> Press “Train” five or six times and watch how its play changes. Then wipe everything, set patience to 0 and train again: it only cares about what is right next to it. How much less does it eat?</p></div></section><section class="t-paso" id="premios"><h2>Raise it your way</h2>
+<div class="t-texto"><p>So far the rewards were +10 for eating and −10 for dying. Now you decide, and there is no single right answer.</p>
+<p>What you reward is not always what you want. If you only punish death, it learns to go round in circles without eating. If getting closer to the food is worth more than eating it, it pays never to arrive. Anyone who trains a system with rewards faces this.</p></div>
 <div class="t-codigo"><div class="editor" data-editor><pre><code>def premio(ha_comido, ha_muerto, se_acerca):
-    # Pon tus propios números. ¿Y si acercarse también tiene premio?
+    # Use your own numbers. What if getting closer earns something too?
     if ha_comido:
         return 0
     if ha_muerto:
         return 0
     return 0</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
-<div class="t-juega"><p><strong>Ahora experimenta.</strong> El escenario la entrena 200 partidas con tus premios y la compara con la del paso anterior. Pulsa «Entrenarla otra vez» antes de cantar victoria: con otro azar, el resultado cambia.</p></div></section>
-<section class="t-paso" id="final"><h2>Ya es tuya</h2><div data-final></div><div class="t-texto"><p>Has escrito un agente que aprende por refuerzo, entero. El programa descargado se ejecuta con <code>python mi_serpiente.py</code> y no necesita instalar nada más.</p>
-<p><strong>Para seguir por tu cuenta:</strong></p>
+<div class="t-juega"><p><strong>Now experiment.</strong> The stage trains it for 200 games with your rewards and compares it with the one from the previous step. Press “Train it again” before you celebrate: with different luck, the result changes.</p></div></section>
+<section class="t-paso" id="final"><h2>It is yours</h2><div data-final></div><div class="t-texto"><p>You have written a whole reinforcement learning agent. Run the downloaded program with <code>python mi_serpiente.py</code>; it needs nothing else installed.</p>
+<p><strong>To take it further:</strong></p>
 <ul>
-<li>Cambia <code>LADO</code> a 20 y mira si lo aprendido en un tablero pequeño le sirve en uno grande.</li>
-<li>Haz que <code>mirar</code> vea dos casillas en vez de una. ¿Cuántas situaciones hay ahora?</li>
-<li>Dale un segundo premio, por ejemplo por pasar por el centro.</li>
+<li>Change <code>LADO</code> (the side of the board) to 20 and see whether what it learnt on a small board works on a big one.</li>
+<li>Make <code>mirar</code> see two squares instead of one. How many situations are there now?</li>
+<li>Give it a second reward, for example for passing through the centre.</li>
 </ul>
-<p>La versión terminada, con su examen y sus cifras, está en <a href="../proyectos/serpiente-que-aprende.html">The snake that learns</a>.</p></div></section>
+<p>The finished version, with its exam and its figures, is in <a href="../proyectos/serpiente-que-aprende.html">The snake that learns</a>.</p></div></section>
 </div>
-<nav class="final" aria-label="Más proyectos paso a paso"><div class="ancho"><a href="index.html"><span>All</span><b>Proyectos paso a paso</b></a><a href="cuatro-en-raya.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg><span>Otro proyecto</span><b>Un rival que piensa al cuatro en raya</b></a></div></nav>
+<nav class="final" aria-label="Más proyectos paso a paso"><div class="ancho"><a href="index.html"><span>All</span><b>Proyectos paso a paso</b></a><a href="cuatro-en-raya.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg><span>Otro proyecto</span><b>A Connect Four rival that thinks</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>

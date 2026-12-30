@@ -1,21 +1,21 @@
 {
  "archivo": "mi_paleta.py",
- "motor": "\"\"\"Saca la paleta de una foto y píntala con otra. Las funciones que faltan las escribes tú.\"\"\"\n\nimport struct\nimport sys\nimport zlib\nfrom pathlib import Path\n\nimport numpy as np\n\nPALETAS = {\n    \"neón\": [\"#12002f\", \"#5b0fbf\", \"#e0218a\", \"#ff6b35\", \"#f9f871\", \"#ffffff\"],\n    \"mar\": [\"#03112b\", \"#0b3c5d\", \"#1d7a8c\", \"#5fb49c\", \"#cdeac0\", \"#fffbe6\"],\n    \"imprenta\": [\"#16213d\", \"#b3261e\", \"#0072db\", \"#ff8f6b\", \"#ffcb1f\", \"#fff6df\"],\n    \"sepia\": [\"#22150c\", \"#4f3422\", \"#80593b\", \"#ae855c\", \"#d9bb8f\", \"#f7ead0\"],\n}\n\n\ndef atardecer(ancho=96, alto=64):\n    \"\"\"Una foto de ejemplo, dibujada con cuentas: cielo, sol, mar y una barca.\"\"\"\n    y, x = np.mgrid[:alto, :ancho].astype(float)\n    t = (y / (alto * 0.62))[..., None]\n    ola = (0.5 + 0.5 * np.sin(x * 0.7 + y * 1.9))[..., None]\n    foto = np.where(t < 1, np.array([255, 140, 60]) * t + np.array([70, 40, 110]) * (1 - t), np.array([20, 60, 110]) + ola * np.array([20, 30, 40]))\n    foto[(x - ancho * 0.62) ** 2 + (y - alto * 0.5) ** 2 < (alto * 0.14) ** 2] = (255, 215, 90)\n    foto[(alto * 0.66 < y) & (y < alto * 0.74) & (ancho * 0.2 < x) & (x < ancho * 0.38 - (y - alto * 0.66))] = (40, 25, 20)\n    return foto.round()\n\n\ndef colores_al_azar(pixeles, k, semilla=1):\n    \"\"\"Para empezar: k píxeles cualesquiera de la foto.\"\"\"\n    return pixeles[np.random.default_rng(semilla).choice(len(pixeles), k, replace=False)].astype(float)\n\n\ndef error(pixeles, colores, grupo):\n    \"\"\"A qué distancia queda cada píxel de su color, de media.\"\"\"\n    return float(np.sqrt(((pixeles - colores[grupo]) ** 2).sum(axis=1)).mean())\n\n\ndef a_numeros(hexadecimales):\n    return np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in hexadecimales], float)\n\n\ndef a_hexadecimal(color):\n    return \"#\" + \"\".join(f\"{int(round(c)):02x}\" for c in np.clip(color, 0, 255))\n\n\ndef brillo(colores):\n    \"\"\"Lo claro que se ve cada color. El ojo nota más el verde que el azul.\"\"\"\n    return colores @ np.array([0.299, 0.587, 0.114])",
- "escena": "\"\"\"Lo que comparten las escenas de los proyectos guiados: hablar con la página y empaquetar imágenes.\n\nCada proyecto define `escena(paso, mandos, accion, estado)` y devuelve un diccionario:\n    vistas   lo que se dibuja: tableros, fotos, barras, curvas... (los pinta docs/js/guiado-vistas.js)\n    frase    qué está pasando, en palabras\n    estado   lo que hay que recordar hasta la próxima vez; la página lo guarda y lo devuelve tal cual\n\"\"\"\n\nimport base64\nimport json\n\n\ndef empaquetar(pixeles) -> str:\n    \"\"\"Una matriz de números entre 0 y 255, en texto.\"\"\"\n    return base64.b64encode(np.asarray(pixeles).round().clip(0, 255).astype(np.uint8).tobytes()).decode()\n\n\ndef desempaquetar(texto: str):\n    return np.frombuffer(base64.b64decode(texto), np.uint8)\n\n\ndef escena_json(paso: int, mandos: str, accion: str, estado: str) -> str:\n    return json.dumps(escena(paso, json.loads(mandos), json.loads(accion), json.loads(estado)), ensure_ascii=False)\n\n\ndef con_coma(x, decimales=1):\n    return f\"{x:.{decimales}f}\".replace(\".\", \",\")\n\n\ndef la_foto(mandos):\n    f = mandos.get(\"foto\")\n    return desempaquetar(f[\"pixeles\"]).reshape(f[\"alto\"], f[\"ancho\"], 3).astype(float) if f else atardecer()\n\n\ndef como_foto(foto, pixeles_por_momento, **mas):\n    alto, ancho = foto.shape[:2]\n    return dict(tipo=\"foto\", ancho=ancho, alto=alto, fotogramas=[empaquetar(p) for p in pixeles_por_momento], **mas)\n\n\ndef muestras_de(colores, grupo):\n    partes = np.bincount(grupo, minlength=len(colores)) / len(grupo)\n    return dict(tipo=\"colores\", lista=[[a_hexadecimal(colores[j]), float(partes[j])] for j in np.argsort(-partes)])\n\n\ndef nube(pixeles, colores=None):\n    \"\"\"Cada píxel, en un punto: cuanto más rojo, más a la derecha; cuanto más azul, más arriba.\"\"\"\n    unos = pixeles[np.random.default_rng(0).permutation(len(pixeles))[:700]]\n    return dict(tipo=\"nube\", x=\"más rojo\", y=\"más azul\", puntos=[[int(r), int(b), a_hexadecimal((r, g, b))] for r, g, b in unos],\n                centros=[] if colores is None else [[float(c[0]), float(c[2]), a_hexadecimal(c)] for c in colores])\n\n\ndef escena(paso, mandos, accion, estado):\n    foto = la_foto(mandos)\n    if paso == 1:\n        pixeles = np.asarray(a_lista(foto))\n        bien = pixeles.ndim == 2 and pixeles.shape[1] == 3\n        n = f\"{len(pixeles):,}\".replace(\",\", \".\")\n        return dict(vistas=[como_foto(foto, [foto])] + ([nube(pixeles)] if bien else []),\n                    frase=f\"La foto son {n} píxeles, y cada uno es un punto según su color.\" if bien else f\"Sale algo de forma {pixeles.shape}. Hace falta una fila por píxel, con 3 números.\")\n    pixeles, k = foto.reshape(-1, 3), int(mandos.get(\"k\", 5))\n    if paso == 2:\n        n = (estado or 1) + (accion == \"otra\")\n        colores = colores_al_azar(pixeles, k, n)\n        grupo = repartir(pixeles, colores)\n        return dict(vistas=[como_foto(foto, [pixeles, colores[grupo]], ritmo=900), muestras_de(colores, grupo)], estado=n,\n                    frase=f\"Con {k} colores cogidos al azar. Cada píxel queda, de media, a {con_coma(error(pixeles, colores, grupo))} de su color.\")\n    if paso == 3:\n        if estado is None or accion == \"cero\" or len(estado[\"colores\"]) != k or estado[\"pixeles\"] != len(pixeles):\n            estado = dict(colores=colores_al_azar(pixeles, k).tolist(), vueltas=0, pixeles=len(pixeles), errores=[])\n        colores = np.array(estado[\"colores\"])\n        if accion == \"vuelta\":\n            colores = np.asarray(recolocar(pixeles, repartir(pixeles, colores), colores), float)\n            estado[\"vueltas\"] += 1\n        grupo = repartir(pixeles, colores)\n        if accion == \"vuelta\" or not estado[\"errores\"]:\n            estado[\"errores\"].append(error(pixeles, colores, grupo))\n        estado[\"colores\"] = colores.tolist()\n        return dict(vistas=[como_foto(foto, [colores[grupo]]), muestras_de(colores, grupo), nube(pixeles, colores)], estado=estado,\n                    frase=f\"Vueltas: {estado['vueltas']}. Error: {' → '.join(con_coma(e) for e in estado['errores'][-6:])}.\")\n    if paso == 4:\n        n = (estado or 1) + (accion == \"otra\")\n        colores, momentos = buscar_paleta(pixeles, colores_al_azar(pixeles, k, n))\n        grupo = repartir(pixeles, colores)\n        cuales = momentos if len(momentos) <= 12 else [momentos[round(i)] for i in np.linspace(0, len(momentos) - 1, 12)]\n        fotos = [np.asarray(c, float)[repartir(pixeles, np.asarray(c, float))] for c in cuales]\n        return dict(vistas=[como_foto(foto, fotos, ritmo=160, descargar=True), muestras_de(colores, grupo), nube(pixeles, colores)], estado=n,\n                    frase=f\"Se ha parado sola tras {len(momentos)} vueltas, con un error de {con_coma(error(pixeles, colores, grupo))}.\")\n    nueva = a_numeros(PALETAS[mandos[\"paleta\"]])\n    colores, _ = buscar_paleta(pixeles, colores_al_azar(pixeles, len(nueva)))\n    grupo = repartir(pixeles, colores)\n    cambiados = np.asarray(cambiar(colores, nueva), float)\n    return dict(vistas=[como_foto(foto, [colores[grupo], cambiados[grupo]], ritmo=700, descargar=True), muestras_de(colores, grupo), muestras_de(cambiados, grupo)],\n                frase=\"Lo oscuro sigue oscuro y lo claro, claro. Por eso se reconoce la foto.\" if np.all(np.diff(brillo(cambiados)[np.argsort(brillo(colores))]) >= 0)\n                else \"Hay colores claros donde había sombra: la foto queda en negativo o revuelta.\")",
- "final": "def guardar_png(ruta, foto):\n    \"\"\"Un PNG, solo con la biblioteca estándar.\"\"\"\n    alto, ancho, _ = foto.shape\n    crudo = b\"\".join(b\"\\x00\" + fila.astype(np.uint8).tobytes() for fila in foto)\n    trozo = lambda tipo, d: struct.pack(\">I\", len(d)) + tipo + d + struct.pack(\">I\", zlib.crc32(tipo + d))  # noqa: E731\n    Path(ruta).write_bytes(b\"\\x89PNG\\r\\n\\x1a\\n\" + trozo(b\"IHDR\", struct.pack(\">IIBBBBB\", ancho, alto, 8, 2, 0, 0, 0))\n                           + trozo(b\"IDAT\", zlib.compress(crudo, 9)) + trozo(b\"IEND\", b\"\"))\n\n\nif __name__ == \"__main__\":\n    nombre = sys.argv[1] if len(sys.argv) > 1 else \"neón\"\n    foto = atardecer(480, 320)\n    pixeles, nueva = a_lista(foto), a_numeros(PALETAS[nombre])\n    colores, momentos = buscar_paleta(pixeles, colores_al_azar(pixeles, len(nueva)))\n    print(f\"Los {len(colores)} colores de la foto, tras {len(momentos)} vueltas: \" + \" \".join(a_hexadecimal(c) for c in colores))\n    guardar_png(f\"atardecer-{nombre}.png\", cambiar(colores, nueva)[repartir(pixeles, colores)].reshape(foto.shape))\n    print(f\"Guardada en atardecer-{nombre}.png. Prueba también con: {', '.join(PALETAS)}\")",
+ "motor": "\"\"\"Takes the palette of a photo and paints it with another. You write the missing functions.\"\"\"\n\nimport struct\nimport sys\nimport zlib\nfrom pathlib import Path\n\nimport numpy as np\n\nPALETAS = {\n    \"neon\": [\"#12002f\", \"#5b0fbf\", \"#e0218a\", \"#ff6b35\", \"#f9f871\", \"#ffffff\"],\n    \"sea\": [\"#03112b\", \"#0b3c5d\", \"#1d7a8c\", \"#5fb49c\", \"#cdeac0\", \"#fffbe6\"],\n    \"print\": [\"#16213d\", \"#b3261e\", \"#0072db\", \"#ff8f6b\", \"#ffcb1f\", \"#fff6df\"],\n    \"sepia\": [\"#22150c\", \"#4f3422\", \"#80593b\", \"#ae855c\", \"#d9bb8f\", \"#f7ead0\"],\n}\n\n\ndef atardecer(ancho=96, alto=64):\n    \"\"\"A sample photo, drawn with sums: sky, sun, sea and a boat.\"\"\"\n    y, x = np.mgrid[:alto, :ancho].astype(float)\n    t = (y / (alto * 0.62))[..., None]\n    ola = (0.5 + 0.5 * np.sin(x * 0.7 + y * 1.9))[..., None]\n    foto = np.where(t < 1, np.array([255, 140, 60]) * t + np.array([70, 40, 110]) * (1 - t), np.array([20, 60, 110]) + ola * np.array([20, 30, 40]))\n    foto[(x - ancho * 0.62) ** 2 + (y - alto * 0.5) ** 2 < (alto * 0.14) ** 2] = (255, 215, 90)\n    foto[(alto * 0.66 < y) & (y < alto * 0.74) & (ancho * 0.2 < x) & (x < ancho * 0.38 - (y - alto * 0.66))] = (40, 25, 20)\n    return foto.round()\n\n\ndef colores_al_azar(pixeles, k, semilla=1):\n    \"\"\"To start with: any k pixels of the photo.\"\"\"\n    return pixeles[np.random.default_rng(semilla).choice(len(pixeles), k, replace=False)].astype(float)\n\n\ndef error(pixeles, colores, grupo):\n    \"\"\"How far each pixel is from its colour, on average.\"\"\"\n    return float(np.sqrt(((pixeles - colores[grupo]) ** 2).sum(axis=1)).mean())\n\n\ndef a_numeros(hexadecimales):\n    return np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in hexadecimales], float)\n\n\ndef a_hexadecimal(color):\n    return \"#\" + \"\".join(f\"{int(round(c)):02x}\" for c in np.clip(color, 0, 255))\n\n\ndef brillo(colores):\n    \"\"\"How light each colour looks. The eye notices green more than blue.\"\"\"\n    return colores @ np.array([0.299, 0.587, 0.114])",
+ "escena": "\"\"\"Lo que comparten las escenas de los proyectos guiados: hablar con la página y empaquetar imágenes.\n\nCada proyecto define `escena(paso, mandos, accion, estado)` y devuelve un diccionario:\n    vistas   lo que se dibuja: tableros, fotos, barras, curvas... (los pinta docs/js/guiado-vistas.js)\n    frase    qué está pasando, en palabras\n    estado   lo que hay que recordar hasta la próxima vez; la página lo guarda y lo devuelve tal cual\n\"\"\"\n\nimport base64\nimport json\n\n\ndef empaquetar(pixeles) -> str:\n    \"\"\"Una matriz de números entre 0 y 255, en texto.\"\"\"\n    return base64.b64encode(np.asarray(pixeles).round().clip(0, 255).astype(np.uint8).tobytes()).decode()\n\n\ndef desempaquetar(texto: str):\n    return np.frombuffer(base64.b64decode(texto), np.uint8)\n\n\ndef escena_json(paso: int, mandos: str, accion: str, estado: str) -> str:\n    return json.dumps(escena(paso, json.loads(mandos), json.loads(accion), json.loads(estado)), ensure_ascii=False)\n\n\ndef con_coma(x, decimales=1):\n    return f\"{x:.{decimales}f}\"\n\n\ndef la_foto(mandos):\n    f = mandos.get(\"foto\")\n    return desempaquetar(f[\"pixeles\"]).reshape(f[\"alto\"], f[\"ancho\"], 3).astype(float) if f else atardecer()\n\n\ndef como_foto(foto, pixeles_por_momento, **mas):\n    alto, ancho = foto.shape[:2]\n    return dict(tipo=\"foto\", ancho=ancho, alto=alto, fotogramas=[empaquetar(p) for p in pixeles_por_momento], **mas)\n\n\ndef muestras_de(colores, grupo):\n    partes = np.bincount(grupo, minlength=len(colores)) / len(grupo)\n    return dict(tipo=\"colores\", lista=[[a_hexadecimal(colores[j]), float(partes[j])] for j in np.argsort(-partes)])\n\n\ndef nube(pixeles, colores=None):\n    \"\"\"Cada píxel, en un punto: cuanto más rojo, más a la derecha; cuanto más azul, más arriba.\"\"\"\n    unos = pixeles[np.random.default_rng(0).permutation(len(pixeles))[:700]]\n    return dict(tipo=\"nube\", x=\"more red\", y=\"more blue\", puntos=[[int(r), int(b), a_hexadecimal((r, g, b))] for r, g, b in unos],\n                centros=[] if colores is None else [[float(c[0]), float(c[2]), a_hexadecimal(c)] for c in colores])\n\n\ndef escena(paso, mandos, accion, estado):\n    foto = la_foto(mandos)\n    if paso == 1:\n        pixeles = np.asarray(a_lista(foto))\n        bien = pixeles.ndim == 2 and pixeles.shape[1] == 3\n        n = f\"{len(pixeles):,}\"\n        return dict(vistas=[como_foto(foto, [foto])] + ([nube(pixeles)] if bien else []),\n                    frase=f\"The photo has {n} pixels, and each one is a dot placed by its colour.\" if bien else f\"The result has shape {pixeles.shape}. It needs one row per pixel, with 3 numbers.\")\n    pixeles, k = foto.reshape(-1, 3), int(mandos.get(\"k\", 5))\n    if paso == 2:\n        n = (estado or 1) + (accion == \"otra\")\n        colores = colores_al_azar(pixeles, k, n)\n        grupo = repartir(pixeles, colores)\n        return dict(vistas=[como_foto(foto, [pixeles, colores[grupo]], ritmo=900), muestras_de(colores, grupo)], estado=n,\n                    frase=f\"With {k} colours picked at random. On average, each pixel is {con_coma(error(pixeles, colores, grupo))} away from its colour.\")\n    if paso == 3:\n        if estado is None or accion == \"cero\" or len(estado[\"colores\"]) != k or estado[\"pixeles\"] != len(pixeles):\n            estado = dict(colores=colores_al_azar(pixeles, k).tolist(), vueltas=0, pixeles=len(pixeles), errores=[])\n        colores = np.array(estado[\"colores\"])\n        if accion == \"vuelta\":\n            colores = np.asarray(recolocar(pixeles, repartir(pixeles, colores), colores), float)\n            estado[\"vueltas\"] += 1\n        grupo = repartir(pixeles, colores)\n        if accion == \"vuelta\" or not estado[\"errores\"]:\n            estado[\"errores\"].append(error(pixeles, colores, grupo))\n        estado[\"colores\"] = colores.tolist()\n        return dict(vistas=[como_foto(foto, [colores[grupo]]), muestras_de(colores, grupo), nube(pixeles, colores)], estado=estado,\n                    frase=f\"Rounds: {estado['vueltas']}. Error: {' → '.join(con_coma(e) for e in estado['errores'][-6:])}.\")\n    if paso == 4:\n        n = (estado or 1) + (accion == \"otra\")\n        colores, momentos = buscar_paleta(pixeles, colores_al_azar(pixeles, k, n))\n        grupo = repartir(pixeles, colores)\n        cuales = momentos if len(momentos) <= 12 else [momentos[round(i)] for i in np.linspace(0, len(momentos) - 1, 12)]\n        fotos = [np.asarray(c, float)[repartir(pixeles, np.asarray(c, float))] for c in cuales]\n        return dict(vistas=[como_foto(foto, fotos, ritmo=160, descargar=True), muestras_de(colores, grupo), nube(pixeles, colores)], estado=n,\n                    frase=f\"It stopped by itself after {len(momentos)} rounds, with an error of {con_coma(error(pixeles, colores, grupo))}.\")\n    nueva = a_numeros(PALETAS[mandos[\"paleta\"]])\n    colores, _ = buscar_paleta(pixeles, colores_al_azar(pixeles, len(nueva)))\n    grupo = repartir(pixeles, colores)\n    cambiados = np.asarray(cambiar(colores, nueva), float)\n    return dict(vistas=[como_foto(foto, [colores[grupo], cambiados[grupo]], ritmo=700, descargar=True), muestras_de(colores, grupo), muestras_de(cambiados, grupo)],\n                frase=\"Dark stays dark and light stays light. That is why you recognise the photo.\" if np.all(np.diff(brillo(cambiados)[np.argsort(brillo(colores))]) >= 0)\n                else \"There are light colours where there was shadow: the photo looks negative or jumbled.\")",
+ "final": "def guardar_png(ruta, foto):\n    \"\"\"A PNG, with just the standard library.\"\"\"\n    alto, ancho, _ = foto.shape\n    crudo = b\"\".join(b\"\\x00\" + fila.astype(np.uint8).tobytes() for fila in foto)\n    trozo = lambda tipo, d: struct.pack(\">I\", len(d)) + tipo + d + struct.pack(\">I\", zlib.crc32(tipo + d))  # noqa: E731\n    Path(ruta).write_bytes(b\"\\x89PNG\\r\\n\\x1a\\n\" + trozo(b\"IHDR\", struct.pack(\">IIBBBBB\", ancho, alto, 8, 2, 0, 0, 0))\n                           + trozo(b\"IDAT\", zlib.compress(crudo, 9)) + trozo(b\"IEND\", b\"\"))\n\n\nif __name__ == \"__main__\":\n    nombre = sys.argv[1] if len(sys.argv) > 1 else \"neon\"\n    foto = atardecer(480, 320)\n    pixeles, nueva = a_lista(foto), a_numeros(PALETAS[nombre])\n    colores, momentos = buscar_paleta(pixeles, colores_al_azar(pixeles, len(nueva)))\n    print(f\"The {len(colores)} colours of the photo, after {len(momentos)} rounds: \" + \" \".join(a_hexadecimal(c) for c in colores))\n    guardar_png(f\"sunset-{nombre}.png\", cambiar(colores, nueva)[repartir(pixeles, colores)].reshape(foto.shape))\n    print(f\"Saved in sunset-{nombre}.png. Also try: {', '.join(PALETAS)}\")",
  "pasos": [
   {
    "id": "lista",
-   "corto": "De foto a lista",
-   "inicial": "def a_lista(foto):\n    # foto mide alto x ancho x 3: rojo, verde y azul, de 0 a 255\n    return foto",
+   "corto": "From photo to list",
+   "inicial": "def a_lista(foto):\n    # foto is height x width x 3: red, green, blue, 0 to 255\n    return foto",
    "solucion": "def a_lista(foto):\n    return foto.reshape(-1, 3)",
    "pruebas": [
     [
-     "Una fila por píxel",
+     "One row per pixel",
      "igual(a_lista(np.zeros((4, 6, 3))).shape, (24, 3))"
     ],
     [
-     "Los colores siguen juntos",
+     "The colours stay together",
      "f = np.arange(12).reshape(2, 2, 3); igual(a_lista(f)[1], [3, 4, 5])"
     ]
    ],
@@ -24,24 +24,24 @@
      "tipo": "foto",
      "id": "foto",
      "valor": null,
-     "nombre": "Usar una foto mía"
+     "nombre": "Use a photo of mine"
     }
    ],
-   "pista": "<code>foto.reshape(-1, 3)</code> pide filas de 3 números; el <code>-1</code> quiere decir «las filas que salgan».",
+   "pista": "<code>foto.reshape(-1, 3)</code> asks for rows of 3 numbers; the <code>-1</code> means “however many rows it takes”.",
    "lento": false
   },
   {
    "id": "repartir",
-   "corto": "A cada píxel, su color",
-   "inicial": "def repartir(pixeles, colores):\n    # Para cada píxel, el número del color que tiene más cerca.\n    distancias = np.zeros((len(pixeles), len(colores)))\n    for j, color in enumerate(colores):\n        # La distancia de todos los píxeles a este color.\n        distancias[:, j] = 0\n    return distancias.argmin(axis=1)",
+   "corto": "A colour for each pixel",
+   "inicial": "def repartir(pixeles, colores):\n    # For each pixel, the number of the closest colour.\n    distancias = np.zeros((len(pixeles), len(colores)))\n    for j, color in enumerate(colores):\n        # The distance from every pixel to this colour.\n        distancias[:, j] = 0\n    return distancias.argmin(axis=1)",
    "solucion": "def repartir(pixeles, colores):\n    distancias = np.zeros((len(pixeles), len(colores)))\n    for j, color in enumerate(colores):\n        distancias[:, j] = ((pixeles - color) ** 2).sum(axis=1)\n    return distancias.argmin(axis=1)",
    "pruebas": [
     [
-     "Lo oscuro con lo oscuro",
+     "Dark with dark",
      "igual(repartir(np.array([[0., 0, 0], [250, 250, 250], [10, 0, 0]]), np.array([[0., 0, 0], [255, 255, 255]])), [0, 1, 0])"
     ],
     [
-     "Cuentan los tres canales",
+     "All three channels count",
      "igual(repartir(np.array([[0., 0, 200]]), np.array([[0., 200, 0], [0, 0, 255]])), [1])"
     ]
    ],
@@ -58,30 +58,30 @@
     {
      "tipo": "boton",
      "accion": "otra",
-     "texto": "Otros colores al azar"
+     "texto": "Other random colours"
     },
     {
      "tipo": "foto",
      "id": "foto",
      "valor": null,
-     "nombre": "Usar una foto mía"
+     "nombre": "Use a photo of mine"
     }
    ],
-   "pista": "Resta el color a todos los píxeles a la vez, eleva al cuadrado y suma rojo, verde y azul: <code>((pixeles - color) ** 2).sum(axis=1)</code>.",
+   "pista": "Subtract the colour from every pixel at once, square it and add red, green and blue: <code>((pixeles - color) ** 2).sum(axis=1)</code>.",
    "lento": false
   },
   {
    "id": "recolocar",
-   "corto": "Que los colores se muevan",
-   "inicial": "def recolocar(pixeles, grupo, colores):\n    nuevos = colores.copy()\n    for j in range(len(colores)):\n        mios = pixeles[grupo == j]  # los que lo han elegido\n        # ¿Adónde se mueve para quedar en medio de todos?\n    return nuevos",
+   "corto": "Make the colours move",
+   "inicial": "def recolocar(pixeles, grupo, colores):\n    nuevos = colores.copy()\n    for j in range(len(colores)):\n        mios = pixeles[grupo == j]  # the ones that chose it\n        # Where does it move to sit in the middle of them all?\n    return nuevos",
    "solucion": "def recolocar(pixeles, grupo, colores):\n    nuevos = colores.copy()\n    for j in range(len(colores)):\n        mios = pixeles[grupo == j]\n        if len(mios):\n            nuevos[j] = mios.mean(axis=0)\n    return nuevos",
    "pruebas": [
     [
-     "Va a la media de los suyos",
+     "It goes to the mean of its own",
      "igual(recolocar(np.array([[0., 0, 0], [10, 20, 30], [200, 0, 0]]), np.array([0, 0, 1]), np.zeros((2, 3))), [[5, 10, 15], [200, 0, 0]])"
     ],
     [
-     "Un color sin píxeles no se mueve",
+     "A colour with no pixels does not move",
      "igual(recolocar(np.array([[8., 8, 8]]), np.array([0]), np.array([[0., 0, 0], [7, 7, 7]]))[1], [7, 7, 7])"
     ]
    ],
@@ -89,13 +89,13 @@
     {
      "tipo": "boton",
      "accion": "vuelta",
-     "texto": "Dar una vuelta",
+     "texto": "One more round",
      "principal": true
     },
     {
      "tipo": "boton",
      "accion": "cero",
-     "texto": "Empezar otra vez"
+     "texto": "Start again"
     },
     {
      "tipo": "deslizador",
@@ -110,24 +110,24 @@
      "tipo": "foto",
      "id": "foto",
      "valor": null,
-     "nombre": "Usar una foto mía"
+     "nombre": "Use a photo of mine"
     }
    ],
-   "pista": "En medio de todos está la media: <code>mios.mean(axis=0)</code>. Pero si a un color no lo ha elegido nadie, déjalo donde está: comprueba antes <code>if len(mios)</code>.",
+   "pista": "In the middle of them all is the mean: <code>mios.mean(axis=0)</code>. But if nobody chose a colour, leave it where it is: check <code>if len(mios)</code> first.",
    "lento": false
   },
   {
    "id": "buscar",
-   "corto": "Que siga sola",
-   "inicial": "def buscar_paleta(pixeles, colores):\n    momentos = [colores]\n    for vuelta in range(100):\n        nuevos = recolocar(pixeles, repartir(pixeles, colores), colores)\n        momentos.append(nuevos)\n        break  # solo da una vuelta: ¿cuándo debería parar?\n    return colores, momentos",
+   "corto": "Let it carry on alone",
+   "inicial": "def buscar_paleta(pixeles, colores):\n    momentos = [colores]\n    for vuelta in range(100):\n        nuevos = recolocar(pixeles, repartir(pixeles, colores), colores)\n        momentos.append(nuevos)\n        break  # only one round: when should it stop?\n    return colores, momentos",
    "solucion": "def buscar_paleta(pixeles, colores):\n    momentos = [colores]\n    for vuelta in range(100):\n        nuevos = recolocar(pixeles, repartir(pixeles, colores), colores)\n        momentos.append(nuevos)\n        if np.allclose(nuevos, colores):\n            break\n        colores = nuevos\n    return colores, momentos",
    "pruebas": [
     [
-     "Encuentra dos grupos muy claros",
+     "It finds two very clear groups",
      "p = np.array([[0., 0, 0], [2, 2, 2], [250, 250, 250], [252, 252, 252]]); igual(buscar_paleta(p, p[:2])[0], [[1, 1, 1], [251, 251, 251]])"
     ],
     [
-     "Se para cuando ya no cambia nada",
+     "It stops when nothing changes any more",
      "p = np.array([[0., 0, 0], [9, 9, 9]]); assert len(buscar_paleta(p, p.copy())[1]) <= 3"
     ]
    ],
@@ -144,41 +144,41 @@
     {
      "tipo": "boton",
      "accion": "otra",
-     "texto": "Empezar desde otros colores"
+     "texto": "Start from other colours"
     },
     {
      "tipo": "foto",
      "id": "foto",
      "valor": null,
-     "nombre": "Usar una foto mía"
+     "nombre": "Use a photo of mine"
     }
    ],
-   "pista": "Si los colores ya no se mueven, <code>np.allclose(nuevos, colores)</code>, ha terminado. Si se mueven, los nuevos pasan a ser los de la vuelta siguiente: <code>colores = nuevos</code>.",
+   "pista": "If the colours no longer move, <code>np.allclose(nuevos, colores)</code>, it is done. If they do, the new ones become those of the next round: <code>colores = nuevos</code>.",
    "lento": false
   },
   {
    "id": "cambiar",
-   "corto": "Píntala de otra manera",
-   "inicial": "def cambiar(colores, nueva):\n    # Los colores de nueva, pero cada uno en el sitio\n    # del que se le parece en brillo.\n    return nueva",
+   "corto": "Paint it another way",
+   "inicial": "def cambiar(colores, nueva):\n    # The colours of nueva, but each one in the place\n    # of the one that matches it in brightness.\n    return nueva",
    "solucion": "def cambiar(colores, nueva):\n    resultado = np.zeros_like(nueva)\n    resultado[np.argsort(brillo(colores))] = nueva[np.argsort(brillo(nueva))]\n    return resultado",
    "pruebas": [
     [
-     "El más oscuro va al sitio del más oscuro",
+     "The darkest goes where the darkest was",
      "igual(cambiar(np.array([[200., 200, 200], [0, 0, 0]]), np.array([[10., 0, 0], [0, 250, 0]])), [[0, 250, 0], [10, 0, 0]])"
     ],
     [
-     "Están todos los colores nuevos",
-     "n = a_numeros(PALETAS['mar']); igual(sorted(brillo(cambiar(n[[3, 1, 5, 0, 2, 4]], n))), sorted(brillo(n)))"
+     "All the new colours are there",
+     "n = a_numeros(PALETAS['sea']); igual(sorted(brillo(cambiar(n[[3, 1, 5, 0, 2, 4]], n))), sorted(brillo(n)))"
     ]
    ],
    "mandos": [
     {
      "tipo": "opciones",
      "id": "paleta",
-     "nombre": "La paleta nueva",
-     "valor": "neón",
+     "nombre": "The new palette",
+     "valor": "neon",
      "opciones": [
-      "neón",
+      "neon",
       "mar",
       "imprenta",
       "sepia"
@@ -188,10 +188,10 @@
      "tipo": "foto",
      "id": "foto",
      "valor": null,
-     "nombre": "Usar una foto mía"
+     "nombre": "Use a photo of mine"
     }
    ],
-   "pista": "<code>np.argsort(brillo(colores))</code> da los puestos del más oscuro al más claro. Haz lo mismo con <code>nueva</code> y pon el más oscuro de una en el sitio del más oscuro de la otra.",
+   "pista": "<code>np.argsort(brillo(colores))</code> gives the positions from darkest to lightest. Do the same with <code>nueva</code> and put the darkest of one in the place of the darkest of the other.",
    "lento": false
   }
  ]
