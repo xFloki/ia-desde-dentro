@@ -621,5 +621,15 @@
  "Lo que se mueve son grabaciones. Abre cualquiera y úsalo aquí mismo: funciona en tu navegador, y lo que escribas o dibujes no sale de él.": "What you see moving are recordings. Open any of them and use it right here: it runs in your browser, and what you write or draw does not leave it.",
  "Parar los vídeos": "Stop the videos",
  "Abrir uno al azar": "Open one at random",
- "Cerrar": "Close"
+ "Cerrar": "Close",
+ "Paso a paso": "Step by step",
+ "Proyectos paso a paso": "Step-by-step projects",
+ "Proyecto paso a paso": "Step-by-step project",
+ "Más proyectos paso a paso": "More step-by-step projects",
+ "Pasos": "Steps",
+ "Otro proyecto": "Another project",
+ "Empezar": "Start",
+ "Constrúyelo paso a paso": "Build it step by step",
+ "Constrúyelos tú, paso a paso": "Build them yourself, step by step",
+ "Escribes unas líneas de Python y, al lado, ves al momento lo que hacen. Al final te llevas el programa entero. No hay que instalar nada.": "Write a few lines of Python and see straight away, right beside them, what they do. At the end you take the whole program with you. Nothing to install."
 }
