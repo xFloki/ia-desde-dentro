@@ -22,6 +22,7 @@ from pathlib import Path
 import idiomas
 import markdown
 import practicas
+import taller_guiado
 from latex2mathml.converter import convert as a_mathml
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -102,6 +103,8 @@ class Pagina:
             return f"{self.base}proyectos/{m[1]}.html{almohadilla}"
         if m := re.fullmatch(r"historia/([^/]+)(/README(\.en)?\.md)?", destino):
             return f"{self.base}historia/{'index' if m[1].startswith('README') else m[1]}.html{almohadilla}"
+        if m := re.fullmatch(r"guiados/([^/]+)(/README(\.en)?\.md)?", destino):
+            return f"{self.base}guiados/{'index' if m[1].startswith('README') else m[1]}.html{almohadilla}"
         if destino.startswith("docs/") and not destino.endswith(".md"):
             return self.base + destino[5:]
         tipo = "tree" if (RAIZ / destino).is_dir() else "blob"
@@ -303,6 +306,7 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
   {nav("index.html", MARCA + "ia desde dentro", ' class="marca"')}
   <a href="{base}index.html#temario" data-abre-temario>Temario</a>
   <a class="solo-ancho" href="{base}index.html#proyectos">Proyectos</a>
+  {nav("guiados/index.html", "Paso a paso", ' class="solo-ancho"')}
   {nav("historia/index.html", "Historia", ' class="solo-ancho"')}
   {nav("laboratorios.html", "Laboratorios")}
   {nav("glosario.html", "Glosario")}
@@ -314,7 +318,7 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema">{MARCA}ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="{GITHUB}/issues">cuéntalo en GitHub</a>.</p></div>
-<ul><li><a href="{base}index.html#temario">Temario</a></li><li><a href="{base}index.html#proyectos">Proyectos</a></li><li><a href="{base}historia/index.html">Modo historia</a></li><li><a href="{base}laboratorios.html">Laboratorios</a></li><li><a href="{base}glosario.html">Glosario</a></li></ul>
+<ul><li><a href="{base}index.html#temario">Temario</a></li><li><a href="{base}index.html#proyectos">Proyectos</a></li><li><a href="{base}guiados/index.html">Proyectos paso a paso</a></li><li><a href="{base}historia/index.html">Modo historia</a></li><li><a href="{base}laboratorios.html">Laboratorios</a></li><li><a href="{base}glosario.html">Glosario</a></li></ul>
 <ul><li><a href="{base}guias/proyecto-final.html">Proyecto final</a></li><li><a href="{base}guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="{GITHUB}">Código en GitHub</a></li></ul></div></footer>
 {js}
 </body></html>
@@ -395,13 +399,16 @@ def pagina_proyecto(q: dict, proyectos: list[dict]) -> str:
     cuerpo, pegado = re.subn(r'(</h2>\s*)<h3 id="laboratorio">.*?</h3>\s*<p>', r'\1<p id="laboratorio">', cuerpo, count=1)
     if pegado:
         indice = [x for x in indice if x[0] != "laboratorio"]
+    guiado = GUIADO_DE.get(q["slug"])
+    if guiado:
+        entradilla += f'<p class="ficha"><a class="boton" href="../guiados/{guiado}.html">Constrúyelo paso a paso</a></p>'
     contenido = f"""{cabecera(q["titulo"], entradilla, "Proyecto", dibujo(q["lab"] or ""))}
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este proyecto"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
 <article class="cuerpo">{cuerpo}
-<p class="fila cierre"><a href="{GITHUB}/tree/main/proyectos/{q["slug"]}">Ver el código de este proyecto</a></p></article></div>
+<p class="fila cierre">{f'<a class="boton boton-principal" href="../guiados/{guiado}.html">Constrúyelo paso a paso</a> ' if guiado else ""}<a href="{GITHUB}/tree/main/proyectos/{q["slug"]}">Ver el código de este proyecto</a></p></article></div>
 <nav class="final" aria-label="Más proyectos"><div class="ancho">{vecino("../index.html#t-proyectos", "Todos", f"Los {len(proyectos)} proyectos")}{vecino(f'{sig["slug"]}.html', "Siguiente proyecto", sig["titulo"], sig["lab"])}</div></nav>"""
-    return armazon(f"{q['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
+    return armazon(f"{q['titulo']} | ia desde dentro", sin_etiquetas(p.convertir(q["entradilla"])), contenido, "../",
                    estilos=["labs"] if p.labs else [], guiones=[f"labs/{x}.js" for x in p.labs])
 
 
@@ -502,6 +509,81 @@ def piezas_historia(capitulos: list[dict]) -> str:
                        "capitulos": [{"id": c["id"], "pieza": c["pieza"], "solucion": c["solucion.py"]} for c in capitulos]}, ensure_ascii=False) + "\n"
 
 
+# ---------------------------------------------------------------- proyectos guiados
+
+# De qué proyecto terminado es cada uno, qué dibujo lleva y cómo se llama el programa que se descarga.
+GUIADOS = {"serpiente": ("serpiente-que-aprende", "serpiente", "mi_serpiente.py"), "cuatro-en-raya": ("cuatro-en-raya", "raya", "mi_rival.py"),
+           "paleta": ("paleta-de-tu-foto", "paleta", "mi_paleta.py"), "lector-de-cifras": ("lee-tu-letra", "letra", "mi_red.py")}
+GUIADO_DE = {proyecto: slug for slug, (proyecto, _, _) in GUIADOS.items()}
+
+
+def leer_guiados() -> list[dict]:
+    lista = []
+    for slug in taller_guiado.ORDEN:
+        texto = idiomas.fuente(RAIZ / "guiados" / slug / "README.md").read_text(encoding="utf-8")
+        cabeza, pasos, final = re.split(r"<!-- /?pasos -->", texto)
+        titulo, entradilla = cabeza.strip().split("\n", 1)
+        partes = re.findall(r"^## \d+\. (.+?)\n+<!-- paso: ([\w-]+) -->\n(.*?)<!-- juega -->\n(.*?)(?=^## |\Z)", pasos, re.S | re.M)
+        programa = taller_guiado.leer(slug, idiomas.actual)
+        if [x[1] for x in partes] != [x["id"] for x in programa["pasos"]]:
+            raise SystemExit(f"guiados/{slug}: los pasos del README no son los de pasos.py")
+        lista.append(dict(slug=slug, titulo=titulo.removeprefix("# ").strip(), entradilla=entradilla.strip(), partes=partes, final=final.strip(),
+                          programa=programa, dibujo=GUIADOS[slug][1]))
+    return lista
+
+
+def pagina_guiado(g: dict, lista: list[dict]) -> str:
+    p = Pagina(f"guiados/{g['slug']}")
+    entradilla = p.convertir(g["entradilla"]).replace("<p>", '<p class="pregunta">', 1)
+    tira = "".join(f'<li><a href="#{x["id"]}"><span class="n">{n}</span><span>{x["corto"]}</span></a></li>' for n, x in enumerate(g["programa"]["pasos"], 1))
+    pasos = "".join(f'''<section class="t-paso" id="{ident}"><h2>{titulo}</h2>
+<div class="t-texto">{p.convertir(texto)}</div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>{html.escape(x["inicial"], quote=False)}</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega">{p.convertir(juega)}</div></section>''' for (titulo, ident, texto, juega), x in zip(g["partes"], g["programa"]["pasos"]))
+    titulo_final, resto = g["final"].removeprefix("## ").split("\n", 1)
+    sig = lista[(lista.index(g) + 1) % len(lista)]
+    contenido = f"""{cabecera(g["titulo"], entradilla, "Proyecto paso a paso", dibujo(g["dibujo"]))}
+<div class="ancho taller-guiado" data-guiado="{g["slug"]}">
+<nav aria-label="Pasos"><ol class="t-pasos">{tira}<li><a href="#final"><span class="n">★</span><span>{titulo_final}</span></a></li></ol></nav>
+{pasos}
+<section class="t-paso" id="final"><h2>{titulo_final}</h2><div data-final></div><div class="t-texto">{p.convertir(resto)}</div></section>
+</div>
+<nav class="final" aria-label="Más proyectos paso a paso"><div class="ancho">{vecino("index.html", "Todos", "Proyectos paso a paso")}{vecino(f'{sig["slug"]}.html', "Otro proyecto", sig["titulo"], sig["dibujo"])}</div></nav>"""
+    return armazon(f"{g['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../", estilos=["editor", "guiado"], guiones=["js/guiado.js"])
+
+
+def ficha_guiado(g: dict, base: str = "", nivel: int = 2) -> str:
+    pasos = g["programa"]["pasos"]
+    avance = "".join(f"<li>{x['corto']}</li>" for x in pasos)
+    return (f'<li data-guiado-ficha="{g["slug"]}" data-pasos="{" ".join(x["id"] for x in pasos)}"><div class="ventana noche" aria-hidden="true">{dibujo(g["dibujo"])}</div><div><h{nivel}>{g["titulo"]}</h{nivel}>'
+            f'{Pagina("guiados/" + g["slug"]).convertir(g["entradilla"])}<ol class="avance">{avance}</ol>'
+            f'<p class="fila"><a class="boton boton-principal" href="{base}{g["slug"]}.html"><span class="ir">Empezar</span><span class="oculto">: {g["titulo"]}</span></a></p></div></li>')
+
+
+def pagina_guiados(lista: list[dict]) -> str:
+    titulo, resto = idiomas.fuente(RAIZ / "guiados" / "README.md").read_text(encoding="utf-8").split("\n", 1)
+    titulo = titulo.removeprefix("# ").strip()
+    entradilla, _, como = re.split(r"<!-- /?guiados -->", resto)
+    p = Pagina("guiados")
+    entrada = p.convertir(entradilla.strip()).replace("<p>", '<p class="pregunta">', 1)
+    contenido = f"""{cabecera(titulo, entrada, ventana=dibujo("guiados"))}
+<div class="ancho"><ul class="g-indice">{"".join(ficha_guiado(g) for g in lista)}</ul>
+<div class="cuerpo g-como">{p.convertir(como)}</div></div>"""
+    return armazon(f"{titulo} | ia desde dentro", sin_etiquetas(entrada), contenido, "../", actual="guiados/index.html", estilos=["guiado"], guiones=["js/guiados.js"])
+
+
+def datos_guiados(lista: list[dict]) -> dict[str, str]:
+    """Lo que descarga guiado.js: el código del proyecto, sus pasos y sus comprobaciones."""
+    carpeta, final = ("datos", "") if idiomas.actual == "es" else ("../datos", f".{idiomas.actual}")
+    salida = {}
+    for g in lista:
+        p, pagina = g["programa"], Pagina(f"guiados/{g['slug']}")
+        pasos = [{c: x[c] for c in ("id", "corto", "inicial", "solucion", "pruebas", "mandos")} | {"pista": pagina.en_linea(x["pista"]), "lento": x.get("lento", False)} for x in p["pasos"]]
+        salida[f"{carpeta}/guiados/{g['slug']}{final}.json"] = json.dumps(
+            dict(archivo=GUIADOS[g["slug"]][2], motor=p["motor"], escena=p["escena"], final=p["final"], pasos=pasos), ensure_ascii=False, indent=1) + "\n"
+    return salida
+
+
 def pagina_glosario(modulos: list[dict]) -> str:
     por_slug = {m["slug"]: m for m in modulos}
     terminos = idiomas.traducir_todo(json.loads((PLANTILLAS / "glosario.json").read_text(encoding="utf-8")))
@@ -597,12 +679,13 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
     pasos = [[c["id"], [int(s[:2]) for s in c["modulos"]]] for c in capitulos]
     contenido = (contenido.replace("{{modulos}}", str(len(modulos))).replace("{{mapa}}", mapa(modulos))
                  .replace("{{capitulos}}", str(len(capitulos))).replace("{{historia}}", html.escape(json.dumps(pasos))))
+    contenido = contenido.replace("{{guiados}}", "".join(ficha_guiado(g, "guiados/", 3) for g in leer_guiados()))
     contenido = re.sub(r"\{\{dibujo: ([\w-]+)\}\}", lambda x: dibujo(x[1]), contenido)
     # Cada proyecto lleva su dibujo, que portada.js pone en la pestaña.
     contenido = re.sub(r'(<section class="acto"[^>]*>)(.*?data-lab="([\w-]+)")', lambda x: x[1] + dibujo(x[3]) + x[2], contenido, flags=re.S)
     return armazon("ia desde dentro: aprende inteligencia artificial construyéndola",
                    f"{len(modulos)} módulos en español con explicaciones, laboratorios interactivos y código que se ejecuta en tu ordenador, sin claves ni servicios externos.",
-                   contenido, actual="index.html", estilos=["labs", "portada", "mapa", *(["historia"] if capitulos else [])], guiones=["js/portada.js", "js/mapa.js", "js/visor.js"])
+                   contenido, actual="index.html", estilos=["labs", "portada", "mapa", *(["historia"] if capitulos else []), "guiado"], guiones=["js/portada.js", "js/guiados.js", "js/mapa.js", "js/visor.js"])
 
 
 def temario_js(modulos: list[dict]) -> str:
@@ -632,6 +715,8 @@ def paginas() -> dict[str, str]:
     todas |= datos_practica(modulos)
     historia = leer_historia()
     todas |= {c["url"]: pagina_capitulo(c, historia) for c in historia} | {"historia/index.html": pagina_historia(historia)}
+    con_guia = leer_guiados()
+    todas |= {f"guiados/{g['slug']}.html": pagina_guiado(g, con_guia) for g in con_guia} | {"guiados/index.html": pagina_guiados(con_guia)} | datos_guiados(con_guia)
     if idiomas.actual == "es":  # los datos se comparten entre idiomas
         todas["datos/historia-piezas.json"] = piezas_historia(historia)
     else:

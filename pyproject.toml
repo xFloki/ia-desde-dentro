@@ -34,4 +34,6 @@ ignore = ["B905", "E741"]
 "historia/[0-9]*" = ["F821"]
 "historia/montaje.py" = ["F821"]
 "historia/*/inicial.py" = ["F841", "B007"]
+# Lo mismo en los proyectos guiados: el motor, tus funciones y la escena se juntan en un solo programa.
+"guiados/**" = ["F821", "F401"]
 "herramientas/diagramas/*" = ["E701", "E702", "E731", "F841", "I001", "B007"]

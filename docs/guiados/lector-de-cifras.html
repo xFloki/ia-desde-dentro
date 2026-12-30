@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una red que lee tu letra | ia desde dentro</title>
+<meta name="description" content="Vas a programar una red neuronal con las manos: los números que entran, la apuesta, el error y la corrección. Al final dibujas una cifra y la lee una red que has entrenado tú.">
+<meta property="og:title" content="Una red que lee tu letra | ia desde dentro"><meta property="og:description" content="Vas a programar una red neuronal con las manos: los números que entran, la apuesta, el error y la corrección. Al final dibujas una cifra y la lee una red que has entrenado tú.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/editor.css"><link rel="stylesheet" href="../estilo/guiado.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/guiados/lector-de-cifras.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/guiados/lector-de-cifras.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/guiados/lector-de-cifras.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../guiados/index.html" class="solo-ancho">Paso a paso</a>
+  <a href="../historia/index.html" class="solo-ancho">Historia</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../en/guiados/lector-de-cifras.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="oculto">Read this page in English</span></a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto paso a paso</p><h1>Una red que lee tu letra</h1>
+<p class="pregunta">Vas a programar una red neuronal con las manos: los números que entran, la apuesta, el error y la corrección. Al final dibujas una cifra y la lee una red que has entrenado tú.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="22" width="96" height="96" rx="4" class="g"/><path d="M58,46 C74,30 106,34 100,56 C96,70 78,70 78,70 C108,70 112,102 82,102 C68,102 60,96 56,90" class="lt"/><rect x="150" y="28" width="8" height="9" rx="2" class="g"/><rect x="150" y="44" width="14" height="9" rx="2" class="g"/><rect x="150" y="60" width="6" height="9" rx="2" class="g"/><rect x="150" y="76" width="62" height="9" rx="2" class="f5"/><rect x="150" y="92" width="10" height="9" rx="2" class="g"/><rect x="150" y="108" width="18" height="9" rx="2" class="g"/></svg></div></div></header>
+<div class="ancho taller-guiado" data-guiado="lector-de-cifras">
+<nav aria-label="Pasos"><ol class="t-pasos"><li><a href="#preparar"><span class="n">1</span><span>De dibujo a números</span></a></li><li><a href="#apostar"><span class="n">2</span><span>Que apueste</span></a></li><li><a href="#medir"><span class="n">3</span><span>Cuánto se equivoca</span></a></li><li><a href="#corregir"><span class="n">4</span><span>Que aprenda</span></a></li><li><a href="#capa"><span class="n">5</span><span>Otra capa</span></a></li><li><a href="#dos-capas"><span class="n">6</span><span>La culpa hacia atrás</span></a></li><li><a href="#final"><span class="n">★</span><span>Ya es tuya</span></a></li></ol></nav>
+<section class="t-paso" id="preparar"><h2>De dibujo a números</h2>
+<div class="t-texto"><p>Una red no ve dibujos, solo números. Los nuestros miden 8 × 8 casillas y cada una dice cuánta tinta hay, de 0 a 16.</p>
+<p>Son 1.797 cifras escritas a mano por gente de verdad. Ponlas como las espera la red: 64 números en fila, entre 0 y 1.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def preparar(dibujo):
+    # dibujo es una matriz de 8 x 8 con valores de 0 a 16
+    return dibujo</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora dibuja.</strong> Escribe una cifra y mira en qué se queda. Con tan pocas casillas, un 4 y un 9 se parecen mucho. Eso es todo lo que va a tener la red para decidir.</p></div></section><section class="t-paso" id="apostar"><h2>Que apueste</h2>
+<div class="t-texto"><p>La red multiplica cada casilla por un peso y lo suma todo. Hay diez juegos de pesos, uno por cifra, así que salen diez notas.</p>
+<p>Unas notas sueltas no dicen mucho. <code>apostar</code> las convierte en probabilidades: todas positivas y que sumen 1. A esta función se la llama softmax, y es la misma con la que un modelo de lenguaje <a href="../modulos/08-generacion.html">elige la palabra siguiente</a>.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def apostar(X, W, b):
+    notas = X @ W + b  # una nota por cifra, de cualquier tamaño
+    e = np.exp(notas - notas.max(axis=1, keepdims=True))
+    # Para ser probabilidades, cada fila tiene que sumar 1.
+    return e</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora dibuja.</strong> Apuesta, pero sin criterio: sus pesos son números al azar. Que se equivoque es lo normal.</p></div></section><section class="t-paso" id="medir"><h2>Cuánto se equivoca</h2>
+<div class="t-texto"><p>Para mejorar hace falta un número que diga lo mal que lo hace. Miramos qué probabilidad le dio a la cifra correcta y le aplicamos menos el logaritmo.</p>
+<p>Si estaba segura y acierta, el error es casi 0. Si estaba segura y falla, es enorme. Equivocarse con dudas sale más barato que equivocarse con mucha seguridad.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def medir(P, y):
+    # P: diez probabilidades por dibujo. y: la cifra que era de verdad.
+    de_la_buena = P[np.arange(len(y)), y]
+    # Poco error si se acerca a 1 y mucho si se acerca a 0.
+    return 0</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora mira.</strong> Recorre los dibujos y busca uno con un error muy alto. El punto amarillo es dónde cae en la curva.</p></div></section><section class="t-paso" id="corregir"><h2>Que aprenda</h2>
+<div class="t-texto"><p>La culpa es la diferencia entre lo que dijo y lo que tenía que decir. Multiplicándola por la entrada sabemos cuánto contribuyó cada peso y en qué dirección.</p>
+<p>Movemos todos los pesos un poco en contra. Una vez no se nota. Cien veces, sí. Es el <a href="../modulos/01-aprender-de-datos.html">descenso de gradiente</a>, y así se entrenan también las redes enormes.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def corregir(X, y, W, b, ritmo):
+    P = apostar(X, W, b)
+    culpa = P - np.eye(10)[y]  # lo que ha dicho menos lo correcto
+    dW = X.T @ culpa / len(X)  # cuánta culpa tiene cada peso
+    db = culpa.mean(axis=0)
+    # Ahora muévelos un poco en contra de la culpa.
+    return W, b</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora entrénala.</strong> Los diez dibujos de abajo son sus pesos: en verde, donde quiere ver tinta. Al principio son ruido y poco a poco aparecen formas. Dibuja algo cuando lleve unas cien vueltas. Luego empieza de cero con un ritmo muy alto.</p></div></section><section class="t-paso" id="capa"><h2>Otra capa</h2>
+<div class="t-texto"><p>Hasta aquí cada cifra tiene una sola plantilla. Pero hay sietes con palito y sin él, y una plantilla no puede ser las dos cosas.</p>
+<p>La solución es poner en medio 32 detectores que busquen trozos, y decidir a partir de lo que dicen. Para que sirva de algo, el que no ve nada tiene que callarse. Sin ese corte en el 0, dos capas seguidas harían lo mismo que una.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def capa(X, W, b):
+    # Cada detector dice cuánto se parece el dibujo a lo suyo.
+    # Falta que se callen los que no ven nada: nada por debajo de 0.
+    return X @ W + b</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora dibuja.</strong> Cada barra es un detector. Dibuja un 1, bórralo y dibuja un 0: hablan otros. Todavía miran al azar, porque nadie los ha entrenado.</p></div></section><section class="t-paso" id="dos-capas"><h2>La culpa hacia atrás</h2>
+<div class="t-texto"><p>¿Cómo se corrige un detector que está en medio y no apuesta por ninguna cifra? Se le pasa la culpa de las cifras a las que ayudó, en proporción a cuánto pesaba en cada una. Y si estaba callado, no paga.</p>
+<p>Eso es la <a href="../modulos/02-redes-neuronales.html">retropropagación</a>. Da igual que haya dos capas o cien: la culpa va pasando de una a la anterior.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def corregir_dos(X, y, red, ritmo):
+    W1, b1, W2, b2 = red
+    H = capa(X, W1, b1)
+    P = apostar(H, W2, b2)
+    culpa = (P - np.eye(10)[y]) / len(X)
+    # ¿Qué parte le toca a cada detector? Solo pagan los que hablan (H &gt; 0).
+    culpa_h = np.zeros_like(H)
+    return [W1 - ritmo * X.T @ culpa_h, b1 - ritmo * culpa_h.sum(axis=0),
+            W2 - ritmo * H.T @ culpa, b2 - ritmo * culpa.sum(axis=0)]</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora entrénala.</strong> Compara con el paso 4 cuando lleven 300 vueltas. Aquí gana, pero por poco: 91 % frente a 89 %. Con dibujos de 8 × 8 no hay mucho más que sacar. Dibuja, busca una cifra que siempre falle y piensa por qué.</p></div></section>
+<section class="t-paso" id="final"><h2>Ya es tuya</h2><div data-final></div><div class="t-texto"><p>Has escrito y entrenado una red neuronal sin ninguna biblioteca de aprendizaje. El programa necesita NumPy: <code>pip install numpy</code> y después <code>python mi_red.py</code>. Se entrena en un par de segundos.</p>
+<p><strong>Para seguir por tu cuenta:</strong></p>
+<ul>
+<li>Cambia <code>OCULTAS</code> por 8 y por 128. ¿Cuándo deja de compensar?</li>
+<li>Pinta en la terminal todas las cifras en las que falla. ¿Las leerías tú?</li>
+<li>Entrénala solo con 100 dibujos y mira cuánto pierde.</li>
+</ul>
+<p>La versión grande, con 60.000 cifras de 28 × 28 y filtros que recorren el dibujo, está en <a href="../proyectos/lee-tu-letra.html">Lee tu letra</a>.</p>
+<p>Las cifras son de E. Alpaydin y C. Kaynak, <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, del UCI Machine Learning Repository, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div></section>
+</div>
+<nav class="final" aria-label="Más proyectos paso a paso"><div class="ancho"><a href="index.html"><span>Todos</span><b>Proyectos paso a paso</b></a><a href="serpiente.html"><svg viewBox="0 0 240 140" aria-hidden="true"><g style="fill:var(--tinta)"><rect x="40" y="86" width="18" height="18" rx="4"/><rect x="62" y="86" width="18" height="18" rx="4"/><rect x="84" y="86" width="18" height="18" rx="4"/><rect x="84" y="64" width="18" height="18" rx="4"/><rect x="84" y="42" width="18" height="18" rx="4"/></g><rect x="106" y="42" width="18" height="18" rx="4" style="fill:var(--marcador)"/><rect x="152" y="44" width="14" height="14" rx="4" style="fill:var(--dato-2)"/><rect x="186" y="34" width="10" height="11" style="fill:var(--linea-fuerte)"/><rect x="186" y="58" width="40" height="11" style="fill:var(--marcador)"/><rect x="186" y="82" width="18" height="11" style="fill:var(--linea-fuerte)"/><rect x="183" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg><span>Otro proyecto</span><b>Una serpiente que aprende sola</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/guiado.js"></script>
+</body></html>

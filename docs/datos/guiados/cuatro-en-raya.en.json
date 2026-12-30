@@ -1,0 +1,219 @@
+{
+ "archivo": "mi_rival.py",
+ "motor": "\"\"\"Un rival de cuatro en raya que piensa. El tablero y las reglas: las funciones que faltan las escribes tú.\"\"\"\n\nimport random\n\nFILAS, COLUMNAS = 6, 7\nVACIA, PERSONA, RIVAL = 0, 1, -1  # cambiar de turno es cambiar de signo\nCENTRO = (3, 2, 4, 1, 5, 0, 6)    # las columnas, empezando por la del medio\nINFINITO = 10 ** 9\nVICTORIA = 10 ** 6\n\n# Las 69 formas de hacer cuatro en raya, cada una con sus cuatro casillas (fila, columna).\nLINEAS = [[(f + i * df, c + i * dc) for i in range(4)]\n          for df, dc in ((0, 1), (1, 0), (1, 1), (1, -1)) for f in range(FILAS) for c in range(COLUMNAS)\n          if f + 3 * df < FILAS and 0 <= c + 3 * dc < COLUMNAS]\n\n\ndef tablero_nuevo():\n    return [[VACIA] * COLUMNAS for _ in range(FILAS)]  # tablero[0] es la fila de abajo\n\n\ndef libres(tablero):\n    \"\"\"Las columnas donde aún cabe una ficha, empezando por el centro.\"\"\"\n    return [c for c in CENTRO if tablero[FILAS - 1][c] == VACIA]\n\n\ndef al_azar(tablero, ficha):\n    return random.choice(libres(tablero))\n\n\ndef notas_por_columna(tablero, ficha, nota):\n    \"\"\"Prueba cada columna y apunta qué nota saca el tablero que queda.\"\"\"\n    return {c: nota(soltar(tablero, c, ficha)) for c in libres(tablero)}\n\n\ndef la_mejor(notas):\n    return max(notas, key=notas.get)\n\n\ndef enfrentar(uno, otro, partidas):\n    \"\"\"Cuántas gana cada uno. Empiezan por turnos y las dos primeras fichas caen al azar.\"\"\"\n    ganadas = [0, 0, 0]\n    for n in range(partidas):\n        tablero, turno = tablero_nuevo(), PERSONA if n % 2 else RIVAL\n        for jugada in range(FILAS * COLUMNAS):\n            quien = al_azar if jugada < 2 else uno if turno == PERSONA else otro\n            tablero = soltar(tablero, quien(tablero, turno), turno)\n            if gana(tablero, turno):\n                ganadas[0 if turno == PERSONA else 1] += 1\n                break\n            turno = -turno\n        else:\n            ganadas[2] += 1\n    return ganadas",
+ "escena": "\"\"\"Lo que comparten las escenas de los proyectos guiados: hablar con la página y empaquetar imágenes.\n\nCada proyecto define `escena(paso, mandos, accion, estado)` y devuelve un diccionario:\n    vistas   lo que se dibuja: tableros, fotos, barras, curvas... (los pinta docs/js/guiado-vistas.js)\n    frase    qué está pasando, en palabras\n    estado   lo que hay que recordar hasta la próxima vez; la página lo guarda y lo devuelve tal cual\n\"\"\"\n\nimport base64\nimport json\n\n\ndef empaquetar(pixeles) -> str:\n    \"\"\"Una matriz de números entre 0 y 255, en texto.\"\"\"\n    return base64.b64encode(np.asarray(pixeles).round().clip(0, 255).astype(np.uint8).tobytes()).decode()\n\n\ndef desempaquetar(texto: str):\n    return np.frombuffer(base64.b64decode(texto), np.uint8)\n\n\ndef escena_json(paso: int, mandos: str, accion: str, estado: str) -> str:\n    return json.dumps(escena(paso, json.loads(mandos), json.loads(accion), json.loads(estado)), ensure_ascii=False)\n\n\ndef dibujar(tablero, ultima=None):\n    \"\"\"Una letra por casilla, de arriba abajo. En mayúscula, las cuatro que ganan.\"\"\"\n    letras = {VACIA: \".\", PERSONA: \"1\", RIVAL: \"2\"}\n    casillas = [[letras[x] for x in fila] for fila in tablero]\n    if \"gana\" in globals():\n        for ficha, letra in ((PERSONA, \"A\"), (RIVAL, \"B\")):\n            for linea in LINEAS if gana(tablero, ficha) else ():\n                if all(tablero[f][c] == ficha for f, c in linea):\n                    for f, c in linea:\n                        casillas[f][c] = letra\n    return \"\".join(\"\".join(fila) for fila in reversed(casillas))\n\n\ndef contar_posiciones(pensar_asi, tablero, ficha, profundidad):\n    \"\"\"Cuántos tableros llega a mirar antes de decidir.\"\"\"\n    original, mirados = soltar, [0]\n\n    def contada(*cosas):\n        mirados[0] += 1\n        return original(*cosas)\n    globals()[\"soltar\"] = contada\n    try:\n        notas = pensar_asi(tablero, ficha, profundidad)\n    finally:\n        globals()[\"soltar\"] = original\n    return notas, mirados[0]\n\n\ndef con_pensar(tablero, ficha, profundidad):\n    return notas_por_columna(tablero, ficha, lambda t: -pensar(t, -ficha, profundidad - 1))\n\n\ndef con_podar(tablero, ficha, profundidad):\n    return notas_por_columna(tablero, ficha, lambda t: -podar(t, -ficha, profundidad - 1, -INFINITO, INFINITO))\n\n\ndef con_valorar(tablero, ficha):\n    return notas_por_columna(tablero, ficha, lambda t: valorar(t, ficha))\n\n\ndef barras_de(notas, titulo):\n    def texto(v):\n        return \"gana\" if v >= VICTORIA else \"pierde\" if v <= -VICTORIA else f\"{v:+d}\"\n    tope = 1 + max([abs(v) for v in notas.values() if abs(v) < VICTORIA], default=1)\n    mejor = la_mejor(notas)\n    orden = sorted(notas)\n    return dict(tipo=\"barras\", titulo=titulo, elegida=orden.index(mejor), signo=True,\n                filas=[[str(c + 1), max(-1.0, min(1.0, notas[c] / tope)), texto(notas[c])] for c in orden])\n\n\ndef rival_del_paso(paso, mandos, tablero):\n    \"\"\"Qué columna elige y qué se enseña de su decisión.\"\"\"\n    if paso == 2:\n        return al_azar(tablero, RIVAL), None, \"Este rival echa la ficha donde caiga.\"\n    if paso == 3:\n        return jugada(tablero, RIVAL), None, \"Este rival remata y tapa, pero no ve nada más.\"\n    if paso == 4:\n        notas = con_valorar(tablero, RIVAL)\n        return la_mejor(notas), barras_de(notas, \"La nota que da a cada columna\"), \"Elige la columna que le deja el tablero con mejor nota.\"\n    n = mandos[\"profundidad\"]\n    notas, mirados = contar_posiciones(con_pensar if paso == 5 else con_podar, tablero, RIVAL, n)\n    frase = f\"Ha mirado {mirados:,} tableros antes de mover.\".replace(\",\", \".\")\n    vista = barras_de(notas, \"Lo que espera de cada columna\")\n    if paso == 6 and n <= 4:\n        otras, sin_podar = contar_posiciones(con_pensar, tablero, RIVAL, n)\n        frase = f\"Ha mirado {mirados:,} tableros. Sin podar habrían sido {sin_podar:,}.\".replace(\",\", \".\")\n        if la_mejor(otras) != la_mejor(notas):\n            frase += \" Ojo: podando ha elegido otra columna, y debería salir la misma.\"\n    return la_mejor(notas), vista, frase\n\n\ndef torneo(paso, mandos):\n    random.seed(4)\n    nuevo = {4: lambda t, f: la_mejor(con_valorar(t, f)), 5: lambda t, f: la_mejor(con_pensar(t, f, min(3, mandos.get(\"profundidad\", 3)))),\n             6: lambda t, f: la_mejor(con_podar(t, f, min(4, mandos.get(\"profundidad\", 4))))}[paso]\n    ganadas = enfrentar(nuevo, jugada, 20 if paso == 4 else 10)\n    return dict(tipo=\"barras\", titulo=\"Contra el rival del paso 3\", elegida=0,\n                filas=[[nombre, n, str(n)] for nombre, n in zip((\"Gana el de ahora\", \"Gana el del paso 3\", \"Empates\"), ganadas)])\n\n\ndef escena(paso, mandos, accion, estado):\n    if estado is None or accion == \"nueva\":\n        estado = dict(tablero=tablero_nuevo(), turno=PERSONA, fin=False, n=(estado or {}).get(\"n\", 0) + 1)\n    tablero, turno, fin = estado[\"tablero\"], estado[\"turno\"], estado[\"fin\"]\n    fotogramas, mas, frase = [dibujar(tablero)], [], \"Toca una columna para echar tu ficha.\"\n    if accion == \"torneo\":\n        barras = torneo(paso, mandos)\n        return dict(vistas=[dict(tipo=\"tablero\", forma=\"disco\", filas=FILAS, columnas=COLUMNAS, fotogramas=fotogramas, etiqueta=\"El tablero\"), barras],\n                    frase=\"Han jugado entre ellos, empezando una vez cada uno.\", estado=estado)\n    if isinstance(accion, dict) and not fin and accion[\"columna\"] in libres(tablero):\n        random.seed(estado[\"n\"] * 100 + sum(x != VACIA for fila in tablero for x in fila))\n        tablero = soltar(tablero, accion[\"columna\"], turno)\n        fotogramas.append(dibujar(tablero))\n        if paso == 1:\n            turno = -turno\n            frase = \"Ahora le toca a la otra ficha.\" if turno == RIVAL else \"Vuelve a tocarle a la primera ficha.\"\n        elif gana(tablero, PERSONA):\n            fin, frase = True, \"Has ganado.\"\n        elif libres(tablero):\n            columna, vista, frase = rival_del_paso(paso, mandos, tablero)\n            tablero = soltar(tablero, columna, RIVAL)\n            fotogramas.append(dibujar(tablero))\n            mas = [vista] if vista else []\n            if gana(tablero, RIVAL):\n                fin, frase = True, \"Ha ganado el rival. \" + frase\n        if not fin and not libres(tablero):\n            fin, frase = True, \"Tablero lleno.\"\n    vista = dict(tipo=\"tablero\", forma=\"disco\", filas=FILAS, columnas=COLUMNAS, fotogramas=fotogramas, ritmo=380, pulsable=not fin, etiqueta=\"El tablero\")\n    return dict(vistas=[vista, *mas], frase=frase, estado=dict(tablero=tablero, turno=turno, fin=fin, n=estado[\"n\"]))",
+ "final": "def pintar(tablero):\n    letras = {VACIA: \".\", PERSONA: \"X\", RIVAL: \"O\"}\n    print(\"\\n\".join(\" \".join(letras[x] for x in fila) for fila in reversed(tablero)) + \"\\n1 2 3 4 5 6 7\\n\")\n\n\ndef partida(profundidad=5):\n    tablero = tablero_nuevo()\n    pintar(tablero)\n    while True:\n        pedida = input(\"Tu columna, del 1 al 7: \").strip()\n        if pedida not in {str(c + 1) for c in libres(tablero)}:\n            print(\"Ahí no se puede.\")\n            continue\n        tablero = soltar(tablero, int(pedida) - 1, PERSONA)\n        if not gana(tablero, PERSONA) and libres(tablero):\n            notas = notas_por_columna(tablero, RIVAL, lambda t: -podar(t, PERSONA, profundidad - 1, -INFINITO, INFINITO))\n            tablero = soltar(tablero, la_mejor(notas), RIVAL)\n        pintar(tablero)\n        for ficha, frase in ((PERSONA, \"Has ganado.\"), (RIVAL, \"Ha ganado tu programa.\")):\n            if gana(tablero, ficha):\n                return print(frase)\n        if not libres(tablero):\n            return print(\"Empate.\")\n\n\nif __name__ == \"__main__\":\n    partida()",
+ "pasos": [
+  {
+   "id": "soltar",
+   "corto": "Que caiga",
+   "inicial": "def soltar(tablero, columna, ficha):\n    nuevo = [fila[:] for fila in tablero]  # una copia\n    # Se queda pegada arriba: ¿hasta dónde debería caer?\n    nuevo[FILAS - 1][columna] = ficha\n    return nuevo",
+   "solucion": "def soltar(tablero, columna, ficha):\n    nuevo = [fila[:] for fila in tablero]\n    for f in range(FILAS):\n        if nuevo[f][columna] == VACIA:\n            nuevo[f][columna] = ficha\n            break\n    return nuevo",
+   "pruebas": [
+    [
+     "La primera ficha llega al suelo",
+     "t = tablero_nuevo()\nigual(soltar(t, 3, PERSONA)[0][3], PERSONA)"
+    ],
+    [
+     "La segunda se apoya en la primera",
+     "t = tablero_nuevo()\nigual([f[3] for f in soltar(soltar(t, 3, PERSONA), 3, RIVAL)], [PERSONA, RIVAL, 0, 0, 0, 0])"
+    ],
+    [
+     "El tablero de antes sigue igual",
+     "t = tablero_nuevo()\nsoltar(t, 0, PERSONA); igual(t, tablero_nuevo())"
+    ]
+   ],
+   "mandos": [
+    {
+     "tipo": "boton",
+     "accion": "nueva",
+     "texto": "Partida nueva"
+    }
+   ],
+   "pista": "La fila 0 es la de abajo. Recorre las filas de abajo arriba, <code>for f in range(FILAS)</code>, pon la ficha en la primera que esté <code>VACIA</code> y para con <code>break</code>.",
+   "lento": false
+  },
+  {
+   "id": "ganar",
+   "corto": "Que haya ganador",
+   "inicial": "def gana(tablero, ficha):\n    for linea in LINEAS:\n        # linea son cuatro casillas: [(fila, columna), (fila, columna), ...]\n        ...\n    return False",
+   "solucion": "def gana(tablero, ficha):\n    for linea in LINEAS:\n        if all(tablero[f][c] == ficha for f, c in linea):\n            return True\n    return False",
+   "pruebas": [
+    [
+     "Con el tablero vacío no gana nadie",
+     "t = tablero_nuevo()\nigual(gana(t, PERSONA), False)"
+    ],
+    [
+     "Cuatro en horizontal",
+     "t = tablero_nuevo()\nt[0][1:5] = [1] * 4; igual(gana(t, PERSONA), True)"
+    ],
+    [
+     "Tres y un hueco no bastan",
+     "t = tablero_nuevo()\nt[0][1:4] = [1] * 3; igual(gana(t, PERSONA), False)"
+    ],
+    [
+     "Cuatro en diagonal",
+     "t = tablero_nuevo()\n\nfor i in range(4):\n    t[i][i + 2] = -1\nigual([gana(t, RIVAL), gana(t, PERSONA)], [True, False])"
+    ]
+   ],
+   "mandos": [
+    {
+     "tipo": "boton",
+     "accion": "nueva",
+     "texto": "Partida nueva"
+    }
+   ],
+   "pista": "<code>all(...)</code> es verdadero si se cumple para todas. Comprueba <code>tablero[f][c] == ficha</code> para cada <code>f, c</code> de la línea.",
+   "lento": false
+  },
+  {
+   "id": "jugada",
+   "corto": "Que remate y tape",
+   "inicial": "def jugada(tablero, ficha):\n    # 1. Si puede ganar ahora mismo, gana.\n    # 2. Si el otro (-ficha) va a ganar, le tapa el sitio.\n    # 3. Si no, una columna al azar.\n    return al_azar(tablero, ficha)",
+   "solucion": "def jugada(tablero, ficha):\n    for quien in (ficha, -ficha):\n        for c in libres(tablero):\n            if gana(soltar(tablero, c, quien), quien):\n                return c\n    return al_azar(tablero, ficha)",
+   "pruebas": [
+    [
+     "Si puede ganar, gana",
+     "t = tablero_nuevo()\nt[0][2:5] = [-1] * 3; t[0][1] = 1; igual(jugada(t, RIVAL), 5)"
+    ],
+    [
+     "Si van a ganarle, tapa",
+     "t = tablero_nuevo()\n\nfor f in range(3):\n    t[f][6] = 1\nigual([jugada(t, RIVAL) for _ in range(8)], [6] * 8)"
+    ],
+    [
+     "Prefiere ganar a tapar",
+     "t = tablero_nuevo()\n\nfor f in range(3):\n    t[f][0], t[f][6] = 1, -1\nigual([jugada(t, RIVAL) for _ in range(8)], [6] * 8)"
+    ]
+   ],
+   "mandos": [
+    {
+     "tipo": "boton",
+     "accion": "nueva",
+     "texto": "Partida nueva"
+    }
+   ],
+   "pista": "Prueba cada columna de <code>libres(tablero)</code>: suelta la ficha y mira si <code>gana</code>. Primero con tu ficha y luego con <code>-ficha</code>, la del otro. En los dos casos se juega en esa columna.",
+   "lento": false
+  },
+  {
+   "id": "valorar",
+   "corto": "Que ponga nota",
+   "inicial": "def valorar(tablero, ficha):\n    nota = 0\n    for linea in LINEAS:\n        casillas = [tablero[f][c] for f, c in linea]\n        mias, suyas = casillas.count(ficha), casillas.count(-ficha)\n        # Si solo hay fichas mías, suma. Si solo hay suyas, resta.\n        # Si hay de las dos, no vale nada.\n        ...\n    return nota",
+   "solucion": "def valorar(tablero, ficha):\n    nota = 0\n    for linea in LINEAS:\n        casillas = [tablero[f][c] for f, c in linea]\n        mias, suyas = casillas.count(ficha), casillas.count(-ficha)\n        if suyas == 0:\n            nota += mias ** 3\n        elif mias == 0:\n            nota -= suyas ** 3\n    return nota",
+   "pruebas": [
+    [
+     "Un tablero vacío vale 0",
+     "t = tablero_nuevo()\nigual(valorar(t, PERSONA), 0)"
+    ],
+    [
+     "Lo bueno para uno es malo para el otro",
+     "t = tablero_nuevo()\nt[0][3], t[1][3], t[0][0] = 1, 1, -1; igual(valorar(t, PERSONA), -valorar(t, RIVAL)); assert valorar(t, PERSONA) > 0"
+    ],
+    [
+     "El centro vale más que la esquina",
+     "assert valorar(soltar(tablero_nuevo(), 3, PERSONA), PERSONA) > valorar(soltar(tablero_nuevo(), 0, PERSONA), PERSONA)"
+    ],
+    [
+     "Tres juntas valen más que tres sueltas",
+     "a, b = tablero_nuevo(), tablero_nuevo(); a[0][2:5] = [1] * 3; b[0][0] = b[0][3] = b[0][6] = 1; assert valorar(a, PERSONA) > valorar(b, PERSONA)"
+    ]
+   ],
+   "mandos": [
+    {
+     "tipo": "boton",
+     "accion": "nueva",
+     "texto": "Partida nueva"
+    },
+    {
+     "tipo": "boton",
+     "accion": "torneo",
+     "texto": "Que juegue contra el del paso 3"
+    }
+   ],
+   "pista": "Una línea con tres fichas vale mucho más que tres líneas con una. Por eso va bien <code>mias ** 3</code>: 1, 8 y 27.",
+   "lento": false
+  },
+  {
+   "id": "pensar",
+   "corto": "Que piense",
+   "inicial": "def pensar(tablero, ficha, profundidad):\n    \"\"\"Lo que vale el tablero para ficha, que es quien mueve ahora.\"\"\"\n    if gana(tablero, -ficha):\n        return -VICTORIA - profundidad  # perder pronto es peor que perder tarde\n    if profundidad == 0 or not libres(tablero):\n        return valorar(tablero, ficha)\n    mejor = -INFINITO\n    for c in libres(tablero):\n        # ¿Cuánto vale para mí ese tablero, si ahora piensa el otro?\n        nota = 0\n        mejor = max(mejor, nota)\n    return mejor",
+   "solucion": "def pensar(tablero, ficha, profundidad):\n    \"\"\"Lo que vale el tablero para ficha, que es quien mueve ahora.\"\"\"\n    if gana(tablero, -ficha):\n        return -VICTORIA - profundidad  # perder pronto es peor que perder tarde\n    if profundidad == 0 or not libres(tablero):\n        return valorar(tablero, ficha)\n    mejor = -INFINITO\n    for c in libres(tablero):\n        nota = -pensar(soltar(tablero, c, ficha), -ficha, profundidad - 1)\n        mejor = max(mejor, nota)\n    return mejor",
+   "pruebas": [
+    [
+     "Sin mirar adelante, es la nota del paso 4",
+     "t = tablero_nuevo()\nt[0][3] = 1; igual(pensar(t, PERSONA, 0), valorar(t, PERSONA))"
+    ],
+    [
+     "Ve que puede ganar en una",
+     "t = tablero_nuevo()\nt[0][2:5] = [1] * 3; assert pensar(t, PERSONA, 1) >= VICTORIA"
+    ],
+    [
+     "Ve que va a perder en dos",
+     "t = tablero_nuevo()\nt[0][2:5] = [1] * 3; assert pensar(t, RIVAL, 2) <= -VICTORIA"
+    ]
+   ],
+   "mandos": [
+    {
+     "tipo": "deslizador",
+     "id": "profundidad",
+     "nombre": "Jugadas que mira",
+     "min": 1,
+     "max": 4,
+     "paso": 1,
+     "valor": 3
+    },
+    {
+     "tipo": "boton",
+     "accion": "nueva",
+     "texto": "Partida nueva"
+    },
+    {
+     "tipo": "boton",
+     "accion": "torneo",
+     "texto": "Que juegue contra el del paso 3"
+    }
+   ],
+   "pista": "Suelta la ficha en <code>c</code> y llama otra vez a <code>pensar</code> con <code>-ficha</code> y una jugada menos de <code>profundidad</code>. Lo que es bueno para el otro es malo para ti, así que cámbiale el signo.",
+   "lento": false
+  },
+  {
+   "id": "podar",
+   "corto": "Que no pierda el tiempo",
+   "inicial": "def podar(tablero, ficha, profundidad, alfa, beta):\n    # alfa: lo que ya tengo asegurado.\n    # beta: lo máximo que el otro me va a dejar.\n    if gana(tablero, -ficha):\n        return -VICTORIA - profundidad\n    if profundidad == 0 or not libres(tablero):\n        return valorar(tablero, ficha)\n    for c in libres(tablero):\n        nota = -podar(soltar(tablero, c, ficha), -ficha, profundidad - 1, -beta, -alfa)\n        alfa = max(alfa, nota)\n        # ¿Y si alfa ya llega a beta?\n    return alfa",
+   "solucion": "def podar(tablero, ficha, profundidad, alfa, beta):\n    if gana(tablero, -ficha):\n        return -VICTORIA - profundidad\n    if profundidad == 0 or not libres(tablero):\n        return valorar(tablero, ficha)\n    for c in libres(tablero):\n        nota = -podar(soltar(tablero, c, ficha), -ficha, profundidad - 1, -beta, -alfa)\n        alfa = max(alfa, nota)\n        if alfa >= beta:\n            break\n    return alfa",
+   "pruebas": [
+    [
+     "Da la misma nota que sin podar",
+     "t = tablero_nuevo()\nt[0][3], t[1][3], t[0][2] = 1, -1, 1; igual(podar(t, RIVAL, 3, -INFINITO, INFINITO), pensar(t, RIVAL, 3))"
+    ],
+    [
+     "Mira menos tableros",
+     "t = tablero_nuevo()\noriginal, n = soltar, [0]\ndef contada(*x):\n    n[0] += 1\n    return original(*x)\nglobales = podar.__globals__\nglobales['soltar'] = contada\ntry:\n    podar(t, PERSONA, 3, -INFINITO, INFINITO); con = n[0]; pensar(t, PERSONA, 3)\nfinally:\n    globales['soltar'] = original\nassert con < 0.8 * (n[0] - con)"
+    ]
+   ],
+   "mandos": [
+    {
+     "tipo": "deslizador",
+     "id": "profundidad",
+     "nombre": "Jugadas que mira",
+     "min": 1,
+     "max": 5,
+     "paso": 1,
+     "valor": 4
+    },
+    {
+     "tipo": "boton",
+     "accion": "nueva",
+     "texto": "Partida nueva"
+    },
+    {
+     "tipo": "boton",
+     "accion": "torneo",
+     "texto": "Que juegue contra el del paso 3"
+    }
+   ],
+   "pista": "Es una línea y un <code>break</code>: si <code>alfa &gt;= beta</code>, el otro no te va a dejar llegar hasta aquí y puedes dejar de mirar.",
+   "lento": false
+  }
+ ]
+}

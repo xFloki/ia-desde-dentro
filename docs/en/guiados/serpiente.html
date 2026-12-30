@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una serpiente que aprende sola | ia desde dentro</title>
+<meta name="description" content="Empieza sin saber moverse. En seis pasos le das cuerpo, ojos y memoria, y la dejas jugar hasta que aprende. Nadie le explica las reglas: solo recibe un premio al comer y un castigo al chocar.">
+<meta property="og:title" content="Una serpiente que aprende sola | ia desde dentro"><meta property="og:description" content="Empieza sin saber moverse. En seis pasos le das cuerpo, ojos y memoria, y la dejas jugar hasta que aprende. Nadie le explica las reglas: solo recibe un premio al comer y un castigo al chocar.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/guiado.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/guiados/serpiente.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/guiados/serpiente.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/guiados/serpiente.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html" class="solo-ancho">Paso a paso</a>
+  <a href="../historia/index.html" class="solo-ancho">Story</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../guiados/serpiente.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto paso a paso</p><h1>Una serpiente que aprende sola</h1>
+<p class="pregunta">Empieza sin saber moverse. En seis pasos le das cuerpo, ojos y memoria, y la dejas jugar hasta que aprende. Nadie le explica las reglas: solo recibe un premio al comer y un castigo al chocar.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><g style="fill:var(--tinta)"><rect x="40" y="86" width="18" height="18" rx="4"/><rect x="62" y="86" width="18" height="18" rx="4"/><rect x="84" y="86" width="18" height="18" rx="4"/><rect x="84" y="64" width="18" height="18" rx="4"/><rect x="84" y="42" width="18" height="18" rx="4"/></g><rect x="106" y="42" width="18" height="18" rx="4" style="fill:var(--marcador)"/><rect x="152" y="44" width="14" height="14" rx="4" style="fill:var(--dato-2)"/><rect x="186" y="34" width="10" height="11" style="fill:var(--linea-fuerte)"/><rect x="186" y="58" width="40" height="11" style="fill:var(--marcador)"/><rect x="186" y="82" width="18" height="11" style="fill:var(--linea-fuerte)"/><rect x="183" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
+<div class="ancho taller-guiado" data-guiado="serpiente">
+<nav aria-label="Pasos"><ol class="t-pasos"><li><a href="#avanzar"><span class="n">1</span><span>Que se mueva</span></a></li><li><a href="#chocar"><span class="n">2</span><span>Que choque</span></a></li><li><a href="#mirar"><span class="n">3</span><span>Que vea</span></a></li><li><a href="#elegir"><span class="n">4</span><span>Que decida</span></a></li><li><a href="#aprender"><span class="n">5</span><span>Que aprenda</span></a></li><li><a href="#premios"><span class="n">6</span><span>Edúcala tú</span></a></li><li><a href="#final"><span class="n">★</span><span>Ya es tuya</span></a></li></ol></nav>
+<section class="t-paso" id="avanzar"><h2>Que se mueva</h2>
+<div class="t-texto"><p>El tablero es una cuadrícula y la cabeza está en una casilla <code>(x, y)</code>. La <code>x</code> crece hacia la derecha y la <code>y</code>, hacia abajo. El rumbo es un número: 0 arriba, 1 derecha, 2 abajo y 3 izquierda.</p>
+<p>La lista <code>RUMBOS</code> dice cuánto cambian <code>x</code> e <code>y</code> con cada rumbo. Completa <code>avanzar</code> para que devuelva la casilla siguiente.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def avanzar(cabeza, rumbo):
+    x, y = cabeza
+    dx, dy = RUMBOS[rumbo]
+    return (x, y)  # así se queda quieta: súmale lo que toca</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> Pulsa «Jugar» y llévala con las flechas. Prueba a salirte del tablero: no pasa nada, porque todavía no sabe qué es una pared.</p></div></section><section class="t-paso" id="chocar"><h2>Que choque</h2>
+<div class="t-texto"><p>Sin peligro no hay nada que aprender. <code>choca</code> tiene que decir si una casilla mata: porque está fuera del tablero o porque ahí está el cuerpo.</p>
+<p>Hay un detalle: la última casilla del cuerpo no cuenta. Cuando la cabeza llega, la cola ya se ha apartado.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def choca(casilla, cuerpo):
+    x, y = casilla
+    fuera = False      # ¿se ha salido de un tablero de LADO x LADO?
+    mordisco = False   # ¿ha pisado su propio cuerpo?
+    return fuera or mordisco</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> ¿Cuánto aguantas? Apunta tu mejor partida. Dentro de tres pasos la vas a comparar con la suya.</p></div></section><section class="t-paso" id="mirar"><h2>Que vea</h2>
+<div class="t-texto"><p>La serpiente no va a ver el tablero entero. Le basta con cinco datos: si hay peligro delante, a la izquierda y a la derecha, y hacia dónde queda la comida.</p>
+<p>Con tan poco, todas las situaciones posibles son 72. Así puede aprender de memoria qué hacer en cada una, sin necesitar una red neuronal. Elegir bien qué ve un programa suele ahorrar mucho trabajo después.</p>
+<p>La comida ya te la da <code>donde</code>. Tú rellena los tres peligros.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def mirar(cuerpo, rumbo, comida):
+    peligros = (False, False, False)  # si sigue recto, si gira a la izquierda y si gira a la derecha
+    return (*peligros, *donde(cuerpo[0], rumbo, comida))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> Las casillas marcadas son lo que está mirando: aspa si hay peligro y círculo si está libre. Métela en un pasillo de su propio cuerpo. ¿Puede saber que no tiene salida?</p></div></section><section class="t-paso" id="elegir"><h2>Que decida</h2>
+<div class="t-texto"><p>Para cada situación, la serpiente guarda tres notas: seguir recto, girar a la izquierda o girar a la derecha. Lo normal es elegir la más alta.</p>
+<p>Pero si siempre hace lo que ya cree mejor, nunca descubre nada nuevo. Por eso, de vez en cuando, prueba al azar. Ese reparto entre aprovechar y explorar aparece en casi todo lo que aprende por ensayo y error.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def elegir(notas, explora):
+    # notas: lo buena que cree que es cada opción, por ejemplo [0.5, -3, 2]
+    # explora: qué parte de las veces prueba al azar, entre 0 y 1
+    return 0</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora mira.</strong> Juega ella sola, con todas las notas a cero. Con 0 % de azar va siempre recta hasta la pared. Sube el azar: dura más, pero no va a ninguna parte.</p></div></section><section class="t-paso" id="aprender"><h2>Que aprenda</h2>
+<div class="t-texto"><p>Este es el paso importante. Después de cada movimiento sabe tres cosas: qué hizo, qué premio recibió y en qué situación ha quedado. Con eso corrige su nota.</p>
+<p>La nota nueva apunta al premio de ahora más una parte de lo mejor que espera después. Esa parte es la <code>PACIENCIA</code>: gracias a ella, girar hacia la comida sube de nota aunque el premio llegue cinco pasos más tarde. Y no se cree cada experiencia del todo: solo se acerca un poco, lo que diga <code>RITMO</code>.</p>
+<p>Este método se llama Q-learning. Tienes la explicación completa en <a href="../modulos/19-refuerzo.html">Reinforcement learning</a>.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def aprender(tabla, antes, giro, premio, despues, fin):
+    futuro = 0 if fin else max(tabla[despues])
+    objetivo = premio  # falta el futuro
+    error = objetivo - tabla[antes][giro]
+    # Corrige la nota, pero solo una parte del error.
+    tabla[antes][giro] += 0</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora entrénala.</strong> Pulsa «Entrenar» cinco o seis veces y mira cómo cambia su forma de jugar. Después bórralo todo, baja la paciencia a 0 y vuelve a entrenar: solo le importa lo que tiene al lado. ¿Cuánto menos come?</p></div></section><section class="t-paso" id="premios"><h2>Edúcala tú</h2>
+<div class="t-texto"><p>Hasta ahora los premios eran +10 por comer y −10 por morir. Ahora los decides tú, y no hay una única respuesta.</p>
+<p>Lo que premias no siempre es lo que quieres. Si solo castigas la muerte, aprende a dar vueltas sin comer. Si acercarse a la comida vale más que comérsela, le sale a cuenta no llegar nunca. A esto se enfrenta cualquiera que entrena un sistema con recompensas.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def premio(ha_comido, ha_muerto, se_acerca):
+    # Pon tus propios números. ¿Y si acercarse también tiene premio?
+    if ha_comido:
+        return 0
+    if ha_muerto:
+        return 0
+    return 0</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora experimenta.</strong> El escenario la entrena 200 partidas con tus premios y la compara con la del paso anterior. Pulsa «Entrenarla otra vez» antes de cantar victoria: con otro azar, el resultado cambia.</p></div></section>
+<section class="t-paso" id="final"><h2>Ya es tuya</h2><div data-final></div><div class="t-texto"><p>Has escrito un agente que aprende por refuerzo, entero. El programa descargado se ejecuta con <code>python mi_serpiente.py</code> y no necesita instalar nada más.</p>
+<p><strong>Para seguir por tu cuenta:</strong></p>
+<ul>
+<li>Cambia <code>LADO</code> a 20 y mira si lo aprendido en un tablero pequeño le sirve en uno grande.</li>
+<li>Haz que <code>mirar</code> vea dos casillas en vez de una. ¿Cuántas situaciones hay ahora?</li>
+<li>Dale un segundo premio, por ejemplo por pasar por el centro.</li>
+</ul>
+<p>La versión terminada, con su examen y sus cifras, está en <a href="../proyectos/serpiente-que-aprende.html">The snake that learns</a>.</p></div></section>
+</div>
+<nav class="final" aria-label="Más proyectos paso a paso"><div class="ancho"><a href="index.html"><span>All</span><b>Proyectos paso a paso</b></a><a href="cuatro-en-raya.html"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg><span>Otro proyecto</span><b>Un rival que piensa al cuatro en raya</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/guiado.js"></script>
+</body></html>

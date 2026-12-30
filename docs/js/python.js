@@ -14,7 +14,7 @@ function despertar() {
     else if (data.tipo === "sin-python") roto(data.mensaje);
     else if (data.tipo === "salida") actual?.alImprimir?.(data.texto);
     else if (data.n !== actual?.n) return;
-    else if (data.tipo === "empieza") { actual.alEmpezar?.(); actual.reloj = setTimeout(() => { apagar(); actual?.acabar({ motivo: "tiempo" }); }, LIMITE * 1000); }
+    else if (data.tipo === "empieza") { actual.alEmpezar?.(); actual.reloj = setTimeout(() => { apagar(); actual?.acabar({ motivo: "tiempo" }); }, (actual.limite ?? LIMITE) * 1000); }
     else if (data.tipo === "fin") actual.acabar(null, data.resultado);
   });
 }
@@ -25,13 +25,13 @@ export const preparado = () => cargado;
 export function parar() { if (!actual) return; apagar(); actual.acabar({ motivo: "parado" }); }
 
 // Pone una petición en la cola: { codigo, previo, pruebas, ensenar }. `previo` puede ser una función asíncrona que devuelve texto.
-// Rechaza con { motivo: "parado" | "tiempo" | "sin-python" | "previo" }. Un error de Python no rechaza: va en resultado.error.
-export function pedir({ previo = "", ...peticion }, { alImprimir, alEmpezar, alCargar } = {}) {
+// `limite`: segundos, si no valen los de siempre. Rechaza con { motivo: "parado" | "tiempo" | "sin-python" | "previo" }. Un error de Python no rechaza: va en resultado.error.
+export function pedir({ previo = "", ...peticion }, { alImprimir, alEmpezar, alCargar, limite } = {}) {
   const turno = cola.then(async () => {
     let antes; try { antes = typeof previo === "function" ? await previo() : previo; } catch (e) { throw { motivo: "previo", mensaje: String(e?.message ?? e) }; }
     return new Promise((bien, mal) => {
       const n = ++serie;
-      actual = { n, alImprimir, alEmpezar, acabar(fallo, resultado) { clearTimeout(this.reloj); actual = null; fallo ? mal(fallo) : bien(resultado); } };
+      actual = { n, alImprimir, alEmpezar, limite, acabar(fallo, resultado) { clearTimeout(this.reloj); actual = null; fallo ? mal(fallo) : bien(resultado); } };
       despertar(); if (!cargado) alCargar?.();
       obrero.postMessage({ n, peticion: { ...peticion, previo: antes } });
     });

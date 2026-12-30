@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La paleta de tu foto | ia desde dentro</title>
+<meta name="description" content="Una foto tiene miles de colores, pero casi siempre mandan cinco o seis. Vas a encontrarlos sin decirle a nadie cuáles son, y después vas a pintar la foto con otros.">
+<meta property="og:title" content="La paleta de tu foto | ia desde dentro"><meta property="og:description" content="Una foto tiene miles de colores, pero casi siempre mandan cinco o seis. Vas a encontrarlos sin decirle a nadie cuáles son, y después vas a pintar la foto con otros.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/editor.css"><link rel="stylesheet" href="../estilo/guiado.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/guiados/paleta.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/guiados/paleta.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/guiados/paleta.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Proyectos</a>
+  <a href="../guiados/index.html" class="solo-ancho">Paso a paso</a>
+  <a href="../historia/index.html" class="solo-ancho">Historia</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../en/guiados/paleta.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="oculto">Read this page in English</span></a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto paso a paso</p><h1>La paleta de tu foto</h1>
+<p class="pregunta">Una foto tiene miles de colores, pero casi siempre mandan cinco o seis. Vas a encontrarlos sin decirle a nadie cuáles son, y después vas a pintar la foto con otros.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="24" width="96" height="64" style="fill:none;stroke:var(--tinta);stroke-width:5"/><circle cx="80" cy="50" r="10" style="fill:var(--marcador)"/><path d="M22,72 Q50,60 70,72 T114,70" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="136" y="30" width="18" height="18" style="fill:var(--marcador)"/><rect x="158" y="30" width="18" height="18" style="fill:var(--dato-2)"/><rect x="180" y="30" width="18" height="18" style="fill:var(--tinta)"/><rect x="202" y="30" width="18" height="18" style="fill:var(--linea-fuerte)"/><rect x="20" y="104" width="60" height="14" style="fill:var(--marcador)"/><rect x="80" y="104" width="44" height="14" style="fill:var(--dato-2)"/><rect x="124" y="104" width="70" height="14" style="fill:var(--tinta)"/><rect x="194" y="104" width="26" height="14" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
+<div class="ancho taller-guiado" data-guiado="paleta">
+<nav aria-label="Pasos"><ol class="t-pasos"><li><a href="#lista"><span class="n">1</span><span>De foto a lista</span></a></li><li><a href="#repartir"><span class="n">2</span><span>A cada píxel, su color</span></a></li><li><a href="#recolocar"><span class="n">3</span><span>Que los colores se muevan</span></a></li><li><a href="#buscar"><span class="n">4</span><span>Que siga sola</span></a></li><li><a href="#cambiar"><span class="n">5</span><span>Píntala de otra manera</span></a></li><li><a href="#final"><span class="n">★</span><span>Ya es tuya</span></a></li></ol></nav>
+<section class="t-paso" id="lista"><h2>De foto a lista</h2>
+<div class="t-texto"><p>Para el ordenador, una foto es una matriz de alto × ancho × 3: en cada píxel, cuánto rojo, cuánto verde y cuánto azul, de 0 a 255.</p>
+<p>Para agrupar colores da igual dónde esté cada píxel. Conviértela en una lista larga, con una fila por píxel.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def a_lista(foto):
+    # foto mide alto x ancho x 3: rojo, verde y azul, de 0 a 255
+    return foto</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora prueba.</strong> Usa una foto tuya. En la nube, cada punto es un píxel colocado según su color. Los grupos que se ven a simple vista son lo que vamos a buscar. La foto no sale de tu navegador.</p></div></section><section class="t-paso" id="repartir"><h2>A cada píxel, su color</h2>
+<div class="t-texto"><p>Empezamos con unos pocos colores cogidos al azar de la propia foto. Cada píxel se queda con el que tiene más cerca.</p>
+<p>¿Cerca en qué sentido? Un color son tres números, así que es un punto en el espacio, y entre dos puntos se puede medir la distancia. Es la misma idea con la que se comparan textos en <a href="../modulos/05-embeddings.html">Embeddings</a>.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def repartir(pixeles, colores):
+    # Para cada píxel, el número del color que tiene más cerca.
+    distancias = np.zeros((len(pixeles), len(colores)))
+    for j, color in enumerate(colores):
+        # La distancia de todos los píxeles a este color.
+        distancias[:, j] = 0
+    return distancias.argmin(axis=1)</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora prueba.</strong> Pide otros colores al azar varias veces. Unas veces sale una foto reconocible y otras, un desastre: depende de la suerte.</p></div></section><section class="t-paso" id="recolocar"><h2>Que los colores se muevan</h2>
+<div class="t-texto"><p>Aquí está el truco. Cada color ya tiene su grupo de píxeles, así que se muda al centro de ese grupo: la media.</p>
+<p>Al mudarse, algunos píxeles pasan a tener otro color más cerca y cambian de grupo. Entonces los colores vuelven a mudarse. Con cada vuelta, el error baja o se queda igual, y nunca sube.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def recolocar(pixeles, grupo, colores):
+    nuevos = colores.copy()
+    for j in range(len(colores)):
+        mios = pixeles[grupo == j]  # los que lo han elegido
+        # ¿Adónde se mueve para quedar en medio de todos?
+    return nuevos</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora prueba.</strong> Da vueltas de una en una y mira los círculos grandes en la nube: cada uno viaja hasta el centro de su grupo.</p></div></section><section class="t-paso" id="buscar"><h2>Que siga sola</h2>
+<div class="t-texto"><p>Falta repetir hasta que nada cambie. El método entero se llama k-medias y es de los más usados para agrupar cosas sin etiquetas: colores, clientes, noticias parecidas.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def buscar_paleta(pixeles, colores):
+    momentos = [colores]
+    for vuelta in range(100):
+        nuevos = recolocar(pixeles, repartir(pixeles, colores), colores)
+        momentos.append(nuevos)
+        break  # solo da una vuelta: ¿cuándo debería parar?
+    return colores, momentos</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora prueba.</strong> Cambia cuántos colores buscas. ¿Con cuántos deja de notarse la diferencia? Prueba también a empezar desde otros colores: a veces se queda en una solución peor y no hay forma de que lo sepa.</p></div></section><section class="t-paso" id="cambiar"><h2>Píntala de otra manera</h2>
+<div class="t-texto"><p>Ya tienes los seis colores que mandan. Ahora cámbialos por otros seis.</p>
+<p>Si los cambias en cualquier orden, la foto se vuelve irreconocible. Lo que nos deja entender una imagen es, sobre todo, qué está claro y qué está oscuro. Así que ordena las dos paletas por brillo y empareja la más oscura con la más oscura.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def cambiar(colores, nueva):
+    # Los colores de nueva, pero cada uno en el sitio
+    # del que se le parece en brillo.
+    return nueva</code></pre><noscript><p>El editor necesita JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora crea.</strong> Pon una foto tuya, elige una paleta y descarga el resultado.</p></div></section>
+<section class="t-paso" id="final"><h2>Ya es tuya</h2><div data-final></div><div class="t-texto"><p>Has escrito k-medias desde cero. El programa necesita NumPy: <code>pip install numpy</code> y después <code>python mi_paleta.py neón</code>. Deja un cartel en PNG en la misma carpeta.</p>
+<p><strong>Para seguir por tu cuenta:</strong></p>
+<ul>
+<li>Añade tu propia paleta a <code>PALETAS</code>.</li>
+<li>Empieza con colores alejados entre sí en vez de cogerlos al azar. ¿Falla menos?</li>
+<li>En vez de por color, agrupa los píxeles por color y posición. ¿Qué dibuja?</li>
+</ul>
+<p>La versión terminada, que abre tus fotos y compara métodos, está en <a href="../proyectos/paleta-de-tu-foto.html">La paleta de tu foto</a>.</p></div></section>
+</div>
+<nav class="final" aria-label="Más proyectos paso a paso"><div class="ancho"><a href="index.html"><span>Todos</span><b>Proyectos paso a paso</b></a><a href="lector-de-cifras.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="22" width="96" height="96" rx="4" class="g"/><path d="M58,46 C74,30 106,34 100,56 C96,70 78,70 78,70 C108,70 112,102 82,102 C68,102 60,96 56,90" class="lt"/><rect x="150" y="28" width="8" height="9" rx="2" class="g"/><rect x="150" y="44" width="14" height="9" rx="2" class="g"/><rect x="150" y="60" width="6" height="9" rx="2" class="g"/><rect x="150" y="76" width="62" height="9" rx="2" class="f5"/><rect x="150" y="92" width="10" height="9" rx="2" class="g"/><rect x="150" y="108" width="18" height="9" rx="2" class="g"/></svg><span>Otro proyecto</span><b>Una red que lee tu letra</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/guiado.js"></script>
+</body></html>

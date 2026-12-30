@@ -1,5 +1,5 @@
 // Editor de Python con ejercicios que se corrigen solos.
-//   montarEditor(nodo, { id, inicial, pruebas, solucion, pista, previo, alResolver }) → { codigo, resuelto }
+//   montarEditor(nodo, { id, inicial, pruebas, solucion, pista, previo, alCambiar, alCorrer, alResolver }) → { codigo, resuelto }
 //   leerCodigo(id): lo último que pasó las pruebas. ejecutar(codigo, { previo, alImprimir }): Python sin editor.
 import { el } from "./web.js";
 import { LIMITE, parar, pedir } from "./python.js";
@@ -12,8 +12,8 @@ export const resueltos = () => leer("iadd-practica");             // { "05/cosen
 export const leerCodigo = id => leer("iadd-practica-codigo")[id] ?? null; // lo último que pasó las pruebas
 const borrador = id => leer("iadd-practica-borrador")[id];
 
-export async function ejecutar(codigo, { previo, alImprimir } = {}) {
-  let r; try { r = await pedir({ codigo, previo, ensenar: false }, { alImprimir }); } catch (f) { throw Object.assign(new Error(T.fallo(f, LIMITE)), f); }
+export async function ejecutar(codigo, { previo, alImprimir, limite } = {}) {
+  let r; try { r = await pedir({ codigo, previo, ensenar: false }, { alImprimir, limite }); } catch (f) { throw Object.assign(new Error(T.fallo(f, LIMITE)), f); }
   if (r.error) throw Object.assign(new Error(resumen(r.error)), { motivo: "python", ...r.error });
   return r.valor;
 }
@@ -77,10 +77,10 @@ function caja(inicial, etiqueta, alCambiar, alEjecutar) {
 
 // ---------------------------------------------------------------- el ejercicio completo
 let cuenta = 0;
-export function montarEditor(nodo, { id, inicial, pruebas = [], solucion, pista, previo, titulo, alResolver }) {
+export function montarEditor(nodo, { id, inicial, pruebas = [], solucion, pista, previo, titulo, alCambiar, alCorrer, alResolver }) {
   const n = ++cuenta, guardado = borrador(id);
   let resuelto = !!resueltos()[id], ocupado = false;
-  const c = caja(guardado ?? inicial, T.etiqueta(titulo), v => { anotar("iadd-practica-borrador", id, v === inicial ? undefined : v); bVolver.hidden = v === inicial; }, () => correr(pruebas.length > 0));
+  const c = caja(guardado ?? inicial, T.etiqueta(titulo), v => { anotar("iadd-practica-borrador", id, v === inicial ? undefined : v); bVolver.hidden = v === inicial; alCambiar?.(v); }, () => correr(pruebas.length > 0));
   const boton = (texto, alPulsar, clase = "") => el("button", { type: "button", className: `boton ${clase}`, textContent: texto, onclick: alPulsar });
   const bProbar = boton(T.comprobar, () => correr(true), "boton-principal"), bCorrer = boton(T.ejecutar, () => correr(false), pruebas.length ? "" : "boton-principal");
   const bParar = boton(T.parar, parar); bParar.hidden = true;
@@ -109,7 +109,7 @@ export function montarEditor(nodo, { id, inicial, pruebas = [], solucion, pista,
         alCargar: () => { estado.textContent = T.cargando; }, alEmpezar: () => { estado.textContent = T.corriendo; },
         alImprimir: t => { salida.hidden = false; salida.append(t); salida.scrollTop = salida.scrollHeight; },
       });
-      contar(r, conPruebas, codigo);
+      contar(r, conPruebas, codigo); alCorrer?.(codigo);
     } catch (f) { if (!f?.motivo) throw f; estado.classList.add("mal"); estado.textContent = T.fallo(f, LIMITE); }
     finally { ocupado = false; bProbar.disabled = bCorrer.disabled = false; bParar.hidden = true; }
   }

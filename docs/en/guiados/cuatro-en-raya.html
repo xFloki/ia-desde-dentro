@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un rival que piensa al cuatro en raya | ia desde dentro</title>
+<meta name="description" content="Vas a programar a alguien que te gane. Empieza tirando al azar y acaba imaginando miles de partidas antes de cada jugada. En cada paso juegas contra lo que acabas de escribir.">
+<meta property="og:title" content="Un rival que piensa al cuatro en raya | ia desde dentro"><meta property="og:description" content="Vas a programar a alguien que te gane. Empieza tirando al azar y acaba imaginando miles de partidas antes de cada jugada. En cada paso juegas contra lo que acabas de escribir.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/guiado.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/guiados/cuatro-en-raya.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/guiados/cuatro-en-raya.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/guiados/cuatro-en-raya.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a class="solo-ancho" href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html" class="solo-ancho">Paso a paso</a>
+  <a href="../historia/index.html" class="solo-ancho">Story</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a class="solo-ancho" href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  <a class="idioma" href="../../guiados/cuatro-en-raya.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto paso a paso</p><h1>Un rival que piensa al cuatro en raya</h1>
+<p class="pregunta">Vas a programar a alguien que te gane. Empieza tirando al azar y acaba imaginando miles de partidas antes de cada jugada. En cada paso juegas contra lo que acabas de escribir.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg></div></div></header>
+<div class="ancho taller-guiado" data-guiado="cuatro-en-raya">
+<nav aria-label="Pasos"><ol class="t-pasos"><li><a href="#soltar"><span class="n">1</span><span>Que caiga</span></a></li><li><a href="#ganar"><span class="n">2</span><span>Que haya ganador</span></a></li><li><a href="#jugada"><span class="n">3</span><span>Que remate y tape</span></a></li><li><a href="#valorar"><span class="n">4</span><span>Que ponga nota</span></a></li><li><a href="#pensar"><span class="n">5</span><span>Que piense</span></a></li><li><a href="#podar"><span class="n">6</span><span>Que no pierda el tiempo</span></a></li><li><a href="#final"><span class="n">★</span><span>Ya es tuyo</span></a></li></ol></nav>
+<section class="t-paso" id="soltar"><h2>Que caiga</h2>
+<div class="t-texto"><p>El tablero son 6 filas de 7 casillas. La fila 0 es la de abajo. Una casilla vacía vale 0, una ficha tuya vale 1 y una del rival, −1.</p>
+<p><code>soltar</code> echa una ficha en una columna y devuelve un tablero nuevo. Que sea una copia es importante: dentro de poco el rival va a probar jugadas en su cabeza sin tocar el tablero de verdad.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def soltar(tablero, columna, ficha):
+    nuevo = [fila[:] for fila in tablero]  # una copia
+    # Se queda pegada arriba: ¿hasta dónde debería caer?
+    nuevo[FILAS - 1][columna] = ficha
+    return nuevo</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> De momento mueves las dos fichas. Llena una columna y comprueba que se apilan.</p></div></section><section class="t-paso" id="ganar"><h2>Que haya ganador</h2>
+<div class="t-texto"><p>En un tablero de 6 × 7 hay exactamente 69 formas de hacer cuatro en raya: en horizontal, en vertical y en las dos diagonales. La lista <code>LINEAS</code> ya las tiene todas.</p>
+<p><code>gana</code> solo tiene que recorrerlas y ver si alguna está entera del mismo color.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def gana(tablero, ficha):
+    for linea in LINEAS:
+        # linea son cuatro casillas: [(fila, columna), (fila, columna), ...]
+        ...
+    return False</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> Ya tienes rival, aunque tira al azar. No debería costarte mucho ganarle.</p></div></section><section class="t-paso" id="jugada"><h2>Que remate y tape</h2>
+<div class="t-texto"><p>Dos reglas bastan para que deje de ser ridículo. Si puede ganar en esta jugada, gana. Si vas a ganar tú en la siguiente, te tapa.</p>
+<p>Fíjate en cómo se escribe: no hace falta reconocer figuras en el tablero. Prueba cada columna, mira qué pasaría y se queda con la que sirve.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def jugada(tablero, ficha):
+    # 1. Si puede ganar ahora mismo, gana.
+    # 2. Si el otro (-ficha) va a ganar, le tapa el sitio.
+    # 3. Si no, una columna al azar.
+    return al_azar(tablero, ficha)</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> Intenta ganarle con una trampa doble: tres fichas en la base con los dos extremos libres. Solo puede tapar uno.</p></div></section><section class="t-paso" id="valorar"><h2>Que ponga nota</h2>
+<div class="t-texto"><p>Casi ninguna jugada gana ni pierde en el momento. Para elegir entre las demás hace falta poner nota a un tablero a medias.</p>
+<p>La idea: una línea que solo tiene fichas mías todavía puede acabar en cuatro en raya, y vale más cuantas más lleve. Una con fichas de los dos ya no sirve a nadie.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def valorar(tablero, ficha):
+    nota = 0
+    for linea in LINEAS:
+        casillas = [tablero[f][c] for f, c in linea]
+        mias, suyas = casillas.count(ficha), casillas.count(-ficha)
+        # Si solo hay fichas mías, suma. Si solo hay suyas, resta.
+        # Si hay de las dos, no vale nada.
+        ...
+    return nota</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> Las barras son la nota que le da a cada columna. Este rival tiene buen gusto pero no mira tu respuesta: ¿lo pillas dejándote ganar? Haz que juegue también contra el del paso 3.</p></div></section><section class="t-paso" id="pensar"><h2>Que piense</h2>
+<div class="t-texto"><p>Ahora imagina. Prueba una jugada, después tu mejor respuesta, después su mejor respuesta a la tuya, y así hasta donde llegue. Al final del camino pone la nota del paso 4.</p>
+<p>La función se llama a sí misma cambiando de jugador. Como lo que es bueno para uno es malo para el otro, basta con cambiar el signo de la nota. Se llama minimax, y es como jugaban las máquinas de ajedrez durante décadas.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def pensar(tablero, ficha, profundidad):
+    """Lo que vale el tablero para ficha, que es quien mueve ahora."""
+    if gana(tablero, -ficha):
+        return -VICTORIA - profundidad  # perder pronto es peor que perder tarde
+    if profundidad == 0 or not libres(tablero):
+        return valorar(tablero, ficha)
+    mejor = -INFINITO
+    for c in libres(tablero):
+        # ¿Cuánto vale para mí ese tablero, si ahora piensa el otro?
+        nota = 0
+        mejor = max(mejor, nota)
+    return mejor</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> Empieza con 1 jugada y sube. Mira cuántos tableros revisa: con cada jugada más, casi siete veces más. Cuando una barra dice «pierde», ya ha visto cómo le ganas por ahí.</p></div></section><section class="t-paso" id="podar"><h2>Que no pierda el tiempo</h2>
+<div class="t-texto"><p>Buena parte de esos tableros no hacía falta mirarlos. Si ya tiene una jugada que le asegura un 5 y en otra descubre que tú puedes dejarle en 2, no necesita saber si además podrías dejarle en 1.</p>
+<p>Eso es la poda alfa-beta. <code>alfa</code> es lo que ya tiene seguro y <code>beta</code>, lo máximo que el otro le va a permitir. Cuando se cruzan, deja de mirar. La jugada que sale es la misma, solo que antes.</p></div>
+<div class="t-codigo"><div class="editor" data-editor><pre><code>def podar(tablero, ficha, profundidad, alfa, beta):
+    # alfa: lo que ya tengo asegurado.
+    # beta: lo máximo que el otro me va a dejar.
+    if gana(tablero, -ficha):
+        return -VICTORIA - profundidad
+    if profundidad == 0 or not libres(tablero):
+        return valorar(tablero, ficha)
+    for c in libres(tablero):
+        nota = -podar(soltar(tablero, c, ficha), -ficha, profundidad - 1, -beta, -alfa)
+        alfa = max(alfa, nota)
+        # ¿Y si alfa ya llega a beta?
+    return alfa</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div></div>
+<div class="t-juega"><p><strong>Ahora juega tú.</strong> Con 4 jugadas, compara cuántos tableros mira y cuántos habría mirado sin podar. Luego ponlo en 5 e intenta ganarle.</p></div></section>
+<section class="t-paso" id="final"><h2>Ya es tuyo</h2><div data-final></div><div class="t-texto"><p>Has escrito un jugador que busca y valora. Ejecuta <code>python mi_rival.py</code> y juega contra él en la terminal. No necesita instalar nada.</p>
+<p><strong>Para seguir por tu cuenta:</strong></p>
+<ul>
+<li>Cambia la nota de <code>valorar</code> y enfrenta las dos versiones con <code>enfrentar</code>.</li>
+<li>Haz que recuerde los tableros que ya ha mirado, para no calcularlos dos veces.</li>
+<li>Ponle un límite de tiempo en vez de un número de jugadas.</li>
+</ul>
+<p>Este rival juega con reglas que has escrito tú. En <a href="../proyectos/cuatro-en-raya.html">Connect Four</a> la nota la pone una red que aprendió jugando sola. Pruébalos seguidos.</p></div></section>
+</div>
+<nav class="final" aria-label="Más proyectos paso a paso"><div class="ancho"><a href="index.html"><span>All</span><b>Proyectos paso a paso</b></a><a href="paleta.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="24" width="96" height="64" style="fill:none;stroke:var(--tinta);stroke-width:5"/><circle cx="80" cy="50" r="10" style="fill:var(--marcador)"/><path d="M22,72 Q50,60 70,72 T114,70" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="136" y="30" width="18" height="18" style="fill:var(--marcador)"/><rect x="158" y="30" width="18" height="18" style="fill:var(--dato-2)"/><rect x="180" y="30" width="18" height="18" style="fill:var(--tinta)"/><rect x="202" y="30" width="18" height="18" style="fill:var(--linea-fuerte)"/><rect x="20" y="104" width="60" height="14" style="fill:var(--marcador)"/><rect x="80" y="104" width="44" height="14" style="fill:var(--dato-2)"/><rect x="124" y="104" width="70" height="14" style="fill:var(--tinta)"/><rect x="194" y="104" width="26" height="14" style="fill:var(--linea-fuerte)"/></svg><span>Otro proyecto</span><b>The palette of your photo</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/guiado.js"></script>
+</body></html>

@@ -1,0 +1,104 @@
+/* Proyectos guiados. Requiere tokens.css, componentes.css y editor.css. */
+
+/* La tira de pasos: dónde estás y qué llevas hecho */
+.taller-guiado{padding-block:2.5rem 5rem;scroll-margin-top:3.75rem}
+.t-pasos{list-style:none;margin:0 0 2.5rem;padding:0;display:flex;overflow-x:auto;gap:.4rem}
+.t-pasos li{margin:0;flex:1 0 auto}
+.t-pasos a{display:grid;gap:.3rem;min-height:2.75rem;padding:.7rem .5rem .5rem 0;border-top:6px solid var(--linea);font:500 1.02rem/1.25 var(--fuente-titulo);text-decoration:none;color:var(--tinta-suave);white-space:nowrap}
+.t-pasos a:hover{color:var(--tinta);border-color:var(--linea-fuerte)}
+.t-pasos a.hecho{border-color:var(--dato-5);color:var(--tinta)}
+.t-pasos a.hecho .n::after{content:" ✓"}
+.t-pasos a[aria-current]{border-color:var(--marcador);color:var(--tinta);font-weight:700}
+.t-pasos .n{font:500 .95rem/1 var(--fuente-codigo)}
+
+/* Un paso: explicación y código a la izquierda; a la derecha, el escenario, que no se va al bajar */
+.t-paso>h2{margin:0 0 1rem;outline:0}
+.t-paso .t-texto>*,.t-paso .t-juega>*,.t-paso>p{max-width:34em}
+.t-paso .editor{margin:0}
+.taller-guiado:not(.en-marcha) .t-paso+.t-paso{margin-top:4rem}
+.t-sigue{margin:1.2rem 0 0}.t-sigue[hidden]{display:none}
+.t-sigue .boton{font-size:1.15rem;min-height:3.25rem;padding-inline:1.5rem;background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+.t-sigue .boton:hover{border-color:var(--tinta);text-decoration:underline;text-decoration-thickness:3px}
+.t-juega{margin-top:2.2rem}
+.escenario{border-radius:var(--radio);padding:clamp(1rem,2.4vw,1.5rem);min-width:0;scroll-margin-top:5rem}
+@media (max-width:63.99rem){.t-paso{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem 0}.t-paso>h2{margin:0}.escenario{order:2;margin-inline:-1.25rem;border-radius:0}.t-codigo,#final>.t-texto{order:3}.t-juega{order:4;margin:0}}
+@media (min-width:64rem){
+  .t-paso.con-escenario:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30rem);column-gap:3.5rem;grid-template-rows:auto auto auto 1fr}
+  .con-escenario>h2,.con-escenario>.t-texto,.con-escenario>.t-codigo,.con-escenario>.t-juega,.con-escenario>[data-final]{grid-column:1}
+  .con-escenario>.escenario{grid-column:2;grid-row:1/5;align-self:start;position:sticky;top:4.75rem;max-height:calc(100dvh - 5.75rem);overflow-y:auto}
+  .t-codigo{margin-top:.6rem}
+}
+.t-paso[hidden]{display:none}
+
+.escenario .segmentos{margin-bottom:1rem}
+.t-pantalla{position:relative}
+.t-vistas{display:grid;gap:1.1rem;min-height:12rem;align-content:start}
+.t-vistas>*{min-width:0}
+/* Antes de descargar Python se ve una muestra, y un botón encima para empezar */
+.t-encender{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:.8rem;border:0;border-radius:var(--radio);background:linear-gradient(rgb(17 25 54/0),rgb(17 25 54/.55) 45%,rgb(17 25 54/.94) 75%);color:var(--tinta);font:500 1.05rem/1.4 var(--fuente-titulo);cursor:pointer;text-align:center;padding:1rem}
+.t-encender[hidden]{display:none}
+.t-encender .boton{font-size:1.2rem;min-height:3.4rem;padding-inline:1.6rem;background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador)}
+.t-encender:hover .boton{border-color:var(--tinta)}
+.t-encender span:last-child{max-width:20em}
+.t-frase:has(+.t-pantalla){margin-bottom:.6rem}
+.t-frase{margin:1rem 0 0;min-height:3.2em}
+.t-aviso{margin:.6rem 0 0;padding:.6rem .8rem;border-radius:4px;background:var(--panel);font-size:1.08rem;line-height:1.45;overflow-wrap:anywhere}
+.t-aviso.mal{border-left:5px solid var(--mal)}
+.t-mandos{display:grid;gap:.9rem;margin-top:1rem}.t-mandos:empty{display:none}
+.t-cruceta{display:flex;gap:.4rem;justify-content:center;align-items:center}.t-cruceta>div{display:grid;gap:.4rem}.t-cruceta .boton{width:3.4rem;min-height:3rem;font-size:1.3rem}
+.escenario .boton[hidden]{display:none}
+
+/* Las vistas */
+.g-lienzo{display:block;width:100%;max-width:23rem;margin-inline:auto}
+.g-lienzo.g-raya{max-width:26rem}
+.g-marco{position:relative;width:100%;max-width:23rem;margin-inline:auto}.g-marco:has(.g-raya){max-width:26rem}
+.g-columnas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr)}
+.g-columnas button{border:0;background:none;padding:0;cursor:pointer;border-radius:6px}
+.g-columnas button:hover{background:rgb(196 210 255/.14)}
+.g-pelicula{display:flex;gap:.8rem;align-items:center;margin-top:.7rem}.g-pelicula input{flex:1;min-width:0}.g-pelicula .boton{min-width:6.4rem}
+.g-nota{margin:.5rem 0 0;font:500 1rem/1.3 var(--fuente-codigo);text-align:center}
+.g-foto{display:block;width:100%;image-rendering:pixelated;border-radius:4px}.g-foto.pequena{width:5.5rem}
+.g-descargar{margin-top:.7rem}
+.g-colores{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.g-colores li{margin:0;flex:1 0 3.8rem;font-size:.95rem;line-height:1.35;display:grid}.g-colores i{height:2.6rem;border-radius:4px;border:1px solid var(--linea)}
+.g-colores code{background:none;padding:0;margin-top:.25rem;font-size:.8rem}
+.g-nube,.g-curva{display:block;width:100%;max-width:24rem;margin-inline:auto}
+.g-nube .eje,.g-curva .eje{fill:none;stroke:var(--linea-fuerte);stroke-width:1.5}.g-nube text,.g-curva text{font:500 13px var(--fuente-titulo);fill:var(--tinta-suave)}
+.g-nube .centro{stroke:#fff;stroke-width:3}
+.g-curva{max-width:none}.g-curva .linea{fill:none;stroke:var(--dato-5);stroke-width:3;stroke-linejoin:round}.g-curva .punto{fill:var(--marcador);stroke:var(--fondo);stroke-width:2}
+.g-titulo{margin:0 0 .5rem;font:600 1.05rem/1.3 var(--fuente-titulo)}
+.g-barras{list-style:none;margin:0;padding:0;font:500 1rem/1.3 var(--fuente-titulo)}
+.g-barras li{margin:0;display:grid;grid-template-columns:minmax(1.2rem,max-content) minmax(0,1fr) 4.2rem;gap:.7rem;align-items:center;min-height:1.7rem}
+.g-barras{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:.7rem}.g-barras li{grid-column:1/-1;grid-template-columns:subgrid}
+.g-barras .carril{position:relative;height:.85rem;background:var(--panel);border-radius:3px}.g-barras i{position:absolute;inset-block:0;left:0;background:var(--dato-2);border-radius:3px;transition:width .25s,left .25s}
+.g-barras i.menos{background:var(--dato-4)}.g-barras.signo .carril::after{content:"";position:absolute;left:50%;inset-block:-3px;width:1.5px;background:var(--linea-fuerte)}
+.g-barras .valor{font:400 .92rem/1 var(--fuente-codigo);text-align:right}
+.g-barras .elegida .nombre{background:var(--marcador);color:var(--marcador-tinta);border-radius:3px;padding:.05rem .4rem}.g-barras .elegida i{background:var(--marcador)}
+.g-barras.finas li{min-height:.62rem}.g-barras.finas .carril{height:.42rem}.g-barras.finas .nombre,.g-barras.finas .valor{display:none}.g-barras.finas{grid-template-columns:1fr}
+.g-mapas{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:.45rem}.g-mapas figure{margin:0;text-align:center;font:600 1rem/1.4 var(--fuente-titulo)}
+.g-mapas canvas{display:block;width:100%;image-rendering:pixelated;background:var(--panel);border-radius:3px}
+.g-numeros{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:2px;font:400 .82rem/1 var(--fuente-codigo)}.g-numeros span{display:grid;place-items:center;aspect-ratio:1.5;border-radius:2px;outline:1px solid var(--panel)}.g-numeros .claro{color:var(--marcador-tinta)}
+.g-dibujo{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.1rem}
+.g-pizarra{flex:none;width:min(60%,11.5rem);aspect-ratio:1;background:var(--panel);border:2px solid var(--linea-fuerte);border-radius:var(--radio);touch-action:none;cursor:crosshair}
+@media (forced-colors:active){.g-barras i{background:CanvasText;forced-color-adjust:none}}
+
+/* Con varias vistas a la vez, el tablero encoge para que quepa todo junto a los mandos */
+.t-vistas:has(>:nth-child(2)) .g-marco{max-width:15rem}.t-vistas:has(>:nth-child(2)) .g-marco:has(.g-raya){max-width:20rem}
+.t-vistas:has(>:nth-child(2)) .g-curva{max-height:8.5rem}
+.t-vistas:has(>:nth-child(3)) .g-nube{max-height:13rem}
+/* El índice de proyectos guiados */
+.g-indice{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:3rem}
+.g-indice>li{margin:0;display:grid;gap:1.2rem 3rem;align-items:center}
+@media (min-width:56rem){.g-indice>li{grid-template-columns:minmax(0,26rem) minmax(0,1fr)}.g-indice>li:nth-child(even)>.ventana{order:2}.g-indice>li:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
+.g-indice .ventana{padding:1.2rem 1.4rem}
+.g-indice h2{margin:0 0 .6rem}
+.g-indice p{max-width:34em}
+.g-indice .lista{color:var(--tinta-suave)}
+.avance{list-style:none;margin:1.2rem 0 1.4rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;counter-reset:paso;font:500 1.02rem/1.3 var(--fuente-titulo)}
+.avance li{margin:0;counter-increment:paso}.avance li::before{content:counter(paso) " ";font:500 .95rem/1 var(--fuente-codigo);color:var(--tinta-suave)}
+.avance .hecho::before{content:"✓ ";color:var(--bien)}
+.g-como{padding-bottom:4rem}
+.g-indice.en-portada{gap:2.4rem 2.2rem;margin-top:2rem}.g-indice.en-portada>li:nth-child(n){grid-template-columns:minmax(0,1fr);align-content:start;gap:1.1rem}.g-indice.en-portada>li>.ventana:nth-child(n){order:0}
+@media (min-width:44rem){.g-indice.en-portada{grid-template-columns:1fr 1fr}}
+@media (min-width:75rem){.g-indice.en-portada{grid-template-columns:repeat(4,1fr)}}
+.g-indice.en-portada h3{margin:0 0 .5rem}.g-indice.en-portada .avance{display:none}.g-indice.en-portada p{font-size:1.08rem;line-height:1.5}

@@ -31,7 +31,7 @@ def test_enlaces_internos(pagina):
 
 
 def test_enlaces_de_los_markdown():
-    for md in [*RAIZ.glob("*.md"), *RAIZ.glob("modulos/*/*.md"), *RAIZ.glob("guias/*.md")]:
+    for md in [*RAIZ.glob("*.md"), *RAIZ.glob("modulos/*/*.md"), *RAIZ.glob("guias/*.md"), *RAIZ.glob("guiados/**/*.md")]:
         texto = re.sub(r"```.*?```|`[^`]*`", "", md.read_text(encoding="utf-8"), flags=re.S)
         for url in re.findall(r"\]\(([^)\s]+)\)|(?:src|srcset)=\"([^\"]+)\"", texto):
             url = url[0] or url[1]
