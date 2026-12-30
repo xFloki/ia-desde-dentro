@@ -1,3 +1,6 @@
+# Trozo suelto: solo no funciona. Se une a motor.py y a lo que escribes en cada paso.
+# El programa entero se descarga al terminar en https://xfloki.github.io/ia-desde-dentro/guiados/cuatro-en-raya.html
+
 def pintar(tablero):
     letras = {VACIA: ".", PERSONA: "X", RIVAL: "O"}
     print("\n".join(" ".join(letras[x] for x in fila) for fila in reversed(tablero)) + "\n1 2 3 4 5 6 7\n")

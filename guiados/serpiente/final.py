@@ -1,3 +1,6 @@
+# Trozo suelto: solo no funciona. Se une a motor.py y a lo que escribes en cada paso.
+# El programa entero se descarga al terminar en https://xfloki.github.io/ia-desde-dentro/guiados/serpiente.html
+
 if __name__ == "__main__":
     tabla = {}
     for ronda in range(4):

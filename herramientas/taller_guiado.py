@@ -15,6 +15,7 @@ Cada carpeta tiene:
 from __future__ import annotations
 
 import json
+import re
 import runpy
 import sys
 from functools import lru_cache
@@ -52,8 +53,10 @@ def leer(slug: str, idioma: str = "es") -> dict:
     motor = texto(carpeta / "motor.py")
     for datos in sorted(carpeta.glob("*.txt")):  # los datos van dentro del programa, para que sea un solo archivo
         motor = f'{datos.stem.upper()} = "{texto(datos)}"\n{motor}'
+    # final.py empieza con un aviso para quien lo abra suelto; en el programa entero sobra.
+    final = re.sub(r"\A(#.*\n)+\n*", "", texto(carpeta / "final.py"))
     proyecto = dict(motor=motor, escena=texto(CARPETA / "comun.py") + "\n\n\n" + texto(carpeta / "escena.py"),
-                    final=texto(carpeta / "final.py"), pasos=pasos)
+                    final=final, pasos=pasos)
     return {"slug": slug, **(proyecto if idioma == "es" else traducir(slug, proyecto, idioma))}
 
 

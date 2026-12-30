@@ -74,3 +74,10 @@ def test_la_traduccion_sigue_al_original(slug):
     traducido = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
     todo = "".join(r.read_text(encoding="utf-8") for r in (taller.CARPETA / slug).glob("*.py"))
     assert [t for t in traducido if t not in todo] == []
+
+
+@pytest.mark.parametrize("slug", taller.ORDEN)
+def test_final_avisa_de_que_es_un_trozo(slug):
+    aviso = "# Trozo suelto"
+    assert (taller.CARPETA / slug / "final.py").read_text(encoding="utf-8").startswith(aviso)
+    assert aviso not in taller.programa(taller.leer(slug))

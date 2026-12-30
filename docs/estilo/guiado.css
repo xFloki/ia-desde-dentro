@@ -2,7 +2,7 @@
 
 /* La tira de pasos: dónde estás y qué llevas hecho */
 .taller-guiado{padding-block:2.5rem 5rem;scroll-margin-top:3.75rem}
-.t-pasos{list-style:none;margin:0 0 2.5rem;padding:0;display:flex;overflow-x:auto;gap:.4rem}
+.t-pasos{position:relative;list-style:none;margin:0 0 2.5rem;padding:0;display:flex;overflow-x:auto;gap:.4rem}
 .t-pasos li{margin:0;flex:1 0 auto}
 .t-pasos a{display:grid;gap:.3rem;min-height:2.75rem;padding:.7rem .5rem .5rem 0;border-top:6px solid var(--linea);font:500 1.02rem/1.25 var(--fuente-titulo);text-decoration:none;color:var(--tinta-suave);white-space:nowrap}
 .t-pasos a:hover{color:var(--tinta);border-color:var(--linea-fuerte)}

@@ -1,3 +1,6 @@
+# Trozo suelto: solo no funciona. Se une a motor.py y a lo que escribes en cada paso.
+# El programa entero se descarga al terminar en https://xfloki.github.io/ia-desde-dentro/guiados/lector-de-cifras.html
+
 if __name__ == "__main__":
     X = np.array([preparar(d) for d in DIBUJOS])
     corte, red = DE_ENTRENAR, dos_capas_al_azar()

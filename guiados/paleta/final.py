@@ -1,3 +1,6 @@
+# Trozo suelto: solo no funciona. Se une a motor.py y a lo que escribes en cada paso.
+# El programa entero se descarga al terminar en https://xfloki.github.io/ia-desde-dentro/guiados/paleta.html
+
 def guardar_png(ruta, foto):
     """Un PNG, solo con la biblioteca estándar."""
     alto, ancho, _ = foto.shape
