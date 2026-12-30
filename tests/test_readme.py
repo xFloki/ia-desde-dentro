@@ -28,7 +28,7 @@ def test_las_imagenes_del_readme_existen():
 def test_la_rejilla_esta_al_dia(tmp_path):
     antes = {n: (RAIZ / n).read_text(encoding="utf-8") for n in ("README.md", "README.en.md")}
     codigo = "import sys; sys.path.insert(0, 'herramientas'); import imagenes_readme as i; print(i.galeria('es')); print(i.galeria('en'))"
-    salida = subprocess.run([sys.executable, "-c", codigo], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    salida = subprocess.run([sys.executable, "-X", "utf8", "-c", codigo], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", check=True).stdout
     for texto in antes.values():
         rejilla = re.search(r"<!-- galeria -->\n(.*?)\n<!-- /galeria -->", texto, re.S)[1]
         assert rejilla in salida, "Ejecuta: python herramientas/imagenes_readme.py"
