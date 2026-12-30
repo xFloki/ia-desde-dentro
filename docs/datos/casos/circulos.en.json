@@ -1,0 +1,51 @@
+{
+ "culpable": "premio",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "puntos",
+   "nombre": "Check its scoreboard",
+   "que": "How many points it scores on each trip."
+  },
+  {
+   "id": "llegadas",
+   "nombre": "Count arrivals",
+   "que": "On how many trips it reaches the door."
+  },
+  {
+   "id": "camino",
+   "nombre": "Take it by the hand",
+   "que": "Walk the straight path yourself and see how many points it gives."
+  },
+  {
+   "id": "mas",
+   "nombre": "Train it for longer",
+   "que": "Twice and four times as many trips."
+  }
+ ],
+ "inicial": "def puntos_por(sitio, baliza_vista):\n    # baliza_vista: whether it had already passed the beacon on this trip\n    if sitio == PUERTA:\n        return 10\n    if sitio == BALIZA:\n        return 5  # to encourage it: it is on the right track\n    return 0",
+ "solucion": "def puntos_por(sitio, baliza_vista):\n    if sitio == PUERTA:\n        return 10\n    if sitio == BALIZA and not baliza_vista:\n        return 5  # only the first time\n    return 0",
+ "pruebas": [
+  [
+   "Reaching the door pays more than circling the beacon",
+   "assert puntos_del([SALIDA] + [(4, c) for c in range(1, 10)]) > puntos_del([SALIDA] + [(4, c) for c in range(1, 4)] + [BALIZA, (4, 3)] * 18)"
+  ],
+  [
+   "The robot arrives",
+   "igual(recorrido(entrenar()[0])[-1], PUERTA)"
+  ],
+  [
+   "And it arrives in nine steps, no detours",
+   "igual(len(recorrido(entrenar()[0])) - 1, 9)"
+  ]
+ ],
+ "motor": "\"\"\"A delivery robot that learns on its own, by earning points, to reach the door.\"\"\"\n\nPLANO = [\"..........\",\n         \".####.###.\",\n         \".#..#...#.\",\n         \".#..###.#.\",\n         \"R...*....P\"]\nALTO, ANCHO = len(PLANO), len(PLANO[0])\nSALIDA, PUERTA, BALIZA = (4, 0), (4, 9), (4, 4)\nMOVER = [(-1, 0), (0, 1), (1, 0), (0, -1)]  # up, right, down, left\nPASOS = 40  # how long the battery lasts\n\n\ndef avanzar(sitio, hacia):\n    f, c = sitio[0] + MOVER[hacia][0], sitio[1] + MOVER[hacia][1]\n    libre = 0 <= f < ALTO and 0 <= c < ANCHO and PLANO[f][c] != \"#\"\n    return (f, c) if libre else sitio\n\n\ndef entrenar(viajes=700, semilla=0):\n    \"\"\"Learns how many points each move is worth from each square. Returns the table and the points of each trip.\"\"\"\n    azar = np.random.default_rng(semilla)\n    valor = np.zeros((2, ALTO, ANCHO, 4))  # the 2: whether it has already passed the beacon or not\n    historia = []\n    for viaje in range(viajes):\n        sitio, vista, total = SALIDA, 0, 0\n        for _ in range(PASOS):\n            a = int(azar.integers(4)) if azar.random() < max(0.05, 1 - viaje / 400) else int(valor[vista][sitio].argmax())\n            nuevo = avanzar(sitio, a)\n            premio = puntos_por(nuevo, bool(vista))\n            vista_nueva = int(vista or nuevo == BALIZA)\n            futuro = 0 if nuevo == PUERTA else 0.95 * valor[vista_nueva][nuevo].max()\n            valor[vista][sitio][a] += 0.3 * (premio + futuro - valor[vista][sitio][a])\n            sitio, vista, total = nuevo, vista_nueva, total + premio\n            if sitio == PUERTA:\n                break\n        historia.append((total, sitio == PUERTA))\n    return valor, historia\n\n\ndef recorrido(valor):\n    \"\"\"The squares it visits when it does what it has learnt.\"\"\"\n    sitio, vista, camino = SALIDA, 0, [SALIDA]\n    while len(camino) <= PASOS and sitio != PUERTA:\n        sitio = avanzar(sitio, int(valor[vista][sitio].argmax()))\n        vista = int(vista or sitio == BALIZA)\n        camino.append(sitio)\n    return camino\n\n\ndef puntos_del(camino):\n    vista, total = False, 0\n    for sitio in camino[1:]:\n        total += puntos_por(sitio, vista)\n        vista = vista or sitio == BALIZA\n    return total",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"points\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef fotograma(camino, i):\n    letras = [list(f.replace(\"R\", \".\").replace(\"P\", \".\")) for f in PLANO]\n    for f in range(ALTO):\n        for c in range(ANCHO):\n            letras[f][c] = {\"#\": \"#\", \"*\": \"o\"}.get(letras[f][c], \".\")\n    letras[PUERTA[0]][PUERTA[1]] = \"m\"\n    for f, c in camino[max(0, i - 3):i]:\n        letras[f][c] = \"s\"\n    letras[camino[i][0]][camino[i][1]] = \"C\"\n    return \"\".join(map(\"\".join, letras))\n\n\ndef pelicula_de(camino):\n    return dict(tipo=\"tablero\", filas=ALTO, columnas=ANCHO, etiqueta=\"The warehouse seen from above\",\n                fotogramas=[fotograma(camino, i) for i in range(len(camino))], ritmo=180)\n\n\ndef sintoma(opcion):\n    camino = recorrido(entrenar()[0])\n    if camino[-1] == PUERTA:\n        return ver(f\"It reaches the door in {len(camino) - 1} steps.\", pelicula_de(camino))\n    return ver(f\"It runs out of battery after {PASOS} steps. It never reached the door, which is the yellow circle. The green square is the beacon.\", pelicula_de(camino))\n\n\ndef media(lista, n=25):\n    return [float(np.mean(lista[i:i + n])) for i in range(0, len(lista), n)]\n\n\ndef pista_puntos(opcion):\n    historia = entrenar()[1]\n    return ver(\"It scores more and more points. According to its scoreboard, it is doing brilliantly.\",\n               curvas(\"Points per trip\", \"training trips\", (\"points\", media([p for p, _ in historia])), equis=range(0, len(historia), 25)))\n\n\ndef pista_llegadas(opcion):\n    historia = entrenar()[1]\n    return ver(\"At first it got there now and then, by chance. The more it learns, the less it arrives.\",\n               curvas(\"Arrivals out of every 100 trips\", \"training trips\", (\"arrivals\", [100 * x for x in media([ll for _, ll in historia])]), equis=range(0, len(historia), 25), tope=100))\n\n\ndef pista_camino(opcion):\n    directo = [SALIDA] + [(4, c) for c in range(1, ANCHO)]\n    suyo = recorrido(entrenar()[0])\n    return ver(\"There is a clear way to the door, straight ahead. The scoreboard gives it fewer points than going round in circles.\",\n               pelicula_de(directo), tabla([\"Route\", \"Steps\", \"Points\"], [[\"Straight to the door\", len(directo) - 1, puntos_del(directo)], [\"The one it takes\", len(suyo) - 1, puntos_del(suyo)]]))\n\n\ndef pista_mas(opcion):\n    filas = []\n    for viajes in (700, 1400, 2800):\n        camino = recorrido(entrenar(viajes)[0])\n        filas.append([viajes, puntos_del(camino), \"yes\" if camino[-1] == PUERTA else \"no\"])\n    return ver(\"More training changes nothing: it keeps going round.\", tabla([\"Training trips\", \"Points\", \"Arrives?\"], filas))",
+ "pista": "The beacon encourages it, but should only count once. <code>baliza_vista</code> tells you whether it has already been paid: <code>if sitio == BALIZA and not baliza_vista</code>.",
+ "no": {
+  "poco": "With four times as many trips it does the same. It has already learnt what it wanted to learn.",
+  "muro": "The bottom aisle is clear: you get there going straight.",
+  "ciego": "It knows perfectly well: it returns to the same square again and again."
+ },
+ "gratis": 3
+}

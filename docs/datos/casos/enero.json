@@ -1,0 +1,51 @@
+{
+ "culpable": "viejo",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "apuntes",
+   "nombre": "Repasar el cuaderno",
+   "que": "Busca días en blanco o repetidos."
+  },
+  {
+   "id": "lunes",
+   "nombre": "Ir día por día",
+   "que": "Mira si falla solo los lunes, o solo en fin de semana."
+  },
+  {
+   "id": "antes",
+   "nombre": "Ver cuándo empezó",
+   "que": "Mide el error de cada temporada."
+  },
+  {
+   "id": "cuaderno",
+   "nombre": "Mirarlo de lejos",
+   "que": "Las ventas de cada semana, desde el primer día."
+  }
+ ],
+ "inicial": "def desde_que_dia(hoy):\n    # Desde qué día del cuaderno hace caso. Cuanto más, mejor... ¿no?\n    return 0",
+ "solucion": "def desde_que_dia(hoy):\n    # Solo las ocho últimas semanas.\n    return max(0, hoy - 56)",
+ "pruebas": [
+  [
+   "En las tres últimas semanas se equivoca en menos de 14 cafés al día",
+   "assert error(DIAS - 21, DIAS) < 14"
+  ],
+  [
+   "Los primeros días no pide apuntes de antes de abrir",
+   "assert desde_que_dia(20) >= 0"
+  ],
+  [
+   "Le quedan al menos cuatro semanas para hacer la media",
+   "assert 400 - desde_que_dia(400) >= 28"
+  ]
+ ],
+ "motor": "\"\"\"Calcula cuántos cafés se van a vender mañana: la media de todos los días iguales (los lunes, los martes...) que recuerda.\"\"\"\n\nazar = np.random.default_rng(6)\nDIAS, CAMBIO = 420, 290  # lo que dura el cuaderno, y el día en que la oficina de enfrente pasó a teletrabajar\nSEMANA = np.array([180, 205, 200, 190, 150, 60, 45])\nVENTAS = (SEMANA[np.arange(DIAS) % 7] * np.where(np.arange(DIAS) < CAMBIO, 1, [0.35, 0.75, 0.75, 0.75, 0.3, 1, 1] * (DIAS // 7))\n          + azar.normal(0, 9, DIAS)).round()\n\n\ndef prever(hoy):\n    \"\"\"Lo que se espera vender el día `hoy`, con lo apuntado hasta el día anterior.\"\"\"\n    dias = np.arange(desde_que_dia(hoy), hoy)\n    return float(VENTAS[dias[dias % 7 == hoy % 7]].mean())\n\n\ndef error(desde, hasta):\n    \"\"\"Cafés de diferencia por día, de media.\"\"\"\n    return float(np.mean([abs(prever(d) - VENTAS[d]) for d in range(desde, hasta)]))",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \",\", \" %\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\",\", \" \").replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef sintoma(opcion):\n    ultimos = range(DIAS - 21, DIAS)\n    return ver(f\"En las tres últimas semanas se ha equivocado en {num(error(DIAS - 21, DIAS), 0)} cafés al día.\",\n               curvas(\"Cafés al día\", \"días\", (\"previstos\", [prever(d) for d in ultimos]), (\"vendidos\", VENTAS[DIAS - 21:]), equis=range(1, 22)))\n\n\ndef pista_cuaderno(opcion):\n    semanas = VENTAS.reshape(-1, 7).sum(1)\n    return ver(\"Un escalón. Nadie avisó a la IA.\", curvas(\"Cafés por semana, todo el cuaderno\", \"semana\", (\"cafés\", semanas), equis=range(1, len(semanas) + 1)))\n\n\ndef pista_antes(opcion):\n    filas = [(f\"días {a + 1} a {a + 70}\", error(a, a + 70)) for a in range(70, DIAS, 70)]\n    return ver(\"Durante meses acertó bastante. Se torció de golpe.\", barras(\"Cafés de error al día\", [(n, e, num(e, 0)) for n, e in filas]))\n\n\ndef pista_lunes(opcion):\n    nombres = [\"lunes\", \"martes\", \"miércoles\", \"jueves\", \"viernes\", \"sábado\", \"domingo\"]\n    return ver(\"De lunes a viernes se pasa siempre. El fin de semana acierta.\",\n               tabla([\"Día\", \"Previsto\", \"Vendido\"], [(nombres[d % 7], num(prever(d), 0), num(VENTAS[d], 0)) for d in range(DIAS - 7, DIAS)]))\n\n\ndef pista_apuntes(opcion):\n    return ver(f\"El cuaderno está completo: {DIAS} días, ninguno en blanco ni repetido.\", tabla([\"Semana\", \"Cafés\"], [(s + 1, int(VENTAS[7 * s:7 * s + 7].sum())) for s in (0, 1, 2, 57, 58, 59)], \"Las tres primeras semanas y las tres últimas\"))",
+ "pista": "Olvidar también es útil. Ocho semanas son 56 días: <code>hoy - 56</code>. Con <code>max(0, ...)</code> no te sales del cuaderno los primeros días.",
+ "no": {
+  "blancos": "Están todos, uno detrás de otro.",
+  "semana": "Sí lo hace: prevé más un martes que un domingo. Por eso acertaba antes.",
+  "azar": "Las semanas de ahora se parecen mucho entre sí. A las que no se parecen es a las de hace un año."
+ },
+ "gratis": 3
+}

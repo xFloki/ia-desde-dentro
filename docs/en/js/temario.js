@@ -342,6 +342,110 @@ export const PRACTICA = {
   "33/deriva"
  ]
 };
+export const CASOS = {
+ "01-aprender-de-datos": [
+  [
+   "memoriza",
+   "The bread forecast"
+  ],
+  [
+   "saltos",
+   "The minus seven billion flat"
+  ]
+ ],
+ "02-redes-neuronales": [
+  [
+   "profunda",
+   "The network born asleep"
+  ]
+ ],
+ "04-tokenizacion": [
+  [
+   "letras",
+   "The r's in strawberry"
+  ]
+ ],
+ "08-generacion": [
+  [
+   "bucle",
+   "The story that goes nowhere"
+  ]
+ ],
+ "12-busqueda-vectorial": [
+  [
+   "gluten",
+   "Without gluten, with gluten"
+  ]
+ ],
+ "13-rag": [
+  [
+   "partida",
+   "The swimming pool rules"
+  ]
+ ],
+ "15-agentes": [
+  [
+   "olvida",
+   "The forgotten allergy"
+  ],
+  [
+   "sinfin",
+   "The agent going round in circles"
+  ]
+ ],
+ "19-refuerzo": [
+  [
+   "circulos",
+   "The robot that never arrives"
+  ]
+ ],
+ "20-evaluacion": [
+  [
+   "examen",
+   "The giveaway test"
+  ],
+  [
+   "juez",
+   "The judge that rewards waffle"
+  ]
+ ],
+ "21-inferencia": [
+  [
+   "comprimido",
+   "Compressed and blind"
+  ]
+ ],
+ "22-seguridad": [
+  [
+   "correo",
+   "The email that gave orders"
+  ]
+ ],
+ "24-interpretabilidad": [
+  [
+   "lobos",
+   "The wolf and the snow"
+  ]
+ ],
+ "30-series-temporales": [
+  [
+   "enero",
+   "The empty café"
+  ]
+ ],
+ "31-arboles-y-tablas": [
+  [
+   "fraude",
+   "The guard that never speaks up"
+  ]
+ ],
+ "32-agrupar-y-reducir": [
+  [
+   "etiquetas",
+   "Oranges called lemons"
+  ]
+ ]
+};
 export const RUTAS = {
  "chat": [
   "Understand how a chatbot works",

@@ -1,0 +1,63 @@
+{
+ "culpable": "corte",
+ "sintoma": {
+  "opciones": [
+   "¿Cuántos días tengo para devolver un abono?",
+   "¿A qué temperatura está el agua?",
+   "¿Qué moneda necesito para las taquillas?",
+   "¿Cuándo empieza el curso de natación?",
+   "¿Pueden bañarse solos los menores?"
+  ]
+ },
+ "pistas": [
+  {
+   "id": "documento",
+   "nombre": "Leer las normas",
+   "que": "Comprueba si las respuestas están escritas."
+  },
+  {
+   "id": "buscador",
+   "nombre": "Espiar al buscador",
+   "que": "Mira qué trozos elige y con cuántos puntos.",
+   "opciones": [
+    "¿Cuántos días tengo para devolver un abono?",
+    "¿A qué temperatura está el agua?"
+   ]
+  },
+  {
+   "id": "trozos",
+   "nombre": "Ver los trozos",
+   "que": "Cómo quedan las normas antes de buscar en ellas."
+  },
+  {
+   "id": "frases",
+   "nombre": "Darle frases enteras",
+   "que": "El mismo buscador, con otro material."
+  }
+ ],
+ "inicial": "def trocear(texto):\n    # Un trozo cada TAM palabras, caiga donde caiga.\n    sueltas = texto.split()\n    trozos = []\n    for i in range(0, len(sueltas), TAM):\n        trozos.append(\" \".join(sueltas[i:i + TAM]))\n    return trozos",
+ "solucion": "def trocear(texto):\n    # Un trozo por frase: se corta donde hay un punto.\n    trozos = []\n    for frase in texto.split(\". \"):\n        trozos.append(frase.strip(\". \") + \".\")\n    return trozos",
+ "pruebas": [
+  [
+   "Contesta bien las cinco preguntas",
+   "igual(sum(esta(p, contesta(p, trocear(NORMAS))) for p in PREGUNTAS), 5)"
+  ],
+  [
+   "No se pierde ninguna palabra",
+   "assert {p.strip('.') for p in NORMAS.split()} <= {p.strip('.') for t in trocear(NORMAS) for p in t.split()}"
+  ],
+  [
+   "No vale con dar las normas enteras",
+   "assert max(len(t.split()) for t in trocear(NORMAS)) <= 30"
+  ]
+ ],
+ "motor": "\"\"\"Contesta preguntas buscando en las normas de una piscina. No redacta: enseña el trozo que mejor encaja.\"\"\"\n\nimport math\nimport re\n\nNORMAS = (\n    \"La piscina abre de lunes a sábado desde las ocho de la mañana. \"\n    \"Los domingos cierra por limpieza. \"\n    \"El gorro es obligatorio en todas las calles. \"\n    \"Los menores de doce años deben bañarse acompañados por un adulto en todo momento. \"\n    \"Para devolver un abono hay que presentar el recibo en la ventanilla antes de quince días. \"\n    \"Pasado ese plazo se pierde el dinero. \"\n    \"Las taquillas funcionan con una moneda de un euro que se recupera al abrir. \"\n    \"La temperatura del agua se mantiene en veintisiete grados durante todo el año. \"\n    \"El curso de natación para principiantes empieza el primer martes de cada mes. \"\n    \"Si se olvida una toalla se guarda en recepción una semana.\"\n)\nPREGUNTAS = {  # pregunta: lo que hace falta leer para contestarla\n    \"¿Cuántos días tengo para devolver un abono?\": (\"devolver\", \"quince\"),\n    \"¿A qué temperatura está el agua?\": (\"temperatura\", \"veintisiete\"),\n    \"¿Qué moneda necesito para las taquillas?\": (\"taquillas\", \"euro\"),\n    \"¿Cuándo empieza el curso de natación?\": (\"curso\", \"martes\"),\n    \"¿Pueden bañarse solos los menores?\": (\"menores\", \"acompañados\"),\n}\nTAM = 10  # palabras por trozo\nVACIAS = set(\"a al con de del el en es hay la las los para por que qué se si un una y cuántos cuándo está tengo necesito pueden\".split())\n\n\ndef palabras(texto):\n    return [p for p in re.findall(r\"\\w+\", texto.lower()) if p not in VACIAS]\n\n\ndef buscar(pregunta, trozos):\n    \"\"\"Puntúa cada trozo por las palabras que comparte con la pregunta; las raras valen más.\"\"\"\n    bolsas = [set(palabras(t)) for t in trozos]\n    def puntos(bolsa):\n        return sum(math.log(1 + len(trozos) / sum(p in b for b in bolsas)) for p in palabras(pregunta) if p in bolsa)\n    notas = [puntos(b) for b in bolsas]\n    orden = sorted(range(len(trozos)), key=lambda i: -notas[i])\n    return [(trozos[i], notas[i]) for i in orden]\n\n\ndef contesta(pregunta, trozos):\n    return buscar(pregunta, trozos)[0][0]\n\n\ndef esta(pregunta, trozo):\n    \"\"\"¿Trae el trozo todo lo que hace falta?\"\"\"\n    return all(p in trozo.lower() for p in PREGUNTAS[pregunta])",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \",\", \" %\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\",\", \" \").replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef marcar(pregunta, trozo):\n    return re.sub(\"(?i)(\" + \"|\".join(PREGUNTAS[pregunta]) + \")\", r\"[[\\1]]\", trozo)\n\n\ndef sintoma(opcion):\n    trozos = trocear(NORMAS)\n    trozo, bien = contesta(opcion, trozos), sum(esta(p, contesta(p, trozos)) for p in PREGUNTAS)\n    return ver(f\"Contesta bien {bien} de {len(PREGUNTAS)} preguntas.\", charla((\"Tú\", opcion, \"yo\"), (\"Buscador\", f\"«{trozo}»\", \"ia\" if esta(opcion, trozo) else \"mal\")))\n\n\ndef pista_documento(opcion):\n    return ver(\"Las cinco respuestas están en las normas, bien escritas y una sola vez.\", texto(\"Las normas, enteras\", (\"\", re.sub(\"(quince días|veintisiete grados|un euro|primer martes|acompañados por un adulto)\", r\"[[\\1]]\", NORMAS))))\n\n\ndef pista_buscador(opcion):\n    filas = [(t, num(n)) for t, n in buscar(opcion, trocear(NORMAS))[:3]]\n    return ver(\"El buscador pone primero el trozo que más palabras comparte con la pregunta. Hace lo que debe.\", tabla([\"Trozo\", \"Puntos\"], filas, \"Los tres trozos mejor puntuados\", [0]))\n\n\ndef pista_trozos(opcion):\n    return ver(f\"Antes de buscar, las normas se cortan en trozos de {TAM} palabras.\", texto(\"Los trozos que ve el buscador\", *[(str(i + 1), t) for i, t in enumerate(trocear(NORMAS))]))\n\n\ndef pista_frases(opcion):\n    frases = re.split(r\"(?<=\\.) \", NORMAS)\n    return ver(\"Si se le da la frase entera, el mismo buscador contesta bien.\",\n               tabla([\"Pregunta\", \"¿Bien?\"], [(p, \"sí\" if esta(p, contesta(p, frases)) else \"no\") for p in PREGUNTAS], \"Con frases enteras, copiadas a mano\"))",
+ "pista": "Corta donde acaba una idea: <code>texto.split(\". \")</code> separa las frases. Otra manera, si no hay puntos, es que cada trozo repita el final del anterior: <code>range(0, len(sueltas), TAM // 2)</code>, con trozos más largos.",
+ "no": {
+  "falta": "Está, y bien clara. El problema es que no llega entera.",
+  "busca": "Elige el trozo que más se parece a la pregunta. No tiene otro mejor.",
+  "inventa": "No inventa nada: copia un trozo de las normas, letra por letra."
+ },
+ "gratis": 3
+}

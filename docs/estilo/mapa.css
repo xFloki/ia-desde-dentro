@@ -13,6 +13,11 @@
 .nodos a:hover .t,.nodos .mirado .t{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:3px;text-underline-offset:.2em}
 .nodos a:focus-visible{outline-color:var(--marcador);outline-offset:0}
 .nodos .marca{position:absolute;right:-.5rem;top:-.5rem;min-width:1.35rem;height:1.35rem;padding:0 .25rem;border-radius:.7rem;background:#EEF2FC;color:#111936;font:700 .85rem/1.35rem var(--fuente-titulo);text-align:center}
+/* Hay un caso: una lupa abajo a la derecha, que se enciende al resolverlo */
+.nodos .lupa{position:absolute;right:-.5rem;bottom:-.45rem;width:1.35rem;height:1.35rem;border-radius:50%;background:#111936;outline:1.5px solid #8C9AC4;display:grid;place-items:center}
+.nodos .foto .lupa svg{width:.95rem;height:.95rem;opacity:1;fill:none;stroke:#EEF2FC;stroke-width:2.6;stroke-linecap:round}
+.nodos .lupa.resuelta{background:#FFCB1F;outline-color:#111936}.nodos .foto .lupa.resuelta svg{stroke:#16213D}
+.mapa-panel .caso-de{margin-top:.45rem;font:500 1rem/1.35 var(--fuente-titulo)}
 /* Te toca: ya sabes lo que pide */
 .nodos .toca .foto{outline:2.5px solid var(--marcador)}.nodos .toca .foto svg{opacity:1}.nodos .toca .t{color:var(--tinta);font-weight:600}
 /* Hecho: encendido, con los colores de papel claro sobre el amarillo */

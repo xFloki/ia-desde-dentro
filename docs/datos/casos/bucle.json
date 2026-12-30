@@ -1,0 +1,62 @@
+{
+ "culpable": "primera",
+ "sintoma": {
+  "opciones": [
+   "el zorro",
+   "la madre",
+   "una noche"
+  ]
+ },
+ "pistas": [
+  {
+   "id": "cuento",
+   "nombre": "Leer el cuento original",
+   "que": "¿Repite porque el cuento se repetía?"
+  },
+  {
+   "id": "otra",
+   "nombre": "Pedirlo tres veces",
+   "que": "El mismo comienzo, tres cuentos."
+  },
+  {
+   "id": "opciones",
+   "nombre": "Ver qué duda",
+   "que": "Las palabras que baraja en cada momento.",
+   "opciones": [
+    "el",
+    "zorro",
+    "la"
+   ]
+  },
+  {
+   "id": "dos",
+   "nombre": "Darle más memoria",
+   "que": "Que mire las dos últimas palabras en vez de una."
+  }
+ ],
+ "inicial": "def elegir(palabras, probabilidades, azar):\n    # La más probable siempre es la mejor... ¿no?\n    return palabras[int(np.argmax(probabilidades))]",
+ "solucion": "def elegir(palabras, probabilidades, azar):\n    # Un sorteo en el que las probables llevan más papeletas.\n    return palabras[azar.choice(len(palabras), p=probabilidades)]",
+ "pruebas": [
+  [
+   "Los cuentos casi no se repiten",
+   "assert np.mean([repetido(escribir('el zorro', s)) for s in range(20)]) < 0.15"
+  ],
+  [
+   "Las palabras probables siguen saliendo más",
+   "z = np.random.default_rng(0); n = [elegir(['a', 'b'], np.array([0.8, 0.2]), z) for _ in range(500)].count('a'); assert 350 < n < 450"
+  ],
+  [
+   "Nunca escribe algo imposible",
+   "z = np.random.default_rng(1); assert all(elegir(['a', 'b'], np.array([1.0, 0.0]), z) == 'a' for _ in range(50))"
+  ]
+ ],
+ "motor": "\"\"\"Escribe cuentos palabra a palabra. Ha leído uno y sabe qué palabra suele venir detrás de cada una.\"\"\"\n\nfrom collections import Counter, defaultdict\n\nCUENTO = \"\"\"el zorro vivía en el bosque y el lobo vivía en la montaña . una noche el zorro oyó un ruido en la nieve y salió a mirar .\nen la nieve había una niña que buscaba el camino de su casa . el zorro le dijo que el camino pasaba por el bosque y que el bosque de noche era frío .\nla niña le dio un trozo de pan y el zorro la llevó hasta el río . en el río el lobo bebía agua y miraba la luna .\nel lobo preguntó quién era la niña y la niña dijo que tenía frío y sueño . entonces el lobo la llevó en la espalda hasta la puerta de su casa .\nla madre de la niña abrió la puerta y vio un lobo y un zorro en la nieve . les dio pan y leche y desde esa noche el lobo y el zorro duermen junto al fuego .\"\"\".split()\n\nSIGUE = defaultdict(Counter)\nfor a, b in zip(CUENTO, CUENTO[1:]):\n    SIGUE[a][b] += 1\n\n\ndef siguientes(palabra):\n    \"\"\"Las palabras que pueden venir detrás, de más a menos probable, y sus probabilidades.\"\"\"\n    lista = sorted(SIGUE[palabra].items(), key=lambda x: (-x[1], x[0]))\n    total = sum(n for _, n in lista)\n    return [p for p, _ in lista], np.array([n / total for _, n in lista])\n\n\ndef escribir(comienzo, semilla=0, largo=45):\n    azar = np.random.default_rng(semilla)\n    texto_nuevo = comienzo.split()\n    for _ in range(largo):\n        texto_nuevo.append(elegir(*siguientes(texto_nuevo[-1]), azar))\n    return texto_nuevo\n\n\ndef repetido(palabras, n=6):\n    \"\"\"Qué parte de las secuencias de seis palabras ya había salido antes en el mismo texto.\"\"\"\n    grupos = [tuple(palabras[i:i + n]) for i in range(len(palabras) - n + 1)]\n    return 1 - len(set(grupos)) / len(grupos)",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \",\", \" %\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\",\", \" \").replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef marcar_bucle(palabras, n=6):\n    \"\"\"Marca lo que ya se había escrito igual.\"\"\"\n    vistos, repes = set(), [False] * len(palabras)\n    for i in range(len(palabras) - n + 1):\n        grupo = tuple(palabras[i:i + n])\n        if grupo in vistos:\n            repes[i:i + n] = [True] * n\n        vistos.add(grupo)\n    salida = \" \".join(f\"[[{p}]]\" if r else p for p, r in zip(palabras, repes))\n    return salida.replace(\"]] [[\", \" \").replace(\" .\", \".\") + \"…\"\n\n\ndef sintoma(opcion):\n    cuento = escribir(opcion)\n    r = repetido(cuento)\n    return ver(\"Se ha quedado dando vueltas a lo mismo. En amarillo, lo que ya había escrito.\" if r > 0.2 else \"No tiene mucho sentido, porque solo mira una palabra atrás, pero ya no se atasca.\",\n               charla((\"Tú\", f\"Sigue: «{opcion}…»\", \"yo\"), (\"Cuentacuentos\", marcar_bucle(cuento), \"mal\" if r > 0.2 else \"ia\")))\n\n\ndef pista_cuento(opcion):\n    r = repetido(CUENTO)\n    return ver(f\"En el cuento original no hay ni una secuencia de seis palabras repetida ({pct(r)}).\", texto(\"El cuento que leyó\", (\"\", \" \".join(CUENTO).replace(\" .\", \".\"))))\n\n\ndef pista_otra(opcion):\n    return ver(\"Tres veces el mismo cuento, palabra por palabra. Aquí no hay ningún azar.\", texto(\"«el zorro…», tres veces\", *[(str(s + 1), \" \".join(escribir(\"el zorro\", s, 18)).replace(\" .\", \".\") + \"…\") for s in range(3)]))\n\n\ndef pista_opciones(opcion):\n    lista, p = siguientes(opcion)\n    elegida = lista.index(elegir(lista, p, np.random.default_rng(0)))\n    return ver(f\"Detrás de «{opcion}» pueden venir {len(lista)} palabras. Siempre se queda con la misma.\", barras(f\"Después de «{opcion}»\", [(a, b, pct(b)) for a, b in zip(lista[:8], p)], elegida))\n\n\ndef pista_dos(opcion):\n    doble = defaultdict(Counter)\n    for a, b, c in zip(CUENTO, CUENTO[1:], CUENTO[2:]):\n        doble[a, b][c] += 1\n    salida = [\"la\", \"madre\"]\n    for _ in range(45):\n        sigue = doble[tuple(salida[-2:])]\n        if not sigue:\n            break\n        salida.append(max(sorted(sigue), key=sigue.get))\n    return ver(\"Tarda más, pero acaba igual: en cuanto pasa dos veces por el mismo sitio, repite el camino.\", texto(\"Mirando dos palabras atrás\", (\"\", marcar_bucle(salida))))",
+ "pista": "<code>azar.choice(len(palabras), p=probabilidades)</code> sortea una posición, y las palabras más probables salen más veces.",
+ "no": {
+  "cuento": "Las frases del cuento son todas distintas.",
+  "vocabulario": "Conoce unas sesenta y muchas veces tiene varias donde elegir. No las usa.",
+  "memoria": "Eso le hace perder el hilo, pero no es lo que la encierra: con más memoria también entra en un bucle."
+ },
+ "gratis": 3
+}

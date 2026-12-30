@@ -1,0 +1,54 @@
+{
+ "culpable": "trozos",
+ "sintoma": {
+  "opciones": [
+   "ferrocarril",
+   "carretera",
+   "refrigerador",
+   "murciélago"
+  ]
+ },
+ "pistas": [
+  {
+   "id": "examen",
+   "nombre": "Hacerle un examen",
+   "que": "Compara palabras que ya conocía con palabras nuevas."
+  },
+  {
+   "id": "sabe",
+   "nombre": "Preguntarle qué sabe",
+   "que": "Mira cuántas erres cree que lleva cada trozo."
+  },
+  {
+   "id": "ve",
+   "nombre": "Ver lo que ve",
+   "que": "Mira cómo le llegan las palabras."
+  },
+  {
+   "id": "sumar",
+   "nombre": "Ver si sabe sumar",
+   "que": "Dale palabras con las erres muy separadas."
+  }
+ ],
+ "inicial": "def trocear(palabra):\n    # Trozos frecuentes: así la IA lee mucho más deprisa.\n    return en_trozos(palabra)",
+ "solucion": "def trocear(palabra):\n    # Letra a letra. Más lento, pero no se le escapa nada.\n    return list(palabra)",
+ "pruebas": [
+  [
+   "Acierta las siete palabras del examen",
+   "s = entrenar(); igual([contar_erres(s, p) for p in EXAMEN], [4, 3, 4, 1, 3, 3, 3])"
+  ],
+  [
+   "No pierde letras por el camino",
+   "igual(''.join(trocear('interruptor')), 'interruptor')"
+  ]
+ ],
+ "motor": "\"\"\"Cuenta las erres de una palabra. No la lee letra a letra: la recibe en trozos y ha aprendido cuántas erres suele llevar cada uno.\"\"\"\n\nfrom collections import Counter\n\nPALABRAS = \"\"\"rama rosa ratón radio tierra torre carro perro guerra barro cerrar correr borrar arroz arriba terraza\ncrear grande tren trabajo tres cuatro otro libro sobre padre madre abrir letra negro primo premio precio prisa\ncarta parte puerta fuerte cuerpo tarde verde norte corto fiesta casa mesa luna sol pan queso leche camino ventana\namar comer vivir cantar bailar hablar mirar soñar pintor doctor color flor calor amor mejor mayor mujer lugar\nzapato cocina jardín pájaro número máquina teléfono helado manzana naranja limón tomate\"\"\".split()\nEXAMEN = \"ferrocarril carretera refrigerador murciélago desarrollar interruptor error\".split()\nUNIONES = 124  # los trozos salen de lo que más se lee, y se decidieron antes de enseñarle a contar\n\n\ndef unir(trozos, par):\n    salida, i = [], 0\n    while i < len(trozos):\n        junto = tuple(trozos[i:i + 2]) == par\n        salida.append(\"\".join(par) if junto else trozos[i])\n        i += 2 if junto else 1\n    return salida\n\n\ndef aprender_trozos():\n    \"\"\"Junta una y otra vez los dos trozos que más veces van seguidos.\"\"\"\n    textos, uniones = [list(p) for p in PALABRAS + EXAMEN], []\n    for _ in range(UNIONES):\n        pares = Counter(par for t in textos for par in zip(t, t[1:]))\n        par = max(pares, key=lambda x: (pares[x], x))\n        uniones.append(par)\n        textos = [unir(t, par) for t in textos]\n    return uniones\n\n\nTROZOS = aprender_trozos()\n\n\ndef en_trozos(palabra):\n    trozos = list(palabra)\n    for par in TROZOS:\n        trozos = unir(trozos, par)\n    return trozos\n\n\ndef entrenar():\n    \"\"\"Reparte las erres de cada palabra entre sus trozos, hasta que cuadren las cuentas.\"\"\"\n    partidas = [trocear(p) for p in PALABRAS]\n    vistos = sorted({t for p in partidas for t in p})\n    cuenta = np.array([[p.count(t) for t in vistos] for p in partidas], float)\n    erres = np.array([p.count(\"r\") for p in PALABRAS], float)\n    pesos = np.linalg.solve(cuenta.T @ cuenta + 0.01 * np.eye(len(vistos)), cuenta.T @ erres)\n    return dict(zip(vistos, pesos))\n\n\ndef contar_erres(sabe, palabra):\n    return round(float(sum(sabe.get(t, 0) for t in trocear(palabra))))",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \",\", \" %\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\",\", \" \").replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef sintoma(opcion):\n    sabe = entrenar()\n    dice, hay = contar_erres(sabe, opcion), opcion.count(\"r\")\n    return ver(f\"{'Bien' if dice == hay else 'Mal'}: hay {hay}. Del examen acierta {sum(contar_erres(sabe, p) == p.count('r') for p in EXAMEN)} palabras de {len(EXAMEN)}.\",\n               charla((\"Tú\", f\"¿Cuántas erres tiene «{opcion}»?\", \"yo\"), (\"IA\", f\"Tiene {dice}.\", \"ia\" if dice == hay else \"mal\")))\n\n\ndef pista_examen(opcion):\n    sabe = entrenar()\n    bien = sum(contar_erres(sabe, p) == p.count(\"r\") for p in PALABRAS)\n    return ver(f\"Con las palabras que ya conocía acierta {bien} de {len(PALABRAS)}. Con las nuevas falla.\",\n               tabla([\"Palabra nueva\", \"Dice\", \"Hay\"], [[p, contar_erres(sabe, p), p.count(\"r\")] for p in EXAMEN]))\n\n\ndef pista_ve(opcion):\n    return ver(\"Cada trozo le llega como un número de una lista. Por dentro no lo ve.\", texto(\"Así recibe las palabras\", *[(\"\", \" · \".join(trocear(p))) for p in EXAMEN]))\n\n\ndef pista_sabe(opcion):\n    sabe = entrenar()\n    trozos = sorted({t for p in EXAMEN for t in trocear(p)}, key=lambda t: (t in sabe, -t.count(\"r\"), t))[:9]\n    return ver(\"De los trozos que ha visto poco o nunca no tiene ni idea.\", tabla([\"Trozo\", \"Erres que cree que lleva\"], [[t, num(sabe[t], 1) if t in sabe else \"nunca lo ha visto\"] for t in trozos]))\n\n\ndef pista_sumar(opcion):\n    sabe = entrenar()\n    prueba = [\"cantar\", \"mirar\", \"crear\", \"cerrar\"]\n    return ver(\"Con palabras que conoce, suma sin problema aunque las erres estén en trozos distintos.\", tabla([\"Palabra\", \"Trozos\", \"Dice\", \"Hay\"], [[p, \" · \".join(trocear(p)), contar_erres(sabe, p), p.count(\"r\")] for p in prueba]))",
+ "pista": "Para contar letras hay que verlas. <code>list(\"rama\")</code> devuelve <code>['r', 'a', 'm', 'a']</code>.",
+ "no": {
+  "suma": "Suma bien. Lo que está mal son los números que suma.",
+  "largas": "«Murciélago» es larga y la acierta. No es cuestión de longitud.",
+  "erre": "No confunde letras, porque no llega a verlas."
+ },
+ "gratis": 3
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La previsión del pan | ia desde dentro</title>
+<meta name="description" content="Una IA acierta casi todas las ventas de la libreta de una panadería. Con los días nuevos no da una.">
+<meta property="og:title" content="La previsión del pan | ia desde dentro"><meta property="og:description" content="Una IA acierta casi todas las ventas de la libreta de una panadería. Con los días nuevos no da una.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/editor.css"><link rel="stylesheet" href="../estilo/historia.css"><link rel="stylesheet" href="../estilo/guiado.css"><link rel="stylesheet" href="../estilo/casos.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/casos/memoriza.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/casos/memoriza.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/casos/memoriza.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menú</button>
+  <nav id="menu" popover aria-label="Secciones">
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../index.html#proyectos">Proyectos</a>
+  <a href="../guiados/index.html">Paso a paso</a>
+  <a href="../historia/index.html">Historia</a>
+  <a href="../casos/index.html">Casos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../en/casos/memoriza.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="oculto">Read this page in English</span></a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Caso 1 de 18. Fácil</p><h1>La previsión del pan</h1>
+<p class="pregunta">Una IA acierta casi todas las ventas de la libreta de una panadería. Con los días nuevos no da una.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,112 H216" class="lh"/><path d="M26,100 L46,92 L64,96 L82,78 L100,82 L118,60" class="lm"/><path d="M118,60 L130,104 L142,42 L154,108 L166,70 L184,88 L214,86" class="l4"/><circle cx="142" cy="72" r="38" class="lt"/><path d="M169,99 L196,126" class="lt" style="stroke-width:9"/><circle cx="142" cy="42" r="6" class="f4"/></svg></div></div></header>
+<div class="ancho caso" data-caso="memoriza">
+<section class="c-acto c-aviso" id="aviso" aria-labelledby="t-aviso"><h2 id="t-aviso">El aviso</h2>
+<div class="c-dos"><div class="dialogo"><p><strong>Marta, panadera</strong> Apunté dieciséis días: la temperatura y cuántas barras vendí. La IA aprendió con eso y, si le pregunto por esos días, casi los clava. Pero llevo dos meses usándola para decidir cuánto horneo, y me sobra pan un día sí y otro también. ¿Qué le pasa?</p></div>
+<div class="c-panel noche" data-sintoma><p>La IA necesita JavaScript para ponerse en marcha.</p></div></div></section>
+<section class="c-acto" id="investigacion" aria-labelledby="t-investigacion"><h2 id="t-investigacion">La investigación</h2>
+<div data-pistas></div></section>
+<section class="c-acto" id="veredicto" aria-labelledby="t-veredicto"><h2 id="t-veredicto">¿Qué se ha roto?</h2>
+<ul class="c-sospechosos" data-sospechosos><li data-id="apuntes">Hay apuntes equivocados en la libreta</li><li data-id="cambio">El barrio ha cambiado de costumbres</li><li data-id="memoria">Se sabe la libreta de memoria</li><li data-id="simple">La curva es demasiado simple para estos datos</li></ul></section>
+<section class="c-acto" id="arreglo" aria-labelledby="t-arreglo"><h2 id="t-arreglo" tabindex="-1">El arreglo</h2>
+<div class="c-dos c-taller"><div><div class="c-texto"><p><code>elegir_grado</code> prueba curvas que se doblan cada vez más y se queda con la que menos falla. El problema es dónde mide el fallo: en los mismos días con los que ha ajustado la curva. Ahí siempre gana la que más se dobla.</p>
+<p>Cámbialo para que mida con días que la curva no haya visto.</p></div><div class="editor" data-editor><pre><code>def elegir_grado(x, y):
+    # Se queda con la curva que menos falla... ¿en qué días?
+    errores = {}
+    for grado in GRADOS:
+        curva = ajustar(x, y, grado)
+        errores[grado] = error(curva, x, y)
+    return min(errores, key=errores.get)</code></pre></div></div>
+<div class="c-panel noche" data-ahora></div></div></section>
+<section class="c-acto" id="cerrado" aria-labelledby="t-cerrado"><h2 id="t-cerrado" tabindex="-1">Lo que pasaba</h2><div data-nota></div>
+<div class="c-texto"><p>La IA tenía permiso para doblarse once veces, y con dieciséis puntos eso le basta para pasar cerca de todos, incluidos los que se vendieron de más porque hubo fiesta. No aprendió cómo influye el calor: se aprendió la libreta. Se llama <strong>sobreajuste</strong>.</p>
+<p>La pista que lo delata es comparar los dos errores. En la libreta baja siempre que la curva se complica. Con días nuevos deja de bajar pronto y luego sube.</p>
+<p>Por eso se aparta siempre una parte de los datos antes de entrenar. Es el examen, y solo sirve si nadie lo ha visto.</p>
+<p><strong>En la vida real</strong> pasa con cualquier modelo que tenga más libertad que datos. Si alguien te enseña un acierto, pregunta con qué datos lo ha medido.</p>
+<p class="fila cierre"><a class="boton boton-principal" href="../modulos/01-aprender-de-datos.html">Aprende más en el módulo 1: Aprender de datos</a><a class="boton" href="fraude.html">Siguiente caso: El vigilante que nunca avisa</a></p></div></section>
+<p class="c-codigo"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/casos/memoriza">Ver el código de este caso</a> (cuidado, que ahí está la solución)</p>
+</div>
+<nav class="final" aria-label="Más casos"><div class="ancho"><a href="index.html"><span>Todos</span><b>Los 18 casos</b></a><a href="fraude.html"><span>Siguiente caso</span><b>El vigilante que nunca avisa</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/caso.js"></script>
+</body></html>

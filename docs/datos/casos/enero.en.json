@@ -1,0 +1,51 @@
+{
+ "culpable": "viejo",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "apuntes",
+   "nombre": "Go over the notebook",
+   "que": "Look for blank or repeated days."
+  },
+  {
+   "id": "lunes",
+   "nombre": "Go day by day",
+   "que": "See if it only fails on Mondays, or only at weekends."
+  },
+  {
+   "id": "antes",
+   "nombre": "See when it started",
+   "que": "Measure the error of each period."
+  },
+  {
+   "id": "cuaderno",
+   "nombre": "Look at it from afar",
+   "que": "Sales for each week, since day one."
+  }
+ ],
+ "inicial": "def desde_que_dia(hoy):\n    # From which day of the notebook it pays attention. The more, the better... right?\n    return 0",
+ "solucion": "def desde_que_dia(hoy):\n    # Only the last eight weeks.\n    return max(0, hoy - 56)",
+ "pruebas": [
+  [
+   "Over the last three weeks it is off by less than 14 coffees a day",
+   "assert error(DIAS - 21, DIAS) < 14"
+  ],
+  [
+   "In the first days it does not ask for notes from before opening",
+   "assert desde_que_dia(20) >= 0"
+  ],
+  [
+   "It has at least four weeks left to average",
+   "assert 400 - desde_que_dia(400) >= 28"
+  ]
+ ],
+ "motor": "\"\"\"Works out how many coffees will be sold tomorrow: the average of all the matching days (Mondays, Tuesdays...) it remembers.\"\"\"\n\nazar = np.random.default_rng(6)\nDIAS, CAMBIO = 420, 290  # how long the notebook runs, and the day the office across the street went remote\nSEMANA = np.array([180, 205, 200, 190, 150, 60, 45])\nVENTAS = (SEMANA[np.arange(DIAS) % 7] * np.where(np.arange(DIAS) < CAMBIO, 1, [0.35, 0.75, 0.75, 0.75, 0.3, 1, 1] * (DIAS // 7))\n          + azar.normal(0, 9, DIAS)).round()\n\n\ndef prever(hoy):\n    \"\"\"Expected sales for the day `hoy`, using what was written up to the day before.\"\"\"\n    dias = np.arange(desde_que_dia(hoy), hoy)\n    return float(VENTAS[dias[dias % 7 == hoy % 7]].mean())\n\n\ndef error(desde, hasta):\n    \"\"\"Coffees off per day, on average.\"\"\"\n    return float(np.mean([abs(prever(d) - VENTAS[d]) for d in range(desde, hasta)]))",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef sintoma(opcion):\n    ultimos = range(DIAS - 21, DIAS)\n    return ver(f\"Over the last three weeks it has been off by {num(error(DIAS - 21, DIAS), 0)} coffees a day.\",\n               curvas(\"Coffees a day\", \"days\", (\"expected\", [prever(d) for d in ultimos]), (\"sold\", VENTAS[DIAS - 21:]), equis=range(1, 22)))\n\n\ndef pista_cuaderno(opcion):\n    semanas = VENTAS.reshape(-1, 7).sum(1)\n    return ver(\"A step down. Nobody told the AI.\", curvas(\"Coffees per week, the whole notebook\", \"week\", (\"coffees\", semanas), equis=range(1, len(semanas) + 1)))\n\n\ndef pista_antes(opcion):\n    filas = [(f\"days {a + 1} to {a + 70}\", error(a, a + 70)) for a in range(70, DIAS, 70)]\n    return ver(\"For months it was quite accurate. Then it went wrong all at once.\", barras(\"Coffees off per day\", [(n, e, num(e, 0)) for n, e in filas]))\n\n\ndef pista_lunes(opcion):\n    nombres = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]\n    return ver(\"Monday to Friday it always overshoots. At weekends it is right.\",\n               tabla([\"Day\", \"Expected\", \"Sold\"], [(nombres[d % 7], num(prever(d), 0), num(VENTAS[d], 0)) for d in range(DIAS - 7, DIAS)]))\n\n\ndef pista_apuntes(opcion):\n    return ver(f\"The notebook is complete: {DIAS} days, none blank or repeated.\", tabla([\"Week\", \"Coffees\"], [(s + 1, int(VENTAS[7 * s:7 * s + 7].sum())) for s in (0, 1, 2, 57, 58, 59)], \"The first three weeks and the last three\"))",
+ "pista": "Forgetting is useful too. Eight weeks are 56 days: <code>hoy - 56</code>. With <code>max(0, ...)</code> you do not run off the notebook in the first days.",
+ "no": {
+  "blancos": "They are all there, one after another.",
+  "semana": "It does take it into account: it expects more on a Tuesday than on a Sunday. That is why it used to be right.",
+  "azar": "Recent weeks look a lot like each other. What they do not look like is the weeks of a year ago."
+ },
+ "gratis": 3
+}

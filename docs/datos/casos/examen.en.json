@@ -1,0 +1,51 @@
+{
+ "culpable": "filtrado",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "mitades",
+   "nombre": "Count broken and healthy ones",
+   "que": "Check that you cannot pass the test by always saying the same thing."
+  },
+  {
+   "id": "micro",
+   "nombre": "Check the microphone",
+   "que": "Measure the noise in the old recordings and the new ones."
+  },
+  {
+   "id": "sonido",
+   "nombre": "Listen to three machines",
+   "que": "Place their recordings according to how they sound."
+  },
+  {
+   "id": "parecida",
+   "nombre": "Go over the test",
+   "que": "For each question, see which recording it relies on to answer."
+  }
+ ],
+ "inicial": "def repartir(maquina):\n    # True: that recording goes in the test. One in five, at random.\n    suerte = np.random.default_rng(0).random(len(maquina))\n    return suerte < 0.2",
+ "solucion": "def repartir(maquina):\n    # One machine in five goes entirely into the test.\n    cuales = np.unique(maquina)\n    elegidas = np.random.default_rng(0).permutation(cuales)[:len(cuales) // 5]\n    return np.isin(maquina, elegidas)",
+ "pruebas": [
+  [
+   "No machine is both in the test and in what it studies",
+   "e = np.asarray(repartir(MAQUINA)); assert not set(MAQUINA[e]) & set(MAQUINA[~e])"
+  ],
+  [
+   "The test keeps between 10% and 40% of the recordings",
+   "assert 0.1 <= np.mean(repartir(MAQUINA)) <= 0.4"
+  ],
+  [
+   "The test has both broken and healthy machines",
+   "assert 0 < ROTA[np.asarray(repartir(MAQUINA))].mean() < 1"
+  ]
+ ],
+ "motor": "\"\"\"Listens to a washing machine's motor and says whether the bearing is broken. It compares with the most similar recording it knows.\"\"\"\n\nazar = np.random.default_rng(3)\nLAVADORAS, GRABACIONES = 40, 8\n\n\ndef grabar(cuantas, primera=0):\n    \"\"\"Each washing machine has its own very distinctive sound. A broken bearing changes it only a little.\"\"\"\n    maquina = np.repeat(np.arange(cuantas), GRABACIONES)\n    rota = np.arange(cuantas) % 2\n    suyo = azar.normal(0, 1, (cuantas, 10))\n    suyo[:, 0] += 2.2 * rota\n    return suyo[maquina] + azar.normal(0, 0.12, (len(maquina), 10)), rota[maquina], maquina + primera\n\n\nSONIDO, ROTA, MAQUINA = grabar(LAVADORAS)\nSONIDO_NUEVO, ROTA_NUEVO, MAQUINA_NUEVA = grabar(60, LAVADORAS)  # washing machines nobody had recorded\n\n\ndef parecidas(conocidas, sonido):\n    \"\"\"For each sound, which known recording is the closest.\"\"\"\n    return ((sonido[:, None] - conocidas[None]) ** 2).sum(2).argmin(1)\n\n\ndef nota(estudia, etiquetas, sonido, verdad):\n    return float((etiquetas[parecidas(estudia, sonido)] == verdad).mean())\n\n\ndef nota_del_examen():\n    examen = repartir(MAQUINA)\n    return nota(SONIDO[~examen], ROTA[~examen], SONIDO[examen], ROTA[examen])\n\n\ndef nota_en_la_calle():\n    return nota(SONIDO, ROTA, SONIDO_NUEVO, ROTA_NUEVO)",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef sintoma(opcion):\n    a, b = nota_del_examen(), nota_en_la_calle()\n    frase = \"The test promises far more than it delivers.\" if a - b > 0.15 else \"The test tells the truth: what it promises is more or less what happens.\"\n    return ver(frase, barras(\"Right answers out of every 100 recordings\", [(\"in the test\", a, pct(a)), (\"with new machines\", b, pct(b))]))\n\n\ndef pista_parecida(opcion):\n    examen = repartir(MAQUINA)\n    de_quien = MAQUINA[~examen][parecidas(SONIDO[~examen], SONIDO[examen])]\n    misma = float((de_quien == MAQUINA[examen]).mean())\n    filas = [(f\"machine {m + 1}\", f\"machine {d + 1}\") for m, d in list(zip(MAQUINA[examen], de_quien))[:6]]\n    return ver(f\"In {pct(misma)} of the test questions, the most similar recording is from the same machine.\",\n               tabla([\"Test question\", \"The most similar one it knows\"], filas))\n\n\ndef ruido(sonido, maquina):\n    \"\"\"How much the recordings of one machine differ from each other.\"\"\"\n    return float(np.mean([sonido[maquina == m].std(0).mean() for m in np.unique(maquina)]))\n\n\ndef pista_micro(opcion):\n    antes, ahora = ruido(SONIDO, MAQUINA), ruido(SONIDO_NUEVO, MAQUINA_NUEVA)\n    return ver(\"The new recordings sound just as clean. It is not the microphone.\",\n               barras(\"Background noise\", [(\"old recordings\", antes, num(antes, 2)), (\"new recordings\", ahora, num(ahora, 2))]))\n\n\ndef pista_mitades(opcion):\n    filas = [(\"test\", (ROTA[repartir(MAQUINA)] == 1).mean()), (\"new machines\", (ROTA_NUEVO == 1).mean())]\n    return ver(\"There are roughly as many broken as healthy ones in both places. Always saying the same thing would not get a good mark.\",\n               barras(\"Share of recordings from broken machines\", [(n, v, pct(v)) for n, v in filas]))\n\n\ndef pista_sonido(opcion):\n    m = [0, 1, 2]\n    return ver(\"The recordings of one machine form a small cluster. You can recognise them, broken or not.\",\n               puntos(\"Three machines, eight recordings of each\", \"one feature of the sound\", \"another feature\", *[(f\"machine {k + 1}\", SONIDO[MAQUINA == k][:, 1:3]) for k in m]))",
+ "pista": "Draw machines at random, not recordings. <code>np.unique(maquina)</code> gives you the list of machines, and <code>np.isin(maquina, elegidas)</code> marks every recording of the ones you choose.",
+ "no": {
+  "micro": "The background noise is the same before and after.",
+  "siempre": "With half broken and half healthy, that would give 50%. In the test it gets far more.",
+  "pocas": "There are more than sixty, and it gets nearly all of them right. It is not luck."
+ },
+ "gratis": 3
+}

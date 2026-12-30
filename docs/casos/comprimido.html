@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprimida y ciega | ia desde dentro</title>
+<meta name="description" content="Una IA lee bien los códigos postales. La comprimes para que quepa en un aparato pequeño y deja de ver.">
+<meta property="og:title" content="Comprimida y ciega | ia desde dentro"><meta property="og:description" content="Una IA lee bien los códigos postales. La comprimes para que quepa en un aparato pequeño y deja de ver.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css"><link rel="stylesheet" href="../estilo/editor.css"><link rel="stylesheet" href="../estilo/historia.css"><link rel="stylesheet" href="../estilo/guiado.css"><link rel="stylesheet" href="../estilo/casos.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/casos/comprimido.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/casos/comprimido.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/casos/comprimido.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menú</button>
+  <nav id="menu" popover aria-label="Secciones">
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../index.html#proyectos">Proyectos</a>
+  <a href="../guiados/index.html">Paso a paso</a>
+  <a href="../historia/index.html">Historia</a>
+  <a href="../casos/index.html">Casos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../en/casos/comprimido.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="oculto">Read this page in English</span></a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Caso 18 de 18. Difícil</p><h1>Comprimida y ciega</h1>
+<p class="pregunta">Una IA lee bien los códigos postales. La comprimes para que quepa en un aparato pequeño y deja de ver.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,112 H216" class="lh"/><path d="M26,100 L46,92 L64,96 L82,78 L100,82 L118,60" class="lm"/><path d="M118,60 L130,104 L142,42 L154,108 L166,70 L184,88 L214,86" class="l4"/><circle cx="142" cy="72" r="38" class="lt"/><path d="M169,99 L196,126" class="lt" style="stroke-width:9"/><circle cx="142" cy="42" r="6" class="f4"/></svg></div></div></header>
+<div class="ancho caso" data-caso="comprimido">
+<section class="c-acto c-aviso" id="aviso" aria-labelledby="t-aviso"><h2 id="t-aviso">El aviso</h2>
+<div class="c-dos"><div class="dialogo"><p><strong>Gabriel, oficina de correos</strong> La IA leía nueve de cada diez cifras sin problema. Para meterla en el lector de mano la comprimimos: cada peso pasa a ocupar 4 bits en vez de 64. Ahora acierta una de cada diez, o sea, lo mismo que a voleo. Otras oficinas la han comprimido igual y les funciona.</p></div>
+<div class="c-panel noche" data-sintoma><p>La IA necesita JavaScript para ponerse en marcha.</p></div></div></section>
+<section class="c-acto" id="investigacion" aria-labelledby="t-investigacion"><h2 id="t-investigacion">La investigación</h2>
+<div data-pistas></div></section>
+<section class="c-acto" id="veredicto" aria-labelledby="t-veredicto"><h2 id="t-veredicto">¿Qué se ha roto?</h2>
+<ul class="c-sospechosos" data-sospechosos><li data-id="antes">El modelo ya leía mal antes de comprimirlo</li><li data-id="bits">Con 4 bits es imposible</li><li data-id="escala">Unos pocos pesos enormes se quedan con toda la escala</li><li data-id="letra">La gente escribe mal los números</li></ul></section>
+<section class="c-acto" id="arreglo" aria-labelledby="t-arreglo"><h2 id="t-arreglo" tabindex="-1">El arreglo</h2>
+<div class="c-dos c-taller"><div><div class="c-texto"><p>Con 4 bits solo hay quince valores posibles, del −7 al 7. <code>escala_de</code> decide cuánto vale cada escalón, y lo hace con el peso más grande de toda la red. Una casilla del dibujo tiene pesos cien veces mayores que las demás, y por su culpa todos los otros se redondean a cero.</p>
+<p>Cámbialo para que cada casilla tenga su propia escala.</p></div><div class="editor" data-editor><pre><code>def escala_de(pesos, tope):
+    # Cuánto vale cada escalón. El peso más grande de todos queda en el tope.
+    # pesos: 64 filas (una por casilla del dibujo) y 10 columnas.
+    return np.abs(pesos).max() / tope</code></pre></div></div>
+<div class="c-panel noche" data-ahora></div></div></section>
+<section class="c-acto" id="cerrado" aria-labelledby="t-cerrado"><h2 id="t-cerrado" tabindex="-1">Lo que pasaba</h2><div data-nota></div>
+<div class="c-texto"><p>Comprimir así se llama <strong>cuantizar</strong>: guardar cada peso como un entero pequeño y una escala común. Si un solo peso es enorme, la escala se estira para que quepa, y los normales caen todos en el cero.</p>
+<p>Lo delata mirar los pesos ya comprimidos. De 640, solo nueve conservaban algo.</p>
+<p>El peso raro tenía su motivo. El escáner de esta oficina tiene un sensor sucio en una casilla y mide cien veces menos, así que la red aprendió a compensarlo. Con una escala por casilla, cada una usa sus quince valores enteros y solo hay que guardar 64 números más.</p>
+<p><strong>En la vida real</strong> los modelos de lenguaje grandes también tienen unos pocos valores desmesurados que estropean la compresión. En 2022, <a href="https://arxiv.org/abs/2208.07339">LLM.int8()</a> los trató aparte y consiguió comprimir modelos enormes sin que perdieran acierto. Las cifras son de E. Alpaydin y C. Kaynak, <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="fila cierre"><a class="boton boton-principal" href="../modulos/21-inferencia.html">Aprende más en el módulo 21: Inferencia eficiente</a><a class="boton" href="memoriza.html">Siguiente caso: La previsión del pan</a></p></div></section>
+<p class="c-codigo"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/casos/comprimido">Ver el código de este caso</a> (cuidado, que ahí está la solución)</p>
+</div>
+<nav class="final" aria-label="Más casos"><div class="ancho"><a href="index.html"><span>Todos</span><b>Los 18 casos</b></a><a href="memoriza.html"><span>Siguiente caso</span><b>La previsión del pan</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/caso.js"></script>
+</body></html>

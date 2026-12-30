@@ -1,0 +1,51 @@
+{
+ "culpable": "apunta",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "herramienta",
+   "nombre": "Try the train search",
+   "que": "Does it answer properly when you use it?"
+  },
+  {
+   "id": "historial",
+   "nombre": "Read its history",
+   "que": "The only thing it sees before deciding."
+  },
+  {
+   "id": "pasos",
+   "nombre": "Give it more steps",
+   "que": "Perhaps it needs more time."
+  },
+  {
+   "id": "decision",
+   "nombre": "Put it to the test",
+   "que": "Hand it a train it has already found and see what it decides."
+  }
+ ],
+ "inicial": "def apuntar(historial, herramienta, resultado):\n    # Writes down what it has just done.\n    return historial + [{\"papel\": \"llamada\", \"de\": herramienta}]",
+ "solucion": "def apuntar(historial, herramienta, resultado):\n    # What it has done and what it was told.\n    return historial + [\n        {\"papel\": \"llamada\", \"de\": herramienta},\n        {\"papel\": \"resultado\", \"de\": herramienta, \"texto\": resultado},\n    ]",
+ "pruebas": [
+  [
+   "Finishes the trip",
+   "assert trabajar()[2]"
+  ],
+  [
+   "Uses each tool only once",
+   "igual([h for h, _ in trabajar()[0]], ['buscar_tren', 'buscar_hotel'])"
+  ],
+  [
+   "What it finds out gets written down",
+   "assert any(m.get('texto') == 'leaves at 8' for m in apuntar([], 'buscar_tren', 'leaves at 8'))"
+  ]
+ ],
+ "motor": "\"\"\"An agent that plans a trip. It decides each step with rules, looking only at what is written in its history.\"\"\"\n\nPASOS = 8  # and then the budget runs out\nPRECIO = 0.05  # what each step costs, in euros\nTREN = {\"salida\": \"9:15\", \"precio\": 42}\nHOTEL = {\"nombre\": \"Hotel del Puerto\", \"precio\": 80}\nSABE_HACER = {\n    \"buscar_tren\": lambda: f\"Leaves at {TREN['salida']} and costs {TREN['precio']} euros\",\n    \"buscar_hotel\": lambda: f\"{HOTEL['nombre']}, {HOTEL['precio']} euros\",\n}\n\n\ndef decidir(historial):\n    \"\"\"Does the first thing it has not solved. If it has everything, it stops.\"\"\"\n    resuelto = {m[\"de\"] for m in historial if m[\"papel\"] == \"resultado\"}\n    for herramienta in SABE_HACER:\n        if herramienta not in resuelto:\n            return herramienta\n    return None\n\n\ndef trabajar():\n    \"\"\"Repeats: decide, use the tool, write it down. Returns the steps, the history and whether it has finished.\"\"\"\n    historial = [{\"papel\": \"usuario\", \"texto\": \"Plan my trip to Santander: train and hotel\"}]\n    pasos = []\n    for _ in range(PASOS):\n        herramienta = decidir(historial)\n        if herramienta is None:\n            return pasos, historial, True\n        resultado = SABE_HACER[herramienta]()\n        pasos.append((herramienta, resultado))\n        historial = apuntar(historial, herramienta, resultado)\n    return pasos, historial, False",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\nNOMBRES = {\"buscar_tren\": \"Look for a train\", \"buscar_hotel\": \"Look for a hotel\"}\n\n\ndef sintoma(opcion):\n    pasos, historial, acaba = trabajar()\n    lineas = [(NOMBRES[h], r, \"ia\" if h not in [x for x, _ in pasos[:i]] else \"mal\") for i, (h, r) in enumerate(pasos)]\n    fin = (\"Agent\", \"Done: you have a train and a hotel.\", \"ia\") if acaba else (\"Warning\", \"Budget used up. There is no hotel.\", \"nota\")\n    gasto = num(len(pasos) * PRECIO, 2)\n    return ver(f\"It has finished in {len(pasos)} steps and spent €{gasto}.\" if acaba else f\"It has taken {len(pasos)} steps, spent €{gasto} and not finished.\", charla((\"Raúl\", historial[0][\"texto\"], \"yo\"), *lineas, fin))\n\n\ndef pista_herramienta(opcion):\n    return ver(\"It works. It gives the same answer every time it is asked.\", tabla([\"Try\", \"Answer\"], [[i + 1, SABE_HACER[\"buscar_tren\"]()] for i in range(3)]))\n\n\ndef pista_historial(opcion):\n    papeles = {\"usuario\": \"Asks\", \"llamada\": \"Does\", \"resultado\": \"Is told\"}\n    return ver(\"Everything it has done is there. There is not a single answer.\", texto(\"Its history after eight steps\", *[(papeles[m[\"papel\"]], m.get(\"texto\") or NOMBRES[m[\"de\"]]) for m in trabajar()[1]]))\n\n\ndef pista_pasos(opcion):\n    global PASOS\n    antes, filas = PASOS, []\n    for PASOS in (8, 20, 100):\n        pasos, _, acaba = trabajar()\n        filas.append([PASOS, \"€\" + num(len(pasos) * PRECIO, 2), \"yes\" if acaba else \"no\"])\n    PASOS = antes\n    return ver(\"It does not finish with a hundred steps either. It just costs more.\", tabla([\"Steps\", \"Spent\", \"Finishes?\"], filas))\n\n\ndef pista_decision(opcion):\n    visto = [{\"papel\": \"resultado\", \"de\": \"buscar_tren\", \"texto\": SABE_HACER[\"buscar_tren\"]()}]\n    return ver(\"When it sees the train written down, it stops looking for it.\", tabla([\"What it has written down\", \"What it decides\"], [[\"nothing\", NOMBRES[decidir([])]], [\"the train\", NOMBRES[decidir(visto)]]]))",
+ "pista": "The answer is not being written down. Add another entry with <code>\"papel\": \"resultado\"</code>, the tool in <code>\"de\"</code> and what it answered in <code>\"texto\"</code>.",
+ "no": {
+  "roto": "It answers first time, and always the same.",
+  "pocos": "With more steps it only spends more: it keeps looking for the same train.",
+  "decide": "With the train written down, it moves on to the hotel. It knows how."
+ },
+ "gratis": 3
+}

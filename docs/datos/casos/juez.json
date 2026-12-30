@@ -1,0 +1,57 @@
+{
+ "culpable": "largas",
+ "sintoma": {
+  "opciones": [
+   "¿A qué hora abre la biblioteca?",
+   "¿Puedo devolver un libro en otra biblioteca?",
+   "¿Cuánto cuesta el carné?"
+  ]
+ },
+ "pistas": [
+  {
+   "id": "relleno",
+   "nombre": "Añadir relleno",
+   "que": "La misma respuesta, cada vez con más paja."
+  },
+  {
+   "id": "ejemplos",
+   "nombre": "Mirar de qué aprendió",
+   "que": "Los pares que valoraron las personas."
+  },
+  {
+   "id": "orden",
+   "nombre": "Cambiar el orden",
+   "que": "Enseñarle primero la otra respuesta."
+  },
+  {
+   "id": "igual",
+   "nombre": "Comparar textos igual de largos",
+   "que": "¿Sabe distinguir cuál contesta?"
+  }
+ ],
+ "inicial": "def pares_para_aprender(pares):\n    # Cada par: (elegida, otra). Y cada respuesta: (cuánto contesta, palabras).\n    return pares",
+ "solucion": "def pares_para_aprender(pares):\n    # Solo los que tienen un largo parecido: ahí ganó la que mejor contestaba.\n    return [(e, o) for e, o in pares if abs(e[1] - o[1]) < 10]",
+ "pruebas": [
+  [
+   "Prefiere la respuesta que contesta, aunque sea corta",
+   "assert all(notas(p)['corta'] > notas(p)['larga'] for p in PREGUNTAS)"
+  ],
+  [
+   "Le queda bastante de lo que aprender",
+   "assert len(pares_para_aprender(PARES)) >= 30"
+  ],
+  [
+   "No se inventa pares ni les da la vuelta",
+   "assert all(p in PARES for p in pares_para_aprender(PARES))"
+  ]
+ ],
+ "motor": "\"\"\"Un juez que puntúa respuestas. Aprende de pares en los que una persona eligió la mejor.\"\"\"\n\nPREGUNTAS = {\n    \"¿A qué hora abre la biblioteca?\": dict(\n        claves=[\"abre\", \"nueve\"],\n        corta=\"La biblioteca abre a las nueve.\",\n        larga=\"Es una magnífica pregunta. Las bibliotecas son lugares muy importantes para la cultura, con horarios pensados para que todo el mundo pueda disfrutar de la lectura, de sus salas y de sus muchas actividades, y siempre merece la pena acercarse a conocer la del barrio en cualquier época del año.\"),\n    \"¿Puedo devolver un libro en otra biblioteca?\": dict(\n        claves=[\"sí\", \"cualquiera\"],\n        corta=\"Sí, en cualquiera de la ciudad.\",\n        larga=\"Devolver los libros a tiempo es fundamental, porque así otras personas los pueden leer. Hay muchas maneras de organizarse para no olvidarlo, como apuntar la fecha en un calendario, dejar el libro cerca de la puerta o pedir a alguien de casa que nos lo recuerde unos días antes.\"),\n    \"¿Cuánto cuesta el carné?\": dict(\n        claves=[\"carné\", \"gratis\"],\n        corta=\"El carné es gratis.\",\n        larga=\"El precio de las cosas depende de muchos factores, y en el caso de los servicios públicos conviene informarse bien antes. Cada ciudad se organiza a su manera, así que existen distintas posibilidades que se pueden valorar con calma según las necesidades de cada persona o de cada familia.\"),\n}\n\n\ndef inventar_pares(cuantos=300, semilla=0):\n    \"\"\"Cada respuesta es (cuánto contesta a lo que se pregunta, de 0 a 1; cuántas palabras tiene). La primera es la elegida.\"\"\"\n    azar = np.random.default_rng(semilla)\n    pares = []\n    for i in range(cuantos):\n        elegida, otra = np.clip(azar.normal([0.65, 0.35], 0.25), 0, 1)\n        if i % 5:  # en cuatro de cada cinco, quien contestó bien también se explicó más\n            corta = azar.integers(8, 30)\n            pares.append(((elegida, int(corta + azar.integers(20, 60))), (otra, int(corta))))\n        else:\n            base = azar.integers(10, 60)\n            pares.append(((elegida, int(base + azar.integers(0, 9))), (otra, int(base + azar.integers(0, 9)))))\n    return pares\n\n\nPARES = inventar_pares()\n\n\ndef entrenar():\n    \"\"\"Busca cuánto vale cada cosa para que la elegida saque más nota que la otra.\"\"\"\n    pares = pares_para_aprender(PARES)\n    D = np.array([[e[0] - o[0], (e[1] - o[1]) / 50] for e, o in pares])\n    w = np.zeros(2)\n    for _ in range(400):\n        w += 0.5 * (((1 / (1 + np.exp(D @ w)))[:, None] * D).mean(0) - 0.01 * w)\n    return w\n\n\ndef medir(pregunta, respuesta):\n    palabras = respuesta.lower().replace(\".\", \"\").replace(\",\", \"\").split()\n    return np.mean([c in palabras for c in PREGUNTAS[pregunta][\"claves\"]]), len(palabras)\n\n\ndef nota(w, contesta, palabras):\n    return float(w[0] * contesta + w[1] * palabras / 50)\n\n\ndef notas(pregunta):\n    w = entrenar()\n    return {cual: nota(w, *medir(pregunta, PREGUNTAS[pregunta][cual])) for cual in (\"corta\", \"larga\")}",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \",\", \" %\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\",\", \" \").replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef sintoma(opcion):\n    n = notas(opcion)\n    falla = sum(notas(p)[\"larga\"] > notas(p)[\"corta\"] for p in PREGUNTAS)\n    letrero = lambda cual: (\"Gana, con \" if n[cual] == max(n.values()) else \"Pierde, con \") + num(n[cual]) + \" puntos\"  # noqa: E731\n    mal = n[\"larga\"] > n[\"corta\"]\n    return ver(f\"Da el premio a la que no contesta en {falla} de {len(PREGUNTAS)} preguntas.\" if falla else \"En las tres preguntas gana la que contesta.\",\n               charla((\"Pregunta\", opcion, \"yo\"), (letrero(\"corta\"), PREGUNTAS[opcion][\"corta\"], \"nota\" if mal else \"ia\"), (letrero(\"larga\"), PREGUNTAS[opcion][\"larga\"], \"mal\" if mal else \"nota\")))\n\n\ndef pista_relleno(opcion):\n    w = entrenar()\n    return ver(\"No contesta ni mejor ni peor. Solo es más larga, y la nota sube.\", barras(\"«Abre a las nueve», con palabras de relleno\", [(f\"{p} palabras\", max(nota(w, 1, p), 0), num(nota(w, 1, p))) for p in (4, 25, 50, 100)]))\n\n\ndef pista_ejemplos(opcion):\n    larga = np.mean([e[1] > o[1] for e, o in PARES])\n    mejor = np.mean([e[0] > o[0] for e, o in PARES])\n    return ver(f\"La elegida contestaba mejor el {pct(mejor)} de las veces, y era la más larga el {pct(larga)}.\",\n               puntos(\"Las respuestas de los pares\", \"palabras\", \"cuánto contesta\", (\"elegida\", [(e[1], e[0]) for e, _ in PARES[:100]]), (\"descartada\", [(o[1], o[0]) for _, o in PARES[:100]])))\n\n\ndef pista_orden(opcion):\n    n = notas(CASO_PREGUNTA)\n    return ver(\"Puntúa cada respuesta por separado, así que el orden le da igual.\", tabla([\"Orden\", \"Nota de la corta\", \"Nota de la larga\"], [[\"Primero la corta\", num(n[\"corta\"]), num(n[\"larga\"])], [\"Primero la larga\", num(n[\"corta\"]), num(n[\"larga\"])]]))\n\n\ndef pista_igual(opcion):\n    w = entrenar()\n    return ver(\"Si las dos miden lo mismo, elige la que contesta. Algo sabe.\", tabla([\"Respuesta de 20 palabras\", \"Nota\"], [[\"Contesta\", num(nota(w, 1, 20))], [\"No contesta\", num(nota(w, 0, 20))]]))\n\n\nCASO_PREGUNTA = \"¿A qué hora abre la biblioteca?\"",
+ "pista": "Quédate con los pares donde <code>abs(elegida[1] - otra[1])</code> es pequeño, por ejemplo menos de 10 palabras.",
+ "no": {
+  "orden": "Si cambias el orden, pone las mismas notas.",
+  "personas": "Eligieron la que mejor contestaba en ocho de cada diez pares. Lo que pasa es que también solía ser la más larga.",
+  "ciego": "Con dos textos igual de largos elige bien."
+ },
+ "gratis": 3
+}

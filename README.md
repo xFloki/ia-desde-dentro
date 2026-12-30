@@ -39,6 +39,12 @@ Una animación por módulo, que avanzas tú, con algo que arrastrar y un reto. Y
 
 Cuatro proyectos en 23 pasos: [la serpiente que aprende](https://xfloki.github.io/ia-desde-dentro/guiados/serpiente.html), [cuatro en raya](https://xfloki.github.io/ia-desde-dentro/guiados/cuatro-en-raya.html), [la paleta de tu foto](https://xfloki.github.io/ia-desde-dentro/guiados/paleta.html) y [un lector de cifras](https://xfloki.github.io/ia-desde-dentro/guiados/lector-de-cifras.html). Escribes unas líneas de Python en el navegador y, al lado, ves al momento lo que hacen. Al final te llevas el programa entero. [Todos los guiados](guiados/README.md).
 
+## Dieciocho casos: esta IA está rota
+
+<a href="https://xfloki.github.io/ia-desde-dentro/casos/"><img src="docs/readme/casos.gif" width="100%" alt="Un caso: una IA toma por perro a un lobo que no está en la nieve, se mira en qué se fija, se señala la causa y, con el arreglo, acierta."></a>
+
+Una panadera a la que siempre le sobra pan, un robot que no llega a la puerta, un asistente que obedece a un correo. Tienes tres pruebas para averiguar qué le pasa a cada IA; luego la arreglas en Python y vuelve a funcionar. Por ejemplo, [El lobo y la nieve](https://xfloki.github.io/ia-desde-dentro/casos/lobos.html), [Las erres del ferrocarril](https://xfloki.github.io/ia-desde-dentro/casos/letras.html) o [El correo que daba órdenes](https://xfloki.github.io/ia-desde-dentro/casos/correo.html). [Todos los casos](casos/README.md).
+
 ## Dieciocho proyectos
 
 Programas completos que juntan varios módulos. Pulsa uno para probarlo en la web; el nombre lleva a su código y a cómo funciona. Tus datos no salen del navegador.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The guard that never speaks up | ia desde dentro</title>
+<meta name="description" content="An anti-fraud system is right 98% of the time and lets almost every fraud through.">
+<meta property="og:title" content="The guard that never speaks up | ia desde dentro"><meta property="og:description" content="An anti-fraud system is right 98% of the time and lets almost every fraud through.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/historia.css"><link rel="stylesheet" href="../../estilo/guiado.css"><link rel="stylesheet" href="../../estilo/casos.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/casos/fraude.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/casos/fraude.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/casos/fraude.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Sections">
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html">Step by step</a>
+  <a href="../historia/index.html">Story</a>
+  <a href="../casos/index.html">Cases</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../../casos/fraude.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Case 2 of 18. Easy</p><h1>The guard that never speaks up</h1>
+<p class="pregunta">An anti-fraud system is right 98% of the time and lets almost every fraud through.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,112 H216" class="lh"/><path d="M26,100 L46,92 L64,96 L82,78 L100,82 L118,60" class="lm"/><path d="M118,60 L130,104 L142,42 L154,108 L166,70 L184,88 L214,86" class="l4"/><circle cx="142" cy="72" r="38" class="lt"/><path d="M169,99 L196,126" class="lt" style="stroke-width:9"/><circle cx="142" cy="42" r="6" class="f4"/></svg></div></div></header>
+<div class="ancho caso" data-caso="fraude">
+<section class="c-acto c-aviso" id="aviso" aria-labelledby="t-aviso"><h2 id="t-aviso">The report</h2>
+<div class="c-dos"><div class="dialogo"><p><strong>Omar, online shop</strong> We hired an AI that watches our purchases. The report says it is right 98% of the time, and everyone was happy. Then the bank statement arrived: thousands of euros in purchases made with stolen cards. How can it be right so often and be so little use?</p></div>
+<div class="c-panel noche" data-sintoma><p>The AI needs JavaScript to start.</p></div></div></section>
+<section class="c-acto" id="investigacion" aria-labelledby="t-investigacion"><h2 id="t-investigacion">The investigation</h2>
+<div data-pistas></div></section>
+<section class="c-acto" id="veredicto" aria-labelledby="t-veredicto"><h2 id="t-veredicto">What broke?</h2>
+<ul class="c-sospechosos" data-sospechosos><li data-id="apuntes">The frauds are recorded wrongly</li><li data-id="ciego">It cannot tell a fraud from a normal purchase</li><li data-id="medida">It was asked to be right often, and keeping quiet is right often</li><li data-id="memoria">It has learnt the purchases by heart</li></ul></section>
+<section class="c-acto" id="arreglo" aria-labelledby="t-arreglo"><h2 id="t-arreglo" tabindex="-1">The fix</h2>
+<div class="c-dos c-taller"><div><div class="c-texto"><p>It gives each purchase a suspicion score, and raises an alert if it goes over a bar. <code>elegir_liston</code> keeps the bar that is right most often. Since hardly any purchase is a fraud, almost never raising an alert already gets a great mark.</p>
+<p>Change it to choose by what each mistake costs. <code>FRAUDE_CUESTA</code> and <code>REVISAR_CUESTA</code> are the euros for each kind.</p></div><div class="editor" data-editor><pre><code>def elegir_liston(sospecha, es_fraude):
+    # Tries every bar and keeps the one that is right most often.
+    mejor, mejor_nota = None, -1
+    for liston in LISTONES:
+        avisa = sospecha &gt;= liston
+        nota = (avisa == es_fraude).mean()
+        if nota &gt; mejor_nota:
+            mejor, mejor_nota = liston, nota
+    return mejor</code></pre></div></div>
+<div class="c-panel noche" data-ahora></div></div></section>
+<section class="c-acto" id="cerrado" aria-labelledby="t-cerrado"><h2 id="t-cerrado" tabindex="-1">What was going on</h2><div data-nota></div>
+<div class="c-texto"><p>Only 40 out of every 2000 purchases were fraud. Anyone who always says "all good" is right 98% of the time, and is no use at all. With <strong>imbalanced classes</strong>, accuracy is misleading.</p>
+<p>Comparing it with the dumbest possible rival gives it away. If a rule that does nothing gets the same mark, the mark does not measure what you care about.</p>
+<p>After the fix the system is right less often, 81% of the time, and costs half as much. It makes more mistakes, but cheap ones: checking a purchase by hand costs €4, and letting a fraud through costs €200.</p>
+<p><strong>In real life</strong> this happens whenever what you are looking for is rare: an illness, a breakdown, an attack. Ask how many cases it catches and how many false alarms it raises, not just how often it is right.</p>
+<p class="fila cierre"><a class="boton boton-principal" href="../modulos/31-arboles-y-tablas.html">Learn more in module 31: Trees and tabular data</a><a class="boton" href="enero.html">Next case: The empty café</a></p></div></section>
+<p class="c-codigo"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/casos/fraude">See the code for this case</a> (careful, the solution is in there)</p>
+</div>
+<nav class="final" aria-label="More cases"><div class="ancho"><a href="index.html"><span>All</span><b>All 18 cases</b></a><a href="enero.html"><span>Next case</span><b>The empty café</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/caso.js"></script>
+</body></html>

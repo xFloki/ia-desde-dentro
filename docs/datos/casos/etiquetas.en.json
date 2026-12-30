@@ -1,0 +1,51 @@
+{
+ "culpable": "etiquetas",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "medidas",
+   "nombre": "Ask a greengrocer",
+   "que": "Place the new fruit according to what it really is."
+  },
+  {
+   "id": "bascula",
+   "nombre": "Check the scales",
+   "que": "See whether weight or colour drifted at some point."
+  },
+  {
+   "id": "etiquetas",
+   "nombre": "See what it learnt from",
+   "que": "Place the old fruit according to its label."
+  },
+  {
+   "id": "tandas",
+   "nombre": "Find out when",
+   "que": "Count the odd fruits in the order they were labelled."
+  }
+ ],
+ "inicial": "def dudosas(medidas, etiqueta):\n    # True for the fruits that should not be used for learning.\n    # For now, it trusts them all.\n    return np.zeros(len(etiqueta), bool)",
+ "solucion": "def dudosas(medidas, etiqueta):\n    # The ones whose label differs from most of their neighbours.\n    cerca = np.argsort(distancias(medidas, medidas), axis=1)[:, 1:16]\n    mayoria = etiqueta[cerca].mean(axis=1) > 0.5\n    return mayoria != etiqueta",
+ "pruebas": [
+  [
+   "Finds at least 35 of the 40 swapped ones",
+   "assert np.asarray(dudosas(MEDIDAS, ETIQUETA))[TARDE].sum() >= 35"
+  ],
+  [
+   "Does not distrust the correct ones",
+   "d = np.asarray(dudosas(MEDIDAS, ETIQUETA)).copy(); d[TARDE] = False; assert d.sum() <= 8"
+  ],
+  [
+   "The belt makes fewer than 10 mistakes in 300",
+   "assert (clasificar(MEDIDAS_NUEVAS) != VERDAD_NUEVA).sum() < 10"
+  ]
+ ],
+ "motor": "\"\"\"Sorts oranges from lemons on a belt. It looks at weight and colour, and copies the label of the most similar fruit it knows.\"\"\"\n\nazar = np.random.default_rng(5)\nFRUTAS = 240  # in the order they were labelled\nTARDE = slice(120, 160)\nVERDAD = azar.integers(0, 2, FRUTAS)  # 0: lemon, 1: orange\n\n\ndef medir(tipo):\n    \"\"\"Weight in grams and colour, from 0 (yellow) to 100 (orange).\"\"\"\n    peso = np.where(tipo == 1, 190, 125) + azar.normal(0, 20, len(tipo))\n    color = np.where(tipo == 1, 72, 28) + azar.normal(0, 11, len(tipo))\n    return np.column_stack([peso, color])\n\n\nMEDIDAS = medir(VERDAD)\nETIQUETA = VERDAD.copy()\nETIQUETA[TARDE] = 1 - ETIQUETA[TARDE]\nVERDAD_NUEVA = azar.integers(0, 2, 300)\nMEDIDAS_NUEVAS = medir(VERDAD_NUEVA)\n\n\ndef distancias(a, b):\n    \"\"\"How similar each fruit in `a` is to each one in `b`, with weight and colour on the same scale.\"\"\"\n    escala = np.array([40, 25])\n    return np.sqrt((((a[:, None] - b[None]) / escala) ** 2).sum(2))\n\n\ndef clasificar(frutas, vecinos=1):\n    \"\"\"Learns only from those that do not look mislabelled.\"\"\"\n    vale = ~np.asarray(dudosas(MEDIDAS, ETIQUETA), bool)\n    cerca = np.argsort(distancias(frutas, MEDIDAS[vale]), axis=1)[:, :vecinos]\n    return (ETIQUETA[vale][cerca].mean(1) > 0.5).astype(int)",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef nube(titulo, medidas, etiqueta):\n    return puntos(titulo, \"grams\", \"colour\", (\"lemon\", medidas[etiqueta == 0]), (\"orange\", medidas[etiqueta == 1]))\n\n\ndef sintoma(opcion):\n    dice = clasificar(MEDIDAS_NUEVAS)\n    mal = int((dice != VERDAD_NUEVA).sum())\n    return ver(f\"Out of {len(dice)} pieces of fruit, {mal} end up in the wrong box.\", nube(\"What the machine says about each fruit\", MEDIDAS_NUEVAS, dice))\n\n\ndef pista_medidas(opcion):\n    return ver(\"Coloured by what they really are, the fruits form two clearly separate groups. Weight and colour are enough.\", nube(\"What each fruit really is\", MEDIDAS_NUEVAS, VERDAD_NUEVA))\n\n\ndef pista_etiquetas(opcion):\n    return ver(\"There are lemons in the orange group, and the other way round.\", nube(\"The fruit it learnt from, by label\", MEDIDAS, ETIQUETA))\n\n\ndef pista_tandas(opcion):\n    d = distancias(MEDIDAS, MEDIDAS)\n    cerca = np.argsort(d, axis=1)[:, 1:16]\n    raro = (ETIQUETA[cerca].mean(1) > 0.5) != ETIQUETA\n    return ver(\"Almost all the odd ones were labelled in a row.\", barras(\"Fruits that do not look like others with their label\", [(f\"{i + 1} to {i + 40}\", raro[i:i + 40].sum(), str(int(raro[i:i + 40].sum()))) for i in range(0, FRUTAS, 40)]))\n\n\ndef pista_bascula(opcion):\n    t = [(f\"{i + 1} to {i + 40}\", num(MEDIDAS[i:i + 40, 0].mean(), 0), num(MEDIDAS[i:i + 40, 1].mean(), 0)) for i in range(0, FRUTAS, 40)]\n    return ver(\"Average weight and colour wobble a little in each batch, depending on how many oranges came up. Nothing odd.\", tabla([\"Fruits\", \"Grams\", \"Colour\"], t))",
+ "pista": "Ask the neighbours. <code>np.argsort(distancias(medidas, medidas), axis=1)[:, 1:16]</code> gives the fifteen fruits most similar to each one (number 0 is itself). It is doubtful if its label is not the majority one.",
+ "no": {
+  "bascula": "The weights are normal in every batch.",
+  "mezcla": "Labelled correctly, they form two separate groups. It is an easy task.",
+  "cambio": "It weighs the same and has the same colours as before."
+ },
+ "gratis": 3
+}

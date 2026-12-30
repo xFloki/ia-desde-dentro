@@ -1,0 +1,90 @@
+/* Los casos. Requiere tokens.css y componentes.css; la página de un caso, además, editor.css, historia.css (.dialogo) y guiado.css (.g-*, .t-*). */
+.caso{padding-block:1rem 4rem}
+.c-acto{margin-top:4rem}.c-acto[hidden]{display:none}.c-acto:first-child{margin-top:2.5rem}
+.c-acto>h2{margin:0 0 1.2rem;outline:0}
+.c-dos{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem 3.5rem;align-items:start}
+.c-dos .dialogo{margin:0}
+.c-texto>*{max-width:34em}
+.c-panel{border-radius:var(--radio);padding:clamp(1rem,2.4vw,1.5rem);min-width:0;outline-offset:3px}
+.c-panel .segmentos{margin-bottom:1.1rem}.c-panel .t-vistas{min-height:0}.c-panel .t-frase{min-height:0;max-width:36em}
+.c-panel .t-aviso{margin:0 0 1rem}
+.c-panel .segmentos .boton{font-weight:500;text-align:left}
+.c-vacio{margin:0;max-width:30em}
+.c-taller .editor{margin:1.4rem 0 0}
+@media (min-width:64rem){
+  .c-aviso .c-dos{grid-template-columns:minmax(0,1fr) minmax(0,34rem)}
+  .c-taller{grid-template-columns:minmax(0,1fr) minmax(0,30rem)}
+  .c-taller>.c-panel{position:sticky;top:4.75rem;max-height:calc(100dvh - 5.75rem);overflow-y:auto}
+}
+
+/* Las pruebas: una fila por cada una; la que se pide se abre debajo */
+.c-cuenta{font:600 1.15rem/1.35 var(--fuente-titulo);min-height:1.35em}
+.c-pistas{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:2px solid var(--linea)}
+.c-pistas>li{margin:0;padding:1rem 0;border-bottom:2px solid var(--linea)}
+.c-pistas>li>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1.5rem;align-items:center}
+.c-pistas h3{margin:0;font-size:1.3rem}.c-pistas>li>div:first-child p{margin:0;grid-column:1;color:var(--tinta-suave)}
+.c-pistas>li>div:first-child .boton{grid-column:2;grid-row:1/3}
+.c-pistas .c-panel{margin-top:1rem}
+@media (min-width:64rem){.c-pistas>.abierta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44rem);gap:3.5rem;align-items:start}.c-pistas>.abierta .c-panel{margin-top:0}}
+@media (max-width:40rem){.c-pistas>li>div:first-child{grid-template-columns:minmax(0,1fr)}.c-pistas>li>div:first-child .boton{grid-column:1;grid-row:auto;margin-top:.7rem;justify-self:start}.c-panel{margin-inline:-1.25rem;border-radius:0}}
+
+/* Los sospechosos */
+.c-sospechosos{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.caso.en-marcha .c-sospechosos>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.5rem;align-items:center}
+.c-sospechosos>li{margin:0;padding:.9rem 1.1rem;border:2px solid var(--linea-fuerte);border-radius:var(--radio);font:600 1.2rem/1.3 var(--fuente-titulo)}
+.c-porque{grid-column:1/-1;margin:0;font:400 1.0625rem/1.5 var(--fuente-texto);max-width:38em;outline:0}.c-porque:empty{display:none}
+.c-sospechosos .descartado{border-color:var(--linea);background:var(--panel)}.c-sospechosos .descartado>span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--tinta-suave)}
+.c-sospechosos .culpable{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador-tinta)}
+@media (min-width:56rem){.c-sospechosos{grid-template-columns:1fr 1fr;align-items:start}}
+
+.c-nota{display:inline-block;background:var(--marcador);color:var(--marcador-tinta);padding:.7rem 1.1rem;border-radius:var(--radio);font:600 1.3rem/1.35 var(--fuente-titulo)}
+.c-codigo{margin:3.5rem 0 0;color:var(--tinta-suave)}
+
+/* Las vistas propias de los casos */
+.v-figura{margin:0}
+.v-ejes{display:block;width:100%;height:auto;overflow:visible}
+.v-ejes text{font:500 12.5px var(--fuente-titulo);fill:var(--tinta-suave)}.v-ejes .nombre{font-size:13px;fill:var(--tinta)}
+.v-ejes .guia{stroke:var(--linea);stroke-width:1}
+.v-ejes .serie{fill:none;stroke-width:2.6;stroke-linejoin:round}
+.v-ejes .modelo{fill:none;stroke:var(--marcador);stroke-width:2.6;stroke-linejoin:round}
+[data-serie="1"]{--s:var(--dato-1)}[data-serie="2"]{--s:var(--dato-4)}[data-serie="3"]{--s:var(--dato-5)}
+.v-ejes .serie,.v-ejes .aspa{stroke:var(--s)}.v-ejes .punto{fill:var(--s)}.v-ejes .aspa{fill:none;stroke-width:2.4;stroke-linecap:round}
+.v-ejes .serie[data-serie="2"]{stroke-dasharray:7 4}.v-ejes .serie[data-serie="3"]{stroke-dasharray:2 4;stroke-linecap:round}
+.v-leyenda{list-style:none;margin:0 0 .5rem;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font:500 1rem/1.4 var(--fuente-titulo)}
+.v-leyenda li{margin:0;display:flex;align-items:center;gap:.45rem}
+.v-leyenda li::before{content:"";width:1.5rem;border-top:4px solid var(--s)}.v-leyenda [data-serie="2"]::before{border-top-style:dashed}.v-leyenda [data-serie="3"]::before{border-top-style:dotted}
+.c-panel .tabla{margin:0}.c-panel .marcada td{background:var(--marcador);color:var(--marcador-tinta)}
+.c-panel mark{background:var(--marcador);color:var(--marcador-tinta);border-radius:3px;padding:0 .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.v-trozos{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:1.08rem;line-height:1.45}
+.v-trozos li{margin:0;padding:.5rem .8rem;background:var(--panel);border-radius:4px;display:flex;gap:.8rem}
+.v-n{font:500 .92rem/1.7 var(--fuente-codigo);color:var(--tinta-suave);flex:none}
+.v-charla{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:1.12rem;line-height:1.45}
+.v-charla li{margin:0;padding:.6rem .95rem .7rem;width:fit-content;max-width:92%;background:var(--panel-2);border-radius:3px 14px 14px 14px;overflow-wrap:anywhere}
+.v-charla b{display:block;font:600 .95rem/1.4 var(--fuente-titulo);color:var(--tinta-suave)}
+.v-charla .yo{justify-self:end;background:var(--acento);color:var(--acento-tinta);border-radius:14px 3px 14px 14px}.v-charla .yo b{color:inherit}
+.v-charla .mal{outline:2.5px solid var(--mal)}.v-charla .nota{background:none;border:1.5px dashed var(--linea-fuerte);border-radius:4px;font-size:1.02rem}
+.v-rejilla{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:.7rem}.v-rejilla figure{margin:0;font:500 1rem/1.3 var(--fuente-titulo);text-align:center}
+.v-rejilla canvas{display:block;width:100%;image-rendering:pixelated;border-radius:4px;margin-bottom:.35rem}
+.v-pie{margin:.6rem 0 0;color:var(--tinta-suave);font-size:1rem}
+
+/* El índice y la portada */
+.c-indice{padding-block:2rem 4rem}
+.c-indice h2{margin:3rem 0 1.1rem}
+.c-llevas{font:600 1.2rem/1.4 var(--fuente-titulo);margin:0}
+.c-lista{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+.c-lista li{margin:0}
+.c-lista a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .8rem;grid-template-rows:auto 1fr auto;height:100%;padding:1.1rem 1.2rem;border:2px solid var(--linea-fuerte);border-radius:var(--radio);text-decoration:none}
+.c-lista a:hover{border-color:var(--tinta)}.c-lista a:hover h3{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:4px}
+.c-lista h3{margin:0;font-size:1.3rem;line-height:1.15}.c-lista p{margin:0;grid-column:1/-1;font-size:1.08rem;line-height:1.45}
+.c-n{font:500 1rem/1.5 var(--fuente-codigo);color:var(--tinta-suave)}
+.c-lista .c-dif{font:500 1rem/1.4 var(--fuente-titulo);color:var(--tinta-suave);display:flex;justify-content:space-between;gap:1rem}.c-estado{font-weight:600;color:var(--tinta)}
+.c-lista .resuelto a{background:var(--marcador);border-color:var(--marcador);--tinta:var(--marcador-tinta);--tinta-suave:var(--marcador-tinta);color:var(--marcador-tinta)}
+.c-lista .c-estado{color:inherit}
+.casos-portada{margin-top:5rem}.c-entrada{display:grid;gap:1.6rem 3.5rem;align-items:center;margin-bottom:2rem}.c-entrada h2{margin-top:0}.c-entrada p{max-width:34em}.c-entrada .fila{margin:1.4rem 0 0}
+.c-entrada .ventana{padding:1.2rem 2rem}.c-entrada .ventana svg{max-width:17rem;margin-inline:auto}
+@media (min-width:56rem){.c-entrada{grid-template-columns:22rem minmax(0,1fr)}}
+.c-modulo{margin-top:3.5rem}
+.casos-portada .c-lista{grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+.v-rejilla>figure:only-child{max-width:15rem}
+.c-panel .g-mapas:has(>:only-child){grid-template-columns:minmax(0,13rem)}
+.v-trozos li{overflow-wrap:anywhere}@media (max-width:40rem){.v-trozos li{flex-wrap:wrap;gap:0 .8rem}.v-trozos .v-n{overflow-wrap:anywhere;flex:initial}}

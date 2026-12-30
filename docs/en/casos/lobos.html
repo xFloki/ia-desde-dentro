@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The wolf and the snow | ia desde dentro</title>
+<meta name="description" content="An AI tells wolves from dogs, until someone walks their dog on a snowy day.">
+<meta property="og:title" content="The wolf and the snow | ia desde dentro"><meta property="og:description" content="An AI tells wolves from dogs, until someone walks their dog on a snowy day.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/historia.css"><link rel="stylesheet" href="../../estilo/guiado.css"><link rel="stylesheet" href="../../estilo/casos.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/casos/lobos.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/casos/lobos.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/casos/lobos.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Sections">
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html">Step by step</a>
+  <a href="../historia/index.html">Story</a>
+  <a href="../casos/index.html">Cases</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../../casos/lobos.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Case 5 of 18. Medium</p><h1>The wolf and the snow</h1>
+<p class="pregunta">An AI tells wolves from dogs, until someone walks their dog on a snowy day.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,112 H216" class="lh"/><path d="M26,100 L46,92 L64,96 L82,78 L100,82 L118,60" class="lm"/><path d="M118,60 L130,104 L142,42 L154,108 L166,70 L184,88 L214,86" class="l4"/><circle cx="142" cy="72" r="38" class="lt"/><path d="M169,99 L196,126" class="lt" style="stroke-width:9"/><circle cx="142" cy="42" r="6" class="f4"/></svg></div></div></header>
+<div class="ancho caso" data-caso="lobos">
+<section class="c-acto c-aviso" id="aviso" aria-labelledby="t-aviso"><h2 id="t-aviso">The report</h2>
+<div class="c-dos"><div class="dialogo"><p><strong>Aitor, forest ranger</strong> We put cameras in the hills and the AI warns us if a wolf goes by. On the photos they showed us it was perfect. Now it warns me every time someone walks their dog in the snow, and it never mentioned the wolf we saw by the river.</p></div>
+<div class="c-panel noche" data-sintoma><p>The AI needs JavaScript to start.</p></div></div></section>
+<section class="c-acto" id="investigacion" aria-labelledby="t-investigacion"><h2 id="t-investigacion">The investigation</h2>
+<div data-pistas></div></section>
+<section class="c-acto" id="veredicto" aria-labelledby="t-veredicto"><h2 id="t-veredicto">What broke?</h2>
+<ul class="c-sospechosos" data-sospechosos><li data-id="fondo">It looks at the background, not the animal</li><li data-id="pequenas">The photos are so small you cannot tell them apart</li><li data-id="pocos">It has seen too few wolves</li><li data-id="etiquetas">Some wolves are labelled as dogs</li></ul></section>
+<section class="c-acto" id="arreglo" aria-labelledby="t-arreglo"><h2 id="t-arreglo" tabindex="-1">The fix</h2>
+<div class="c-dos c-taller"><div><div class="c-texto"><p>In the photos it learnt from, the wolves were in the snow and the dogs in the park. Looking at the background was easier than looking at the ears, and earned the same mark.</p>
+<p><code>preparar</code> decides what the network sees of each photo. Change it so that only the head gets through. <code>CAJA</code> tells you where it is.</p></div><div class="editor" data-editor><pre><code>def preparar(foto):
+    # What the network sees of each photo: everything.
+    return foto</code></pre></div></div>
+<div class="c-panel noche" data-ahora></div></div></section>
+<section class="c-acto" id="cerrado" aria-labelledby="t-cerrado"><h2 id="t-cerrado" tabindex="-1">What was going on</h2><div data-nota></div>
+<div class="c-texto"><p>The network knew nothing about wolves. It had learnt to see snow. This is called a <strong>shortcut</strong>: an easy signal that goes along with the right one in the training data, and fails when the two part ways.</p>
+<p>Two things give it away: the weights, which sit on the background, and the fact that the network is just as sure when you cover the animal.</p>
+<p>Here we knew where the head was, and cropping was enough. When you do not know, you need photos that break the coincidence: wolves without snow and dogs with it.</p>
+<p><strong>In real life</strong> there is a famous experiment. In 2016, some researchers trained <a href="https://arxiv.org/abs/1602.04938">a classifier like this on purpose, with twenty photos</a>, and showed it to 27 students. At first ten of them trusted it. Once they saw what it was looking at, only three did.</p>
+<p class="fila cierre"><a class="boton boton-principal" href="../modulos/24-interpretabilidad.html">Learn more in module 24: Interpretability</a><a class="boton" href="etiquetas.html">Next case: Oranges called lemons</a></p></div></section>
+<p class="c-codigo"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/casos/lobos">See the code for this case</a> (careful, the solution is in there)</p>
+</div>
+<nav class="final" aria-label="More cases"><div class="ancho"><a href="index.html"><span>All</span><b>All 18 cases</b></a><a href="etiquetas.html"><span>Next case</span><b>Oranges called lemons</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/caso.js"></script>
+</body></html>

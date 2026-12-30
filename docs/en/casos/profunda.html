@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The network born asleep | ia desde dentro</title>
+<meta name="description" content="A network with seven layers does no better than a coin. Training it longer changes nothing.">
+<meta property="og:title" content="The network born asleep | ia desde dentro"><meta property="og:description" content="A network with seven layers does no better than a coin. Training it longer changes nothing.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/historia.css"><link rel="stylesheet" href="../../estilo/guiado.css"><link rel="stylesheet" href="../../estilo/casos.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/casos/profunda.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/casos/profunda.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/casos/profunda.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Sections">
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html">Step by step</a>
+  <a href="../historia/index.html">Story</a>
+  <a href="../casos/index.html">Cases</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../../casos/profunda.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Case 9 of 18. Hard</p><h1>The network born asleep</h1>
+<p class="pregunta">A network with seven layers does no better than a coin. Training it longer changes nothing.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,112 H216" class="lh"/><path d="M26,100 L46,92 L64,96 L82,78 L100,82 L118,60" class="lm"/><path d="M118,60 L130,104 L142,42 L154,108 L166,70 L184,88 L214,86" class="l4"/><circle cx="142" cy="72" r="38" class="lt"/><path d="M169,99 L196,126" class="lt" style="stroke-width:9"/><circle cx="142" cy="42" r="6" class="f4"/></svg></div></div></header>
+<div class="ancho caso" data-caso="profunda">
+<section class="c-acto c-aviso" id="aviso" aria-labelledby="t-aviso"><h2 id="t-aviso">The report</h2>
+<div class="c-dos"><div class="dialogo"><p><strong>Teo, laboratory</strong> I wanted the network to separate two spirals, and I gave it seven layers to be on the safe side. It gets half of them right, the same as tossing a coin. I left it training for three times as long and it has not moved at all. With a toy network it worked.</p></div>
+<div class="c-panel noche" data-sintoma><p>The AI needs JavaScript to start.</p></div></div></section>
+<section class="c-acto" id="investigacion" aria-labelledby="t-investigacion"><h2 id="t-investigacion">The investigation</h2>
+<div data-pistas></div></section>
+<section class="c-acto" id="veredicto" aria-labelledby="t-veredicto"><h2 id="t-veredicto">What broke?</h2>
+<ul class="c-sospechosos" data-sospechosos><li data-id="dificil">The spirals are too mixed up</li><li data-id="lenta">It learns slowly and you have to wait</li><li data-id="pocas">It needs more neurons</li><li data-id="inicio">It is born with weights so small that the signal dies out</li></ul></section>
+<section class="c-acto" id="arreglo" aria-labelledby="t-arreglo"><h2 id="t-arreglo" tabindex="-1">The fix</h2>
+<div class="c-dos c-taller"><div><div class="c-texto"><p>The weights each layer is born with are set by <code>iniciar</code>. They are so small that each layer lets through a bit less signal than the one before. Almost nothing reaches the seventh, and the corrections fade in the same way on the way back.</p>
+<p>Change it so that each layer lets out about as much signal as it takes in.</p></div><div class="editor" data-editor><pre><code>def iniciar(entradas, salidas, azar):
+    # The weights a layer is born with: tiny, just in case.
+    return 0.01 * azar.normal(size=(entradas, salidas))</code></pre></div></div>
+<div class="c-panel noche" data-ahora></div></div></section>
+<section class="c-acto" id="cerrado" aria-labelledby="t-cerrado"><h2 id="t-cerrado" tabindex="-1">What was going on</h2><div data-nota></div>
+<div class="c-texto"><p>Each layer multiplied the signal by a very small number. Seven times in a row, that is almost zero. With no signal there are no corrections, and with no corrections nothing is learnt. This is called the <strong>vanishing gradient</strong>, and here the <strong>initial weights</strong> were to blame.</p>
+<p>Measuring what comes out of each layer before training gives it away. The check takes a second and saves you hours of waiting.</p>
+<p>Weights that are too large are no good either: the signal grows at every layer until it blows up. The right size depends on how many inputs each neuron has.</p>
+<p><strong>In real life</strong> this held deep networks back for years. <a href="https://proceedings.mlr.press/v9/glorot10a.html">A paper from 2010</a> measured the signal layer by layer and proposed initial weights that are still used, with variants such as the one in your fix.</p>
+<p class="fila cierre"><a class="boton boton-principal" href="../modulos/02-redes-neuronales.html">Learn more in module 2: Neural networks</a><a class="boton" href="bucle.html">Next case: The story that goes nowhere</a></p></div></section>
+<p class="c-codigo"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/casos/profunda">See the code for this case</a> (careful, the solution is in there)</p>
+</div>
+<nav class="final" aria-label="More cases"><div class="ancho"><a href="index.html"><span>All</span><b>All 18 cases</b></a><a href="bucle.html"><span>Next case</span><b>The story that goes nowhere</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/caso.js"></script>
+</body></html>

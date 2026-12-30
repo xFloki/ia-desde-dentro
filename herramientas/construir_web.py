@@ -22,6 +22,7 @@ from pathlib import Path
 import idiomas
 import markdown
 import practicas
+import sala_de_casos
 import taller_guiado
 from latex2mathml.converter import convert as a_mathml
 
@@ -105,6 +106,8 @@ class Pagina:
             return f"{self.base}historia/{'index' if m[1].startswith('README') else m[1]}.html{almohadilla}"
         if m := re.fullmatch(r"guiados/([^/]+)(/README(\.en)?\.md)?", destino):
             return f"{self.base}guiados/{'index' if m[1].startswith('README') else m[1]}.html{almohadilla}"
+        if m := re.fullmatch(r"casos/([^/]+)(/README(\.en)?\.md)?", destino):
+            return f"{self.base}casos/{'index' if m[1].startswith('README') else m[1]}.html{almohadilla}"
         if destino.startswith("docs/") and not destino.endswith(".md"):
             return self.base + destino[5:]
         tipo = "tree" if (RAIZ / destino).is_dir() else "blob"
@@ -310,6 +313,7 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
   <a href="{base}index.html#proyectos">Proyectos</a>
   {nav("guiados/index.html", "Paso a paso")}
   {nav("historia/index.html", "Historia")}
+  {nav("casos/index.html", "Casos")}
   {nav("laboratorios.html", "Laboratorios")}
   {nav("glosario.html", "Glosario")}
   <a href="{GITHUB}">GitHub</a>
@@ -321,7 +325,7 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema">{MARCA}ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="{GITHUB}/issues">cuéntalo en GitHub</a>.</p></div>
-<ul><li><a href="{base}index.html#temario">Temario</a></li><li><a href="{base}index.html#proyectos">Proyectos</a></li><li><a href="{base}guiados/index.html">Proyectos paso a paso</a></li><li><a href="{base}historia/index.html">Modo historia</a></li><li><a href="{base}laboratorios.html">Laboratorios</a></li><li><a href="{base}glosario.html">Glosario</a></li></ul>
+<ul><li><a href="{base}index.html#temario">Temario</a></li><li><a href="{base}index.html#proyectos">Proyectos</a></li><li><a href="{base}guiados/index.html">Proyectos paso a paso</a></li><li><a href="{base}historia/index.html">Modo historia</a></li><li><a href="{base}casos/index.html">Casos</a></li><li><a href="{base}laboratorios.html">Laboratorios</a></li><li><a href="{base}glosario.html">Glosario</a></li></ul>
 <ul><li><a href="{base}guias/proyecto-final.html">Proyecto final</a></li><li><a href="{base}guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="{GITHUB}">Código en GitHub</a></li></ul></div></footer>
 {js}
 </body></html>
@@ -343,7 +347,7 @@ def leer_modulos() -> list[dict]:
     return modulos
 
 
-def pagina_modulo(m: dict, modulos: list[dict]) -> str:
+def pagina_modulo(m: dict, modulos: list[dict], casos: list[dict]) -> str:
     p = Pagina(f"modulos/{m['slug']}")
     antes, ejercicios, despues = re.split(r"(?m)^(## (?:Ejercicios|Exercises)\n)", m["cuerpo"], maxsplit=1)
     practica = practicas.apartado(m["practica"], p.guardar)
@@ -355,18 +359,22 @@ def pagina_modulo(m: dict, modulos: list[dict]) -> str:
         if 0 <= i < len(modulos):
             v = modulos[i]
             vecinos.append(vecino(f'{v["slug"]}.html', rotulo, v["titulo"], v["lab"]))
+    suyos = [c for c in casos if c["datos"]["modulo"] == m["slug"]]
+    resuelve = (f'<section class="c-modulo" aria-labelledby="t-caso"><h2 id="t-caso">Resuelve el caso</h2><p>Esta IA falla por algo que acabas de ver. Averigua qué es y arréglala.</p>'
+                f'<ul class="c-lista">{"".join(ficha_caso(c, "../casos/") for c in suyos)}</ul></section>' if suyos else "")
     contenido = f"""{cabecera(m["titulo"], entradilla + previo, f'Módulo {m["n"]} de {len(modulos)}', dibujo(m["lab"] or ""))}
 <div class="ancho leccion">
 <nav class="indice" aria-label="En este módulo"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
 <article class="cuerpo">
 {cuerpo}
+{resuelve}
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Marcar como hecho</button> <a href="{GITHUB}/tree/main/modulos/{m["slug"]}">Ver el código de este módulo</a></p>
 </article></div>
 <nav class="final" aria-label="Módulos vecinos"><div class="ancho">{"".join(vecinos)}</div></nav>"""
     guiones = (["animaciones/animaciones.js"] if p.animaciones else []) + [f"labs/{x}.js" for x in p.labs]
-    guiones += ["js/editor.js"] if m["practica"] else []
+    guiones += (["js/editor.js"] if m["practica"] else []) + (["js/casos.js"] if suyos else [])
     return armazon(f"{m['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
-                   m["slug"], estilos=(["labs"] if p.labs else []) + (["editor"] if m["practica"] else []), guiones=guiones)
+                   m["slug"], estilos=(["labs"] if p.labs else []) + (["editor"] if m["practica"] else []) + (["casos"] if suyos else []), guiones=guiones)
 
 
 def pagina_guia(ruta: Path) -> str:
@@ -588,6 +596,85 @@ def datos_guiados(lista: list[dict]) -> dict[str, str]:
     return salida
 
 
+# ---------------------------------------------------------------- casos
+
+CASOS_PORTADA = ("memoriza", "lobos", "letras", "correo")  # una muestra: uno de cada grupo y el que más extraña
+DIFICULTAD = {1: "Fácil", 2: "Media", 3: "Difícil"}
+
+
+def leer_casos() -> list[dict]:
+    lista = []
+    for n, slug in enumerate(sala_de_casos.ORDEN, 1):
+        texto = idiomas.fuente(RAIZ / "casos" / slug / "README.md").read_text(encoding="utf-8")
+        cabeza, aviso, arreglo, explicacion, _ = re.split(r"<!-- /?(?:aviso|arreglo|explicacion) -->", texto)
+        titulo, entradilla = cabeza.strip().split("\n", 1)
+        lista.append(dict(slug=slug, n=n, titulo=titulo.removeprefix("# ").strip(), entradilla=re.sub(r"<!--.*?-->", "", entradilla).strip(),
+                          aviso=aviso, arreglo=arreglo, explicacion=explicacion, datos=sala_de_casos.leer(slug, idiomas.actual)))
+    return lista
+
+
+def pagina_caso(c: dict, casos: list[dict], modulos: list[dict]) -> str:
+    p, d = Pagina(f"casos/{c['slug']}"), c["datos"]
+    entradilla = p.convertir(c["entradilla"]).replace("<p>", '<p class="pregunta">', 1)
+    modulo = next(m for m in modulos if m["slug"] == d["modulo"])
+    quien, dice = re.match(r"\*\*(.+?):\*\* (.+)", c["aviso"].strip(), re.S).groups()
+    sig = casos[c["n"] % len(casos)]
+    sospechosos = "".join(f'<li data-id="{x["id"]}">{p.en_linea(x["texto"])}</li>' for x in d["sospechosos"])
+    contenido = f"""{cabecera(c["titulo"], entradilla, f'Caso {c["n"]} de {len(casos)}. {DIFICULTAD[d["dificultad"]]}', dibujo("casos"))}
+<div class="ancho caso" data-caso="{c["slug"]}">
+<section class="c-acto c-aviso" id="aviso" aria-labelledby="t-aviso"><h2 id="t-aviso">El aviso</h2>
+<div class="c-dos"><div class="dialogo"><p><strong>{quien}</strong> {p.en_linea(dice)}</p></div>
+<div class="c-panel noche" data-sintoma><p>La IA necesita JavaScript para ponerse en marcha.</p></div></div></section>
+<section class="c-acto" id="investigacion" aria-labelledby="t-investigacion"><h2 id="t-investigacion">La investigación</h2>
+<div data-pistas></div></section>
+<section class="c-acto" id="veredicto" aria-labelledby="t-veredicto"><h2 id="t-veredicto">¿Qué se ha roto?</h2>
+<ul class="c-sospechosos" data-sospechosos>{sospechosos}</ul></section>
+<section class="c-acto" id="arreglo" aria-labelledby="t-arreglo"><h2 id="t-arreglo" tabindex="-1">El arreglo</h2>
+<div class="c-dos c-taller"><div><div class="c-texto">{p.convertir(c["arreglo"])}</div><div class="editor" data-editor><pre><code>{html.escape(d["inicial"], quote=False)}</code></pre></div></div>
+<div class="c-panel noche" data-ahora></div></div></section>
+<section class="c-acto" id="cerrado" aria-labelledby="t-cerrado"><h2 id="t-cerrado" tabindex="-1">Lo que pasaba</h2><div data-nota></div>
+<div class="c-texto">{p.convertir(c["explicacion"])}
+<p class="fila cierre"><a class="boton boton-principal" href="../modulos/{modulo["slug"]}.html">Aprende más en el módulo {modulo["n"]}: {modulo["titulo"]}</a><a class="boton" href="{sig["slug"]}.html">Siguiente caso: {sig["titulo"]}</a></p></div></section>
+<p class="c-codigo"><a href="{GITHUB}/tree/main/casos/{c["slug"]}">Ver el código de este caso</a> (cuidado, que ahí está la solución)</p>
+</div>
+<nav class="final" aria-label="Más casos"><div class="ancho">{vecino("index.html", "Todos", f"Los {len(casos)} casos")}{vecino(f'{sig["slug"]}.html', "Siguiente caso", sig["titulo"])}</div></nav>"""
+    return armazon(f"{c['titulo']} | ia desde dentro", sin_etiquetas(entradilla), contenido, "../",
+                   estilos=["editor", "historia", "guiado", "casos"], guiones=["js/caso.js"])
+
+
+def ficha_caso(c: dict, base: str = "", nivel: int = 3) -> str:
+    return (f'<li data-caso-ficha="{c["slug"]}"><a href="{base}{c["slug"]}.html"><span class="c-n">{c["n"]}</span><h{nivel}>{c["titulo"]}</h{nivel}>'
+            f'<p>{sin_etiquetas(Pagina("casos/" + c["slug"]).en_linea(c["entradilla"]))}</p><p class="c-dif">{DIFICULTAD[c["datos"]["dificultad"]]}</p></a></li>')
+
+
+def pagina_casos(casos: list[dict]) -> str:
+    titulo, resto = idiomas.fuente(RAIZ / "casos" / "README.md").read_text(encoding="utf-8").split("\n", 1)
+    titulo = titulo.removeprefix("# ").strip()
+    entradilla, _, como = re.split(r"<!-- /?casos -->", resto)
+    p = Pagina("casos")
+    entrada = p.convertir(entradilla.strip()).replace("<p>", '<p class="pregunta">', 1)
+    por_slug = {c["slug"]: c for c in casos}
+    grupos = "".join(f'<section><h2>{g["nombre"]}</h2><ul class="c-lista">{"".join(ficha_caso(por_slug[s]) for s in g["casos"])}</ul></section>'
+                     for g in idiomas.traducir_todo(sala_de_casos.GRUPOS))
+    contenido = f"""{cabecera(titulo, entrada, ventana=dibujo("casos"))}
+<div class="ancho c-indice"><p class="c-llevas" id="llevas" hidden></p>{grupos}
+<div class="cuerpo g-como">{p.convertir(como)}</div></div>"""
+    return armazon(f"{titulo} | ia desde dentro", sin_etiquetas(entrada), contenido, "../", actual="casos/index.html", estilos=["casos"], guiones=["js/casos.js"])
+
+
+def datos_casos(casos: list[dict]) -> dict[str, str]:
+    """Lo que descarga caso.js: la IA rota, las pistas, los sospechosos y las comprobaciones."""
+    carpeta, final = ("datos", "") if idiomas.actual == "es" else ("../datos", f".{idiomas.actual}")
+    salida = {}
+    for c in casos:
+        d, linea = c["datos"], Pagina(f"casos/{c['slug']}").en_linea
+        salida[f"{carpeta}/casos/{c['slug']}{final}.json"] = json.dumps(
+            {k: d[k] for k in ("culpable", "sintoma", "pistas", "inicial", "solucion", "pruebas", "motor", "escena")}
+            | {"pista": linea(d["pista"]), "no": {x["id"]: linea(x["no"]) for x in d["sospechosos"] if x["no"]}, "gratis": sala_de_casos.PRUEBAS},
+            ensure_ascii=False, indent=1) + "\n"
+    return salida
+
+
 def pagina_glosario(modulos: list[dict]) -> str:
     por_slug = {m["slug"]: m for m in modulos}
     terminos = idiomas.traducir_todo(json.loads((PLANTILLAS / "glosario.json").read_text(encoding="utf-8")))
@@ -686,7 +773,7 @@ def pared(portada: str) -> str:
     return "".join(cuadros)
 
 
-def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
+def pagina_portada(modulos: list[dict], proyectos: list[dict], casos: list[dict]) -> str:
     contenido = (PLANTILLAS / "portada.html").read_text(encoding="utf-8")
     historia = PLANTILLAS / "historia.json"
     capitulos = json.loads(historia.read_text(encoding="utf-8"))["capitulos"] if historia.exists() else []
@@ -696,6 +783,7 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
     contenido = (contenido.replace("{{modulos}}", str(len(modulos))).replace("{{mapa}}", mapa(modulos))
                  .replace("{{capitulos}}", str(len(capitulos))).replace("{{historia}}", html.escape(json.dumps(pasos))))
     contenido = contenido.replace("{{guiados}}", "".join(ficha_guiado(g, "guiados/", 3) for g in leer_guiados()))
+    contenido = contenido.replace("{{casos}}", "".join(ficha_caso(c, "casos/") for c in casos if c["slug"] in CASOS_PORTADA)).replace("{{cuantos-casos}}", str(len(casos)))
     contenido = re.sub(r"\{\{dibujo: ([\w-]+)\}\}", lambda x: dibujo(x[1]), contenido)
     def construir(m):  # los que tienen versión guiada la enlazan debajo del laboratorio
         guiado = GUIADO_DE.get(m[2])
@@ -704,15 +792,16 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
     contenido = contenido.replace("{{proyectos}}", str(len(proyectos))).replace("{{pared}}", pared(contenido))
     return armazon("ia desde dentro: aprende inteligencia artificial construyéndola",
                    f"{len(modulos)} módulos en español con explicaciones, laboratorios interactivos y código que se ejecuta en tu ordenador, sin claves ni servicios externos.",
-                   contenido, actual="index.html", estilos=["labs", "portada", "mapa", *(["historia"] if capitulos else []), "guiado"], guiones=["js/portada.js", "js/guiados.js", "js/mapa.js", "js/visor.js"])
+                   contenido, actual="index.html", estilos=["labs", "portada", "mapa", *(["historia"] if capitulos else []), "guiado", "casos"], guiones=["js/portada.js", "js/guiados.js", "js/casos.js", "js/mapa.js", "js/visor.js"])
 
 
-def temario_js(modulos: list[dict]) -> str:
+def temario_js(modulos: list[dict], casos: list[dict]) -> str:
     bloques = [[nombre, resumen, [[m["slug"], m["titulo"], m["pregunta"]] for m in modulos[a - 1:b]]]
                for nombre, resumen, a, b in temario()["bloques"]]
     return ("// Lo escribe herramientas/construir_web.py a partir de los README.\n"
             f"export const BLOQUES = {json.dumps(bloques, ensure_ascii=False, indent=1)};\n"
             f"export const PRACTICA = {json.dumps({m['slug']: [e['id'] for e in m['practica']] for m in modulos}, indent=1)};\n"
+            f"export const CASOS = {json.dumps({m['slug']: x for m in modulos if (x := [[c['slug'], c['titulo']] for c in casos if c['datos']['modulo'] == m['slug']])}, ensure_ascii=False, indent=1)};\n"
             f"export const RUTAS = {json.dumps(temario()['rutas'], ensure_ascii=False, indent=1)};\n")
 
 
@@ -725,17 +814,18 @@ def datos_practica(modulos: list[dict]) -> dict[str, str]:
 
 def paginas() -> dict[str, str]:
     """Todos los archivos que se generan, en el idioma que diga `idiomas.usar`."""
-    modulos, proyectos = leer_modulos(), leer_proyectos()
-    todas = {f"modulos/{m['slug']}.html": pagina_modulo(m, modulos) for m in modulos}
+    modulos, proyectos, casos = leer_modulos(), leer_proyectos(), leer_casos()
+    todas = {f"modulos/{m['slug']}.html": pagina_modulo(m, modulos, casos) for m in modulos}
     todas |= {f"guias/{g.stem}.html": pagina_guia(g) for g in sorted((RAIZ / "guias").glob("*.md")) if ".en" not in g.name}
     todas |= {f"proyectos/{q['slug']}.html": pagina_proyecto(q, proyectos) for q in proyectos}
-    todas |= {"index.html": pagina_portada(modulos, proyectos), "glosario.html": pagina_glosario(modulos),
-              "laboratorios.html": pagina_laboratorios(modulos, proyectos), "js/temario.js": temario_js(modulos)}
+    todas |= {"index.html": pagina_portada(modulos, proyectos, casos), "glosario.html": pagina_glosario(modulos),
+              "laboratorios.html": pagina_laboratorios(modulos, proyectos), "js/temario.js": temario_js(modulos, casos)}
     todas |= datos_practica(modulos)
     historia = leer_historia()
     todas |= {c["url"]: pagina_capitulo(c, historia) for c in historia} | {"historia/index.html": pagina_historia(historia)}
     con_guia = leer_guiados()
     todas |= {f"guiados/{g['slug']}.html": pagina_guiado(g, con_guia) for g in con_guia} | {"guiados/index.html": pagina_guiados(con_guia)} | datos_guiados(con_guia)
+    todas |= {f"casos/{c['slug']}.html": pagina_caso(c, casos, modulos) for c in casos} | {"casos/index.html": pagina_casos(casos)} | datos_casos(casos)
     if idiomas.actual == "es":  # los datos se comparten entre idiomas
         todas["datos/historia-piezas.json"] = piezas_historia(historia)
     else:

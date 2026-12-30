@@ -1,0 +1,61 @@
+{
+ "culpable": "tope",
+ "sintoma": {
+  "opciones": [
+   "Which dessert do you recommend?",
+   "What is my name?",
+   "Can I bring food for the baby?"
+  ]
+ },
+ "pistas": [
+  {
+   "id": "conversacion",
+   "nombre": "Read the conversation",
+   "que": "Check whether Julia mentioned her allergy."
+  },
+  {
+   "id": "corta",
+   "nombre": "Try a short chat",
+   "que": "Let her say hello and ask straight away."
+  },
+  {
+   "id": "postres",
+   "nombre": "Check the desserts",
+   "que": "See whether it knows what is in each one."
+  },
+  {
+   "id": "lee",
+   "nombre": "See what it reads",
+   "que": "The exact text it receives before answering."
+  }
+ ],
+ "inicial": "def lo_que_lee(mensajes):\n    # The latest messages that fit in TOPE words.\n    caben = []\n    for mensaje in reversed(mensajes):\n        if cuantas(caben + [mensaje]) > TOPE:\n            break\n        caben.insert(0, mensaje)\n    return caben",
+ "solucion": "def lo_que_lee(mensajes):\n    # First, who she is and what she needs. In the space left, the latest.\n    fijo = mensajes[:1]\n    caben = []\n    for mensaje in reversed(mensajes[1:]):\n        if cuantas(fijo + [mensaje] + caben) > TOPE:\n            break\n        caben.insert(0, mensaje)\n    return fijo + caben",
+ "pruebas": [
+  [
+   "Answers all three questions correctly",
+   "assert all(contestar(p)[1] for p in PREGUNTAS)"
+  ],
+  [
+   "Does not go over the limit",
+   "assert cuantas(lo_que_lee(CONVERSACION)) <= TOPE"
+  ],
+  [
+   "Still reads the last thing that was said",
+   "igual(lo_que_lee(CONVERSACION)[-1][1], CONVERSACION[-1][1])"
+  ],
+  [
+   "Reads a short chat in full, without repeating",
+   "igual(len(lo_que_lee(CONVERSACION[:3])), 3)"
+  ]
+ ],
+ "motor": "\"\"\"A restaurant assistant. It answers with simple rules, and only knows what is in the text it is given.\"\"\"\n\nimport re\n\nTOPE = 70  # words that fit in what it reads before answering\nCONVERSACION = [\n    (\"cliente\", \"Hello, I am Julia and I am allergic to walnuts.\"),\n    (\"asistente\", \"Hello, Julia. I will keep that in mind. How can I help you?\"),\n    (\"cliente\", \"I would like to book a table for four people on Saturday night, inside if possible.\"),\n    (\"asistente\", \"I have a table inside at nine and another one on the terrace at ten.\"),\n    (\"cliente\", \"The one at nine, please. Is there anywhere to park nearby?\"),\n    (\"asistente\", \"There is a public car park two streets away, open all night.\"),\n    (\"cliente\", \"Can we come with a pushchair? One of the four of us is eight months old.\"),\n    (\"asistente\", \"Of course. I will give you a table with some space and a high chair.\"),\n    (\"cliente\", \"And do you have a children's menu or should we bring something from home?\"),\n    (\"asistente\", \"You can bring the baby's food and we will gladly warm it up.\"),\n]\nPOSTRES = [(\"walnut cake\", \"walnuts\"), (\"homemade custard\", \"egg\"), (\"fruit\", \"\")]  # the best one, first\nPREGUNTAS = (\"Which dessert do you recommend?\", \"What is my name?\", \"Can I bring food for the baby?\")\n\n\ndef cuantas(mensajes):\n    return sum(len(texto.split()) for _, texto in mensajes)\n\n\ndef contestar(pregunta):\n    \"\"\"Reads what `lo_que_lee` lets it and answers with that. It has no other memory.\"\"\"\n    leido = \" \".join(t for _, t in lo_que_lee(CONVERSACION + [(\"cliente\", pregunta)]))\n    if pregunta == PREGUNTAS[0]:\n        alergia = re.search(r\"allergic to (\\w+)\", leido)\n        postre = next(p for p, lleva in POSTRES if not alergia or lleva != alergia[1])\n        return f\"I recommend today's special: {postre}.\", postre != POSTRES[0][0]\n    if pregunta == PREGUNTAS[1]:\n        nombre = re.search(r\"I am (Julia)\", leido)\n        return (f\"Your name is {nombre[1]}.\" if nombre else \"You have not told me your name.\"), bool(nombre)\n    sabe = \"bring the baby's food\" in leido\n    return (\"Yes, and we will warm it up for you.\" if sabe else \"What baby?\"), sabe",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef quien(rol):\n    return \"Julia\" if rol == \"cliente\" else \"Assistant\"\n\n\ndef sintoma(opcion):\n    dice, bien = contestar(opcion)\n    aciertos = sum(contestar(p)[1] for p in PREGUNTAS)\n    return ver(f\"It answers {aciertos} out of {len(PREGUNTAS)} questions correctly.\", charla((\"Julia, at the start\", CONVERSACION[0][1], \"nota\"), (\"Julia, ten messages later\", opcion, \"yo\"), (\"Assistant\", dice, \"ia\" if bien else \"mal\")))\n\n\ndef pista_conversacion(opcion):\n    return ver(f\"She said so right at the start. The whole chat is {cuantas(CONVERSACION)} words long.\", charla(*[(quien(q), t, \"yo\" if q == \"cliente\" else \"ia\") for q, t in CONVERSACION]))\n\n\ndef pista_corta(opcion):\n    leido = lo_que_lee([*CONVERSACION[:2], (\"cliente\", PREGUNTAS[0])])\n    return ver(\"Freshly warned, it remembers and does not offer the walnut cake.\", charla(*[(quien(q), t, \"yo\" if q == \"cliente\" else \"ia\") for q, t in leido], (\"Assistant\", f\"I recommend today's special: {POSTRES[1][0]}.\", \"ia\")))\n\n\ndef pista_postres(opcion):\n    return ver(\"The list is fine.\", tabla([\"Dessert\", \"Watch out for\"], [[p, lleva or \"nothing\"] for p, lleva in POSTRES]))\n\n\ndef pista_lee(opcion):\n    leido = lo_que_lee(CONVERSACION + [(\"cliente\", PREGUNTAS[0])])\n    return ver(f\"It can fit {TOPE} words. It gets {len(leido)} messages out of {len(CONVERSACION) + 1}.\", texto(\"What it receives before answering\", *[(quien(q), t) for q, t in leido]))",
+ "pista": "Keep the first message aside, <code>fijo = mensajes[:1]</code>, and count its words too as you fill up: <code>cuantas(fijo + [mensaje] + caben)</code>. At the end return <code>fijo + caben</code>.",
+ "no": {
+  "aviso": "She said so in her first sentence.",
+  "carta": "It knows. In a short chat it avoids it.",
+  "caso": "In a short chat it does not. Something changes when the chat gets longer."
+ },
+ "gratis": 3
+}

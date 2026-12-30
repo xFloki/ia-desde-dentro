@@ -342,6 +342,110 @@ export const PRACTICA = {
   "33/deriva"
  ]
 };
+export const CASOS = {
+ "01-aprender-de-datos": [
+  [
+   "memoriza",
+   "La previsión del pan"
+  ],
+  [
+   "saltos",
+   "El piso de menos siete mil millones"
+  ]
+ ],
+ "02-redes-neuronales": [
+  [
+   "profunda",
+   "La red que nace dormida"
+  ]
+ ],
+ "04-tokenizacion": [
+  [
+   "letras",
+   "Las erres del ferrocarril"
+  ]
+ ],
+ "08-generacion": [
+  [
+   "bucle",
+   "El cuento que no avanza"
+  ]
+ ],
+ "12-busqueda-vectorial": [
+  [
+   "gluten",
+   "Sin gluten, con gluten"
+  ]
+ ],
+ "13-rag": [
+  [
+   "partida",
+   "Las normas de la piscina"
+  ]
+ ],
+ "15-agentes": [
+  [
+   "olvida",
+   "La alergia olvidada"
+  ],
+  [
+   "sinfin",
+   "El agente que da vueltas"
+  ]
+ ],
+ "19-refuerzo": [
+  [
+   "circulos",
+   "El robot que no llega"
+  ]
+ ],
+ "20-evaluacion": [
+  [
+   "examen",
+   "El examen regalado"
+  ],
+  [
+   "juez",
+   "El juez que premia la paja"
+  ]
+ ],
+ "21-inferencia": [
+  [
+   "comprimido",
+   "Comprimida y ciega"
+  ]
+ ],
+ "22-seguridad": [
+  [
+   "correo",
+   "El correo que daba órdenes"
+  ]
+ ],
+ "24-interpretabilidad": [
+  [
+   "lobos",
+   "El lobo y la nieve"
+  ]
+ ],
+ "30-series-temporales": [
+  [
+   "enero",
+   "La cafetería vacía"
+  ]
+ ],
+ "31-arboles-y-tablas": [
+  [
+   "fraude",
+   "El vigilante que nunca avisa"
+  ]
+ ],
+ "32-agrupar-y-reducir": [
+  [
+   "etiquetas",
+   "Naranjas que se llaman limones"
+  ]
+ ]
+};
 export const RUTAS = {
  "chat": [
   "Entender cómo funciona un chat",

@@ -41,6 +41,12 @@ One animation per module that you move forward yourself, with something to drag 
 
 Four projects in 23 steps: [the snake that learns](https://xfloki.github.io/ia-desde-dentro/en/guiados/serpiente.html), [Connect Four](https://xfloki.github.io/ia-desde-dentro/en/guiados/cuatro-en-raya.html), [the palette of your photo](https://xfloki.github.io/ia-desde-dentro/en/guiados/paleta.html) and [a digit reader](https://xfloki.github.io/ia-desde-dentro/en/guiados/lector-de-cifras.html). You write a few lines of Python in the browser and, right beside them, see what they do. At the end you take the whole program with you. [All the guided projects](guiados/README.md).
 
+## Eighteen cases: this AI is broken
+
+<a href="https://xfloki.github.io/ia-desde-dentro/en/casos/"><img src="docs/readme/casos-en.gif" width="100%" alt="A case: an AI takes a wolf away from the snow for a dog, you see what it looks at, name the cause and, with the fix, it gets it right."></a>
+
+A baker who always has bread left over, a robot that never reaches the door, an assistant that takes orders from an email. You have three tests to find out what is wrong with each AI; then you fix it in Python and it works again. For example, [The wolf and the snow](https://xfloki.github.io/ia-desde-dentro/en/casos/lobos.html), [The r's in strawberry](https://xfloki.github.io/ia-desde-dentro/en/casos/letras.html) or [The email that gave orders](https://xfloki.github.io/ia-desde-dentro/en/casos/correo.html). [All the cases](casos/README.en.md).
+
 ## Eighteen projects
 
 Complete programs that bring several modules together. Click one to try it on the website; the name takes you to its code and how it works. Your data never leaves the browser.

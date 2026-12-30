@@ -1,0 +1,58 @@
+{
+ "culpable": "fondo",
+ "sintoma": {
+  "opciones": [
+   "Lobo en la nieve",
+   "Perro en el parque",
+   "Lobo en el parque",
+   "Perro en la nieve"
+  ]
+ },
+ "pistas": [
+  {
+   "id": "cabezas",
+   "nombre": "Comparar las cabezas",
+   "que": "¿Se distinguen un lobo y un perro en fotos tan pequeñas?"
+  },
+  {
+   "id": "album",
+   "nombre": "Abrir el álbum",
+   "que": "Cuenta las fotos con las que aprendió."
+  },
+  {
+   "id": "pesos",
+   "nombre": "Mirar dentro",
+   "que": "Pinta los pesos de la red encima de la foto."
+  },
+  {
+   "id": "tapar",
+   "nombre": "Tapar al animal",
+   "que": "Borra la cabeza y vuelve a preguntar."
+  }
+ ],
+ "inicial": "def preparar(foto):\n    # Lo que ve la red de cada foto: todo.\n    return foto",
+ "solucion": "def preparar(foto):\n    # Solo la cabeza. El resto, en negro.\n    limpia = np.zeros_like(foto)\n    limpia[CAJA] = foto[CAJA]\n    return limpia",
+ "pruebas": [
+  [
+   "Acierta más del 90 % de las fotos nuevas",
+   "assert aciertos(entrenar(), FOTOS_NUEVAS, ES_LOBO_NUEVAS) > 0.9"
+  ],
+  [
+   "Cambiar el fondo no cambia lo que ve",
+   "f = FOTOS[0].copy(); g = np.ones_like(f); g[CAJA] = f[CAJA]; igual(preparar(g), preparar(f))"
+  ],
+  [
+   "La foto original se queda como estaba",
+   "f = FOTOS[0].copy(); preparar(f); igual(f, FOTOS[0])"
+  ]
+ ],
+ "motor": "\"\"\"Mira una foto de 12 x 12 y dice si es un lobo o un perro. Es una sola neurona: un peso por píxel.\"\"\"\n\nazar = np.random.default_rng(2)\nLADO = 12\nCAJA = (slice(3, 9), slice(3, 9))  # dónde está la cabeza del animal en la foto\nCABEZA = np.full((6, 6), 0.5)\nCABEZA[3, 1] = CABEZA[3, 4] = 0.1  # los ojos\nCABEZA[5, 2:4] = 0.15  # el hocico\nLOBO, PERRO = CABEZA.copy(), CABEZA.copy()\nLOBO[0, [0, 5]] = LOBO[1, [0, 5]] = 0.85  # orejas de punta\nPERRO[2:5, [0, 5]] = 0.2  # orejas caídas\n\n\ndef fotografiar(es_lobo, nieve):\n    foto = np.where(nieve, 0.88, 0.32) + azar.normal(0, 0.07, (LADO, LADO))\n    foto[CAJA] = (LOBO if es_lobo else PERRO) + azar.normal(0, 0.12, (6, 6))\n    return np.clip(foto, 0, 1)\n\n\ndef album(cuantas, con_nieve):\n    \"\"\"La mitad son lobos. `con_nieve`: qué parte de los lobos, y de los perros, sale en la nieve.\"\"\"\n    es_lobo = np.arange(cuantas) % 2 == 0\n    nieve = azar.random(cuantas) < np.where(es_lobo, *con_nieve)\n    return np.array([fotografiar(x, n) for x, n in zip(es_lobo, nieve)]), es_lobo, nieve\n\n\nFOTOS, ES_LOBO, NIEVE = album(160, (0.97, 0.03))  # los lobos, en la nieve; los perros, en el parque\nFOTOS_NUEVAS, ES_LOBO_NUEVAS, NIEVE_NUEVAS = album(200, (0.5, 0.5))\n\n\ndef entrenar(vueltas=300, paso=0.05):\n    X = np.array([preparar(f) for f in FOTOS]).reshape(len(FOTOS), -1) - 0.5\n    pesos, umbral = np.zeros(X.shape[1]), 0.0\n    for _ in range(vueltas):\n        fallo = 1 / (1 + np.exp(-(X @ pesos + umbral))) - ES_LOBO\n        pesos -= paso * X.T @ fallo / len(X) * 4\n        umbral -= paso * fallo.mean() * 4\n    return pesos, umbral\n\n\ndef es_lobo(red, foto):\n    \"\"\"La probabilidad de que sea un lobo.\"\"\"\n    return float(1 / (1 + np.exp(-((preparar(foto).ravel() - 0.5) @ red[0] + red[1]))))\n\n\ndef aciertos(red, fotos, verdad):\n    return float(np.mean([(es_lobo(red, f) > 0.5) == v for f, v in zip(fotos, verdad)]))",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \",\", \" %\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\",\", \" \").replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\nCUALES = {\"Lobo en la nieve\": (True, True), \"Perro en el parque\": (False, False), \"Lobo en el parque\": (True, False), \"Perro en la nieve\": (False, True)}\n\n\ndef foto_de(opcion):\n    lobo, nieve = CUALES[opcion]\n    return FOTOS_NUEVAS[np.flatnonzero((ES_LOBO_NUEVAS == lobo) & (NIEVE_NUEVAS == nieve))[1]]\n\n\ndef sintoma(opcion):\n    red = entrenar()\n    p = es_lobo(red, foto_de(opcion))\n    bien = (p > 0.5) == CUALES[opcion][0]\n    return ver(f\"{'Acierta' if bien else 'Falla'}. De 200 fotos nuevas acierta el {pct(aciertos(red, FOTOS_NUEVAS, ES_LOBO_NUEVAS))}.\", rejilla(\"\", [(opcion, foto_de(opcion))]),\n               barras(\"Lo que contesta\", [(\"lobo\", p, pct(p)), (\"perro\", 1 - p, pct(1 - p))], 0 if p > 0.5 else 1))\n\n\ndef pista_pesos(opcion):\n    return ver(\"Verde: claro ahí suma puntos para lobo. Rojo: los suma para perro. En la cabeza, que está en el centro, apenas se fija.\", mapa_de_pesos(\"En qué se fija\", entrenar()[0].reshape(LADO, LADO)))\n\n\ndef pista_tapar(opcion):\n    red, filas, dibujos = entrenar(), [], []\n    for nombre in (\"Lobo en la nieve\", \"Perro en el parque\"):\n        foto = foto_de(nombre).copy()\n        antes = es_lobo(red, foto)\n        foto[CAJA] = 0.5\n        filas.append([nombre, pct(antes), pct(es_lobo(red, foto))])\n        dibujos.append((nombre, foto))\n    return ver(\"Sin animal en la foto, contesta lo mismo y casi igual de convencida.\", rejilla(\"Las fotos, con la cabeza tapada\", dibujos), tabla([\"Foto\", \"Lobo, antes\", \"Lobo, tapada\"], filas))\n\n\ndef pista_cabezas(opcion):\n    return ver(\"La media de las cabezas de cada animal. Las orejas son distintas y se ven bien.\", rejilla(\"\", [(\"lobos\", FOTOS[ES_LOBO].mean(0)[CAJA]), (\"perros\", FOTOS[~ES_LOBO].mean(0)[CAJA])]))\n\n\ndef pista_album(opcion):\n    filas = [[\"Lobos\", int((ES_LOBO & NIEVE).sum()), int((ES_LOBO & ~NIEVE).sum())], [\"Perros\", int((~ES_LOBO & NIEVE).sum()), int((~ES_LOBO & ~NIEVE).sum())]]\n    return ver(\"Hay los mismos lobos que perros, 80 y 80. Mira dónde está cada uno.\", tabla([\"Con lo que aprendió\", \"En la nieve\", \"En el parque\"], filas))",
+ "pista": "<code>CAJA</code> marca dónde está la cabeza: <code>foto[CAJA]</code>. Crea una foto negra con <code>np.zeros_like(foto)</code> y copia en ella solo ese trozo.",
+ "no": {
+  "pequenas": "Las orejas se ven bien: de punta en el lobo y caídas en el perro.",
+  "pocos": "Ha visto 80 lobos y 80 perros. Cantidad hay.",
+  "etiquetas": "Las etiquetas están bien. Lo que engaña es lo que hay alrededor de cada animal."
+ },
+ "gratis": 3
+}

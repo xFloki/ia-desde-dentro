@@ -1,0 +1,6 @@
+[
+  {"nombre": "Datos con trampa", "casos": ["memoriza", "fraude", "enero", "examen", "lobos", "etiquetas"]},
+  {"nombre": "Entrenamientos torcidos", "casos": ["saltos", "circulos", "profunda"]},
+  {"nombre": "Texto y buscadores", "casos": ["bucle", "partida", "letras", "gluten", "olvida"]},
+  {"nombre": "Agentes y producción", "casos": ["sinfin", "correo", "juez", "comprimido"]}
+]

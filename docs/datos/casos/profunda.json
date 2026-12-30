@@ -1,0 +1,51 @@
+{
+ "culpable": "inicio",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "datos",
+   "nombre": "Mirar los puntos",
+   "que": "¿Tiene solución lo que se le pide?"
+  },
+  {
+   "id": "vueltas",
+   "nombre": "Darle tiempo",
+   "que": "Entrena mucho más y mira si se mueve."
+  },
+  {
+   "id": "senal",
+   "nombre": "Seguir la señal",
+   "que": "Mide lo que sale de cada capa antes de entrenar."
+  },
+  {
+   "id": "avisos",
+   "nombre": "Leer las correcciones",
+   "que": "Mide cuánto se le pide cambiar a cada capa."
+  }
+ ],
+ "inicial": "def iniciar(entradas, salidas, azar):\n    # Los pesos con los que nace una capa: pequeñitos, por si acaso.\n    return 0.01 * azar.normal(size=(entradas, salidas))",
+ "solucion": "def iniciar(entradas, salidas, azar):\n    # El tamaño justo para que salga tanta señal como entra.\n    return np.sqrt(2 / entradas) * azar.normal(size=(entradas, salidas))",
+ "pruebas": [
+  [
+   "La señal llega viva a la última capa",
+   "s = recorrer(crear(), X); assert 0.05 < s[-2].std() < 20"
+  ],
+  [
+   "Acierta más del 95 % de los puntos nuevos",
+   "assert acierto(entrenar()[0], X_NUEVO, Y_NUEVO) > 0.95"
+  ],
+  [
+   "No todas las neuronas nacen iguales",
+   "w = iniciar(5, 4, np.random.default_rng(0)); igual(w.shape, (5, 4)); assert w.std(axis=1).min() > 0"
+  ]
+ ],
+ "motor": "\"\"\"Una red profunda que separa dos espirales enredadas. Todas sus capas son iguales.\"\"\"\n\nCAPAS, ANCHURA = 7, 24\n\n\ndef espirales(n, semilla):\n    azar = np.random.default_rng(semilla)\n    t = np.linspace(0.3, 1, n)\n    giro = np.array([0, np.pi])[:, None] + 1.5 * np.pi * t\n    puntos_xy = np.stack([t * np.cos(giro), t * np.sin(giro)], axis=2).reshape(-1, 2)\n    return 2 * puntos_xy + azar.normal(0, 0.05, (2 * n, 2)), np.repeat([0.0, 1.0], n)\n\n\nX, Y = espirales(100, 0)\nX_NUEVO, Y_NUEVO = espirales(100, 1)\n\n\ndef crear():\n    azar = np.random.default_rng(1)\n    tallas = [2] + [ANCHURA] * CAPAS + [1]\n    return [[iniciar(a, b, azar), np.zeros(b)] for a, b in zip(tallas, tallas[1:])]\n\n\ndef recorrer(red, x):\n    \"\"\"Lo que sale de cada capa. En las de dentro, lo negativo se queda en cero.\"\"\"\n    salidas = [x]\n    for i, (w, b) in enumerate(red):\n        z = salidas[-1] @ w + b\n        salidas.append(z if i == len(red) - 1 else np.maximum(z, 0))\n    return salidas\n\n\ndef cambios(red, x, y):\n    \"\"\"Lo que hay que mover los pesos de cada capa, de atrás hacia delante.\"\"\"\n    salidas = recorrer(red, x)\n    aviso = (1 / (1 + np.exp(-np.clip(salidas[-1], -30, 30))) - y[:, None]) / len(x)\n    lista = []\n    for i in reversed(range(len(red))):\n        lista.append((salidas[i].T @ aviso, aviso.sum(0)))\n        if i:\n            aviso = (aviso @ red[i][0].T) * (salidas[i] > 0)\n    return lista[::-1]\n\n\ndef acierto(red, x, y):\n    return float(((recorrer(red, x)[-1][:, 0] > 0) == y).mean())\n\n\ndef entrenar(vueltas=600, paso=0.01):\n    \"\"\"Adam: cada peso ajusta su propio paso.\"\"\"\n    red, historia = crear(), []\n    m = [[np.zeros_like(p) for p in capa] for capa in red]\n    v = [[np.zeros_like(p) for p in capa] for capa in red]\n    for t in range(1, vueltas + 1):\n        for i, capa in enumerate(cambios(red, X, Y)):\n            for j, g in enumerate(capa):\n                m[i][j] = 0.9 * m[i][j] + 0.1 * g\n                v[i][j] = 0.999 * v[i][j] + 0.001 * g * g\n                red[i][j] -= paso * (m[i][j] / (1 - 0.9**t)) / (np.sqrt(v[i][j] / (1 - 0.999**t)) + 1e-8)\n        if t % 20 == 0:\n            historia.append(acierto(red, X, Y))\n    return red, historia",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \",\", \" %\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\",\", \" \").replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef sintoma(opcion):\n    red, historia = entrenar()\n    dice = recorrer(red, X_NUEVO)[-1][:, 0] > 0\n    return ver(f\"Acierta el {pct(acierto(red, X_NUEVO, Y_NUEVO))} de los puntos nuevos. \" + (\"Lo mismo que tirar una moneda.\" if acierto(red, X_NUEVO, Y_NUEVO) < 0.6 else \"Ya sabe separar las espirales.\"),\n               puntos(\"De qué espiral dice que es cada punto\", \"\", \"\", (\"de la primera\", X_NUEVO[~dice]), (\"de la segunda\", X_NUEVO[dice])),\n               curvas(\"Aciertos mientras entrena, de cada 100\", \"vueltas\", (\"aciertos\", [100 * h for h in historia]), equis=range(20, 601, 20), tope=100))\n\n\ndef pista_datos(opcion):\n    return ver(\"Dos espirales limpias. Una red con varias capas debería poder con ellas.\", puntos(\"Los puntos con los que aprende\", \"\", \"\", (\"primera\", X[Y == 0]), (\"segunda\", X[Y == 1])))\n\n\ndef pista_vueltas(opcion):\n    filas = [[n, pct(acierto(entrenar(n)[0], X, Y))] for n in (150, 600, 1800)]\n    return ver(\"Con el triple de vueltas sigue exactamente igual. No va lenta: está parada.\", tabla([\"Vueltas\", \"Acierta\"], filas))\n\n\ndef entero(x):\n    \"\"\"Con todos sus ceros, para que se vea lo pequeño que es.\"\"\"\n    return num(x, 2) if x >= 0.01 or x == 0 else num(x, 1 - int(np.floor(np.log10(x))) - 1)\n\n\ndef pista_senal(opcion):\n    salidas = recorrer(crear(), X)\n    filas = [[\"entrada\" if i == 0 else f\"capa {i}\", entero(float(s.std()))] for i, s in enumerate(salidas[:-1])]\n    return ver(\"Cada capa deja pasar una parte diminuta de lo que recibe. A la última no le llega nada.\", tabla([\"Dónde\", \"Cuánto varía la señal\"], filas, \"La señal, de capa en capa\"))\n\n\ndef pista_avisos(opcion):\n    red = crear()\n    filas = [[f\"capa {i + 1}\", entero(float(np.abs(g).mean()))] for i, (g, _) in enumerate(cambios(red, X, Y))]\n    return ver(\"Lo que se le pide cambiar a cada peso es casi cero en todas las capas. Con esos avisos no se puede aprender.\", tabla([\"Capa\", \"Cambio que se le pide\"], filas))",
+ "pista": "Cada neurona suma <code>entradas</code> números. Para que la suma no crezca ni se apague, los pesos deben medir más o menos <code>np.sqrt(2 / entradas)</code>. El 2 compensa que lo negativo se quede en cero.",
+ "no": {
+  "dificil": "Están enredadas, pero separadas. Hay una frontera limpia entre las dos.",
+  "lenta": "Con el triple de vueltas no mejora ni un punto.",
+  "pocas": "Tiene siete capas de 24 neuronas. Le sobran: el problema es que no se enteran de nada."
+ },
+ "gratis": 3
+}

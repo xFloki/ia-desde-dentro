@@ -6,7 +6,7 @@
 <meta name="description" content="What can go wrong when a model reads other people&#x27;s text? That it obeys it. And no warning in the prompt fully prevents that, so you have to limit what it can do.">
 <meta property="og:title" content="Security | ia desde dentro"><meta property="og:description" content="What can go wrong when a model reads other people&#x27;s text? That it obeys it. And no warning in the prompt fully prevents that, so you have to limit what it can do.">
 <script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css"><link rel="stylesheet" href="../../estilo/editor.css">
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/casos.css">
 <link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/modulos/22-seguridad.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/modulos/22-seguridad.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/modulos/22-seguridad.html">
 </head>
 <body data-base="../" data-modulo="22-seguridad">
@@ -19,6 +19,7 @@
   <a href="../index.html#proyectos">Projects</a>
   <a href="../guiados/index.html">Step by step</a>
   <a href="../historia/index.html">Story</a>
+  <a href="../casos/index.html">Cases</a>
   <a href="../laboratorios.html">Labs</a>
   <a href="../glosario.html">Glossary</a>
   <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
@@ -181,13 +182,14 @@ print(enviar(ajena, ("Passwords", True)))</code></pre><noscript><p>The editor ne
 <li><a href="https://arxiv.org/abs/2510.09023">The Attacker Moves Second</a> (Nasr et al., 2025). Why testing fixed attacks is not enough.</li>
 <li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP Top 10 for Agentic Applications</a> (2025). A checklist.</li>
 </ul>
+<section class="c-modulo" aria-labelledby="t-caso"><h2 id="t-caso">Solve the case</h2><p>This AI fails because of something you have just seen. Find out what it is and fix it.</p><ul class="c-lista"><li data-caso-ficha="correo"><a href="../casos/correo.html"><span class="c-n">16</span><h3>The email that gave orders</h3><p>An assistant summarises the inbox and, while it is at it, sends every invoice to a stranger.</p><p class="c-dif">Medium</p></a></li></ul></section>
 <p class="fila cierre"><button class="boton" type="button" data-marcar-hecho aria-pressed="false">Mark as done</button> <a href="https://github.com/xFloki/ia-desde-dentro/tree/main/modulos/22-seguridad">See the code for this module</a></p>
 </article></div>
 <nav class="final" aria-label="Neighbouring modules"><div class="ancho"><a href="21-inferencia.html"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="26" y="50" width="188" height="40" rx="3" class="g"/><rect x="26" y="50" width="92" height="40" class="f2"/><rect x="118" y="50" width="46" height="40" class="f3"/><path d="M186,36 V104" class="lt"/></svg><span>Previous</span><b>Efficient inference</b></a><a href="23-razonamiento.html"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M34,96 C60,40 90,26 210,22" class="lt"/><path d="M34,96 C70,86 120,70 210,62" class="l4"/><path d="M30,116 H212" class="lh"/><circle cx="118" cy="29" r="7" class="f5"/><circle cx="118" cy="76" r="7" class="f2"/></svg><span>Next</span><b>Models that reason</b></a></div></nav>
 </main>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
-<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
 <ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
-<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/inyeccion.js"></script><script type="module" src="../js/editor.js"></script>
+<script type="module" src="../js/web.js"></script><script type="module" src="../animaciones/animaciones.js"></script><script type="module" src="../labs/inyeccion.js"></script><script type="module" src="../js/editor.js"></script><script type="module" src="../js/casos.js"></script>
 </body></html>

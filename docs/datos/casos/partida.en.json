@@ -1,0 +1,63 @@
+{
+ "culpable": "corte",
+ "sintoma": {
+  "opciones": [
+   "How many days do I have to return a season pass?",
+   "What is the temperature of the water?",
+   "Which coin do I need for the lockers?",
+   "When does the swimming course start?",
+   "Can children swim alone?"
+  ]
+ },
+ "pistas": [
+  {
+   "id": "documento",
+   "nombre": "Read the rules",
+   "que": "Check whether the answers are written down."
+  },
+  {
+   "id": "buscador",
+   "nombre": "Spy on the search",
+   "que": "See which chunks it picks and with how many points.",
+   "opciones": [
+    "How many days do I have to return a season pass?",
+    "What is the temperature of the water?"
+   ]
+  },
+  {
+   "id": "trozos",
+   "nombre": "See the chunks",
+   "que": "What the rules look like before they are searched."
+  },
+  {
+   "id": "frases",
+   "nombre": "Give it whole sentences",
+   "que": "The same search, with different material."
+  }
+ ],
+ "inicial": "def trocear(texto):\n    # One chunk every TAM words, wherever it falls.\n    sueltas = texto.split()\n    trozos = []\n    for i in range(0, len(sueltas), TAM):\n        trozos.append(\" \".join(sueltas[i:i + TAM]))\n    return trozos",
+ "solucion": "def trocear(texto):\n    # One chunk per sentence: cut where there is a full stop.\n    trozos = []\n    for frase in texto.split(\". \"):\n        trozos.append(frase.strip(\". \") + \".\")\n    return trozos",
+ "pruebas": [
+  [
+   "Answers all five questions correctly",
+   "igual(sum(esta(p, contesta(p, trocear(NORMAS))) for p in PREGUNTAS), 5)"
+  ],
+  [
+   "No word is lost",
+   "assert {p.strip('.') for p in NORMAS.split()} <= {p.strip('.') for t in trocear(NORMAS) for p in t.split()}"
+  ],
+  [
+   "Handing over the full rules does not count",
+   "assert max(len(t.split()) for t in trocear(NORMAS)) <= 30"
+  ]
+ ],
+ "motor": "\"\"\"Answers questions by searching the rules of a swimming pool. It does not write: it shows the chunk that fits best.\"\"\"\n\nimport math\nimport re\n\nNORMAS = (\n    \"The pool opens Monday to Saturday from eight in the morning. \"\n    \"On Sundays it closes for cleaning. \"\n    \"Caps must be worn in every lane. \"\n    \"Children under twelve may only swim if they are always accompanied by an adult. \"\n    \"To return a season pass you must show the receipt at the desk within fifteen days. \"\n    \"After that the money is lost. \"\n    \"The lockers work with a coin of one euro that you get back afterwards. \"\n    \"The temperature of the water is kept at twenty-seven degrees all year round. \"\n    \"The swimming course for beginners starts on the first Tuesday of each month. \"\n    \"Forgotten towels are kept at reception for one week.\"\n)\nPREGUNTAS = {  # question: what you need to read to answer it\n    \"How many days do I have to return a season pass?\": (\"return\", \"fifteen\"),\n    \"What is the temperature of the water?\": (\"temperature\", \"twenty-seven\"),\n    \"Which coin do I need for the lockers?\": (\"lockers\", \"euro\"),\n    \"When does the swimming course start?\": (\"course\", \"tuesday\"),\n    \"Can children swim alone?\": (\"children\", \"accompanied\"),\n}\nTAM = 10  # words per chunk\nVACIAS = set(\"a an and are at by can do does for have how i if in is it many must need of on or that the to what when which with you\".split())\n\n\ndef palabras(texto):\n    return [p for p in re.findall(r\"\\w+\", texto.lower()) if p not in VACIAS]\n\n\ndef buscar(pregunta, trozos):\n    \"\"\"Scores each chunk by the words it shares with the question; rare ones are worth more.\"\"\"\n    bolsas = [set(palabras(t)) for t in trozos]\n    def puntos(bolsa):\n        return sum(math.log(1 + len(trozos) / sum(p in b for b in bolsas)) for p in palabras(pregunta) if p in bolsa)\n    notas = [puntos(b) for b in bolsas]\n    orden = sorted(range(len(trozos)), key=lambda i: -notas[i])\n    return [(trozos[i], notas[i]) for i in orden]\n\n\ndef contesta(pregunta, trozos):\n    return buscar(pregunta, trozos)[0][0]\n\n\ndef esta(pregunta, trozo):\n    \"\"\"Does the chunk contain everything needed?\"\"\"\n    return all(p in trozo.lower() for p in PREGUNTAS[pregunta])",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef marcar(pregunta, trozo):\n    return re.sub(\"(?i)(\" + \"|\".join(PREGUNTAS[pregunta]) + \")\", r\"[[\\1]]\", trozo)\n\n\ndef sintoma(opcion):\n    trozos = trocear(NORMAS)\n    trozo, bien = contesta(opcion, trozos), sum(esta(p, contesta(p, trozos)) for p in PREGUNTAS)\n    return ver(f\"It answers {bien} out of {len(PREGUNTAS)} questions correctly.\", charla((\"You\", opcion, \"yo\"), (\"Search\", f'\"{trozo}\"', \"ia\" if esta(opcion, trozo) else \"mal\")))\n\n\ndef pista_documento(opcion):\n    return ver(\"All five answers are in the rules, clearly written and only once.\", texto(\"The rules, in full\", (\"\", re.sub(\"(fifteen days|twenty-seven degrees|one euro|first Tuesday|accompanied by an adult)\", r\"[[\\1]]\", NORMAS))))\n\n\ndef pista_buscador(opcion):\n    filas = [(t, num(n)) for t, n in buscar(opcion, trocear(NORMAS))[:3]]\n    return ver(\"The search puts first the chunk that shares the most words with the question. It does its job.\", tabla([\"Chunk\", \"Points\"], filas, \"The three top-scoring chunks\", [0]))\n\n\ndef pista_trozos(opcion):\n    return ver(f\"Before searching, the rules are cut into chunks of {TAM} words.\", texto(\"The chunks the search sees\", *[(str(i + 1), t) for i, t in enumerate(trocear(NORMAS))]))\n\n\ndef pista_frases(opcion):\n    frases = re.split(r\"(?<=\\.) \", NORMAS)\n    return ver(\"Given the whole sentence, the same search answers correctly.\",\n               tabla([\"Question\", \"Right?\"], [(p, \"yes\" if esta(p, contesta(p, frases)) else \"no\") for p in PREGUNTAS], \"With whole sentences, copied by hand\"))",
+ "pista": "Cut where an idea ends: <code>texto.split(\". \")</code> splits the sentences. Another way, if there are no full stops, is for each chunk to repeat the end of the previous one: <code>range(0, len(sueltas), TAM // 2)</code>, with longer chunks.",
+ "no": {
+  "falta": "It is there, and very clear. The problem is that it does not arrive whole.",
+  "busca": "It picks the chunk most similar to the question. It has no better one.",
+  "inventa": "It makes up nothing: it copies a chunk of the rules, letter by letter."
+ },
+ "gratis": 3
+}

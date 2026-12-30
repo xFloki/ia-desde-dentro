@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The r's in strawberry | ia desde dentro</title>
+<meta name="description" content="An AI counts the r&#x27;s correctly in words it already knew. In &quot;strawberry&quot; it misses two.">
+<meta property="og:title" content="The r's in strawberry | ia desde dentro"><meta property="og:description" content="An AI counts the r&#x27;s correctly in words it already knew. In &quot;strawberry&quot; it misses two.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/historia.css"><link rel="stylesheet" href="../../estilo/guiado.css"><link rel="stylesheet" href="../../estilo/casos.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/casos/letras.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/casos/letras.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/casos/letras.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Sections">
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html">Step by step</a>
+  <a href="../historia/index.html">Story</a>
+  <a href="../casos/index.html">Cases</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../../casos/letras.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Case 12 of 18. Medium</p><h1>The r's in strawberry</h1>
+<p class="pregunta">An AI counts the r's correctly in words it already knew. In "strawberry" it misses two.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,112 H216" class="lh"/><path d="M26,100 L46,92 L64,96 L82,78 L100,82 L118,60" class="lm"/><path d="M118,60 L130,104 L142,42 L154,108 L166,70 L184,88 L214,86" class="l4"/><circle cx="142" cy="72" r="38" class="lt"/><path d="M169,99 L196,126" class="lt" style="stroke-width:9"/><circle cx="142" cy="42" r="6" class="f4"/></svg></div></div></header>
+<div class="ancho caso" data-caso="letras">
+<section class="c-acto c-aviso" id="aviso" aria-labelledby="t-aviso"><h2 id="t-aviso">The report</h2>
+<div class="c-dos"><div class="dialogo"><p><strong>Sergio, primary school teacher</strong> I use it to make letter games. I asked it how many r's there are in "strawberry" and it told me one. In "warrior", none. My six-year-old pupils count them with their finger. How can it be so clever and not know how to count letters?</p></div>
+<div class="c-panel noche" data-sintoma><p>The AI needs JavaScript to start.</p></div></div></section>
+<section class="c-acto" id="investigacion" aria-labelledby="t-investigacion"><h2 id="t-investigacion">The investigation</h2>
+<div data-pistas></div></section>
+<section class="c-acto" id="veredicto" aria-labelledby="t-veredicto"><h2 id="t-veredicto">What broke?</h2>
+<ul class="c-sospechosos" data-sospechosos><li data-id="suma">It cannot add up</li><li data-id="largas">Long words are too much for it</li><li data-id="trozos">It does not see letters, but pieces</li><li data-id="erre">It confuses the r with another letter</li></ul></section>
+<section class="c-acto" id="arreglo" aria-labelledby="t-arreglo"><h2 id="t-arreglo" tabindex="-1">The fix</h2>
+<div class="c-dos c-taller"><div><div class="c-texto"><p>Letters never reach the AI. <code>trocear</code> gives it the word in pieces, and it has memorised how many r's each one usually has. If a piece is new, it has no way of looking inside.</p>
+<p>Change <code>trocear</code> so that it can see the letters.</p></div><div class="editor" data-editor><pre><code>def trocear(palabra):
+    # Common pieces: this way the AI reads much faster.
+    return en_trozos(palabra)</code></pre></div></div>
+<div class="c-panel noche" data-ahora></div></div></section>
+<section class="c-acto" id="cerrado" aria-labelledby="t-cerrado"><h2 id="t-cerrado" tabindex="-1">What was going on</h2><div data-nota></div>
+<div class="c-texto"><p>Language models read in pieces called <strong>tokens</strong>, because that way they read far more with the same effort. For almost everything it makes no difference. For counting letters it is like counting the windows of a house when all you have is the address.</p>
+<p>Seeing the word as it arrives gives it away: "straw · berry" is not ten letters, it is two pieces.</p>
+<p>Reading letter by letter fixes it here, but multiplies the work. Today's chatbots solve it another way: they spell the word out letter by letter before counting, or use a program.</p>
+<p><strong>In real life</strong> this very question about "strawberry" became famous. Many chatbots answered two, and it has three.</p>
+<p class="fila cierre"><a class="boton boton-principal" href="../modulos/04-tokenizacion.html">Learn more in module 4: Tokenization</a><a class="boton" href="gluten.html">Next case: Without gluten, with gluten</a></p></div></section>
+<p class="c-codigo"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/casos/letras">See the code for this case</a> (careful, the solution is in there)</p>
+</div>
+<nav class="final" aria-label="More cases"><div class="ancho"><a href="index.html"><span>All</span><b>All 18 cases</b></a><a href="gluten.html"><span>Next case</span><b>Without gluten, with gluten</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/caso.js"></script>
+</body></html>

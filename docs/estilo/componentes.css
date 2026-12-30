@@ -32,7 +32,7 @@ img,svg,canvas{max-width:100%}
 
 .barra .abre-menu{display:none}
 #menu{position:static;display:flex;gap:inherit;width:auto;height:auto;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;overflow:visible}
-@media (max-width:62rem){ /* una sola fila: las secciones van en el menú */
+@media (max-width:70rem){ /* una sola fila: las secciones van en el menú */
   .barra .ancho{gap:.3rem .5rem}.marca{font-size:1.08rem}
   .barra .abre-menu{display:inline-flex;order:3;padding:0 .9rem;border:2px solid var(--linea-fuerte);border-radius:var(--radio);font-weight:600}
   .barra .abre-menu:hover{text-decoration:none;border-color:var(--tinta)}

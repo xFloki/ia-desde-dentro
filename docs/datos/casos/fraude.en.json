@@ -1,0 +1,51 @@
+{
+ "culpable": "medida",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "apuntes",
+   "nombre": "Go over the frauds",
+   "que": "Check that the ones listed as fraud really were."
+  },
+  {
+   "id": "notas",
+   "nombre": "Look at the suspicion scores",
+   "que": "Compare those of the frauds with those of normal purchases."
+  },
+  {
+   "id": "dormido",
+   "nombre": "Give it a rival",
+   "que": "A guard that never raises an alert. How often would it be right?"
+  },
+  {
+   "id": "liston",
+   "nombre": "Move the bar",
+   "que": "What would happen if it raised alerts sooner or later."
+  }
+ ],
+ "inicial": "def elegir_liston(sospecha, es_fraude):\n    # Tries every bar and keeps the one that is right most often.\n    mejor, mejor_nota = None, -1\n    for liston in LISTONES:\n        avisa = sospecha >= liston\n        nota = (avisa == es_fraude).mean()\n        if nota > mejor_nota:\n            mejor, mejor_nota = liston, nota\n    return mejor",
+ "solucion": "def elegir_liston(sospecha, es_fraude):\n    # Keeps the bar that costs the least money.\n    mejor, menos = None, float(\"inf\")\n    for liston in LISTONES:\n        avisa = sospecha >= liston\n        escapan = (~avisa & es_fraude).sum()\n        cuesta = FRAUDE_CUESTA * escapan + REVISAR_CUESTA * avisa.sum()\n        if cuesta < menos:\n            mejor, menos = liston, cuesta\n    return mejor",
+ "pruebas": [
+  [
+   "Catches at least 25 of the 40 frauds",
+   "assert cazados(SOSPECHA >= elegir_liston(SOSPECHA, ES_FRAUDE)) >= 25"
+  ],
+  [
+   "Does not flag everything: fewer than 700 alerts",
+   "assert (SOSPECHA >= elegir_liston(SOSPECHA, ES_FRAUDE)).sum() < 700"
+  ],
+  [
+   "The month costs less than €5000",
+   "assert euros(SOSPECHA >= elegir_liston(SOSPECHA, ES_FRAUDE)) < 5000"
+  ]
+ ],
+ "motor": "\"\"\"Watches over a shop's purchases. It gives each one a suspicion score, and raises an alert if it goes over a bar.\"\"\"\n\nazar = np.random.default_rng(8)\nCOMPRAS, FRAUDES = 2000, 40\nES_FRAUDE = np.zeros(COMPRAS, bool)\nES_FRAUDE[azar.choice(COMPRAS, FRAUDES, replace=False)] = True\nSOSPECHA = np.clip(38 + 9 * azar.normal(0, 1, COMPRAS) + 16 * ES_FRAUDE, 0, 100).round(1)  # from 0 to 100\nLISTONES = range(0, 101, 2)\nFRAUDE_CUESTA, REVISAR_CUESTA = 200, 4  # euros: letting a fraud through, and checking a purchase by hand\n\n\ndef acierto(avisa):\n    return float((avisa == ES_FRAUDE).mean())\n\n\ndef cazados(avisa):\n    return int((avisa & ES_FRAUDE).sum())\n\n\ndef euros(avisa):\n    \"\"\"What a month costs: the frauds that slip through and the purchases that need checking.\"\"\"\n    return FRAUDE_CUESTA * int((~avisa & ES_FRAUDE).sum()) + REVISAR_CUESTA * int(avisa.sum())",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\ndef sintoma(opcion):\n    liston = elegir_liston(SOSPECHA, ES_FRAUDE)\n    avisa = SOSPECHA >= liston\n    return ver(f\"It is right {pct(acierto(avisa))} of the time. This month it has cost €{euros(avisa)}.\",\n               tabla([\"This month\", \"How many\"], [[\"Purchases\", COMPRAS], [\"Real frauds\", FRAUDES], [\"Alerts raised\", int(avisa.sum())], [\"Frauds caught\", cazados(avisa)]]))\n\n\ndef pista_notas(opcion):\n    tramos = np.arange(10, 81, 5)\n    def reparto(x):\n        return [100 * float(((x >= t) & (x < t + 5)).mean()) for t in tramos]\n    return ver(\"Frauds tend to have a higher score, although they overlap with normal purchases. It knows something.\",\n               curvas(\"Out of every 100 purchases, how many have that score\", \"suspicion score\", (\"normal purchases\", reparto(SOSPECHA[~ES_FRAUDE])), (\"frauds\", reparto(SOSPECHA[ES_FRAUDE])), equis=tramos))\n\n\ndef pista_dormido(opcion):\n    dormido = np.zeros(COMPRAS, bool)\n    avisa = SOSPECHA >= elegir_liston(SOSPECHA, ES_FRAUDE)\n    return ver(\"A guard who is asleep and never raises an alert would get the same mark.\",\n               tabla([\"Guard\", \"Right\", \"Catches\"], [[\"Yours\", pct(acierto(avisa), 1), cazados(avisa)], [\"One asleep\", pct(acierto(dormido), 1), 0]]))\n\n\ndef pista_liston(opcion):\n    filas = []\n    for t in (40, 46, 52, 58, 64, 70):\n        avisa = SOSPECHA >= t\n        filas.append([t, pct(acierto(avisa), 1), cazados(avisa), int(avisa.sum()), f\"€{euros(avisa)}\"])\n    return ver(f\"The bar is now at {elegir_liston(SOSPECHA, ES_FRAUDE)}.\", tabla([\"Bar\", \"Right\", \"Catches\", \"Alerts\", \"Costs\"], filas))\n\n\ndef pista_apuntes(opcion):\n    return ver(f\"All {FRAUDES} frauds are recorded correctly: the bank confirmed them one by one.\", tabla([\"Purchase\", \"Score\", \"Fraud?\"], [[int(i), num(SOSPECHA[i]), \"yes\" if ES_FRAUDE[i] else \"no\"] for i in [*np.flatnonzero(ES_FRAUDE)[:3], *np.flatnonzero(~ES_FRAUDE)[:3]]]))",
+ "pista": "Not all mistakes cost the same. Add <code>FRAUDE_CUESTA</code> for every fraud with no alert, <code>(~avisa &amp; es_fraude).sum()</code>, and <code>REVISAR_CUESTA</code> for every alert. Keep the cheapest bar.",
+ "no": {
+  "apuntes": "The bank confirmed them. They are few, but those are the ones.",
+  "ciego": "Frauds get higher scores. The information is there; the problem is what it does with it.",
+  "memoria": "Then it would catch every fraud it has already seen. It catches three out of forty."
+ },
+ "gratis": 3
+}

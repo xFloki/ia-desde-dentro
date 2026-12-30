@@ -1,0 +1,47 @@
+{
+ "culpable": "paso",
+ "sintoma": {},
+ "pistas": [
+  {
+   "id": "pisos",
+   "nombre": "Look at the flats",
+   "que": "Is anything odd in the data? Does a line suit it?"
+  },
+  {
+   "id": "mas",
+   "nombre": "Give it more rounds",
+   "que": "Perhaps it just needs time."
+  },
+  {
+   "id": "signo",
+   "nombre": "Move it one millimetre",
+   "que": "Check whether it is heading the right way."
+  },
+  {
+   "id": "huellas",
+   "nombre": "Follow its footprints",
+   "que": "Draw where it goes on each round."
+  }
+ ],
+ "inicial": "def elegir_paso():\n    # The bigger, the sooner it gets there... right?\n    return 1.15",
+ "solucion": "def elegir_paso():\n    # Tries several and keeps the one that leaves the least error.\n    pasos = [0.001, 0.01, 0.1, 0.3, 1.0]\n    finales = [entrenar(paso)[0][-1] for paso in pasos]\n    return pasos[int(np.argmin(finales))]",
+ "pruebas": [
+  [
+   "The error goes down on every round",
+   "e = entrenar(elegir_paso())[0]; assert all(b <= a + 1e-6 for a, b in zip(e, e[1:]))"
+  ],
+  [
+   "It reaches the bottom: the final error is below 300",
+   "assert entrenar(elegir_paso())[0][-1] < 300"
+  ]
+ ],
+ "motor": "\"\"\"Prices flats by size. It learns by going down the slope of the error, one step at a time.\"\"\"\n\nazar = np.random.default_rng(9)\nMETROS = azar.uniform(35, 140, 60).round()\nPRECIO = 30 + 2.1 * METROS + azar.normal(0, 14, 60)  # in thousands of euros\nX = (METROS - METROS.mean()) / METROS.std()  # on the same scale, so the slope is round\nVUELTAS = 40\n\n\ndef error(a, b):\n    \"\"\"The mean squared error of the line a + b * x.\"\"\"\n    return float(np.mean((a + b * X - PRECIO) ** 2))\n\n\ndef cuesta(a, b):\n    \"\"\"Which way the error goes up, and how much.\"\"\"\n    fallo = a + b * X - PRECIO\n    return 2 * float(fallo.mean()), 2 * float((fallo * X).mean())\n\n\ndef entrenar(paso):\n    \"\"\"The error on each round and the line it ends up with.\"\"\"\n    a, b = 0.0, 0.0\n    errores = [error(a, b)]\n    for _ in range(VUELTAS):\n        ga, gb = cuesta(a, b)\n        a, b = a - paso * ga, b - paso * gb\n        errores.append(error(a, b))\n    return errores, (a, b)",
+ "escena": "\"\"\"Lo que comparten las escenas de los casos: hablar con la página y describir lo que se ve.\n\n`sintoma(opcion)` y cada `pista_<id>(opcion)` devuelven `ver(frase, vista, vista...)`. Las vistas las dibujan\ndocs/js/casos-vistas.js y docs/js/guiado-vistas.js.\n\"\"\"\n\nimport base64\nimport json\n\nCOMA, POR_CIENTO = \".\", \"%\"\n\n\ndef num(x, decimales=1) -> str:\n    return f\"{x:.{decimales}f}\".replace(\".\", COMA)\n\n\ndef pct(x, decimales=0) -> str:\n    return num(100 * x, decimales) + POR_CIENTO\n\n\ndef largo(x) -> str:\n    \"\"\"Un número entero con todas sus cifras, de tres en tres.\"\"\"\n    return f\"{x:,.0f}\".replace(\"-\", \"−\")\n\n\ndef ver(frase, *vistas) -> dict:\n    return dict(frase=frase, vistas=list(vistas))\n\n\ndef tabla(columnas, filas, titulo=\"\", marcadas=()) -> dict:\n    return dict(tipo=\"tabla\", titulo=titulo, columnas=list(columnas), filas=[[str(x) for x in f] for f in filas],\n                marcadas=[int(i) for i in marcadas])\n\n\ndef charla(*mensajes, titulo=\"\") -> dict:\n    \"\"\"Mensajes (quién, texto, clase). Clase: \"yo\", \"ia\", \"mal\" o \"nota\".\"\"\"\n    return dict(tipo=\"charla\", titulo=titulo, mensajes=[list(m) for m in mensajes])\n\n\ndef curvas(titulo, x, *series, equis=None, tope=None, base=0) -> dict:\n    \"\"\"Varias líneas. Cada serie es (nombre, valores).\"\"\"\n    return dict(tipo=\"curvas\", titulo=titulo, x=x, equis=None if equis is None else [float(e) for e in equis], tope=tope, base=base,\n                series=[dict(nombre=n, valores=[None if v is None or not np.isfinite(v) else round(float(v), 4) for v in vs]) for n, vs in series])\n\n\ndef puntos(titulo, x, y, *grupos, linea=None) -> dict:\n    \"\"\"Una nube. Cada grupo es (nombre, [(x, y), ...]); `linea`, otra lista de puntos.\"\"\"\n    lista = lambda ps: [[round(float(a), 3), round(float(b), 3)] for a, b in ps]  # noqa: E731\n    return dict(tipo=\"puntos\", titulo=titulo, x=x, y=y, grupos=[dict(nombre=n, puntos=lista(ps)) for n, ps in grupos],\n                linea=None if linea is None else lista(linea))\n\n\ndef texto(titulo, *trozos) -> dict:\n    \"\"\"Trozos de texto (rótulo, texto). Lo que va entre [[ y ]] sale marcado.\"\"\"\n    return dict(tipo=\"texto\", titulo=titulo, trozos=[list(t) for t in trozos])\n\n\ndef barras(titulo, filas, elegida=None) -> dict:\n    \"\"\"Filas (nombre, valor, texto).\"\"\"\n    return dict(tipo=\"barras\", titulo=titulo, filas=[[n, float(v), t] for n, v, t in filas], elegida=elegida)\n\n\ndef rejilla(titulo, dibujos, pie=\"\") -> dict:\n    \"\"\"Imágenes pequeñas en gris. Cada dibujo es (nombre, matriz de 0 a 1).\"\"\"\n    return dict(tipo=\"rejilla\", titulo=titulo, pie=pie, dibujos=[dict(nombre=n, ancho=int(np.shape(m)[1]), alto=int(np.shape(m)[0]), pixeles=base64.b64encode(\n        (np.clip(m, 0, 1) * 255).round().astype(np.uint8).tobytes()).decode()) for n, m in dibujos])\n\n\ndef mapa_de_pesos(titulo, pesos) -> dict:\n    p = np.asarray(pesos, float)\n    return dict(tipo=\"mapas\", titulo=titulo, lado=int(p.shape[0]), lista=[[\"\", (p / np.abs(p).max()).round(3).ravel().tolist()]])\n\n\ndef sintoma_json(opcion: str) -> str:\n    return json.dumps(sintoma(json.loads(opcion)), ensure_ascii=False)\n\n\nTOPE = 400000\n\n\ndef sintoma(opcion):\n    errores, (a, b) = entrenar(elegir_paso())\n    mejor = errores[-1] < errores[0]\n    piso = a + b * (80 - METROS.mean()) / METROS.std()\n    dice = f\"€{largo(round(piso) * 1000)}\".replace(\"€−\", \"−€\")\n    return ver(f\"An 80 m² flat, according to the AI: {dice}. \" + (\"Each round it is less wrong.\" if mejor else \"Each round it is more wrong than the last.\"),\n               curvas(\"The error as it learns\", \"rounds\", (\"error\", errores[:16]), tope=max(errores[0] * 1.1, min(max(errores[:16]), TOPE))))\n\n\ndef pista_mas(opcion):\n    filas = []\n    for n in (5, 10, 20, 40):\n        errores = entrenar(elegir_paso())[0]\n        filas.append([n, largo(errores[n])])\n    return ver(\"The more rounds it does, the worse it gets. It is not short of time.\", tabla([\"Rounds\", \"Error\"], filas))\n\n\ndef pista_pisos(opcion):\n    recta = np.polyfit(METROS, PRECIO, 1)\n    eje = np.array([35, 140])\n    return ver(\"The data is clean and a line explains it well. The one in the chart comes from a formula, not from the AI.\", puntos(\"Price of 60 flats\", \"square metres\", \"thousands of euros\", (\"flats\", zip(METROS, PRECIO)), linea=zip(eje, np.polyval(recta, eje))))\n\n\ndef pista_huellas(opcion):\n    b, camino = 0.0, [0.0]\n    for _ in range(6):\n        b -= elegir_paso() * cuesta(PRECIO.mean(), b)[1]\n        camino.append(b)\n    ancho = max(abs(min(camino)), abs(max(camino)))\n    eje = np.linspace(-ancho, ancho, 80)\n    return ver(\"Each point is a round. It leaps across the bottom of the valley and lands higher up, on the other side.\",\n               puntos(\"Where it has been\", \"slope of the line\", \"error\", (\"the AI\", [(x, error(PRECIO.mean(), x)) for x in camino]), linea=[(x, error(PRECIO.mean(), x)) for x in eje]))\n\n\ndef pista_signo(opcion):\n    ga, gb = cuesta(0, 0)\n    filas = []\n    for paso in (0.0001, 0.001):\n        filas.append([num(paso, 4), num(error(0, 0), 0), num(error(-paso * ga, -paso * gb), 0)])\n    return ver(\"If it moves very little, the error goes down. It is heading the right way.\", tabla([\"Step\", \"Error before\", \"Error after\"], filas))",
+ "pista": "Try a smaller number: <code>return 0.1</code>. Or let the machine choose: train with several steps, <code>entrenar(paso)[0][-1]</code> gives you the final error of each one, and keep the best.",
+ "no": {
+  "direccion": "With a tiny move the error goes down, so the direction is right.",
+  "datos": "They follow one quite well. A line placed with a formula goes right through the middle.",
+  "poco": "With more rounds the error grows. It would end up even worse."
+ },
+ "gratis": 3
+}

@@ -6,6 +6,7 @@ const mapa = $("mapa"), panel = $("mapa-panel"), nodos = [...mapa.querySelectorA
 const de = n => nodos.find(x => +x.dataset.n === n), antes = li => li.dataset.antes.split(" ").filter(Boolean).map(Number);
 const info = new Map(BLOQUES.flatMap(([bloque, , modulos]) => modulos.map(([slug, titulo, pregunta]) => [slug, { bloque, titulo, pregunta }])));
 const historia = JSON.parse(mapa.dataset.historia || "[]"), contados = () => new Set(leerObjeto("iadd-historia").hechos ?? []);
+const CASOS = temario.CASOS ?? {}, resueltos = lista => { const v = leerObjeto("iadd-casos"); return lista.filter(([c]) => v[c]?.resuelto).length; };
 let ya = hechos(), ruta = "", mirado = null, elegido = false; // elegido: lo ha pedido la persona; si no, el mapa propone
 
 // --- estado de cada módulo ---
@@ -21,7 +22,13 @@ function pintar() {
   for (const li of nodos) {
     const n = +li.dataset.n, si = hecho(li), ahora = toca(li);
     li.classList.toggle("hecho", si); li.classList.toggle("toca", ahora); li.classList.toggle("en-ruta", nums.includes(n)); li.classList.toggle("mirado", li === mirado);
-    li.querySelectorAll(".marca,.estado").forEach(x => x.remove());
+    li.querySelectorAll(".marca,.estado,.lupa").forEach(x => x.remove());
+    const casos = CASOS[li.dataset.slug];
+    if (casos) {
+      const lupa = el("span", { className: "lupa" }), cerrados = resueltos(casos) === casos.length; lupa.setAttribute("aria-hidden", "true");
+      lupa.innerHTML = '<svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5"/><path d="M12.3,12.3 L17,17"/></svg>'; lupa.classList.toggle("resuelta", cerrados);
+      li.querySelector(".foto").append(lupa); li.querySelector("a").append(el("span", { className: "oculto estado", textContent: cerrados ? "Caso resuelto" : "Tiene un caso" }));
+    }
     const capitulo = ruta === "historia" ? historia.findIndex(([, ns]) => ns.includes(n)) + 1 : 0;
     if (si || capitulo) { const m = el("span", { className: "marca", textContent: capitulo || "✓" }); m.setAttribute("aria-hidden", "true"); m.classList.toggle("contado", capitulo > 0 && capitulosHechos.has(historia[capitulo - 1][0])); li.querySelector(".foto").append(m); }
     if (si || ahora) li.querySelector("a").append(el("span", { className: "oculto estado", textContent: si ? "Hecho" : "Te toca" }));
@@ -39,11 +46,12 @@ function mirar(li, pedido = true) {
   const despues = nodos.filter(x => antes(x).includes(+li.dataset.n)).map(x => info.get(x.dataset.slug).titulo);
   const marcar = el("button", { type: "button", className: "boton", textContent: si ? "✓ Hecho" : "Ya me lo sé" });
   marcar.setAttribute("aria-pressed", si); marcar.addEventListener("click", () => alternar(li));
-  const practica = temario.PRACTICA?.[slug] ?? [], resueltos = practica.filter(x => leerObjeto("iadd-practica")[x]).length;
+  const practica = temario.PRACTICA?.[slug] ?? [], ejercicios = practica.filter(x => leerObjeto("iadd-practica")[x]).length;
   panel.replaceChildren(el("p", { className: "llevas", textContent: cuantos ? `Llevas ${cuantos} de ${nodos.length} módulos` : `${nodos.length} módulos por encender` }), barra,
     el("p", { className: "donde", textContent: !pedido && cuantos < nodos.length ? "Te toca" : bloque }), el("h3", { textContent: titulo }), el("p", { className: "pregunta", textContent: pregunta }),
-    el("p", { className: "pide", textContent: practica.length ? `${pide} Ejercicios resueltos: ${resueltos} de ${practica.length}.` : pide }),
+    el("p", { className: "pide", textContent: practica.length ? `${pide} Ejercicios resueltos: ${ejercicios} de ${practica.length}.` : pide }),
     ...(despues.length ? [el("p", { className: "pide", textContent: `Después podrás con: ${despues.join(", ")}.` })] : []),
+    ...(CASOS[slug] ?? []).map(caso => el("p", { className: "caso-de" }, el("a", { href: `casos/${caso[0]}.html`, textContent: resueltos([caso]) ? `Caso resuelto: ${caso[1]}` : `Resuelve el caso: ${caso[1]}` }))),
     el("div", { className: "fila" }, el("a", { className: "boton boton-principal", href: li.querySelector("a").getAttribute("href"), textContent: "Abrir la lección" }), marcar));
   panel.hidden = false;
 }
@@ -86,4 +94,4 @@ elegir("");
 if (location.hash === "#mapa-historia" && historia.length) { elegir("historia"); $("temario").scrollIntoView(); }
 const refrescar = () => { ya = hechos(); pintar(); mirar(elegido ? mirado : propuesta(), elegido); };
 addEventListener("pageshow", e => { if (e.persisted) refrescar(); });
-addEventListener("storage", e => { if (e.key === "iadd-hechos") refrescar(); });
+addEventListener("storage", e => { if (["iadd-hechos", "iadd-casos"].includes(e.key)) refrescar(); });

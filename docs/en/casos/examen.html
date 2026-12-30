@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The giveaway test | ia desde dentro</title>
+<meta name="description" content="An AI gets 100% in the lab and stumbles over the first real washing machine.">
+<meta property="og:title" content="The giveaway test | ia desde dentro"><meta property="og:description" content="An AI gets 100% in the lab and stumbles over the first real washing machine.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/editor.css"><link rel="stylesheet" href="../../estilo/historia.css"><link rel="stylesheet" href="../../estilo/guiado.css"><link rel="stylesheet" href="../../estilo/casos.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/casos/examen.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/casos/examen.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/casos/examen.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Sections">
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html">Step by step</a>
+  <a href="../historia/index.html">Story</a>
+  <a href="../casos/index.html">Cases</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../../casos/examen.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Case 4 of 18. Medium</p><h1>The giveaway test</h1>
+<p class="pregunta">An AI gets 100% in the lab and stumbles over the first real washing machine.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M24,112 H216" class="lh"/><path d="M26,100 L46,92 L64,96 L82,78 L100,82 L118,60" class="lm"/><path d="M118,60 L130,104 L142,42 L154,108 L166,70 L184,88 L214,86" class="l4"/><circle cx="142" cy="72" r="38" class="lt"/><path d="M169,99 L196,126" class="lt" style="stroke-width:9"/><circle cx="142" cy="42" r="6" class="f4"/></svg></div></div></header>
+<div class="ancho caso" data-caso="examen">
+<section class="c-acto c-aviso" id="aviso" aria-labelledby="t-aviso"><h2 id="t-aviso">The report</h2>
+<div class="c-dos"><div class="dialogo"><p><strong>Sonia, washing machine repairs</strong> We recorded forty washing machines, eight times each, and the AI learnt to hear whether the bearing is broken. In the test it did not miss a single one. We launched it on Monday with real customers and it gets one in three wrong. Who is lying, the test or the customers?</p></div>
+<div class="c-panel noche" data-sintoma><p>The AI needs JavaScript to start.</p></div></div></section>
+<section class="c-acto" id="investigacion" aria-labelledby="t-investigacion"><h2 id="t-investigacion">The investigation</h2>
+<div data-pistas></div></section>
+<section class="c-acto" id="veredicto" aria-labelledby="t-veredicto"><h2 id="t-veredicto">What broke?</h2>
+<ul class="c-sospechosos" data-sospechosos><li data-id="micro">The new microphone records worse</li><li data-id="siempre">It always gives the same answer</li><li data-id="filtrado">In the test it already knew the machines</li><li data-id="pocas">The test has too few questions</li></ul></section>
+<section class="c-acto" id="arreglo" aria-labelledby="t-arreglo"><h2 id="t-arreglo" tabindex="-1">The fix</h2>
+<div class="c-dos c-taller"><div><div class="c-texto"><p><code>repartir</code> draws recordings one by one. So seven recordings of a machine end up in what it studies and the eighth in the test. The AI recognises it and copies the answer.</p>
+<p>Change it so that each machine is entirely in one place or the other.</p></div><div class="editor" data-editor><pre><code>def repartir(maquina):
+    # True: that recording goes in the test. One in five, at random.
+    suerte = np.random.default_rng(0).random(len(maquina))
+    return suerte &lt; 0.2</code></pre></div></div>
+<div class="c-panel noche" data-ahora></div></div></section>
+<section class="c-acto" id="cerrado" aria-labelledby="t-cerrado"><h2 id="t-cerrado" tabindex="-1">What was going on</h2><div data-nota></div>
+<div class="c-texto"><p>The AI had learnt to recognise washing machines, not bearings. In the test that was enough, because it already knew them all. This is called <strong>data leakage</strong>: what is in the test slips into what is studied.</p>
+<p>Looking at what each test question resembles gives it away. If it is always something almost identical that it had already seen, the mark is a gift.</p>
+<p>Notice that the fix does not make the AI any better. It only makes the test tell the truth, which is the first thing you need in order to improve it.</p>
+<p><strong>In real life</strong> it is a very common trap. A Princeton team collected <a href="https://reproducible.cs.princeton.edu/">errors of this kind from 41 papers reviewing 30 scientific fields</a>, affecting 648 studies.</p>
+<p class="fila cierre"><a class="boton boton-principal" href="../modulos/20-evaluacion.html">Learn more in module 20: Evaluation</a><a class="boton" href="lobos.html">Next case: The wolf and the snow</a></p></div></section>
+<p class="c-codigo"><a href="https://github.com/xFloki/ia-desde-dentro/tree/main/casos/examen">See the code for this case</a> (careful, the solution is in there)</p>
+</div>
+<nav class="final" aria-label="More cases"><div class="ancho"><a href="index.html"><span>All</span><b>All 18 cases</b></a><a href="lobos.html"><span>Next case</span><b>The wolf and the snow</b></a></div></nav>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../js/caso.js"></script>
+</body></html>

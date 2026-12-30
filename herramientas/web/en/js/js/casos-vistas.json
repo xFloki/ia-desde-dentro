@@ -1,0 +1,5 @@
+{
+ "${t}, según ${x}. Líneas: ${nombres}.": "${t}, by ${x}. Lines: ${nombres}.",
+ "${t}. De izquierda a derecha, ${x}; de abajo arriba, ${y}.": "${t}. Left to right, ${x}; bottom to top, ${y}.",
+ "imagen": "image"
+}
