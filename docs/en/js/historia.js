@@ -57,7 +57,8 @@ function charla(nodo, sugerencias, cuantas) {
   const forma = el("form", { className: "escribe" }, el("label", { htmlFor: "mensaje", textContent: T.escribe }), entrada, enviar);
   const chips = el("div", { className: "pide" }, ...sugerencias.map(s => el("button", { type: "button", className: "boton", textContent: s, onclick: () => mandar(s) })));
   const otra = el("button", { type: "button", className: "boton", textContent: T.otra, hidden: true, onclick: () => vaciar() });
-  lista.setAttribute("role", "log"); lista.tabIndex = 0; lista.setAttribute("aria-label", T.hablaCon(nombre())); estado.setAttribute("role", "status");
+  const registro = el("div", {}, lista); registro.setAttribute("role", "log"); // un <ol> no admite role="log"
+  lista.tabIndex = 0; lista.setAttribute("aria-label", T.hablaCon(nombre())); estado.setAttribute("role", "status");
   let anteriores = [], ocupado = false, tanda = 0;
   const vaciar = () => { tanda++; anteriores = []; lista.replaceChildren(); otra.hidden = true; };
   const decir = (quien, t, clase = "") => { const li = el("li", { className: clase }, el("span", { className: "quien", textContent: quien }), el("p", { textContent: t })); lista.append(li); lista.scrollTop = lista.scrollHeight; return li; };
@@ -76,7 +77,7 @@ function charla(nodo, sugerencias, cuantas) {
     finally { ocupado = false; enviar.disabled = false; otra.hidden = false; lista.scrollTop = lista.scrollHeight; }
   }
   forma.addEventListener("submit", e => { e.preventDefault(); mandar(entrada.value); });
-  nodo.replaceChildren(el("span", { className: "lamina-titulo", textContent: T.hablaCon(nombre()) }), estado, lista, forma, chips, el("p", { className: "fila" }, otra));
+  nodo.replaceChildren(el("span", { className: "lamina-titulo", textContent: T.hablaCon(nombre()) }), estado, registro, forma, chips, el("p", { className: "fila" }, otra));
   return { vaciar, contar: t => { estado.textContent = t; } };
 }
 

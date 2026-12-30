@@ -35,6 +35,12 @@ One animation per module that you move forward yourself, with something to drag 
 </tr>
 </table>
 
+## Build it step by step
+
+<a href="https://xfloki.github.io/ia-desde-dentro/en/guiados/"><img src="docs/readme/guiados.gif" width="100%" alt="A guided project: the learning function is completed and, beside it, the snake goes from crashing into the wall to eating."></a>
+
+Four projects in 23 steps: [the snake that learns](https://xfloki.github.io/ia-desde-dentro/en/guiados/serpiente.html), [Connect Four](https://xfloki.github.io/ia-desde-dentro/en/guiados/cuatro-en-raya.html), [the palette of your photo](https://xfloki.github.io/ia-desde-dentro/en/guiados/paleta.html) and [a digit reader](https://xfloki.github.io/ia-desde-dentro/en/guiados/lector-de-cifras.html). You write a few lines of Python in the browser and, right beside them, see what they do. At the end you take the whole program with you. [All the guided projects](guiados/README.md).
+
 ## Eighteen projects
 
 Complete programs that bring several modules together. Click one to try it on the website; the name takes you to its code and how it works. Your data never leaves the browser.

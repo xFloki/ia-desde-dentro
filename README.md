@@ -33,6 +33,12 @@ Una animación por módulo, que avanzas tú, con algo que arrastrar y un reto. Y
 </tr>
 </table>
 
+## Constrúyelo paso a paso
+
+<a href="https://xfloki.github.io/ia-desde-dentro/guiados/"><img src="docs/readme/guiados.gif" width="100%" alt="Un proyecto guiado: se completa la función que aprende y, al lado, la serpiente pasa de chocar contra la pared a comer."></a>
+
+Cuatro proyectos en 23 pasos: [la serpiente que aprende](https://xfloki.github.io/ia-desde-dentro/guiados/serpiente.html), [cuatro en raya](https://xfloki.github.io/ia-desde-dentro/guiados/cuatro-en-raya.html), [la paleta de tu foto](https://xfloki.github.io/ia-desde-dentro/guiados/paleta.html) y [un lector de cifras](https://xfloki.github.io/ia-desde-dentro/guiados/lector-de-cifras.html). Escribes unas líneas de Python en el navegador y, al lado, ves al momento lo que hacen. Al final te llevas el programa entero. [Todos los guiados](guiados/README.md).
+
 ## Dieciocho proyectos
 
 Programas completos que juntan varios módulos. Pulsa uno para probarlo en la web; el nombre lleva a su código y a cómo funciona. Tus datos no salen del navegador.
