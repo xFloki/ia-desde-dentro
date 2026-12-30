@@ -42,8 +42,9 @@ def test_el_arreglo_se_nota(slug, idioma):
 def test_las_muestras_son_de_este_codigo(slug, idioma):
     final = "" if idioma == "es" else ".en"
     guardada = json.loads((sala.SALIDA / f"{slug}-muestra{final}.json").read_text(encoding="utf-8"))
-    # Las cifras pueden bailar en el último decimal de un ordenador a otro: se comparan las letras.
-    letras = lambda m: re.sub(r'"pixeles": "[^"]*"|[-−\d.,]+', "", json.dumps(m, ensure_ascii=False))  # noqa: E731
+    # Las cifras pueden bailar en el último decimal de un ordenador a otro: se comparan las letras. Los puntos tampoco:
+    # una red que no ha aprendido nada da casi 0, y el redondeo decide a qué lado caen todos.
+    letras = lambda m: re.sub(r'"pixeles": "[^"]*"|"puntos": \[(\[[^]]*\](, )?)*\]|[-−\d.,]+', "", json.dumps(m, ensure_ascii=False))  # noqa: E731
     assert letras(guardada) == letras(sala.muestra(sala.leer(slug, idioma))), "ejecuta herramientas/sala_de_casos.py"
 
 
