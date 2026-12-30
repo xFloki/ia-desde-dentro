@@ -33,7 +33,7 @@ TEXTOS = {
         "datos": "33 módulos, 18 proyectos y una web donde tocarlo todo",
         "ventana": "GPT del curso, entrenado con el Quijote",
         "siguiente": "¿Qué letra va ahora?",
-        "botones": {"web": "Abrir la web", "empezar": "Empezar por el 1", "historia": "Modo historia"},
+        "botones": {"web": "Abrir la web", "empezar": "Empezar el curso", "historia": "Modo historia"},
     },
     "en": {
         "titulo": "AI from the inside",
@@ -41,7 +41,7 @@ TEXTOS = {
         "datos": "33 modules, 18 projects and a website to play with it all",
         "ventana": "The course's GPT, trained on Don Quixote",
         "siguiente": "Which letter comes next?",
-        "botones": {"web": "Open the website", "empezar": "Start with module 1", "historia": "Story mode"},
+        "botones": {"web": "Open the website", "empezar": "Start the course", "historia": "Story mode"},
     },
 }
 
@@ -152,7 +152,7 @@ def boton(texto: str, principal: bool) -> str:
 WEB = "https://xfloki.github.io/ia-desde-dentro/"
 
 
-def galeria(idioma: str, por_fila: int = 3) -> str:
+def galeria(idioma: str, por_fila: int = 2) -> str:
     """La rejilla de proyectos: GIF que lleva a probarlo en la web, nombre que lleva al código."""
     lista = json.loads((RAIZ / "herramientas" / "web" / "readme.json").read_text(encoding="utf-8"))["proyectos"]
     web = WEB + ("" if idioma == "es" else "en/")
@@ -161,7 +161,7 @@ def galeria(idioma: str, por_fila: int = 3) -> str:
         readme = "README.md" if idioma == "es" else "README.en.md"
         titulo = (RAIZ / "proyectos" / slug / readme).read_text(encoding="utf-8").split("\n", 1)[0].lstrip("# ").strip()
         frase = es if idioma == "es" else en
-        celdas.append(f'<td width="33%" valign="top"><a href="{web}proyectos/{slug}.html"><img src="docs/readme/proyectos/{slug}.gif" '
+        celdas.append(f'<td width="50%" valign="top"><a href="{web}proyectos/{slug}.html"><img src="docs/readme/proyectos/{slug}.gif" '
                       f'width="100%" alt="{escape(titulo)}: {escape(frase)}"></a><br><b><a href="proyectos/{slug}/{readme}">{escape(titulo)}</a></b>'
                       f'<br>{escape(frase)}</td>')
     # Una tabla por fila: GitHub pinta de gris las filas pares de cada tabla.
