@@ -19,6 +19,15 @@ python proyectos/corrige-mis-faltas/corrector.py "tambien quiero hechar una sies
 python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arregla y cuántas estropea? Unos segundos
 ```
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestro, hecho desde cero. No es una red: es una lista de palabras con las veces que sale cada una. |
+| ¿Con qué aprendió? | Con el Quijote y los textos de este curso, unas 149.000 palabras. De lo que escribes no aprende. |
+| ¿Qué sabe hacer? | Cambiar cada palabra que no conoce por la más probable de las que sí. |
+| ¿Por qué falla? | Una palabra correcta que nunca ha leído le parece una falta. Y no mira la frase, solo cada palabra. |
+
 ## Cómo funciona
 
 Es la idea con la que se hicieron los correctores durante décadas: un **canal con ruido**. Imagina que pensaste una palabra y, al escribirla, el teclado o la ortografía la estropearon. El corrector busca la palabra que con más probabilidad pensaste. Para eso multiplica dos cosas.

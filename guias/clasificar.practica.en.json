@@ -1,0 +1,22 @@
+{
+ "porcentajes": {
+  "titulo": "From scores to percentages",
+  "enunciado": "Write `porcentajes(notas)` (percentages of scores), the softmax: it takes a list of scores and returns positive numbers that add up to 1. Compute the exponential of each score and divide by the sum of them all.",
+  "pista": "`np.exp(notas)` takes the exponential of all of them at once. Huge scores go off the scale: subtract the largest first, `notas - notas.max()`. The result does not change, because only the differences matter.",
+  "pruebas": [
+   "Equal scores, equal shares",
+   "A lead of log(3) means winning three to one",
+   "It copes with huge scores"
+  ]
+ },
+ "confusiones": {
+  "titulo": "What it mixes up",
+  "enunciado": "Write `confusiones(real, dicho, n)`: an `n` × `n` table where the row is what it was, the column is what the model said, and each cell holds how many times that happened. The options are numbers from 0 to `n - 1`.",
+  "pista": "Go through both lists at once with `zip(real, dicho)` and add 1 to `tabla[r, d]`. Mind the order: what it was comes first.",
+  "pruebas": [
+   "If everything is right, only the diagonal counts",
+   "The row is what it was and the column what it said"
+  ],
+  "inicial": "import numpy as np\n\ndef confusiones(real, dicho, n):\n    tabla = np.zeros((n, n), int)\n    # Add 1 to the right cell, for each example.\n    ...\n    return tabla\n\nprint(confusiones([0, 0, 1, 2], [0, 1, 1, 0], 3))"
+ }
+}

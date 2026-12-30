@@ -22,6 +22,15 @@ python proyectos/pagina-mas-importante/pagerank.py --examen        # ¿cuadran l
 
 With this course, the [transformer](../../modulos/07-transformer/README.en.md) module comes first, with 13.3% of the visits: almost everything that comes after it takes it as read.
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | The program is ours. The idea is PageRank, the one Google started with. There is no network. |
+| What did it learn from? | It does not learn. It does the sums with the links you give it. |
+| What can it do? | Rank pages by who links to whom. |
+| Why does it fail? | It does not read what they say. A link that criticises a page counts the same as one that recommends it. |
+
 ## How it works
 
 **A surfer who clicks at random.** Imagine someone who opens a page, chooses one of its links at random, clicks it, and so on without stopping. Now and then, 15 clicks out of every 100, they get bored and jump to any page at all. After a huge number of clicks, on which page will they have spent the most time? That is the most important one.

@@ -30,6 +30,15 @@ aplicación      10%  ███
 Decisión: reparto
 ```
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. It is not a network: it adds up the weight of each word and each piece of a word. |
+| What did it learn from? | From 180 example messages, made up for this course, each with its team. It also learns if you correct it. |
+| What can it do? | Share out 100% among five teams, or among the labels you choose. |
+| Why does it fail? | It reads words, not intentions. And a message that belongs to no team is given to one anyway. |
+
 ## How it works
 
 Each message is turned into a list of features: its words, its pairs of words and its pieces of three to five letters. The pieces give "devolver" (to return) and "devolución" (a return) something in common. Each feature weighs more the more often it appears in the message and less the more often it appears in the others (TF-IDF). Those that appear in only one message are discarded. Then a logistic regression learns how hard each one pushes towards each label. The gradient fits in two lines:

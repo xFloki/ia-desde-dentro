@@ -20,6 +20,15 @@ python proyectos/lee-tu-letra/cifras.py --entrenar   # empieza de cero, unos 4 m
 
 La primera vez descarga MNIST, 70.000 cifras escritas a mano por empleados del censo y estudiantes de instituto de Estados Unidos (11 MB).
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestra, montada y entrenada desde cero con [`minia`](../../minia/README.md) en unos cuatro minutos. |
+| ¿Con qué aprendió? | Con cifras escritas a mano por otras personas, de una colección pública llamada MNIST. De las tuyas no aprende. |
+| ¿Qué sabe hacer? | Repartir el 100 % entre las diez cifras, del 0 al 9. |
+| ¿Por qué falla? | Si dibujas una letra o una cara, dirá un número. Y si tu cifra no se parece a las que vio, también falla. |
+
 ## Cómo funciona
 
 Es una red convolucional ([módulo 3](../../modulos/03-arquitecturas-clasicas/README.md)) con 19.306 parámetros:

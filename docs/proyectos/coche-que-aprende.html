@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Coches que aprenden a conducir</h1>
 <p class="pregunta">Ochenta coches que empiezan estrellándose y en unas pocas generaciones dan la vuelta solos, sin que nadie les explique nada.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M46,34 C90,12 170,14 200,40 S196,88 150,84 S110,96 122,116 S52,126 34,96 S24,46 46,34 Z" fill="none" style="stroke:var(--linea-fuerte);stroke-width:26"/><path d="M46,34 C90,12 170,14 200,40 S196,88 150,84 S110,96 122,116 S52,126 34,96 S24,46 46,34 Z" fill="none" style="stroke:var(--fondo);stroke-width:21"/><rect x="112" y="13" width="22" height="11" rx="3" class="gg"/><rect x="78" y="16" width="18" height="9" rx="2" class="f1" transform="rotate(-10 87 20)"/><rect x="56" y="24" width="18" height="9" rx="2" class="f1" transform="rotate(-22 65 28)"/><path d="M136,18 L176,22 M136,18 L172,32 M136,18 L166,12" class="l4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#sabe-conducir-o-se-sabe-el-circuito">¿Sabe conducir, o se sabe el circuito?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#sabe-conducir-o-se-sabe-el-circuito">¿Sabe conducir, o se sabe el circuito?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Dibuja tu circuito y míralos aprender.</p>
 <figure class="lamina" data-lab="coches"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -42,6 +42,33 @@ python proyectos/coche-que-aprende/coche.py --examen                     # ¿sab
 generación   5   el mejor da  0.71 vueltas   ██████
 generación  10   el mejor da  1.64 vueltas   █████████████</code></pre>
 <p>Entre la generación 5 y la 10 uno descubre cómo tomar la curva que los mataba a todos. En la siguiente, sus hijos ya la saben.</p>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>Nuestra, hecha desde cero. Cada coche es una red de 90 números, y no usa ningún modelo ni datos de nadie.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Conduciendo. No ve ejemplos: ochenta coches lo intentan y se copian, con pequeños cambios, los que más lejos llegan.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Convertir ocho datos (siete distancias y su velocidad) en volante y pedal.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Solo le importa llegar lejos, así que da volantazos. Y según cómo empiece, a veces se queda atascado en una curva.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p><strong>Qué ve.</strong> Siete sensores miden cuánta carretera queda en siete direcciones. El octavo dato es su velocidad. No ve el circuito desde arriba ni sabe por dónde va.</p>
 <p><strong>Qué decide.</strong> Una red de ocho neuronas convierte esos ocho números en dos: cuánto gira el volante y cuánto pisa el pedal. Son 90 números en total. Un coche es esos 90 números, y nada más.</p>
@@ -127,6 +154,6 @@ toca = rng.random(hijos.shape) &lt; <span class="cod-n">0.3</span>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/coches.js"></script>
 </body></html>

@@ -703,3 +703,30 @@ Pega cada bloque tal cual. Las rutas son relativas al README de cada módulo.
   <img alt="La observación entra en un modelo que predice el estado siguiente. Con él se imaginan tres planes de tres acciones, con resultados 3, 8 y 5. Se elige el plan 2, se ejecuta solo su primera acción en el mundo real y lo que pasa de verdad vuelve como observación y como dato para mejorar el modelo." src="../../docs/diagramas/33-modelo-del-mundo-claro.svg" width="640">
 </picture>
 ```
+
+## adivina-mi-dibujo · Las cincuenta cosas que conoce
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/adivina-cincuenta-cosas-oscuro.svg">
+  <img alt="Cincuenta dibujos sencillos hechos a mano, cada uno con su nombre debajo: avión, manzana, plátano, bicicleta, pájaro, libro, mariposa, cactus, vela, coche, castillo, gato y así hasta cincuenta." src="../../docs/diagramas/adivina-cincuenta-cosas-claro.svg" width="640">
+</picture>
+```
+
+## guia-empieza-aqui · Unas dentro de otras
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/guia-tipos-de-ia-oscuro.svg">
+  <img alt="Cuatro recuadros, uno dentro de otro. Inteligencia artificial: también reglas escritas a mano, como un ajedrez clásico. Dentro, aprendizaje automático: aprende de ejemplos, como un filtro de correo basura. Dentro, redes neuronales: capas de cuentas sencillas, como la que adivina dibujos. Dentro, modelos de lenguaje: continúan un texto, como los que hay en ChatGPT." src="../../docs/diagramas/guia-tipos-de-ia-claro.svg" width="640">
+</picture>
+```
+
+## guia-empieza-aqui · Entrenar y usar
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/guia-entrenar-y-usar-oscuro.svg">
+  <img alt="Entrenar, una vez: muchos ejemplos pasan por la red, se mide cuánto falla, se corrigen sus números y se repite. El resultado es un archivo de números. Usar, cada vez: tu dibujo entra en la red, que usa ese archivo sin cambiarlo, y sale una respuesta." src="../../docs/diagramas/guia-entrenar-y-usar-claro.svg" width="640">
+</picture>
+```

@@ -2,6 +2,8 @@
 
 ¿Qué significa que una máquina aprenda? Que ajusta unos números hasta que sus predicciones fallan poco, incluso con datos que no ha visto.
 
+¿Es lo primero que lees sobre IA? Pasa antes por [Empieza aquí](../../guias/empieza-aqui.md), sin fórmulas ni código.
+
 ## La idea
 
 Quieres estimar el precio de un piso a partir de sus metros. Podrías escribir la regla a mano: «40.000 € fijos más 3.000 € por metro». O puedes enseñarle 80 pisos ya vendidos a un programa y dejar que encuentre él esos dos números.

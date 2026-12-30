@@ -20,6 +20,15 @@ python proyectos/paleta-de-tu-foto/paleta.py mi-foto.png -k 6    # la paleta y m
 python proyectos/paleta-de-tu-foto/paleta.py --examen            # ¿cuánto se pierde con pocos colores?
 ```
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. There is no network and nothing trained beforehand. |
+| What did it learn from? | Only from your photo, on the spot. Nobody tells it which colours to look for. |
+| What can it do? | Group the pixels that look alike and give the average colour of each group. |
+| Why does it fail? | Colours that take up little space get lost, even if they catch your eye. |
+
 ## How it works
 
 **Each pixel is a point.** Its red, green and blue are three numbers from 0 to 255, so each pixel is a point in a cube. The pixels of an orange sky are together in one corner; those of the sea, in another.

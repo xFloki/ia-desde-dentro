@@ -32,6 +32,15 @@ El error E-417 significa que un pedido no tiene coordenadas válidas. Se resuelv
 > [!IMPORTANT]
 > Con `--claude`, los fragmentos encontrados se envían al servicio de Anthropic. No lo uses con documentos que no puedan salir de tu equipo. Para eso están los [modelos locales](../../README.md#con-un-modelo-de-verdad).
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | El buscador es nuestro. En la web no hay ninguna red. En tu ordenador puedes añadirle un modelo de fuera, como Claude, para que redacte. |
+| ¿Con qué aprendió? | No aprende. Lee tus documentos en el momento y cuenta palabras. |
+| ¿Qué sabe hacer? | Encontrar la frase que mejor responde y enseñarte dónde está. |
+| ¿Por qué falla? | Busca palabras, no significados. Si preguntas con otras distintas a las del texto, puede no encontrarlo. |
+
 ## Cómo funciona
 
 1. **Trocear.** Un trozo por párrafo, con el camino de títulos que lleva hasta él y su número de línea.

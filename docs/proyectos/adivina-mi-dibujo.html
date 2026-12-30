@@ -31,13 +31,42 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Dibuja y lo adivina</h1>
 <p class="pregunta">Te pide que dibujes un gato y tienes veinte segundos para que una red pequeña lo reconozca. Mira cada trazo mientras lo haces y va cambiando de opinión.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" style="stroke:var(--tinta)"><path d="M48,58 L44,24 L68,40 Q86,34 104,40 L128,24 L124,58 Q134,100 86,112 Q38,100 48,58"/><path d="M70,66 v5 M102,66 v5 M82,84 l4,4 l4,-4"/><path d="M34,82 L16,78 M34,92 L16,96 M138,82 L156,78"/></g><rect x="176" y="34" width="50" height="11" style="fill:var(--marcador)"/><rect x="176" y="58" width="16" height="11" style="fill:var(--linea-fuerte)"/><rect x="176" y="82" width="8" height="11" style="fill:var(--linea-fuerte)"/><rect x="172" y="28" width="2.5" height="70" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#cuanto-acierta">Cuánto acierta</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#cuanto-acierta">Cuánto acierta</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Dibuja, y la red intenta adivinarlo.</p>
 <figure class="lamina" data-lab="adivina"><p>Este laboratorio necesita JavaScript.</p></figure>
 <p>Tus dibujos no salen del navegador. En tu ordenador puedes ver los de otras personas y repetir el examen:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/adivina-mi-dibujo/adivinar.py --ver gato    # tres gatos, y qué ve la red
 python proyectos/adivina-mi-dibujo/adivinar.py               # cuánto acierta (descarga 25 MB la primera vez)</code></pre>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>Nuestra, montada y entrenada desde cero con <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/minia/README.md"><code>minia</code></a>. De Google son solo los dibujos con los que aprendió. No se conecta a ninguna IA de fuera.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Con 290.000 dibujos de personas que jugaron a «Quick, Draw!», cada uno con su nombre. De los tuyos no aprende.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Repartir el 100 % entre cincuenta cosas, las de la lámina de abajo. Ninguna más.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Conoce la forma en que casi todo el mundo dibuja cada cosa. Si la tuya es distinta, o no está en la lista, dirá la que más se le parezca.</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Lo básico"><img class="solo-claro" src="../diagramas/adivina-cincuenta-cosas-claro.svg" alt="Cincuenta dibujos sencillos hechos a mano, cada uno con su nombre debajo: avión, manzana, plátano, bicicleta, pájaro, libro, mariposa, cactus, vela, coche, castillo, gato y así hasta cincuenta." width="640" height="760" loading="lazy"><img class="solo-oscuro" src="../diagramas/adivina-cincuenta-cosas-oscuro.svg" alt="Cincuenta dibujos sencillos hechos a mano, cada uno con su nombre debajo: avión, manzana, plátano, bicicleta, pájaro, libro, mariposa, cactus, vela, coche, castillo, gato y así hasta cincuenta." width="640" height="760" loading="lazy"></div></figure>
+<p>Son dibujos reales del juego, uno por cosa: uno típico de los que la red tiene claros.</p>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p><strong>Aprende de un juego.</strong> En 2016 Google publicó «Quick, Draw!», que pedía dibujar algo en veinte segundos. Lo jugaron millones de personas y los dibujos se publicaron. Esta red ha visto 290.000, de cincuenta cosas, durante 35 minutos de entrenamiento en un ordenador normal.</p>
 <p><strong>Del trazo a 28×28 números.</strong> El dibujo se encaja en un cuadrado pequeño, y a cada punto se le pone un valor según lo cerca que le pase la línea. Da igual que dibujes grande, pequeño o en una esquina.</p>
@@ -102,6 +131,6 @@ python proyectos/adivina-mi-dibujo/adivinar.py               # cuánto acierta (
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/adivina.js"></script>
 </body></html>

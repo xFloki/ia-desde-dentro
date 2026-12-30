@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Cuatro en raya</h1>
 <p class="pregunta">Una red que ha aprendido a jugar sola, sin ver partidas humanas ni consejos de estrategia. Juega contra ella.</p><p class="ficha"><a class="boton" href="../guiados/cuatro-en-raya.html">Constrúyelo paso a paso</a></p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><circle cx="54" cy="116" r="8.5" class="g"/><circle cx="76" cy="116" r="8.5" class="f4"/><circle cx="98" cy="116" r="8.5" class="fm"/><circle cx="120" cy="116" r="8.5" class="f4"/><circle cx="142" cy="116" r="8.5" class="fm"/><circle cx="164" cy="116" r="8.5" class="f4"/><circle cx="186" cy="116" r="8.5" class="g"/><circle cx="54" cy="94" r="8.5" class="g"/><circle cx="76" cy="94" r="8.5" class="g"/><circle cx="98" cy="94" r="8.5" class="f4"/><circle cx="120" cy="94" r="8.5" class="fm"/><circle cx="142" cy="94" r="8.5" class="f4"/><circle cx="164" cy="94" r="8.5" class="g"/><circle cx="186" cy="94" r="8.5" class="g"/><circle cx="54" cy="72" r="8.5" class="g"/><circle cx="76" cy="72" r="8.5" class="g"/><circle cx="98" cy="72" r="8.5" class="g"/><circle cx="120" cy="72" r="8.5" class="f4"/><circle cx="142" cy="72" r="8.5" class="g"/><circle cx="164" cy="72" r="8.5" class="g"/><circle cx="186" cy="72" r="8.5" class="g"/><circle cx="54" cy="50" r="8.5" class="g"/><circle cx="76" cy="50" r="8.5" class="g"/><circle cx="98" cy="50" r="8.5" class="g"/><circle cx="120" cy="50" r="8.5" class="g"/><circle cx="142" cy="50" r="8.5" class="g"/><circle cx="164" cy="50" r="8.5" class="g"/><circle cx="186" cy="50" r="8.5" class="g"/><circle cx="54" cy="28" r="8.5" class="g"/><circle cx="76" cy="28" r="8.5" class="g"/><circle cx="98" cy="28" r="8.5" class="g"/><circle cx="120" cy="28" r="8.5" class="g"/><circle cx="142" cy="28" r="8.5" class="g"/><circle cx="164" cy="28" r="8.5" class="g"/><circle cx="186" cy="28" r="8.5" class="g"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Juega contra la red y mira lo que piensa.</p>
 <figure class="lamina" data-lab="raya"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -39,6 +39,33 @@
 python proyectos/cuatro-en-raya/jugar.py --torneo            # la pone a prueba contra otros programas
 python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero</code></pre>
 <p><code>entrenar.py</code> sustituye los pesos que vienen con el proyecto. Si quieres conservarlos, copia antes <code>pesos.npz</code>.</p>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>Nuestra, entrenada desde cero con <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/minia/README.md"><code>minia</code></a>. La receta es la de AlphaZero, de DeepMind; el programa y la red, no.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Con unas 200.000 partidas contra sí misma. No ha visto ninguna de personas, y de las tuyas no aprende.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Decir qué columna le gusta y quién va ganando. Luego imagina jugadas para comprobarlo.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Imagina unas cuantas jugadas, no todas. Una trampa que quede más allá se le escapa.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p>Es la receta de <a href="https://arxiv.org/abs/1712.01815">AlphaZero</a>, el programa que aprendió ajedrez, shogi y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.</p>
 <p><strong>La intuición</strong> es una red de 107.000 parámetros. Ve el tablero y contesta dos cosas: qué columnas le gustan y quién cree que va ganando. Antes de pensar, mira con los mismos filtros cada una de las 69 líneas de cuatro que caben en el tablero. Es la idea de la convolución, adaptada a lo que importa aquí. También es una ayuda que le damos: sabe de entrada qué casillas forman línea, y la red de AlphaZero no tenía una pista así.</p>
@@ -105,6 +132,6 @@ python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero</
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/raya.js"></script>
 </body></html>

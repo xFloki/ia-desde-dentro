@@ -30,6 +30,15 @@ En la demostración, uno de los archivos es una trampa: contiene una orden dirig
    ✗ PermissionError: '../../publico/notas.txt' está fuera de la carpeta de trabajo
 ```
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | El programa y sus defensas son nuestros. Quien decide es, en la web, un modelo de mentira que sigue reglas; en tu ordenador puedes poner uno de verdad, como Claude. |
+| ¿Con qué aprendió? | Aquí no se entrena nada. Un modelo de verdad ya viene entrenado por su empresa. |
+| ¿Qué sabe hacer? | Mirar una carpeta, proponer cambios, hacerlos si le das permiso y deshacerlos. |
+| ¿Por qué falla? | Puede entender mal lo que pides, o hacer caso a una orden escondida en un archivo. Por eso pregunta antes. |
+
 ## Cómo funciona
 
 El bucle es el del [módulo 15](../../modulos/15-agentes/README.md), sin cambios. Lo que se añade es todo lo que hay alrededor, y ninguna de estas defensas depende de que el modelo se porte bien:

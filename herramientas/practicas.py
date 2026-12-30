@@ -13,24 +13,28 @@ PRESENTACION = ("Escribe el código aquí mismo: no hay que instalar nada. «Eje
                 "corrige. Python se descarga la primera vez que pulsas.")
 
 
+GUIAS = {"clasificar": "00"}  # las guías con ejercicios, y el número con que se guardan
+
+
 def leer_practica(slug: str, idioma: str = "es") -> list[dict]:
-    """Los ejercicios de un módulo, con su identificador completo: «05/coseno».
+    """Los ejercicios de un módulo, con su identificador completo: «05/coseno». Los de una guía están en
+    `guias/nombre.practica.py`.
 
     La traducción va al lado, en `practica.en.json`: {"coseno": {"titulo": …, "enunciado": …, "pista": …, "pruebas": […]}}.
     `pruebas` lleva solo los textos, en el mismo orden. Lo que falte sale en español.
     """
-    ruta = RAIZ / "modulos" / slug / "practica.py"
+    ruta = RAIZ / "guias" / f"{slug}.practica.py" if slug in GUIAS else RAIZ / "modulos" / slug / "practica.py"
     if not ruta.exists():
         return []
     ejercicios = runpy.run_path(str(ruta))["EJERCICIOS"]
-    otro = ruta.with_name(f"practica.{idioma}.json")
+    otro = ruta.with_name(f"{ruta.stem}.{idioma}.json")
     traducido = json.loads(otro.read_text(encoding="utf-8")) if otro.exists() else {}
     lista = []
     for e in ejercicios:
         t = {**e, **traducido.get(e["id"], {})}
         textos = traducido.get(e["id"], {}).get("pruebas", [texto for texto, _ in e["pruebas"]])
         t["pruebas"] = [[texto, codigo] for texto, (_, codigo) in zip(textos, e["pruebas"], strict=True)]
-        lista.append({**t, **{c: t[c].strip("\n") for c in CAMPOS}, "id": f'{slug[:2]}/{e["id"]}'})
+        lista.append({**t, **{c: t[c].strip("\n") for c in CAMPOS}, "id": f'{GUIAS.get(slug, slug[:2])}/{e["id"]}'})
     return lista
 
 

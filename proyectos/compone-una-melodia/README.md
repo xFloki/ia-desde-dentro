@@ -22,6 +22,15 @@ python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe mú
 
 La primera vez descarga las partituras (0,6 MB). El examen tarda un par de minutos.
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestra, entrenada desde cero. Es el mismo GPT del [módulo 7](../../modulos/07-transformer/README.md), con notas en vez de letras. |
+| ¿Con qué aprendió? | Con 915 piezas de música tradicional inglesa, escocesa e irlandesa, durante doce minutos. |
+| ¿Qué sabe hacer? | Calcular qué nota o qué acorde puede venir después. |
+| ¿Por qué falla? | Solo recuerda unos ocho compases, así que divaga. Y todo lo lleva al único estilo que conoce. |
+
 ## Cómo funciona
 
 **La música se escribe como un texto.** Cada nota es una palabra que dice su altura y lo que dura: `67:12` es un Sol que dura una negra. También son palabras los acordes, la barra que separa los compases y «fin». Una canción es una lista de esas palabras. Aquí son los tokens del [módulo 4](../../modulos/04-tokenizacion/README.md), elegidos a mano.

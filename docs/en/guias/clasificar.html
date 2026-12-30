@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classifying | ia desde dentro</title>
+<meta name="description" content="Where do the percentages come from when a network says &quot;cat, 87%&quot;? From giving each option a score and sharing out 100% among them all. It goes well after Learning from data and before Neural networks.">
+<meta property="og:title" content="Classifying | ia desde dentro"><meta property="og:description" content="Where do the percentages come from when a network says &quot;cat, 87%&quot;? From giving each option a score and sharing out 100% among them all. It goes well after Learning from data and before Neural networks.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css"><link rel="stylesheet" href="../../estilo/labs.css"><link rel="stylesheet" href="../../estilo/editor.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/guias/clasificar.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/guias/clasificar.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/guias/clasificar.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Sections">
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html">Step by step</a>
+  <a href="../historia/index.html">Story</a>
+  <a href="../casos/index.html">Cases</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../../guias/clasificar.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Guide</p><h1>Classifying</h1>
+<p class="pregunta">Where do the percentages come from when a network says "cat, 87%"? From giving each option a score and sharing out 100% among them all. It goes well after <a href="../modulos/01-aprender-de-datos.html">Learning from data</a> and before <a href="../modulos/02-redes-neuronales.html">Neural networks</a>.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path class="lh" d="M118,8 L112,66 L16,92 M112,66 L222,112"/><circle class="f3" cx="63" cy="54" r="5"/><circle class="f3" cx="48" cy="51" r="5"/><circle class="f3" cx="58" cy="37" r="5"/><circle class="f3" cx="90" cy="42" r="5"/><circle class="f3" cx="61" cy="48" r="5"/><circle class="f3" cx="79" cy="40" r="5"/><circle class="f3" cx="71" cy="29" r="5"/><circle class="f3" cx="56" cy="35" r="5"/><circle class="f3" cx="42" cy="23" r="5"/><path class="f4" d="M76,91 l6,11 h-12z"/><path class="f4" d="M97,90 l6,11 h-12z"/><path class="f4" d="M101,79 l6,11 h-12z"/><path class="f4" d="M99,97 l6,11 h-12z"/><path class="f4" d="M111,85 l6,11 h-12z"/><path class="f4" d="M94,72 l6,11 h-12z"/><path class="f4" d="M92,70 l6,11 h-12z"/><path class="f4" d="M79,106 l6,11 h-12z"/><path class="f4" d="M67,103 l6,11 h-12z"/><rect class="f1" x="178" y="38" width="10" height="10"/><rect class="f1" x="180" y="47" width="10" height="10"/><rect class="f1" x="189" y="38" width="10" height="10"/><rect class="f1" x="164" y="34" width="10" height="10"/><rect class="f1" x="158" y="41" width="10" height="10"/><rect class="f1" x="161" y="53" width="10" height="10"/><rect class="f1" x="145" y="29" width="10" height="10"/><rect class="f1" x="159" y="18" width="10" height="10"/><rect class="f1" x="202" y="15" width="10" height="10"/><circle class="fm" cx="118" cy="64" r="10"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this guide"><ol><li><a href="#the-idea">The idea</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#laboratorio">Lab</a></li><li><a href="#in-the-code">In the code</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#practica">Practice</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#further-reading">Further reading</a></li></ol></nav>
+<article class="cuerpo"><h2 id="the-idea">The idea</h2>
+<p>In module 1 the model gave a number: the price of a flat. Often you do not want a number but a choice. Is this email spam? Which digit did you write? Is it a cat or a rabbit? That is <strong>classifying</strong>.</p>
+<p>You have a piece of fruit and can only measure its width and its length. Is it a lemon, a mandarin or an orange? A lemon is usually long; a mandarin, squat; an orange, big and round. Nobody tells the program that. It sees 300 pieces of fruit with their names and finds it by itself.</p>
+<fieldset class="pregunta-caja" data-correcta="c"><legend>Before you read on, place your bet. The program has only seen lemons, mandarins and oranges. You give it an egg. What does it say?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>"I don't know"</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>33% for each fruit</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>That it is a lemon, fairly sure</span></label></div><div class="respuesta"><p>Lemon, with 88%. It is long and small, and of the three options that is the one that fits best. "None" is not on the list.</p></div></fieldset>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="first-scores">First, scores</h3>
+<p>The model gives each fruit a score. Each score is a sum, like the line in module 1, but with two measurements:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>z</mi><mo>&#x0003D;</mo><msub><mi>w</mi><mn>1</mn></msub><mo>&#x000B7;</mo><mtext>width</mtext><mo>&#x0002B;</mo><msub><mi>w</mi><mn>2</mn></msub><mo>&#x000B7;</mo><mtext>length</mtext><mo>&#x0002B;</mo><mi>b</mi></mrow></math></div>
+<p>Each fruit has its own <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mn>1</mn></msub></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mn>2</mn></msub></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math>. That is nine numbers in all. In the lemon's, width subtracts and length adds, because a lemon is narrow and long.</p>
+<p>A score can be any number, negative ones too. On its own it does not say much. What matters is how far ahead of the others it is.</p>
+<h3 id="then-percentages">Then, percentages</h3>
+<p>The <strong>softmax</strong> turns the scores into percentages. First it makes every number positive with the exponential, and then it divides each one by the sum of them all:</p>
+<div class="formula" tabindex="0" role="group" aria-label="Formula"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mi>k</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>k</mi></msub></mrow></msup></mrow><mrow><msub><mo>&#x02211;</mo><mi>j</mi></msub><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub></mrow></msup></mrow></mfrac></mrow></math></div>
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>k</mi></msub></mrow></math> is the score of option <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math>, and the sum below runs over all the options. With the scores of a fruit that is halfway between:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Then, percentages"><table>
+<thead>
+<tr>
+<td></td>
+<th class="num" scope="col">Lemon</th>
+<th class="num" scope="col">Mandarin</th>
+<th class="num" scope="col">Orange</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Score</td>
+<td class="num">0.0</td>
+<td class="num">−0.9</td>
+<td class="num">0.9</td>
+</tr>
+<tr>
+<td>Percentage</td>
+<td class="num">25%</td>
+<td class="num">10%</td>
+<td class="num">65%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two things follow from this, and they explain a lot. The percentages <strong>always add up to 100</strong>, so somebody always wins. And the exponential exaggerates: a lead of three points in the score already means winning by twenty to one.</p>
+<h3 id="laboratorio">Lab</h3>
+<p>Change the fruit and watch how the percentages are shared out.</p>
+<figure class="lamina" data-lab="frutas"><p>This lab needs JavaScript.</p></figure>
+<h3 id="how-it-learns">How it learns</h3>
+<p>Just like the line: it predicts, measures its mistake and corrects. The measure of the mistake is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>log</mi><mi>p</mi></mrow></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> is the percentage it gave to the right answer. If it gave it almost everything, the mistake is almost zero. If it gave it very little, it is enormous.</p>
+<p>The gradient turns out very simple: <strong>what it said minus what it should have said</strong>. If it gave lemon 25% and it was a lemon, 75% was missing, and the lemon's sums move towards that fruit.</p>
+<p>This model is called <strong>logistic regression</strong>. A neural network that classifies ends the same way: its first layers look for what to pay attention to, and the last one is exactly this. The one that <a href="../proyectos/adivina-mi-dibujo.html">guesses your drawing</a> gives fifty scores instead of three.</p>
+<h3 id="another-way-changing-your-mind-with-each-clue">Another way: changing your mind with each clue</h3>
+<p>You can also classify without a gradient, by counting. You start with what you believed before, and each clue changes it. This is <strong>Bayes' rule</strong>: multiply what you believed by how well the clue fits, and share it out so that it adds up to 100.</p>
+<p>You are handed a fruit with your eyes closed. Suppose nine out of ten lemons are long, but only three out of ten oranges and one mandarin in twenty. And that nine out of ten oranges smell of orange, half of the mandarins and one lemon in ten:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Another way: changing your mind with each clue"><table>
+<thead>
+<tr>
+<th scope="col">Clue</th>
+<th class="num" scope="col">Lemon</th>
+<th class="num" scope="col">Mandarin</th>
+<th class="num" scope="col">Orange</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td class="num">33%</td>
+<td class="num">33%</td>
+<td class="num">33%</td>
+</tr>
+<tr>
+<td>It is long</td>
+<td class="num">72%</td>
+<td class="num">4%</td>
+<td class="num">24%</td>
+</tr>
+<tr>
+<td>And it smells of orange</td>
+<td class="num">23%</td>
+<td class="num">6%</td>
+<td class="num">70%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second clue turns the first one round. This is how <a href="../proyectos/adivina-tu-animal.html">Guess your animal</a> works, with each of your answers, and <a href="../proyectos/adivina-el-idioma.html">Guess the language</a>, with each piece of a word.</p>
+<h2 id="in-the-code">In the code</h2>
+<pre class="terminal" tabindex="0"><code>python guias/clasificar.py</code></pre>
+<p>The whole program is in <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/guias/clasificar.py"><code>clasificar.py</code></a>. Learning takes four lines:</p>
+<pre tabindex="0"><code><span class="cod-k">for</span> _ <span class="cod-k">in</span> range(pasos):
+    error = porcentajes(z @ self.W + self.b) - correcta
+    self.W -= lr * z.T @ error / len(x)
+    self.b -= lr * error.mean(<span class="cod-n">0</span>)</code></pre>
+<p>With 600 new pieces of fruit it is right 94.8% of the time. But that number hides the most useful part, which is <strong>what it mixes up</strong>. To see it, you make a table with what each one was and what the model said, the <strong>confusion matrix</strong>:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: In the code"><table>
+<thead>
+<tr>
+<th scope="col">It was</th>
+<th class="num" scope="col">Said lemon</th>
+<th class="num" scope="col">Said mandarin</th>
+<th class="num" scope="col">Said orange</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lemon</td>
+<td class="num">188</td>
+<td class="num">5</td>
+<td class="num">7</td>
+</tr>
+<tr>
+<td>Mandarin</td>
+<td class="num">6</td>
+<td class="num">192</td>
+<td class="num">2</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td class="num">3</td>
+<td class="num">8</td>
+<td class="num">189</td>
+</tr>
+</tbody>
+</table></div>
+<p>The diagonal holds the right answers. Off it you can see which pairs give it trouble. In the drawing network, that same table says it mixes up cat with rabbit and moon with banana.</p>
+<h2 id="where-it-fails">Where it fails</h2>
+<p><strong>It always picks something.</strong> It shares out 100% among what it knows. For it to be able to say "none", you have to teach it examples of "none" too.</p>
+<p><strong>A high percentage is not a guarantee.</strong> It gives a 15 × 22 cm melon 100% orange. It has never seen anything like it, but it lies very far out in the direction of the oranges and the score shoots up. The 100% means "of these three, this one", not "I am sure that is what it is".</p>
+<p><strong>Asking for a minimum helps, and is not enough.</strong> If it only answers when it goes above 80%, it replies to 86% of the fruit and is right 98.8% of the time. A person looks at the doubtful ones. The egg and the melon still get through.</p>
+<p><strong>Being right a lot can be worth nothing.</strong> If only one fruit in a hundred is a mandarin, whoever never says "mandarin" is right 99% of the time. Look at the table, not just the total. It continues in <a href="../modulos/20-evaluacion.html">module 20</a> and in the case of <a href="../casos/fraude.html">the guard that never speaks up</a>.</p>
+<p><strong>It only separates with straight lines.</strong> With three clumps of points that is enough. For more tangled shapes you need a network, and that is what comes in <a href="../modulos/02-redes-neuronales.html">module 2</a>.</p>
+<h2 id="practica">Practice</h2>
+<p>Write the code right here: there is nothing to install. "Run" starts it and "Check" marks it. Python is downloaded the first time you press. The names in the code are in Spanish, like those of the course programs.</p>
+<h3 id="from-scores-to-percentages">From scores to percentages</h3>
+<p>Write <code>porcentajes(notas)</code> (percentages of scores), the softmax: it takes a list of scores and returns positive numbers that add up to 1. Compute the exponential of each score and divide by the sum of them all.</p>
+<div class="editor" data-practica="00/porcentajes"><pre><code>import numpy as np
+
+def porcentajes(notas):
+    ...
+
+print(porcentajes(np.array([0.0, -0.9, 0.9])))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<h3 id="what-it-mixes-up">What it mixes up</h3>
+<p>Write <code>confusiones(real, dicho, n)</code>: an <code>n</code> × <code>n</code> table where the row is what it was, the column is what the model said, and each cell holds how many times that happened. The options are numbers from 0 to <code>n - 1</code>.</p>
+<div class="editor" data-practica="00/confusiones"><pre><code>import numpy as np
+
+def confusiones(real, dicho, n):
+    tabla = np.zeros((n, n), int)
+    # Add 1 to the right cell, for each example.
+    ...
+    return tabla
+
+print(confusiones([0, 0, 1, 2], [0, 1, 1, 0], 3))</code></pre><noscript><p>The editor needs JavaScript.</p></noscript></div>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>
+<p>Add a fourth fruit, the grapefruit, of about 10 × 9 cm. What does it say about the melon now?</p>
+<details><summary>Hint</summary><p>Change <code>FRUTAS</code> (fruits) and <code>CENTROS</code> (centres), and the threes in the program to the number of fruits. The melon will still be something, with great confidence.</p></details>
+</li>
+<li>
+<p>Raise <code>VARIA</code> (how much they vary) to 1.2 so that the fruits look more alike. Does only the accuracy drop, or the confidence too?</p>
+<details><summary>Hint</summary><p>Look at part 3 of the program: how often it goes above 80%. A good classifier doubts more when the problem is harder.</p></details>
+</li>
+<li>
+<p>Teach it to say "none": add as a fourth class a hundred points scattered at random between 2 and 25 cm. What happens to the egg? And to the melon?</p>
+<details><summary>Hint</summary><p>The melon gets fixed, because it lies far from everything. The egg does not: this model only draws straight lines, and "none" surrounds the other fruits. For that you need a network like the one in module 2.</p></details>
+</li>
+</ol>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://doi.org/10.1111/j.2517-6161.1958.tb00292.x">The regression analysis of binary sequences</a> (Cox, 1958). One of the papers that shaped logistic regression.</li>
+<li><a href="https://arxiv.org/abs/1706.04599">On Calibration of Modern Neural Networks</a> (Guo et al., 2017). Many modern networks give percentages higher than how often they are right, and a simple way to correct it.</li>
+</ul></article></div>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/empieza-aqui.html">Start here</a></li><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script><script type="module" src="../labs/frutas.js"></script><script type="module" src="../js/editor.js"></script>
+</body></html>

@@ -20,6 +20,15 @@ python proyectos/lee-tu-letra/cifras.py --entrenar   # empieza de cero, unos 4 m
 
 The first time it downloads MNIST, 70,000 digits handwritten by census employees and secondary school students in the United States (11 MB).
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, built and trained from scratch with [`minia`](../../minia/README.en.md) in about four minutes. |
+| What did it learn from? | From digits handwritten by other people, in a public collection called MNIST. It does not learn from yours. |
+| What can it do? | Share out 100% among the ten digits, 0 to 9. |
+| Why does it fail? | If you draw a letter or a face, it will say a number. And if your digit does not look like the ones it saw, it fails too. |
+
 ## How it works
 
 It is a convolutional network ([module 3](../../modulos/03-arquitecturas-clasicas/README.en.md)) with 19,306 parameters:

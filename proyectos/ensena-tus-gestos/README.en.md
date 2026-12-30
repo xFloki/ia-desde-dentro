@@ -22,11 +22,20 @@ python proyectos/ensena-tus-gestos/gestos.py mis_fotos nueva.jpg   # ¿qué gest
 python proyectos/ensena-tus-gestos/gestos.py --examen              # cuántas fotos hacen falta
 ```
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. You train it, every time, and it uses no pre-trained network. |
+| What did it learn from? | From your camera images. It is one of the few projects that learn from you while you use them. |
+| What can it do? | Share out 100% among the gestures you have taught it. |
+| Why does it fail? | It looks at outlines and where they are. If you move, the background changes or someone else puts their hand there, it gets lost. |
+
 ## How it works
 
 **From the image to 288 numbers.** The image is shrunk to 48×48 in grey and divided into 36 zones. In each zone it measures how much edge there is in eight directions. It is a technique from 2005 called HOG, and there is nothing learned in it. It ignores the colours and almost all of the lighting: it only sees outlines. In the lab they are drawn below the camera.
 
-**From the numbers to the gesture.** A logistic regression ([module 1](../../modulos/01-aprender-de-datos/README.en.md)) is trained from scratch every time you teach it something. With a few dozen examples it takes an instant, and that is why it seems to learn live.
+**From the numbers to the gesture.** A logistic regression (the guide [Classifying](../../guias/clasificar.en.md)) is trained from scratch every time you teach it something. With a few dozen examples it takes an instant, and that is why it seems to learn live.
 
 **Why so little is enough.** The hard work, choosing what to look at, is already done. It is the same idea as using a large pretrained model and adding a small layer to it ([module 9](../../modulos/09-ajuste-fino/README.en.md)). Here the features were chosen by people. The normal thing today is for them to be chosen by a network that has seen millions of photos.
 

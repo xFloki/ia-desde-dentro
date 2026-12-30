@@ -26,6 +26,15 @@ generación  10   el mejor da  1.64 vueltas   ███████████�
 
 (It prints the best car of each generation and how many laps it does.) Between generation 5 and 10 one of them discovers how to take the bend that was killing them all. By the next one, its children already know how.
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. Each car is a network of 90 numbers, and it uses nobody else's model or data. |
+| What did it learn from? | By driving. It sees no examples: eighty cars try, and the ones that get furthest are copied with small changes. |
+| What can it do? | Turn eight numbers (seven distances and its speed) into steering wheel and pedal. |
+| Why does it fail? | It only cares about getting far, so it swerves. And depending on how it starts, it sometimes gets stuck at a bend. |
+
 ## How it works
 
 **What it sees.** Seven sensors measure how much road is left in seven directions. The eighth piece of data is its speed. It does not see the track from above and does not know where it is on it.

@@ -21,6 +21,15 @@ python proyectos/adivina-el-idioma/idiomas.py --examen                 # ¿con c
 
 El examen descarga los textos la primera vez (1,2 MB) y tarda unos segundos.
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestro, hecho desde cero. No es una red: son cuentas de trozos de palabra. |
+| ¿Con qué aprendió? | Con un solo texto por idioma, la Declaración de los Derechos Humanos. También aprende si le corriges, aunque poco. |
+| ¿Qué sabe hacer? | Elegir entre 17 idiomas de alfabeto latino. |
+| ¿Por qué falla? | Ha leído muy poco, y todo son leyes. Con frases cortas de todos los días confunde idiomas parecidos. |
+
 ## Cómo funciona
 
 **Ha leído un solo texto por idioma:** la Declaración Universal de los Derechos Humanos, que está traducida a casi todos. Son unas 1.700 palabras en cada uno.

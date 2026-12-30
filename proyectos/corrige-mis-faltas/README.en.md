@@ -21,6 +21,15 @@ python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arre
 
 If you do not know Spanish, copy these: "tambien" should be "también" (also), "hechar" is "echar" (to throw), and "asta" is almost always "hasta" (until).
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. It is not a network: it is a list of words with how many times each one appears. |
+| What did it learn from? | From Don Quixote and the Spanish texts of this course, about 149,000 words. It does not learn from what you write. |
+| What can it do? | Replace each word it does not know with the most likely one it does. |
+| Why does it fail? | A correct word it has never read looks like a mistake to it. And it does not look at the sentence, only at each word. |
+
 ## How it works
 
 It is the idea spelling correctors were built on for decades: a **noisy channel**. Imagine that you thought of a word and, as you wrote it, the keyboard or your spelling spoiled it. The corrector looks for the word you most probably had in mind. To do that it multiplies two things.

@@ -22,11 +22,20 @@ python proyectos/ensena-tus-gestos/gestos.py mis_fotos nueva.jpg   # ¿qué gest
 python proyectos/ensena-tus-gestos/gestos.py --examen              # cuántas fotos hacen falta
 ```
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestro, hecho desde cero. Lo entrenas tú, cada vez, y no usa ninguna red ya entrenada. |
+| ¿Con qué aprendió? | Con las imágenes de tu cámara. Es de los pocos proyectos que aprenden de ti mientras lo usas. |
+| ¿Qué sabe hacer? | Repartir el 100 % entre los gestos que le has enseñado. |
+| ¿Por qué falla? | Se fija en los contornos y en su sitio. Si te mueves, cambia el fondo o pone la mano otra persona, se pierde. |
+
 ## Cómo funciona
 
 **De la imagen a 288 números.** La imagen se encoge a 48×48 en gris y se parte en 36 zonas. En cada zona se mide cuánto borde hay en ocho direcciones. Es una técnica de 2005 llamada HOG, y no hay nada aprendido en ella. Ignora los colores y casi toda la luz: solo ve contornos. En el laboratorio se dibujan debajo de la cámara.
 
-**De los números al gesto.** Una regresión logística ([módulo 1](../../modulos/01-aprender-de-datos/README.md)) se entrena desde cero cada vez que enseñas algo. Con unas decenas de ejemplos tarda un instante, y por eso parece que aprende en directo.
+**De los números al gesto.** Una regresión logística (guía [Clasificar](../../guias/clasificar.md)) se entrena desde cero cada vez que enseñas algo. Con unas decenas de ejemplos tarda un instante, y por eso parece que aprende en directo.
 
 **Por qué basta con tan poco.** El trabajo difícil, elegir en qué fijarse, ya está hecho. Es la misma idea que usar un modelo grande ya entrenado y añadirle una capa pequeña ([módulo 9](../../modulos/09-ajuste-fino/README.md)). Aquí los rasgos los eligieron personas. Lo normal hoy es que los elija una red que ha visto millones de fotos.
 

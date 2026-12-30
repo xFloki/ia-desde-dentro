@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Cars that learn to drive</h1>
 <p class="pregunta">Eighty cars that start out crashing and within a few generations go round the track on their own, without anyone explaining anything to them.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M46,34 C90,12 170,14 200,40 S196,88 150,84 S110,96 122,116 S52,126 34,96 S24,46 46,34 Z" fill="none" style="stroke:var(--linea-fuerte);stroke-width:26"/><path d="M46,34 C90,12 170,14 200,40 S196,88 150,84 S110,96 122,116 S52,126 34,96 S24,46 46,34 Z" fill="none" style="stroke:var(--fondo);stroke-width:21"/><rect x="112" y="13" width="22" height="11" rx="3" class="gg"/><rect x="78" y="16" width="18" height="9" rx="2" class="f1" transform="rotate(-10 87 20)"/><rect x="56" y="24" width="18" height="9" rx="2" class="f1" transform="rotate(-22 65 28)"/><path d="M136,18 L176,22 M136,18 L172,32 M136,18 L166,12" class="l4"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#can-it-drive-or-does-it-know-the-track">Can it drive, or does it know the track?</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
+<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#the-basics">The basics</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#can-it-drive-or-does-it-know-the-track">Can it drive, or does it know the track?</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
 <article class="cuerpo"><h2 id="try-it">Try it</h2>
 <p id="laboratorio">Draw your own track and watch them learn.</p>
 <figure class="lamina" data-lab="coches"><p>This lab needs JavaScript.</p></figure>
@@ -42,6 +42,33 @@ python proyectos/coche-que-aprende/coche.py --examen                     # ¿sab
 generación   5   el mejor da  0.71 vueltas   ██████
 generación  10   el mejor da  1.64 vueltas   █████████████</code></pre>
 <p>(It prints the best car of each generation and how many laps it does.) Between generation 5 and 10 one of them discovers how to take the bend that was killing them all. By the next one, its children already know how.</p>
+<h2 id="the-basics">The basics</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: The basics"><table>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whose is it?</td>
+<td>Ours, made from scratch. Each car is a network of 90 numbers, and it uses nobody else's model or data.</td>
+</tr>
+<tr>
+<td>What did it learn from?</td>
+<td>By driving. It sees no examples: eighty cars try, and the ones that get furthest are copied with small changes.</td>
+</tr>
+<tr>
+<td>What can it do?</td>
+<td>Turn eight numbers (seven distances and its speed) into steering wheel and pedal.</td>
+</tr>
+<tr>
+<td>Why does it fail?</td>
+<td>It only cares about getting far, so it swerves. And depending on how it starts, it sometimes gets stuck at a bend.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="how-it-works">How it works</h2>
 <p><strong>What it sees.</strong> Seven sensors measure how much road is left in seven directions. The eighth piece of data is its speed. It does not see the track from above and does not know where it is on it.</p>
 <p><strong>What it decides.</strong> A network of eight neurons turns those eight numbers into two: how much to turn the wheel and how hard to press the pedal. That is 90 numbers in all. A car is those 90 numbers, and nothing else.</p>
@@ -127,6 +154,6 @@ toca = rng.random(hijos.shape) &lt; <span class="cod-n">0.3</span>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Start here</a></li><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/coches.js"></script>
 </body></html>

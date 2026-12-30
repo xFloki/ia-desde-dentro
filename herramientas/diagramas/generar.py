@@ -17,8 +17,9 @@ import parte2
 import parte3
 import parte4
 import parte5
+import parte6
 
-D = dict(sorted({**parte1.D, **parte2.D, **parte3.D, **parte4.D, **parte5.D}.items(), key=lambda d: d[0][:2]))
+D = dict(sorted({**parte1.D, **parte2.D, **parte3.D, **parte4.D, **parte5.D, **parte6.D}.items(), key=lambda d: d[0][:2]))
 
 
 def fragmento(ident, desc, base="../../docs/diagramas"):

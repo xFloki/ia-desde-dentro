@@ -326,7 +326,7 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
 <footer class="pie noche"><div class="ancho"><div><p class="lema">{MARCA}ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="{GITHUB}/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="{base}index.html#temario">Temario</a></li><li><a href="{base}index.html#proyectos">Proyectos</a></li><li><a href="{base}guiados/index.html">Proyectos paso a paso</a></li><li><a href="{base}historia/index.html">Modo historia</a></li><li><a href="{base}casos/index.html">Casos</a></li><li><a href="{base}laboratorios.html">Laboratorios</a></li><li><a href="{base}glosario.html">Glosario</a></li></ul>
-<ul><li><a href="{base}guias/proyecto-final.html">Proyecto final</a></li><li><a href="{base}guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="{GITHUB}">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="{base}guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="{base}guias/proyecto-final.html">Proyecto final</a></li><li><a href="{base}guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="{GITHUB}">Código en GitHub</a></li></ul></div></footer>
 {js}
 </body></html>
 """
@@ -377,18 +377,34 @@ def pagina_modulo(m: dict, modulos: list[dict], casos: list[dict]) -> str:
                    m["slug"], estilos=(["labs"] if p.labs else []) + (["editor"] if m["practica"] else []) + (["casos"] if suyos else []), guiones=guiones)
 
 
+def leer_guias_con_lab() -> list[dict]:
+    """Las guías que llevan laboratorio, para la página de laboratorios."""
+    guias = []
+    for ruta in sorted((RAIZ / "guias").glob("*.md")):
+        texto = idiomas.fuente(ruta).read_text(encoding="utf-8")
+        if ".en" not in ruta.name and (labs := re.findall(r"<!-- laboratorio: ([\w-]+)", texto)):
+            guias.append(dict(slug=ruta.stem, titulo=texto.split("\n", 1)[0].removeprefix("# "), lab=labs[0]))
+    return guias
+
+
 def pagina_guia(ruta: Path) -> str:
     titulo, resto = idiomas.fuente(ruta).read_text(encoding="utf-8").split("\n", 1)
     titulo = titulo.removeprefix("# ").strip()
     p = Pagina("guias")
     entradilla, _, cuerpo = resto.strip().partition("\n\n")
+    practica = practicas.leer_practica(ruta.stem, idiomas.actual) if ruta.stem in practicas.GUIAS else []
+    if practica:
+        antes, ejercicios, despues = re.split(r"(?m)^(## (?:Ejercicios|Exercises)\n)", cuerpo, maxsplit=1)
+        cuerpo = antes + practicas.apartado(practica, p.guardar) + ejercicios + despues
     cuerpo, indice = poner_ids(p.convertir(cuerpo))
     texto = p.convertir(entradilla).replace("<p>", '<p class="pregunta">', 1)
     contenido = f"""{cabecera(titulo, texto, "Guía", dibujo("guia-" + ruta.stem))}
 <div class="ancho leccion">
 <nav class="indice" aria-label="En esta guía"><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in indice)}</ol></nav>
 <article class="cuerpo">{cuerpo}</article></div>"""
-    return armazon(f"{titulo} | ia desde dentro", sin_etiquetas(p.convertir(entradilla)), contenido, "../")
+    return armazon(f"{titulo} | ia desde dentro", sin_etiquetas(p.convertir(entradilla)), contenido, "../",
+                   estilos=(["labs"] if p.labs else []) + (["editor"] if practica else []),
+                   guiones=[f"labs/{x}.js" for x in p.labs] + (["js/editor.js"] if practica else []))
 
 
 def leer_proyectos() -> list[dict]:
@@ -708,7 +724,16 @@ def pagina_glosario(modulos: list[dict]) -> str:
 def pagina_laboratorios(modulos: list[dict], proyectos: list[dict]) -> str:
     textos = idiomas.traducir_todo(json.loads((PLANTILLAS / "laboratorios.json").read_text(encoding="utf-8")))
     filas, temas = [], {}
+    for g in leer_guias_con_lab():  # van con los fundamentos
+        temas_guia = temario()["bloques"][0][0]
+        titulo, frase, otras = textos[g["lab"]]
+        filas.append(f'<li data-lab-ficha="{g["lab"]}" data-tema="{temas_guia}" data-busca="{otras}"><a href="guias/{g["slug"]}.html#laboratorio">{dibujo(g["lab"])}<b>{titulo}</b></a><p>{frase}</p>'
+                     f'<p class="de">De la guía {g["titulo"]}</p></li>')
+        temas[temas_guia] = temas.get(temas_guia, 0) + 1
+    de_guias, filas = filas, []
     for m in proyectos + modulos:  # primero lo más vistoso
+        if m["lab"] == "red":  # la guía de clasificar va entre el módulo 1 y el 2
+            filas += de_guias
         if m["lab"]:
             tema = next(b[0] for b in temario()["bloques"] if b[2] <= m["n"] <= b[3]) if "n" in m else idiomas.traducir("Proyectos")
             temas[tema] = temas.get(tema, 0) + 1
@@ -809,7 +834,9 @@ def datos_practica(modulos: list[dict]) -> dict[str, str]:
     """Los ejercicios que descarga editor.js. Los de otro idioma van con los demás datos, en docs/datos/."""
     carpeta, final = ("datos", "") if idiomas.actual == "es" else ("../datos", f".{idiomas.actual}")
     return {f"{carpeta}/practica/{m['slug'][:2]}{final}.json": practicas.datos(m["practica"], Pagina(f"modulos/{m['slug']}").en_linea)
-            for m in modulos if m["practica"]}
+            for m in modulos if m["practica"]} | {
+            f"{carpeta}/practica/{n}{final}.json": practicas.datos(practicas.leer_practica(g, idiomas.actual), Pagina("guias").en_linea)
+            for g, n in practicas.GUIAS.items()}
 
 
 def paginas() -> dict[str, str]:

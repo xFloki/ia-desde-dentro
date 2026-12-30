@@ -1,0 +1,38 @@
+{
+ "00/porcentajes": {
+  "titulo": "From scores to percentages",
+  "pista": "<code>np.exp(notas)</code> takes the exponential of all of them at once. Huge scores go off the scale: subtract the largest first, <code>notas - notas.max()</code>. The result does not change, because only the differences matter.",
+  "inicial": "import numpy as np\n\ndef porcentajes(notas):\n    ...\n\nprint(porcentajes(np.array([0.0, -0.9, 0.9])))",
+  "solucion": "import numpy as np\n\ndef porcentajes(notas):\n    e = np.exp(notas - notas.max())\n    return e / e.sum()\n\nprint(porcentajes(np.array([0.0, -0.9, 0.9])))",
+  "pruebas": [
+   [
+    "Equal scores, equal shares",
+    "igual(porcentajes(np.array([2., 2., 2., 2.])), np.full(4, 0.25))"
+   ],
+   [
+    "A lead of log(3) means winning three to one",
+    "igual(porcentajes(np.array([np.log(3.), 0.])), np.array([0.75, 0.25]))"
+   ],
+   [
+    "It copes with huge scores",
+    "igual(porcentajes(np.array([1000., 1000., 0.])), np.array([0.5, 0.5, 0.]))"
+   ]
+  ]
+ },
+ "00/confusiones": {
+  "titulo": "What it mixes up",
+  "pista": "Go through both lists at once with <code>zip(real, dicho)</code> and add 1 to <code>tabla[r, d]</code>. Mind the order: what it was comes first.",
+  "inicial": "import numpy as np\n\ndef confusiones(real, dicho, n):\n    tabla = np.zeros((n, n), int)\n    # Add 1 to the right cell, for each example.\n    ...\n    return tabla\n\nprint(confusiones([0, 0, 1, 2], [0, 1, 1, 0], 3))",
+  "solucion": "import numpy as np\n\ndef confusiones(real, dicho, n):\n    tabla = np.zeros((n, n), int)\n    for r, d in zip(real, dicho):\n        tabla[r, d] += 1\n    return tabla\n\nprint(confusiones([0, 0, 1, 2], [0, 1, 1, 0], 3))",
+  "pruebas": [
+   [
+    "If everything is right, only the diagonal counts",
+    "igual(confusiones([0, 1, 1], [0, 1, 1], 2), np.array([[1, 0], [0, 2]]))"
+   ],
+   [
+    "The row is what it was and the column what it said",
+    "igual(confusiones([0, 0, 2], [1, 1, 0], 3), np.array([[0, 2, 0], [0, 0, 0], [1, 0, 0]]))"
+   ]
+  ]
+ }
+}

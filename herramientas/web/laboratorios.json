@@ -9,6 +9,11 @@
     "Añade neuronas hasta que la red consiga separar dos espirales.",
     "neuronas clasificar mlp"
   ],
+  "frutas": [
+    "De notas a porcentajes",
+    "Dale una fruta, o un huevo, y mira por qué siempre elige algo.",
+    "clasificar softmax regresion logistica probabilidad porcentaje confusion"
+  ],
   "convolucion": [
     "Convolución",
     "Pasa un filtro por una imagen y descubre qué busca.",

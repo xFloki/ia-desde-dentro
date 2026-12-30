@@ -176,6 +176,23 @@ def examen(red):
         print(f"   acierto en {nombre:<30}{(dice[filas] == y[filas]).mean():.1%}   ({filas.sum()} dibujos)")
 
 
+def elegir_muestras(red):
+    """Un dibujo típico de cada cosa, para la lámina del README: el que más se parece a la media de los que tiene claros."""
+    dibujos, y, _ = cargar("examen", 200)
+    x = np.stack([pintar(d) for d in dibujos]).astype(np.float32)
+    p, salida = probabilidades(red, x), {}
+    for c, cosa in enumerate(COSAS):
+        filas = np.flatnonzero(y == c)
+        claros = filas[p[filas, c] >= min(0.95, np.sort(p[filas, c])[-10])]
+        planos = x[claros].reshape(len(claros), -1)
+        trazos = dibujos[claros[np.argmax(planos @ planos.mean(0) / np.linalg.norm(planos, axis=1))]]
+        puntos = np.concatenate(trazos)
+        menor, mayor = puntos.min(0), puntos.max(0)
+        k = 100 / max(mayor - menor)
+        salida[cosa] = [np.round((t - (menor + mayor) / 2) * k + 50).astype(int).tolist() for t in trazos]
+    (AQUI / "muestras.json").write_text(json.dumps(salida, separators=(",", ":")), encoding="utf-8")
+
+
 def sencillo(texto: str) -> str:
     """«Árbol» y «arbol» son lo mismo."""
     return unicodedata.normalize("NFD", texto.strip().lower()).encode("ascii", "ignore").decode()
@@ -185,7 +202,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--entrenar", type=float, metavar="MINUTOS")
     ap.add_argument("--ver", metavar="COSA", help="enseña tres dibujos de una cosa: gato, árbol…")
+    ap.add_argument("--muestras", action="store_true", help="vuelve a elegir los dibujos de muestras.json")
     a = ap.parse_args()
+    if a.muestras:
+        return elegir_muestras(Red.cargar())
     if a.ver:
         sin_tildes = {sencillo(n): n for n in NOMBRES}
         if sencillo(a.ver) not in sin_tildes:

@@ -24,6 +24,15 @@ Necesitas un archivo de texto con al menos 20.000 letras, y mejor si pasa de 200
 
 Le das un tiempo en vez de un número de pasos, porque el tiempo es lo que tienes. Si te quedas corto, `--seguir` continúa donde lo dejaste.
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Tuya. El programa es nuestro, y la red empieza en blanco y se entrena delante de ti. No es ChatGPT ni parte de él. |
+| ¿Con qué aprendió? | Solo con el texto que le des. Si no tienes uno, con el Quijote. |
+| ¿Qué sabe hacer? | Calcular qué letra puede venir después. |
+| ¿Por qué falla? | Es diminuta y ha leído muy poco. Aprende a escribir palabras, pero no sabe de qué habla. |
+
 ## Cómo funciona
 
 El modelo es el del [módulo 7](../../modulos/07-transformer/README.md): lee 96 letras y adivina la siguiente. El programa añade lo que hace falta para usarlo con cualquier texto:

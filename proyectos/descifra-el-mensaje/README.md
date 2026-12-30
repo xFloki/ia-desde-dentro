@@ -20,6 +20,15 @@ python proyectos/descifra-el-mensaje/cifra.py --archivo carta-cifrada.txt   # un
 python proyectos/descifra-el-mensaje/cifra.py --examen                      # ¿cuánto texto hace falta? Tarda un minuto
 ```
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestro, hecho desde cero. No es una red: son cuentas de qué letra va detrás de cuál. |
+| ¿Con qué aprendió? | Con el Quijote. La clave de tu mensaje no la ha visto: la busca probando. |
+| ¿Qué sabe hacer? | Descifrar mensajes en español en los que cada letra se cambia siempre por la misma otra. |
+| ¿Por qué falla? | Con mensajes cortos hay pocas pistas, y puede dar con otra frase que también suena a español. |
+
 ## Cómo funciona
 
 **El cifrado.** Es el de sustitución, el de los pasatiempos y el de María Estuardo: cada letra se cambia siempre por la misma otra. Los espacios se quedan donde están. Con 27 letras hay 27 × 26 × 25 × ... × 1 claves, unos 10²⁸. Probarlas todas no es una opción.

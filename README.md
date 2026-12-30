@@ -8,7 +8,7 @@
 
 <p align="center"><a href="README.en.md">Read it in English</a></p>
 
-Un curso abierto y gratuito para entender la inteligencia artificial construyéndola desde cero: de una recta que aprende a un GPT que escribe como el Quijote, pasando por RAG, agentes y difusión. Cada idea se puede tocar en el navegador, sin instalar nada, y todo el código está aquí, escrito a mano y medido.
+Un curso abierto y gratuito para entender la inteligencia artificial construyéndola desde cero: de una recta que aprende a un GPT que escribe como el Quijote, pasando por RAG, agentes y difusión. ¿No sabes nada de IA? [Empieza aquí](guias/empieza-aqui.md). Cada idea se puede tocar en el navegador, sin instalar nada, y todo el código está aquí, escrito a mano y medido.
 
 ## Pruébalo sin instalar nada
 
@@ -19,7 +19,7 @@ Un curso abierto y gratuito para entender la inteligencia artificial construyén
 Once capítulos. En cada uno programas una pieza, hablas con él y le pasas el mismo examen. Al final te lo descargas y funciona.</td>
 <td width="50%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/modulos/01-aprender-de-datos.html#practica"><img src="docs/readme/editor.gif" width="100%" alt="En la página del módulo 1 se escribe la función del error de una recta, se pulsa Comprobar y salen las tres comprobaciones en verde."></a>
 <h3>Programa en la misma página</h3>
-66 ejercicios de Python que se corrigen solos en el navegador, con pista y solución. Python se descarga al pulsar el botón.</td>
+68 ejercicios de Python que se corrigen solos en el navegador, con pista y solución. Python se descarga al pulsar el botón.</td>
 </tr>
 </table>
 <table>
@@ -29,7 +29,7 @@ Once capítulos. En cada uno programas una pieza, hablas con él y le pasas el m
 Los 33 módulos unidos por lo que pide cada uno. Marca lo que llevas y te dice qué toca después.</td>
 <td width="50%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/modulos/06-atencion.html"><img src="docs/readme/animacion.gif" width="100%" alt="La animación de la atención, paso a paso: cada palabra lanza su consulta y reparte su atención entre las anteriores."></a>
 <h3>Cada idea, paso a paso</h3>
-Una animación por módulo, que avanzas tú, con algo que arrastrar y un reto. Y 51 laboratorios con controles de verdad.</td>
+Una animación por módulo, que avanzas tú, con algo que arrastrar y un reto. Y 52 laboratorios con controles de verdad.</td>
 </tr>
 </table>
 
@@ -236,7 +236,7 @@ Cada módulo tiene la misma forma: una idea con un ejemplo, una apuesta para que
 | Predecir y recomendar en una empresa | 1, 2, 5, 31, 32, 20, 28, 30 |
 | Asomarte a la investigación | 7, 10, 19, 33, 23, 24, 26 |
 
-Si no sabes nada, empieza por el 1 y sigue el orden. Se da por sabido algo de Python y las matemáticas de bachillerato, y cada fórmula viene explicada símbolo a símbolo.
+Si no sabes nada de IA, empieza por [Empieza aquí](guias/empieza-aqui.md): qué es, cómo aprende y qué hay dentro de ChatGPT, sin fórmulas ni código. Después, el módulo 1, la guía [Clasificar](guias/clasificar.md) y el resto en orden. Se da por sabido algo de Python y las matemáticas de bachillerato, y cada fórmula viene explicada símbolo a símbolo.
 
 ## Qué tiene de particular
 

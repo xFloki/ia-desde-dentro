@@ -22,11 +22,20 @@ python proyectos/adivina-tu-animal/animal.py --examen     # ¿cuántas preguntas
 
 Lo que le enseñas se guarda en `aprendidos.json`, junto al programa. En la web, en tu navegador.
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestro, hecho desde cero. No es una red: es una tabla y una regla para cambiar de idea. |
+| ¿Con qué aprendió? | La tabla está escrita a mano: 54 animales y 19 preguntas. Si falla, le dices cuál era y lo añade. |
+| ¿Qué sabe hacer? | Elegir la pregunta que más enseña y repartir el 100 % entre los animales que conoce. |
+| ¿Por qué falla? | Si piensas en uno que no está en la tabla, dirá el que más se le parezca. |
+
 ## Cómo funciona
 
 **Una tabla.** Conoce 54 animales y 19 preguntas, en [`animales.json`](animales.json). Para cada animal y cada pregunta hay un 1 (sí), un 0 (no) o un 0,5 (a veces, o depende de a quién preguntes: ¿un oso come sobre todo carne?).
 
-**Una probabilidad por animal.** Al empezar, todos valen lo mismo: 1 entre 54. Cada respuesta multiplica la de cada animal por lo bien que encaja. Si dices que vuela, el águila se multiplica por 0,95 y el elefante por 0,05. Luego todo se reparte otra vez para que sume 1. Es la regla de Bayes, la misma del [módulo 1](../../modulos/01-aprender-de-datos/README.md).
+**Una probabilidad por animal.** Al empezar, todos valen lo mismo: 1 entre 54. Cada respuesta multiplica la de cada animal por lo bien que encaja. Si dices que vuela, el águila se multiplica por 0,95 y el elefante por 0,05. Luego todo se reparte otra vez para que sume 1. Es la regla de Bayes, explicada en la guía [Clasificar](../../guias/clasificar.md#otra-forma-cambiar-de-idea-con-cada-pista).
 
 **Por qué 0,95 y no 1.** Porque te puedes equivocar, o pensar distinto que la tabla. Con 1, un solo «no» mal dado borra al animal correcto para siempre. Con 0,95 solo lo hunde, y si las demás respuestas encajan con él, vuelve a subir.
 

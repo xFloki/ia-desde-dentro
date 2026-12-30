@@ -19,6 +19,22 @@ python proyectos/adivina-mi-dibujo/adivinar.py --ver gato    # tres gatos, y qu√
 python proyectos/adivina-mi-dibujo/adivinar.py               # cu√°nto acierta (descarga 25 MB la primera vez)
 ```
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, built and trained from scratch with [`minia`](../../minia/README.en.md). Only the drawings it learned from are Google's. It does not connect to any outside AI. |
+| What did it learn from? | From 290,000 drawings by people who played "Quick, Draw!", each with its name. It does not learn from yours. |
+| What can it do? | Share out 100% among fifty things, the ones in the picture below. Nothing else. |
+| Why does it fail? | It knows the way almost everyone draws each thing. If yours is different, or is not on the list, it will say whichever looks most like it. |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/en/diagramas/adivina-cincuenta-cosas-oscuro.svg">
+  <img alt="Fifty simple hand-made drawings, each with its name underneath: aeroplane, apple, banana, bicycle, bird, book, butterfly, cactus, candle, car, castle, cat and so on up to fifty." src="../../docs/en/diagramas/adivina-cincuenta-cosas-claro.svg" width="640">
+</picture>
+
+They are real drawings from the game, one for each thing: a typical one among those the network is sure about.
+
 ## How it works
 
 **It learns from a game.** In 2016 Google published "Quick, Draw!", which asked people to draw something in twenty seconds. Millions of people played it and the drawings were published. This network has seen 290,000, of fifty things, during 35 minutes of training on an ordinary computer.

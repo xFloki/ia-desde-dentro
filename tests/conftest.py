@@ -11,7 +11,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 def cargar(ruta: str):
     camino = RAIZ / ruta
-    nombre = "prueba_" + camino.stem
+    nombre = f"prueba_{camino.parent.name}_{camino.stem}"  # con la carpeta: hay dos clasificar.py
     if nombre in sys.modules:
         return sys.modules[nombre]
     sys.path.insert(0, str(camino.parent))

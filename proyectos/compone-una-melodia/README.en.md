@@ -22,6 +22,15 @@ python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe mú
 
 The first time it downloads the scores (0.6 MB). The exam takes a couple of minutes.
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, trained from scratch. It is the same GPT as in [module 7](../../modulos/07-transformer/README.en.md), with notes instead of letters. |
+| What did it learn from? | From 915 pieces of traditional English, Scottish and Irish music, for twelve minutes. |
+| What can it do? | Work out which note or chord may come next. |
+| Why does it fail? | It only remembers about eight bars, so it wanders. And it pulls everything towards the only style it knows. |
+
 ## How it works
 
 **Music is written like a text.** Each note is a word that says its pitch and how long it lasts: `67:12` is a G lasting one crotchet. Chords are words too, and so are the line that separates the bars and "end". A tune is a list of those words. Here they are the tokens from [module 4](../../modulos/04-tokenizacion/README.en.md), chosen by hand.

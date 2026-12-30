@@ -28,6 +28,15 @@ aplicación      10%  ███
 Decisión: reparto
 ```
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestro, hecho desde cero. No es una red: suma lo que pesa cada palabra y cada trozo de palabra. |
+| ¿Con qué aprendió? | Con 180 mensajes de ejemplo, inventados para este curso, cada uno con su equipo. También aprende si le corriges. |
+| ¿Qué sabe hacer? | Repartir el 100 % entre cinco equipos, o entre las etiquetas que tú le pongas. |
+| ¿Por qué falla? | Lee palabras, no intenciones. Y un mensaje que no es de ningún equipo se lo da a uno igualmente. |
+
 ## Cómo funciona
 
 Cada mensaje se convierte en una lista de rasgos: sus palabras, sus parejas de palabras y sus trozos de tres a cinco letras. Los trozos hacen que «devolver» y «devolución» tengan algo en común. Cada rasgo pesa más cuanto más sale en el mensaje y menos en los demás (TF-IDF). Los que solo aparecen en un mensaje se descartan. Después, una regresión logística aprende cuánto empuja hacia cada etiqueta. El gradiente cabe en dos líneas:

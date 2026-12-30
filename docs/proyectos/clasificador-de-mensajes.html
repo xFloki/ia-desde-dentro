@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Clasificador de mensajes</h1>
 <p class="pregunta">Reparte mensajes de clientes entre cinco equipos, explica por qué y avisa cuando duda.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="24" y="22" width="150" height="26" rx="4" class="g"/><rect x="24" y="66" width="168" height="14" class="f1"/><rect x="24" y="88" width="62" height="14" class="f3"/><rect x="24" y="110" width="30" height="14" class="f4"/><circle cx="204" cy="35" r="12" class="gg"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Escribe un mensaje y corrígele si falla.</p>
 <figure class="lamina" data-lab="clasificador"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -44,6 +44,33 @@ pagos           12%  ████
 aplicación      10%  ███
 
 Decisión: reparto</code></pre>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>Nuestro, hecho desde cero. No es una red: suma lo que pesa cada palabra y cada trozo de palabra.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Con 180 mensajes de ejemplo, inventados para este curso, cada uno con su equipo. También aprende si le corriges.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Repartir el 100 % entre cinco equipos, o entre las etiquetas que tú le pongas.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Lee palabras, no intenciones. Y un mensaje que no es de ningún equipo se lo da a uno igualmente.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p>Cada mensaje se convierte en una lista de rasgos: sus palabras, sus parejas de palabras y sus trozos de tres a cinco letras. Los trozos hacen que «devolver» y «devolución» tengan algo en común. Cada rasgo pesa más cuanto más sale en el mensaje y menos en los demás (TF-IDF). Los que solo aparecen en un mensaje se descartan. Después, una regresión logística aprende cuánto empuja hacia cada etiqueta. El gradiente cabe en dos líneas:</p>
 <pre tabindex="0"><code>error = softmax(X @ self.W + self.b) - Y
@@ -118,6 +145,6 @@ self.W -= self.ritmo * (X.T @ error / len(X) + self.freno * self.W)</code></pre>
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/clasificador.js"></script>
 </body></html>

@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Enséñale tus gestos</h1>
 <p class="pregunta">Haz un gesto delante de la cámara, pulsa un botón, y en segundo y medio lo ha aprendido. Con tres gestos puedes jugar sin tocar el teclado.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><g style="stroke:var(--linea-fuerte)"><path d="M40,124 V74 M40,78 L22,96 L18,112 M40,78 L58,96 L62,112"/><path d="M200,124 V74 M200,78 L222,66 L232,48 M200,78 L180,88 L170,104"/></g><path d="M120,124 V74 M120,78 L98,62 L92,38 M120,78 L142,62 L148,38" style="stroke:var(--tinta)"/></g><g><circle cx="40" cy="52" r="12" style="fill:var(--linea-fuerte)"/><circle cx="200" cy="52" r="12" style="fill:var(--linea-fuerte)"/><circle cx="120" cy="52" r="12" style="fill:var(--tinta)"/></g><rect x="74" y="18" width="92" height="112" rx="4" fill="none" stroke-width="4" style="stroke:var(--marcador)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#cuantas-fotos-hacen-falta">Cuántas fotos hacen falta</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#cuantas-fotos-hacen-falta">Cuántas fotos hacen falta</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Enséñale tres gestos y juega con ellos.</p>
 <figure class="lamina" data-lab="gestos"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -40,9 +40,36 @@
 <pre class="terminal" tabindex="0"><code>pip install pillow
 python proyectos/ensena-tus-gestos/gestos.py mis_fotos nueva.jpg   # ¿qué gesto es?
 python proyectos/ensena-tus-gestos/gestos.py --examen              # cuántas fotos hacen falta</code></pre>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>Nuestro, hecho desde cero. Lo entrenas tú, cada vez, y no usa ninguna red ya entrenada.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Con las imágenes de tu cámara. Es de los pocos proyectos que aprenden de ti mientras lo usas.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Repartir el 100 % entre los gestos que le has enseñado.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Se fija en los contornos y en su sitio. Si te mueves, cambia el fondo o pone la mano otra persona, se pierde.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p><strong>De la imagen a 288 números.</strong> La imagen se encoge a 48×48 en gris y se parte en 36 zonas. En cada zona se mide cuánto borde hay en ocho direcciones. Es una técnica de 2005 llamada HOG, y no hay nada aprendido en ella. Ignora los colores y casi toda la luz: solo ve contornos. En el laboratorio se dibujan debajo de la cámara.</p>
-<p><strong>De los números al gesto.</strong> Una regresión logística (<a href="../modulos/01-aprender-de-datos.html">módulo 1</a>) se entrena desde cero cada vez que enseñas algo. Con unas decenas de ejemplos tarda un instante, y por eso parece que aprende en directo.</p>
+<p><strong>De los números al gesto.</strong> Una regresión logística (guía <a href="../guias/clasificar.html">Clasificar</a>) se entrena desde cero cada vez que enseñas algo. Con unas decenas de ejemplos tarda un instante, y por eso parece que aprende en directo.</p>
 <p><strong>Por qué basta con tan poco.</strong> El trabajo difícil, elegir en qué fijarse, ya está hecho. Es la misma idea que usar un modelo grande ya entrenado y añadirle una capa pequeña (<a href="../modulos/09-ajuste-fino.html">módulo 9</a>). Aquí los rasgos los eligieron personas. Lo normal hoy es que los elija una red que ha visto millones de fotos.</p>
 <h2 id="cuantas-fotos-hacen-falta">Cuántas fotos hacen falta</h2>
 <p>Piedra, papel o tijera, con 372 fotos de cuatro manos distintas. Al azar acertaría el 33 %. «Píxeles» es el mismo modelo, pero recibe la foto encogida sin más:</p>
@@ -106,6 +133,6 @@ python proyectos/ensena-tus-gestos/gestos.py --examen              # cuántas fo
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/gestos.js"></script>
 </body></html>

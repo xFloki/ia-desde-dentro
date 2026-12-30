@@ -19,6 +19,15 @@ python proyectos/serpiente-que-aprende/serpiente.py             # el examen: cu�
 python proyectos/serpiente-que-aprende/serpiente.py --ver 300   # la entrena 300 partidas y enseña cómo acaba una
 ```
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. It is not a network: it is a table of 216 numbers. |
+| What did it learn from? | By playing alone. It gets a reward for eating and a punishment for dying, and nothing else. |
+| What can it do? | Choose between going straight on, turning left and turning right. |
+| Why does it fail? | It only sees one step ahead. It traps itself with its own body without noticing. |
+
 ## How it works
 
 It is the reinforcement learning from [module 19](../../modulos/19-refuerzo/README.en.md), in its simplest version: Q-learning with a table.

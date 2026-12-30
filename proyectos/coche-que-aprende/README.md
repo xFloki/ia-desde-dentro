@@ -26,6 +26,15 @@ generación  10   el mejor da  1.64 vueltas   ███████████�
 
 Entre la generación 5 y la 10 uno descubre cómo tomar la curva que los mataba a todos. En la siguiente, sus hijos ya la saben.
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestra, hecha desde cero. Cada coche es una red de 90 números, y no usa ningún modelo ni datos de nadie. |
+| ¿Con qué aprendió? | Conduciendo. No ve ejemplos: ochenta coches lo intentan y se copian, con pequeños cambios, los que más lejos llegan. |
+| ¿Qué sabe hacer? | Convertir ocho datos (siete distancias y su velocidad) en volante y pedal. |
+| ¿Por qué falla? | Solo le importa llegar lejos, así que da volantazos. Y según cómo empiece, a veces se queda atascado en una curva. |
+
 ## Cómo funciona
 
 **Qué ve.** Siete sensores miden cuánta carretera queda en siete direcciones. El octavo dato es su velocidad. No ve el circuito desde arriba ni sabe por dónde va.

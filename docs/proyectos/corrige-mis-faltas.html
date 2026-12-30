@@ -31,13 +31,40 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Corrige mis faltas</h1>
 <p class="pregunta">Escribe con faltas y las corrige mientras escribes. No sabe gramática ni tiene diccionario: ha leído el Quijote y este curso, ha contado cuántas veces sale cada palabra y sabe cómo suele equivocarse la gente. Con eso arregla «tambien», «aprobechar» y «hechar».</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><text x="28" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta);text-anchor:start">asta</text><path d="M28,74 q6,-6 12,0 t12,0 t12,0 t12,0" style="fill:none;stroke:var(--mal);stroke-width:3"/><path d="M104,52 H140 M128,42 L140,52 L128,62" style="fill:none;stroke:var(--linea-fuerte);stroke-width:5;stroke-linecap:round;stroke-linejoin:round"/><text x="150" y="62" style="font:700 30px Gabarito,sans-serif;fill:var(--tinta);text-anchor:start">hasta</text><rect x="150" y="72" width="72" height="5" style="fill:var(--marcador)"/><rect x="150" y="96" width="60" height="9" style="fill:var(--linea-fuerte)"/><rect x="150" y="112" width="20" height="9" style="fill:var(--linea-fuerte)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#acierta">¿Acierta?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Escribe con faltas y mira en qué se basa para corregir.</p>
 <figure class="lamina" data-lab="corrector"><p>Este laboratorio necesita JavaScript.</p></figure>
 <p>En tu ordenador no descarga nada:</p>
 <pre class="terminal" tabindex="0"><code>python proyectos/corrige-mis-faltas/corrector.py "tambien quiero hechar una siesta asta las cinco"
 python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arregla y cuántas estropea? Unos segundos</code></pre>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>Nuestro, hecho desde cero. No es una red: es una lista de palabras con las veces que sale cada una.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Con el Quijote y los textos de este curso, unas 149.000 palabras. De lo que escribes no aprende.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Cambiar cada palabra que no conoce por la más probable de las que sí.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Una palabra correcta que nunca ha leído le parece una falta. Y no mira la frase, solo cada palabra.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p>Es la idea con la que se hicieron los correctores durante décadas: un <strong>canal con ruido</strong>. Imagina que pensaste una palabra y, al escribirla, el teclado o la ortografía la estropearon. El corrector busca la palabra que con más probabilidad pensaste. Para eso multiplica dos cosas.</p>
 <p><strong>Lo frecuente que es la palabra.</strong> Ha leído unas 149.000 palabras: el Quijote, para el español de siempre, y los textos de este curso, para el de hoy. Ha contado cada una. «hasta» sale 160 veces y «asta», ninguna. Ese recuento es todo su modelo del idioma, el más sencillo posible. Un GPT como el del <a href="../modulos/07-transformer.html">módulo 7</a> también da la probabilidad de cada palabra, pero mirando todas las de alrededor.</p>
@@ -158,6 +185,6 @@ python proyectos/corrige-mis-faltas/corrector.py --examen      # ¿cuántas arre
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/corrector.js"></script>
 </body></html>

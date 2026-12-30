@@ -34,6 +34,15 @@ El error E-417 significa que un pedido no tiene coordenadas válidas. Se resuelv
 > [!IMPORTANT]
 > With `--claude`, the fragments it finds are sent to Anthropic's service. Do not use it with documents that must not leave your computer. That is what [local models](../../README.en.md#with-a-real-model) are for.
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | The search engine is ours. There is no network on the web. On your computer you can add an outside model, such as Claude, to write the answers. |
+| What did it learn from? | It does not learn. It reads your documents on the spot and counts words. |
+| What can it do? | Find the sentence that best answers and show you where it is. |
+| Why does it fail? | It looks for words, not meanings. If you ask with words other than those in the text, it may not find it. |
+
 ## How it works
 
 1. **Chunking.** One chunk per paragraph, with the path of headings that leads to it and its line number.

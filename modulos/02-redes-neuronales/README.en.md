@@ -2,7 +2,7 @@
 
 How does each weight in a network know which way to move? Through the chain rule, applied from back to front.
 
-It helps to have read [Learning from data](../01-aprender-de-datos/README.en.md) first.
+It helps to have read [Learning from data](../01-aprender-de-datos/README.en.md) and the guide [Classifying](../../guias/clasificar.en.md) first.
 
 ## The idea
 

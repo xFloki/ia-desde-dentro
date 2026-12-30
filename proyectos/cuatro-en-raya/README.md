@@ -20,6 +20,15 @@ python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero
 
 `entrenar.py` sustituye los pesos que vienen con el proyecto. Si quieres conservarlos, copia antes `pesos.npz`.
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestra, entrenada desde cero con [`minia`](../../minia/README.md). La receta es la de AlphaZero, de DeepMind; el programa y la red, no. |
+| ¿Con qué aprendió? | Con unas 200.000 partidas contra sí misma. No ha visto ninguna de personas, y de las tuyas no aprende. |
+| ¿Qué sabe hacer? | Decir qué columna le gusta y quién va ganando. Luego imagina jugadas para comprobarlo. |
+| ¿Por qué falla? | Imagina unas cuantas jugadas, no todas. Una trampa que quede más allá se le escapa. |
+
 ## Cómo funciona
 
 Es la receta de [AlphaZero](https://arxiv.org/abs/1712.01815), el programa que aprendió ajedrez, shogi y go jugando contra sí mismo, reducida a un juego pequeño. Tiene dos piezas que se enseñan la una a la otra.

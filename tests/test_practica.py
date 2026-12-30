@@ -11,7 +11,7 @@ sys.path[:0] = [str(RAIZ / "herramientas"), str(RAIZ / "docs" / "datos")]
 import corrector  # noqa: E402
 import practicas  # noqa: E402
 
-MODULOS = sorted(p.parent.name for p in (RAIZ / "modulos").glob("*/README.md"))
+MODULOS = sorted(p.parent.name for p in (RAIZ / "modulos").glob("*/README.md")) + list(practicas.GUIAS)
 EJERCICIOS = [e for slug in MODULOS for e in practicas.leer_practica(slug)]
 INGLES = [e for slug in MODULOS for e in practicas.leer_practica(slug, "en")]
 

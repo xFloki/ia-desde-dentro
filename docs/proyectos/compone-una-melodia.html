@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Compone una melodía</h1>
 <p class="pregunta">Toca cuatro notas al piano y una red pequeña sigue la canción, con sus acordes. También compone sola. Es el mismo GPT que en este curso escribe letra a letra como el Quijote, sin cambiarle una línea.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="56" y="0" width="1.5" height="140" style="fill:var(--linea-fuerte)"/><rect x="112" y="0" width="1.5" height="140" style="fill:var(--linea-fuerte)"/><rect x="168" y="0" width="1.5" height="140" style="fill:var(--linea-fuerte)"/><rect x="20" y="96" width="30" height="11" rx="2" style="fill:var(--tinta)"/><rect x="58" y="82" width="14" height="11" rx="2" style="fill:var(--tinta)"/><rect x="76" y="68" width="30" height="11" rx="2" style="fill:var(--tinta)"/><rect x="114" y="54" width="14" height="11" rx="2" style="fill:var(--tinta)"/><rect x="132" y="68" width="14" height="11" rx="2" style="fill:var(--marcador)"/><rect x="150" y="40" width="46" height="11" rx="2" style="fill:var(--marcador)"/><rect x="204" y="54" width="18" height="11" rx="2" style="fill:var(--marcador)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#compone-o-repite-lo-que-ha-oido">¿Compone, o repite lo que ha oído?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#compone-o-repite-lo-que-ha-oido">¿Compone, o repite lo que ha oído?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Empieza una melodía y deja que la red la siga.</p>
 <figure class="lamina" data-lab="componer"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -40,6 +40,33 @@
 python proyectos/compone-una-melodia/componer.py 3/4 --semilla 5    # un vals
 python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe música? ¿copia?</code></pre>
 <p>La primera vez descarga las partituras (0,6 MB). El examen tarda un par de minutos.</p>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>Nuestra, entrenada desde cero. Es el mismo GPT del <a href="../modulos/07-transformer.html">módulo 7</a>, con notas en vez de letras.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Con 915 piezas de música tradicional inglesa, escocesa e irlandesa, durante doce minutos.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Calcular qué nota o qué acorde puede venir después.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Solo recuerda unos ocho compases, así que divaga. Y todo lo lleva al único estilo que conoce.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p><strong>La música se escribe como un texto.</strong> Cada nota es una palabra que dice su altura y lo que dura: <code>67:12</code> es un Sol que dura una negra. También son palabras los acordes, la barra que separa los compases y «fin». Una canción es una lista de esas palabras. Aquí son los tokens del <a href="../modulos/04-tokenizacion.html">módulo 4</a>, elegidos a mano.</p>
 <p><strong>Y un GPT aprende a seguir textos.</strong> Lee las últimas 96 fichas y reparte probabilidad entre las 183 que conoce. Se sortea una, se añade y se repite. La red es la del <a href="../modulos/07-transformer.html">módulo 7</a>: no sabe que lo que lee es música. En el laboratorio, el piano enseña cuánta probabilidad da a cada tecla antes de tocar.</p>
@@ -116,6 +143,6 @@ python proyectos/compone-una-melodia/componer.py --examen           # ¿sabe mú
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/componer.js"></script>
 </body></html>

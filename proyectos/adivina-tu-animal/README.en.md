@@ -22,11 +22,20 @@ python proyectos/adivina-tu-animal/animal.py --examen     # ¿cuántas preguntas
 
 What you teach it is saved in `aprendidos.json`, next to the program. On the website, in your browser.
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. It is not a network: it is a table and a rule for changing its mind. |
+| What did it learn from? | The table is written by hand: 54 animals and 19 questions. If it fails, you tell it which one it was and it adds it. |
+| What can it do? | Choose the question that teaches most and share out 100% among the animals it knows. |
+| Why does it fail? | If you think of one that is not in the table, it will say whichever is most like it. |
+
 ## How it works
 
 **A table.** It knows 54 animals and 19 questions, in [`animales.json`](animales.json). For each animal and each question there is a 1 (yes), a 0 (no) or a 0.5 (sometimes, or it depends on whom you ask: does a bear eat mostly meat?).
 
-**One probability per animal.** At the start, they are all worth the same: 1 in 54. Each answer multiplies each animal's by how well it fits. If you say it flies, the eagle is multiplied by 0.95 and the elephant by 0.05. Then everything is shared out again so that it adds up to 1. It is Bayes' rule, the same as in [module 1](../../modulos/01-aprender-de-datos/README.en.md).
+**One probability per animal.** At the start, they are all worth the same: 1 in 54. Each answer multiplies each animal's by how well it fits. If you say it flies, the eagle is multiplied by 0.95 and the elephant by 0.05. Then everything is shared out again so that it adds up to 1. It is Bayes' rule, explained in the guide [Classifying](../../guias/clasificar.en.md#another-way-changing-your-mind-with-each-clue).
 
 **Why 0.95 and not 1.** Because you may be mistaken, or see things differently from the table. With 1, a single wrong "no" erases the right animal for ever. With 0.95 it only sinks it, and if the other answers fit it, it comes back up.
 

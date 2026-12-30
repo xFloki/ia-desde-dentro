@@ -19,6 +19,22 @@ python proyectos/adivina-mi-dibujo/adivinar.py --ver gato    # tres gatos, y qu�
 python proyectos/adivina-mi-dibujo/adivinar.py               # cuánto acierta (descarga 25 MB la primera vez)
 ```
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestra, montada y entrenada desde cero con [`minia`](../../minia/README.md). De Google son solo los dibujos con los que aprendió. No se conecta a ninguna IA de fuera. |
+| ¿Con qué aprendió? | Con 290.000 dibujos de personas que jugaron a «Quick, Draw!», cada uno con su nombre. De los tuyos no aprende. |
+| ¿Qué sabe hacer? | Repartir el 100 % entre cincuenta cosas, las de la lámina de abajo. Ninguna más. |
+| ¿Por qué falla? | Conoce la forma en que casi todo el mundo dibuja cada cosa. Si la tuya es distinta, o no está en la lista, dirá la que más se le parezca. |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/diagramas/adivina-cincuenta-cosas-oscuro.svg">
+  <img alt="Cincuenta dibujos sencillos hechos a mano, cada uno con su nombre debajo: avión, manzana, plátano, bicicleta, pájaro, libro, mariposa, cactus, vela, coche, castillo, gato y así hasta cincuenta." src="../../docs/diagramas/adivina-cincuenta-cosas-claro.svg" width="640">
+</picture>
+
+Son dibujos reales del juego, uno por cosa: uno típico de los que la red tiene claros.
+
 ## Cómo funciona
 
 **Aprende de un juego.** En 2016 Google publicó «Quick, Draw!», que pedía dibujar algo en veinte segundos. Lo jugaron millones de personas y los dibujos se publicaron. Esta red ha visto 290.000, de cincuenta cosas, durante 35 minutos de entrenamiento en un ordenador normal.

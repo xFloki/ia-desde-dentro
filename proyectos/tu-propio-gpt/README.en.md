@@ -24,6 +24,15 @@ You need a text file with at least 20,000 letters, and preferably more than 200,
 
 You give it an amount of time instead of a number of steps, because time is what you have. If it falls short, `--seguir` carries on where you left off.
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Yours. The program is ours, and the network starts blank and is trained in front of you. It is not ChatGPT, nor built on it. |
+| What did it learn from? | Only from the text you give it. If you have none, from Don Quixote. |
+| What can it do? | Work out which letter may come next. |
+| Why does it fail? | It is tiny and has read very little. It learns to spell words, but it does not know what it is talking about. |
+
 ## How it works
 
 The model is the one from [module 7](../../modulos/07-transformer/README.en.md): it reads 96 letters and guesses the next one. The program adds what is needed to use it with any text:

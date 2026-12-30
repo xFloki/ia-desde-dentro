@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Lee tu letra</h1>
 <p class="pregunta">Una red pequeña que reconoce las cifras que dibujas, entrenada con el motor del curso.</p><p class="ficha"><a class="boton" href="../guiados/lector-de-cifras.html">Constrúyelo paso a paso</a></p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="34" y="22" width="96" height="96" rx="4" class="g"/><path d="M58,46 C74,30 106,34 100,56 C96,70 78,70 78,70 C108,70 112,102 82,102 C68,102 60,96 56,90" class="lt"/><rect x="150" y="28" width="8" height="9" rx="2" class="g"/><rect x="150" y="44" width="14" height="9" rx="2" class="g"/><rect x="150" y="60" width="6" height="9" rx="2" class="g"/><rect x="150" y="76" width="62" height="9" rx="2" class="f5"/><rect x="150" y="92" width="10" height="9" rx="2" class="g"/><rect x="150" y="108" width="18" height="9" rx="2" class="g"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#que-tal-lo-hace">Qué tal lo hace</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Dibuja una cifra y mira qué ve la red por dentro.</p>
 <figure class="lamina" data-lab="letra"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -39,6 +39,33 @@
 python proyectos/lee-tu-letra/cifras.py --ver        # enseña sus peores errores
 python proyectos/lee-tu-letra/cifras.py --entrenar   # empieza de cero, unos 4 minutos</code></pre>
 <p>La primera vez descarga MNIST, 70.000 cifras escritas a mano por empleados del censo y estudiantes de instituto de Estados Unidos (11 MB).</p>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>Nuestra, montada y entrenada desde cero con <a href="https://github.com/xFloki/ia-desde-dentro/blob/main/minia/README.md"><code>minia</code></a> en unos cuatro minutos.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Con cifras escritas a mano por otras personas, de una colección pública llamada MNIST. De las tuyas no aprende.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Repartir el 100 % entre las diez cifras, del 0 al 9.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Si dibujas una letra o una cara, dirá un número. Y si tu cifra no se parece a las que vio, también falla.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p>Es una red convolucional (<a href="../modulos/03-arquitecturas-clasicas.html">módulo 3</a>) con 19.306 parámetros:</p>
 <ol>
@@ -96,6 +123,6 @@ python proyectos/lee-tu-letra/cifras.py --entrenar   # empieza de cero, unos 4 m
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/letra.js"></script>
 </body></html>

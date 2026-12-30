@@ -8,7 +8,7 @@
 
 <p align="center"><a href="README.md">Leer en español</a></p>
 
-A free, open course for understanding artificial intelligence by building it from scratch: from a line that learns to a GPT that writes like *Don Quixote*, by way of RAG, agents and diffusion. Every idea can be played with in the browser, with nothing to install, and all the code is here, written by hand and measured.
+A free, open course for understanding artificial intelligence by building it from scratch: from a line that learns to a GPT that writes like *Don Quixote*, by way of RAG, agents and diffusion. Know nothing about AI? [Start here](guias/empieza-aqui.en.md). Every idea can be played with in the browser, with nothing to install, and all the code is here, written by hand and measured.
 
 The course was written in Spanish and this is its translation. The explanations, the website and the labs are in English. The Python programs, their comments and the example texts are still in Spanish, with a translation beside them where you need it.
 
@@ -21,7 +21,7 @@ The course was written in Spanish and this is its translation. The explanations,
 Eleven chapters. In each one you program a piece, talk to it and give it the same exam. At the end you download it and it works.</td>
 <td width="50%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/en/modulos/01-aprender-de-datos.html#practica"><img src="docs/readme/editor-en.gif" width="100%" alt="On the module 1 page, someone writes the error function of a line, presses Check and the three checks come out green."></a>
 <h3>Code on the page itself</h3>
-66 Python exercises that mark themselves in the browser, with a hint and a solution. Python downloads when you press the button.</td>
+68 Python exercises that mark themselves in the browser, with a hint and a solution. Python downloads when you press the button.</td>
 </tr>
 </table>
 <table>
@@ -31,7 +31,7 @@ Eleven chapters. In each one you program a piece, talk to it and give it the sam
 The 33 modules, joined by what each one needs. Mark what you have done and it tells you what comes next.</td>
 <td width="50%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/en/modulos/06-atencion.html"><img src="docs/readme/animacion.gif" width="100%" alt="The attention animation, step by step: each word sends out its query and shares its attention among the earlier ones."></a>
 <h3>Every idea, step by step</h3>
-One animation per module that you move forward yourself, with something to drag and a challenge. Plus 51 labs with real controls.</td>
+One animation per module that you move forward yourself, with something to drag and a challenge. Plus 52 labs with real controls.</td>
 </tr>
 </table>
 
@@ -238,7 +238,7 @@ All the modules have the same shape: an idea with an example, a bet so that you 
 | Predict and recommend in a company | 1, 2, 5, 31, 32, 20, 28, 30 |
 | Take a look at research | 7, 10, 19, 33, 23, 24, 26 |
 
-If you know nothing, start with number 1 and follow the order. Some Python and secondary-school mathematics are taken for granted, and every formula is explained symbol by symbol.
+If you know nothing about AI, begin with [Start here](guias/empieza-aqui.en.md): what it is, how it learns and what is inside ChatGPT, with no formulas or code. After that, module 1, the guide [Classifying](guias/clasificar.en.md) and the rest in order. Some Python and secondary-school mathematics are taken for granted, and every formula is explained symbol by symbol.
 
 ## What makes it different
 

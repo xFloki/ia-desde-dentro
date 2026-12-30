@@ -1,0 +1,38 @@
+{
+ "00/porcentajes": {
+  "titulo": "De notas a porcentajes",
+  "pista": "<code>np.exp(notas)</code> hace la exponencial de todas a la vez. Con notas enormes se sale de escala: resta antes la mayor, <code>notas - notas.max()</code>. El resultado no cambia, porque solo importan las diferencias.",
+  "inicial": "import numpy as np\n\ndef porcentajes(notas):\n    ...\n\nprint(porcentajes(np.array([0.0, -0.9, 0.9])))",
+  "solucion": "import numpy as np\n\ndef porcentajes(notas):\n    e = np.exp(notas - notas.max())\n    return e / e.sum()\n\nprint(porcentajes(np.array([0.0, -0.9, 0.9])))",
+  "pruebas": [
+   [
+    "Con notas iguales, a partes iguales",
+    "igual(porcentajes(np.array([2., 2., 2., 2.])), np.full(4, 0.25))"
+   ],
+   [
+    "Una ventaja de log(3) es ganar por tres a uno",
+    "igual(porcentajes(np.array([np.log(3.), 0.])), np.array([0.75, 0.25]))"
+   ],
+   [
+    "Aguanta notas enormes",
+    "igual(porcentajes(np.array([1000., 1000., 0.])), np.array([0.5, 0.5, 0.]))"
+   ]
+  ]
+ },
+ "00/confusiones": {
+  "titulo": "Con qué se confunde",
+  "pista": "Recorre las dos listas a la vez con <code>zip(real, dicho)</code> y suma 1 en <code>tabla[r, d]</code>. Ojo con el orden: primero lo que era.",
+  "inicial": "import numpy as np\n\ndef confusiones(real, dicho, n):\n    tabla = np.zeros((n, n), int)\n    # Suma 1 en la casilla que toca, por cada ejemplo.\n    ...\n    return tabla\n\nprint(confusiones([0, 0, 1, 2], [0, 1, 1, 0], 3))",
+  "solucion": "import numpy as np\n\ndef confusiones(real, dicho, n):\n    tabla = np.zeros((n, n), int)\n    for r, d in zip(real, dicho):\n        tabla[r, d] += 1\n    return tabla\n\nprint(confusiones([0, 0, 1, 2], [0, 1, 1, 0], 3))",
+  "pruebas": [
+   [
+    "Si acierta todo, solo cuenta la diagonal",
+    "igual(confusiones([0, 1, 1], [0, 1, 1], 2), np.array([[1, 0], [0, 2]]))"
+   ],
+   [
+    "La fila es lo que era y la columna lo que dijo",
+    "igual(confusiones([0, 0, 2], [1, 1, 0], 3), np.array([[0, 2, 0], [0, 0, 0], [1, 0, 0]]))"
+   ]
+  ]
+ }
+}

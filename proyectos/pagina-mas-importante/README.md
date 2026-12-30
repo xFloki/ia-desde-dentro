@@ -22,6 +22,15 @@ python proyectos/pagina-mas-importante/pagerank.py --examen        # ¿cuadran l
 
 Con este curso sale primero el módulo del [transformer](../../modulos/07-transformer/README.md), con el 13,3 % de las visitas: casi todo lo que viene después lo da por leído.
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | El programa es nuestro. La idea es PageRank, con la que empezó Google. No hay ninguna red. |
+| ¿Con qué aprendió? | No aprende. Hace la cuenta con los enlaces que le des. |
+| ¿Qué sabe hacer? | Ordenar páginas según quién enlaza a quién. |
+| ¿Por qué falla? | No lee lo que dicen. Un enlace para criticar una página cuenta igual que uno para recomendarla. |
+
 ## Cómo funciona
 
 **Un surfista que pincha al azar.** Imagina a alguien que abre una página, elige uno de sus enlaces al azar, lo pincha, y así sin parar. De vez en cuando, 15 de cada 100 clics, se aburre y salta a una página cualquiera. Tras muchísimos clics, ¿en qué página habrá pasado más tiempo? Esa es la más importante.

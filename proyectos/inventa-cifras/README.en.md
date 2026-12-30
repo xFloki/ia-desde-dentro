@@ -22,6 +22,15 @@ python proyectos/inventa-cifras/inventar.py --examen          # ¿se reconocen? 
 
 The exam takes about two minutes and the first time it downloads the MNIST digits (11 MB).
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, trained from scratch with [`minia`](../../minia/README.en.md) in fifty minutes. |
+| What did it learn from? | From 60,000 handwritten digits in a public collection called MNIST. Noise is added to them and it learns to remove it. |
+| What can it do? | Get a digit from 0 to 9, black and white and very small, out of an image of pure noise. |
+| Why does it fail? | It does not know it has gone wrong: if the blur drifts towards another number, it finishes that one just as neatly. |
+
 ## How it works
 
 **It learns to clean, not to draw.** You take a real digit, add some random amount of noise to it and ask the network to say which part is noise. Nothing else. With 60,000 digits there are plenty of examples, and the right answer is always known, because we added the noise ourselves.

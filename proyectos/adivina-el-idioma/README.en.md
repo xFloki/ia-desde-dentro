@@ -21,6 +21,15 @@ python proyectos/adivina-el-idioma/idiomas.py --examen                 # ¿con c
 
 The exam downloads the texts the first time (1.2 MB) and takes a few seconds.
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. It is not a network: it is counts of pieces of words. |
+| What did it learn from? | From a single text per language, the Declaration of Human Rights. It also learns if you correct it, though only a little. |
+| What can it do? | Choose between 17 languages that use the Latin alphabet. |
+| Why does it fail? | It has read very little, and all of it law. With short everyday sentences it mixes up similar languages. |
+
 ## How it works
 
 **It has read a single text per language:** the Universal Declaration of Human Rights, which has been translated into almost all of them. That is about 1,700 words in each one.

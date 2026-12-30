@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Project</p><h1>Crack the message</h1>
 <p class="pregunta">Write a secret message and encrypt it by swapping each letter for another: a for q, b for m... There are more possible keys than stars in the observable universe, and even so this program cracks it in a couple of seconds without knowing the key. All it knows about Spanish is which letter usually follows which, so write your message in Spanish.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect x="20" y="26" width="200" height="30" style="fill:none;stroke:var(--linea-fuerte);stroke-width:4"/><path d="M34,41 h20 M62,41 h14 M84,41 h26 M118,41 h18 M144,41 h22 M174,41 h30" style="fill:none;stroke:var(--linea-fuerte);stroke-width:6"/><path d="M120,64 v14 M112,72 l8,8 l8,-8" style="fill:none;stroke:var(--tinta);stroke-width:4"/><rect x="20" y="88" width="200" height="30" style="fill:none;stroke:var(--tinta);stroke-width:4"/><path d="M34,103 h20 M62,103 h14 M118,103 h18 M144,103 h22 M174,103 h30" style="fill:none;stroke:var(--tinta);stroke-width:6"/><rect x="82" y="96" width="30" height="14" style="fill:var(--marcador)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#how-much-text-does-it-need">How much text does it need?</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
+<nav class="indice" aria-label="In this project"><ol><li><a href="#try-it">Try it</a></li><li><a href="#the-basics">The basics</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#how-much-text-does-it-need">How much text does it need?</a></li><li><a href="#where-it-fails">Where it fails</a></li><li><a href="#going-further">Going further</a></li></ol></nav>
 <article class="cuerpo"><h2 id="try-it">Try it</h2>
 <p id="laboratorio">Write a message and watch it being deciphered letter by letter.</p>
 <figure class="lamina" data-lab="cifra"><p>This lab needs JavaScript.</p></figure>
@@ -39,6 +39,33 @@
 <pre class="terminal" tabindex="0"><code>python proyectos/descifra-el-mensaje/cifra.py "Tu mensaje secreto, cuanto más largo mejor"
 python proyectos/descifra-el-mensaje/cifra.py --archivo carta-cifrada.txt   # uno cifrado por otro, sin la clave
 python proyectos/descifra-el-mensaje/cifra.py --examen                      # ¿cuánto texto hace falta? Tarda un minuto</code></pre>
+<h2 id="the-basics">The basics</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: The basics"><table>
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whose is it?</td>
+<td>Ours, made from scratch. It is not a network: it is counts of which letter follows which.</td>
+</tr>
+<tr>
+<td>What did it learn from?</td>
+<td>From Don Quixote. It has not seen the key to your message: it looks for it by trial and error.</td>
+</tr>
+<tr>
+<td>What can it do?</td>
+<td>Decipher messages in Spanish where each letter is always swapped for the same other one.</td>
+</tr>
+<tr>
+<td>Why does it fail?</td>
+<td>Short messages give few clues, and it may land on another sentence that also sounds like Spanish.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="how-it-works">How it works</h2>
 <p><strong>The cipher.</strong> It is the substitution cipher, the one in puzzle magazines and the one Mary, Queen of Scots used: each letter is always swapped for the same other letter. The spaces stay where they are. With the 27 letters of Spanish there are 27 × 26 × 25 × ... × 1 keys, about 10²⁸. Trying them all is not an option.</p>
 <p><strong>The usual trick is not enough.</strong> In Spanish the most common letter is e, then a, then o... If you change the most frequent letter in the message to e, the second to a, and so on, you get between 15 and 35% of the letters right. Unreadable. A short message has no reason to follow the frequencies of a whole book.</p>
@@ -116,6 +143,6 @@ python proyectos/descifra-el-mensaje/cifra.py --examen                      # ¿
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Start here</a></li><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/cifra.js"></script>
 </body></html>

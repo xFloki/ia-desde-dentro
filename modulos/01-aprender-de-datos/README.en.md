@@ -2,6 +2,8 @@
 
 What does it mean for a machine to learn? It adjusts a few numbers until its predictions miss by little, even on data it has never seen.
 
+Is this the first thing you read about AI? Go through [Start here](../../guias/empieza-aqui.en.md) first: no formulas, no code.
+
 ## The idea
 
 You want to estimate the price of a flat from its size. You could write the rule by hand: "€40,000 fixed plus €3,000 per square metre". Or you can show a program 80 flats that have already been sold and let it find those two numbers itself.

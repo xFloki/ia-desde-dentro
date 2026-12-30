@@ -20,6 +20,15 @@ python proyectos/descifra-el-mensaje/cifra.py --archivo carta-cifrada.txt   # un
 python proyectos/descifra-el-mensaje/cifra.py --examen                      # ¿cuánto texto hace falta? Tarda un minuto
 ```
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, made from scratch. It is not a network: it is counts of which letter follows which. |
+| What did it learn from? | From Don Quixote. It has not seen the key to your message: it looks for it by trial and error. |
+| What can it do? | Decipher messages in Spanish where each letter is always swapped for the same other one. |
+| Why does it fail? | Short messages give few clues, and it may land on another sentence that also sounds like Spanish. |
+
 ## How it works
 
 **The cipher.** It is the substitution cipher, the one in puzzle magazines and the one Mary, Queen of Scots used: each letter is always swapped for the same other letter. The spaces stay where they are. With the 27 letters of Spanish there are 27 × 26 × 25 × ... × 1 keys, about 10²⁸. Trying them all is not an option.

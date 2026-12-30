@@ -2,7 +2,7 @@
 
 ¿Cómo sabe cada peso de una red hacia dónde moverse? Con la regla de la cadena, aplicada de atrás hacia delante.
 
-Conviene haber leído antes [Aprender de datos](../01-aprender-de-datos/README.md).
+Conviene haber leído antes [Aprender de datos](../01-aprender-de-datos/README.md) y la guía [Clasificar](../../guias/clasificar.md).
 
 ## La idea
 

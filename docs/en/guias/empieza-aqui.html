@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start here | ia desde dentro</title>
+<meta name="description" content="What artificial intelligence is, how it learns and what is inside ChatGPT. No formulas and no code, in ten minutes.">
+<meta property="og:title" content="Start here | ia desde dentro"><meta property="og:description" content="What artificial intelligence is, how it learns and what is inside ChatGPT. No formulas and no code, in ten minutes.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../../estilo/icono.svg"><link rel="stylesheet" href="../../estilo/tokens.css"><link rel="stylesheet" href="../../estilo/componentes.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/guias/empieza-aqui.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/guias/empieza-aqui.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/guias/empieza-aqui.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Sections">
+  <a href="../index.html#temario" data-abre-temario>Syllabus</a>
+  <a href="../index.html#proyectos">Projects</a>
+  <a href="../guiados/index.html">Step by step</a>
+  <a href="../historia/index.html">Story</a>
+  <a href="../casos/index.html">Cases</a>
+  <a href="../laboratorios.html">Labs</a>
+  <a href="../glosario.html">Glossary</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../../guias/empieza-aqui.html" lang="es" hreflang="es"><span aria-hidden="true">ES</span><span class="oculto">Leer esta página en español</span></a>
+  <button class="tema" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Guide</p><h1>Start here</h1>
+<p class="pregunta">What artificial intelligence is, how it learns and what is inside ChatGPT. No formulas and no code, in ten minutes.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect class="f1" x="16" y="12" width="208" height="116" rx="6"/><rect class="f3" x="40" y="32" width="172" height="86" rx="6"/><rect class="f2" x="70" y="52" width="130" height="56" rx="6"/><rect class="fm" x="112" y="70" width="74" height="28" rx="5"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="In this guide"><ol><li><a href="#what-ai-is">What AI is</a></li><li><a href="#rules-or-examples">Rules or examples</a></li><li><a href="#training-is-not-using">Training is not using</a></li><li><a href="#three-ways-of-learning">Three ways of learning</a></li><li><a href="#what-is-inside-chatgpt">What is inside ChatGPT</a></li><li><a href="#questions-almost-everyone-has">Questions almost everyone has</a></li><li><a href="#where-to-go-next">Where to go next</a></li></ol></nav>
+<article class="cuerpo"><h2 id="what-ai-is">What AI is</h2>
+<p>We call artificial intelligence the programs that do things which, done by a person, we would say call for intelligence: understanding a sentence, recognising a face, playing chess well.</p>
+<p>It is a very big name, and very different things fit in it. Some sit inside others:</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: What AI is"><img class="solo-claro" src="../diagramas/guia-tipos-de-ia-claro.svg" alt="Four boxes, one inside another. Artificial intelligence: also rules written by hand, like a classic chess program. Inside, machine learning: it learns from examples, like a spam filter. Inside, neural networks: layers of simple sums, like the one that guesses drawings. Inside, language models: they continue a text, like the ones in ChatGPT." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/guia-tipos-de-ia-oscuro.svg" alt="Four boxes, one inside another. Artificial intelligence: also rules written by hand, like a classic chess program. Inside, machine learning: it learns from examples, like a spam filter. Inside, neural networks: layers of simple sums, like the one that guesses drawings. Inside, language models: they continue a text, like the ones in ChatGPT." width="640" height="440" loading="lazy"></div></figure>
+<p>When someone says "AI" today, they nearly always mean the smallest box. This course goes through all of them.</p>
+<h2 id="rules-or-examples">Rules or examples</h2>
+<p>Imagine you want a program that recognises drawings of cats. You can write the rules yourself: "if there are two peaks on top of a circle, it is a cat". That works until someone draws a cat from the side.</p>
+<p>The other way is to write no rules at all. You show it thousands of drawings, each with its name, and let it adjust its own sums until it gets them right. That is <strong>learning</strong>, and it is what almost every program in this course does.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Before you read on, place your bet. A network has learned fifty different things, and the letter A is not one of them. You draw an A. What does it answer?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>That it does not know what it is</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>One of the fifty it knows</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>That it is a letter</span></label></div><div class="respuesta"><p>It can only answer with what it was taught. It will say "ladder", for instance, and it may say so with great confidence. <a href="../proyectos/adivina-mi-dibujo.html">Try it here</a>.</p></div></fieldset>
+<h2 id="training-is-not-using">Training is not using</h2>
+<p>This is the difference that confuses people most, and the one that clears up most once you see it.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagram: Training is not using"><img class="solo-claro" src="../diagramas/guia-entrenar-y-usar-claro.svg" alt="Training, once: many examples go through the network, its mistakes are measured, its numbers are corrected, and it repeats. The result is a file of numbers. Using, every time: your drawing goes into the network, which uses that file without changing it, and an answer comes out." width="640" height="466" loading="lazy"><img class="solo-oscuro" src="../diagramas/guia-entrenar-y-usar-oscuro.svg" alt="Training, once: many examples go through the network, its mistakes are measured, its numbers are corrected, and it repeats. The result is a file of numbers. Using, every time: your drawing goes into the network, which uses that file without changing it, and an answer comes out." width="640" height="466" loading="lazy"></div></figure>
+<p>A network is one very long sum with many numbers that can be adjusted, like little dials. They are called <strong>parameters</strong> or <strong>weights</strong>.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Training is not using"><table>
+<thead>
+<tr>
+<td></td>
+<th scope="col">Training</th>
+<th scope="col">Using</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What happens</td>
+<td>It sees examples, gets them wrong and corrects its numbers</td>
+<td>It does the sum with your data</td>
+</tr>
+<tr>
+<td>Do its numbers change?</td>
+<td>Yes, a little at each step</td>
+<td>No</td>
+</tr>
+<tr>
+<td>How long the drawing one takes</td>
+<td>35 minutes</td>
+<td>An instant</td>
+</tr>
+<tr>
+<td>What it needs</td>
+<td>290,000 drawings</td>
+<td>Yours</td>
+</tr>
+</tbody>
+</table></div>
+<p>That is why, when you draw and it gets it wrong, it does not learn from you. Its numbers are already fixed. There are exceptions, because sometimes the two steps go together: <a href="../proyectos/ensena-tus-gestos.html">Teach it your gestures</a> is trained in front of you in a second and a half.</p>
+<h2 id="three-ways-of-learning">Three ways of learning</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Table: Three ways of learning"><table>
+<thead>
+<tr>
+<th scope="col">Way</th>
+<th scope="col">What it gets</th>
+<th scope="col">Try it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>With the answer in front of it (supervised)</td>
+<td>Examples with their solution: this drawing is a cat</td>
+<td><a href="../proyectos/adivina-mi-dibujo.html">Draw and it guesses</a></td>
+</tr>
+<tr>
+<td>Without answers (unsupervised)</td>
+<td>Only data. It looks for what resembles what</td>
+<td><a href="../proyectos/paleta-de-tu-foto.html">The palette of your photo</a></td>
+</tr>
+<tr>
+<td>With rewards (reinforcement)</td>
+<td>A mark after acting: good or bad</td>
+<td><a href="../proyectos/serpiente-que-aprende.html">The snake that learns</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Language models mix several of them. At first they read text and have to guess how it goes on. The right answer is the word that came next, so nobody has to write it down.</p>
+<h2 id="what-is-inside-chatgpt">What is inside ChatGPT</h2>
+<p>ChatGPT, Gemini and Claude are <strong>programs</strong>. Inside they carry a <strong>language model</strong>, which is the part that learned. Around it there is more: the screen, the company's rules, a search engine, the ability to read your files.</p>
+<p>The model does one single thing: it looks at the text so far and works out which little piece of a word may come next. It picks one, adds it and starts again. That is how the whole answer comes out, piece by piece.</p>
+<p>To get there it goes through several stages:</p>
+<ol>
+<li><strong>It reads a huge amount.</strong> From an enormous quantity of text it learns to continue sentences. Along the way it picks up grammar, facts and ways of reasoning, because all of that helps to guess how a text goes on.</li>
+<li><strong>It learns to answer.</strong> It is shown examples of questions with good answers. Before this, it might follow a question with another question.</li>
+<li><strong>It is refined with marks.</strong> Answers are compared, some are liked more than others, and it is adjusted towards those.</li>
+</ol>
+<p>The <a href="../modulos/07-transformer.html">GPT in this course</a> is the same idea in miniature: 356,256 parameters and a single book, <em>Don Quixote</em>. The big ones have billions and have read an enormous amount of text, much of it from the internet.</p>
+<h2 id="questions-almost-everyone-has">Questions almost everyone has</h2>
+<p><strong>Does it understand what it says?</strong> It depends on what you call understanding, and the experts do not agree. What is certain is how it works: it calculates which text fits. With that it solves problems it has never seen, and it also gets simple things wrong.</p>
+<p><strong>Does it look up the answer on the internet?</strong> The model alone, no: it answers with what stayed in its numbers after training. Many programs add a search engine, and then it reads what it finds before replying.</p>
+<p><strong>Does it learn from what I write?</strong> While you are talking, its numbers do not change. It remembers what you said earlier because the program passes it the conversation again. Whether the company keeps your chats and trains a future version with them is another matter: it depends on the service and on your settings. <a href="https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/">This is how OpenAI explains it</a> for ChatGPT.</p>
+<p><strong>Why does it say false things so calmly?</strong> Because it looks for what sounds likely, and false things sometimes sound very good. Always check when it matters.</p>
+<p><strong>Do you need a huge computer?</strong> To train a big one, yes. To use it, that depends on its size. Every network in this course is trained on an ordinary computer, and the ones on the web run in your browser.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><strong>If you want to play first,</strong> open <a href="../index.html#proyectos">any project</a>. They all work in the browser, and each one says what it learned from and why it fails.</li>
+<li><strong>If you want to understand it without programming,</strong> read the part called "The idea" in each module and play with its lab. Start with <a href="../modulos/01-aprender-de-datos.html">Learning from data</a> and go on with <a href="../guias/clasificar.html">Classifying</a>.</li>
+<li><strong>If you want to build it,</strong> take the course in order. Some Python and secondary-school mathematics are taken for granted.</li>
+</ul>
+<p>If you come across a word you do not know, it is in the <a href="../glosario.html">glossary</a>.</p></article></div>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>An open course, translated from Spanish. If you find a mistake or something that is hard to follow, <a href="https://github.com/xFloki/ia-desde-dentro/issues">tell us on GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Syllabus</a></li><li><a href="../index.html#proyectos">Projects</a></li><li><a href="../guiados/index.html">Step-by-step projects</a></li><li><a href="../historia/index.html">Story mode</a></li><li><a href="../casos/index.html">Cases</a></li><li><a href="../laboratorios.html">Labs</a></li><li><a href="../glosario.html">Glossary</a></li></ul>
+<ul><li><a href="../guias/empieza-aqui.html">Start here</a></li><li><a href="../guias/proyecto-final.html">Final project</a></li><li><a href="../guias/impacto-y-regulacion.html">Impact and regulation</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Code on GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script>
+</body></html>

@@ -22,6 +22,15 @@ python proyectos/inventa-cifras/inventar.py --examen          # ¿se reconocen? 
 
 El examen tarda unos dos minutos y la primera vez descarga las cifras de MNIST (11 MB).
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestra, entrenada desde cero con [`minia`](../../minia/README.md) en cincuenta minutos. |
+| ¿Con qué aprendió? | Con 60.000 cifras escritas a mano, de una colección pública llamada MNIST. Se les echa ruido y aprende a quitarlo. |
+| ¿Qué sabe hacer? | Sacar una cifra del 0 al 9, en blanco y negro y muy pequeña, de una imagen de puro ruido. |
+| ¿Por qué falla? | No sabe que se ha equivocado: si la mancha tira hacia otro número, lo termina igual de bien. |
+
 ## Cómo funciona
 
 **Aprende a limpiar, no a dibujar.** Se coge una cifra de verdad, se le echa una cantidad cualquiera de ruido y se le pide a la red que diga qué parte es ruido. Nada más. Con 60.000 cifras hay ejemplos de sobra, y la respuesta correcta se conoce siempre, porque el ruido lo hemos puesto nosotros.

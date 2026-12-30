@@ -11,7 +11,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 AQUI = Path(__file__).parent
 ORIGEN = AQUI.parents[1] / "docs" / "estilo" / "fuentes" / "gabarito-latin-wght-normal.woff2"
 
-texto = "".join((AQUI / f"{p}.py").read_text(encoding="utf-8") for p in ("parte1", "parte2", "parte3", "parte4", "parte5", "tokens"))
+texto = "".join((AQUI / f"{p}.py").read_text(encoding="utf-8") for p in ("parte1", "parte2", "parte3", "parte4", "parte5", "parte6", "tokens"))
 letras = set(texto) | set(map(chr, range(32, 127))) | set("áéíóúñüÁÉÍÓÚÑÜ¿¡«»…·×−")
 fuente = TTFont(ORIGEN)
 mapa = fuente.getBestCmap()

@@ -19,6 +19,15 @@ python proyectos/serpiente-que-aprende/serpiente.py             # el examen: cu�
 python proyectos/serpiente-que-aprende/serpiente.py --ver 300   # la entrena 300 partidas y enseña cómo acaba una
 ```
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestra, hecha desde cero. No es una red: es una tabla de 216 números. |
+| ¿Con qué aprendió? | Jugando sola. Recibe un premio al comer y un castigo al morir, y nada más. |
+| ¿Qué sabe hacer? | Elegir entre seguir recto, girar a la izquierda o girar a la derecha. |
+| ¿Por qué falla? | Solo ve a un paso de distancia. Se encierra con su propio cuerpo sin darse cuenta. |
+
 ## Cómo funciona
 
 Es el aprendizaje por refuerzo del [módulo 19](../../modulos/19-refuerzo/README.md), en su versión más sencilla: Q-learning con una tabla.

@@ -258,6 +258,17 @@ def exportar_corrector():
     (DESTINO / "corrector.json").write_bytes((RAIZ / "proyectos" / "corrige-mis-faltas" / "palabras.json").read_bytes())
 
 
+def exportar_frutas():
+    """El clasificador de la guía «Clasificar», con parte de las frutas que vio. Son nueve números: van sin comprimir."""
+    sys.path.insert(0, str(RAIZ / "guias"))
+    import clasificar as c
+    modelo = c.entrenado()
+    x, y = c.recoger(100, np.random.default_rng(0))
+    ejemplos = [[round(float(a), 2), round(float(b), 2), int(k)] for (a, b), k in zip(x[::2], y[::2])]
+    ficha = dict(W=modelo.W.round(5).tolist(), b=modelo.b.round(5).tolist(), ejemplos=ejemplos)
+    (DESTINO / "frutas.json").write_text(json.dumps(ficha), encoding="utf-8")
+
+
 def exportar_tokenizador():
     bpe = BPE().entrenar(texto[:200_000], 800)
     (DESTINO / "bpe.json").write_text(json.dumps([list(par) for par in bpe.fusiones]), encoding="utf-8")
@@ -270,6 +281,6 @@ if __name__ == "__main__":
     todos = dict(gpt=exportar_gpt, tokenizador=exportar_tokenizador, cifras=exportar_cifras, raya=exportar_raya,
                  textos=exportar_textos, mensajes=exportar_mensajes, documentos=exportar_documentos,
                  vision=exportar_vision, mundo=exportar_mundo, inventar=exportar_inventar, musica=exportar_musica, lora=exportar_lora, clip=exportar_clip,
-                 dibujos=exportar_dibujos, rag=exportar_rag, idiomas=exportar_idiomas, corrector=exportar_corrector)
+                 dibujos=exportar_dibujos, rag=exportar_rag, idiomas=exportar_idiomas, corrector=exportar_corrector, frutas=exportar_frutas)
     for nombre in sys.argv[1:] or todos:
         todos[nombre]()

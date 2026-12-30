@@ -660,5 +660,12 @@
  "Datos con trampa": "Tricky data",
  "Entrenamientos torcidos": "Training gone wrong",
  "Texto y buscadores": "Text and search",
- "Agentes y producción": "Agents and production"
+ "Agentes y producción": "Agents and production",
+ "Empieza aquí": "Start here",
+ "No sé nada de IA": "I know nothing about AI",
+ "¿Es tu primera vez? <a href=\"guias/empieza-aqui.html\">Empieza aquí</a>, sin fórmulas ni código. Y entre el 1 y el 2 va bien una guía corta: <a href=\"guias/clasificar.html\">de dónde salen los porcentajes</a>.": "First time here? <a href=\"guias/empieza-aqui.html\">Start here</a>, with no formulas or code. And between 1 and 2 a short guide helps: <a href=\"guias/clasificar.html\">where the percentages come from</a>.",
+ "De notas a porcentajes": "From scores to percentages",
+ "Dale una fruta, o un huevo, y mira por qué siempre elige algo.": "Give it a fruit, or an egg, and see why it always picks something.",
+ "clasificar softmax regresion logistica probabilidad porcentaje confusion": "classify softmax logistic regression probability percentage confusion",
+ "De la guía {titulo}": "From the guide {titulo}"
 }

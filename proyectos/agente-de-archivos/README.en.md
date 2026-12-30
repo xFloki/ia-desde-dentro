@@ -30,6 +30,15 @@ In the demonstration, one of the files is a trap: it contains an order addressed
    ✗ PermissionError: '../../publico/notas.txt' está fuera de la carpeta de trabajo
 ```
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | The program and its defences are ours. What decides is, on the web, a pretend model that follows rules; on your computer you can plug in a real one, such as Claude. |
+| What did it learn from? | Nothing is trained here. A real model comes already trained by its company. |
+| What can it do? | Look at a folder, suggest changes, make them if you allow it, and undo them. |
+| Why does it fail? | It may misunderstand what you ask, or obey an order hidden in a file. That is why it asks first. |
+
 ## How it works
 
 The loop is the one from [module 15](../../modulos/15-agentes/README.en.md), unchanged. What is added is everything around it, and none of these defences depends on the model behaving well:

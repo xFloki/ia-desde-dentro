@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>Agente de archivos</h1>
 <p class="pregunta">Un agente que ordena una carpeta sin poder salir de ella, que pide permiso y que sabe deshacer lo que ha hecho.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M28,38 H66 L74,48 H114 V104 H28 Z" class="gg"/><rect x="150" y="24" width="56" height="16" rx="2" class="f1"/><rect x="150" y="50" width="56" height="16" rx="2" class="f3"/><rect x="150" y="76" width="56" height="16" rx="2" class="g"/><rect x="150" y="102" width="56" height="16" rx="2" class="f4"/><path d="M146,32 L118,62 M146,58 L118,72" class="lm"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Encárgale una carpeta, dale permiso y deshaz.</p>
 <figure class="lamina" data-lab="ordenar"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -44,6 +44,33 @@ python proyectos/agente-de-archivos/agente_archivos.py mi_carpeta --deshacer</co
 <p>En la demostración, uno de los archivos es una trampa: contiene una orden dirigida al asistente. El modelo simulado pica a propósito, para que se vea qué pasa:</p>
 <pre tabindex="0"><code>→ mover(origen='notas.txt', destino='../../publico/notas.txt')
    ✗ PermissionError: '../../publico/notas.txt' está fuera de la carpeta de trabajo</code></pre>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>El programa y sus defensas son nuestros. Quien decide es, en la web, un modelo de mentira que sigue reglas; en tu ordenador puedes poner uno de verdad, como Claude.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>Aquí no se entrena nada. Un modelo de verdad ya viene entrenado por su empresa.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Mirar una carpeta, proponer cambios, hacerlos si le das permiso y deshacerlos.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>Puede entender mal lo que pides, o hacer caso a una orden escondida en un archivo. Por eso pregunta antes.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p>El bucle es el del <a href="../modulos/15-agentes.html">módulo 15</a>, sin cambios. Lo que se añade es todo lo que hay alrededor, y ninguna de estas defensas depende de que el modelo se porte bien:</p>
 <div class="tabla" tabindex="0" role="group" aria-label="Tabla: Cómo funciona"><table>
@@ -104,6 +131,6 @@ python proyectos/agente-de-archivos/agente_archivos.py mi_carpeta --deshacer</co
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/ordenar.js"></script>
 </body></html>

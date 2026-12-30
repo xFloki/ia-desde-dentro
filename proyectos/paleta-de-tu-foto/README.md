@@ -20,6 +20,15 @@ python proyectos/paleta-de-tu-foto/paleta.py mi-foto.png -k 6    # la paleta y m
 python proyectos/paleta-de-tu-foto/paleta.py --examen            # ¿cuánto se pierde con pocos colores?
 ```
 
+## Lo básico
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿De quién es? | Nuestro, hecho desde cero. No hay ninguna red ni nada entrenado antes. |
+| ¿Con qué aprendió? | Solo con tu foto, en el momento. Nadie le dice qué colores buscar. |
+| ¿Qué sabe hacer? | Agrupar los píxeles que se parecen y dar el color medio de cada grupo. |
+| ¿Por qué falla? | Los colores que ocupan poco sitio se pierden, aunque a ti te llamen la atención. |
+
 ## Cómo funciona
 
 **Cada píxel es un punto.** Su rojo, su verde y su azul son tres números del 0 al 255, así que cada píxel es un punto en un cubo. Los píxeles de un cielo naranja quedan juntos en una esquina; los del mar, en otra.

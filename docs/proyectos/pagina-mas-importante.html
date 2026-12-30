@@ -31,7 +31,7 @@
 <header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Proyecto</p><h1>La página más importante</h1>
 <p class="pregunta">Dale una carpeta con páginas que se enlazan entre sí, como una web, una wiki o tus apuntes, y te dice cuáles son las más importantes. No lee lo que dicen: solo mira quién enlaza a quién. Es la idea con la que empezó Google, PageRank.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><path d="M60,40 L112,70 M180,36 L130,64 M64,110 L110,82 M178,108 L134,84 M60,40 L170,34" style="fill:none;stroke:var(--linea-fuerte);stroke-width:4"/><circle cx="122" cy="74" r="22" style="fill:var(--marcador)"/><circle cx="56" cy="38" r="12" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="184" cy="34" r="14" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="58" cy="112" r="9" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="186" cy="110" r="9" style="fill:none;stroke:var(--tinta);stroke-width:4"/><circle cx="92" cy="58" r="4" style="fill:var(--tinta)"/><circle cx="152" cy="94" r="4" style="fill:var(--dato-2)"/></svg></div></div></header>
 <div class="ancho leccion">
-<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#se-puede-hacer-trampa">¿Se puede hacer trampa?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
+<nav class="indice" aria-label="En este proyecto"><ol><li><a href="#pruebalo">Pruébalo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#se-puede-hacer-trampa">¿Se puede hacer trampa?</a></li><li><a href="#donde-falla">Dónde falla</a></li><li><a href="#para-seguir">Para seguir</a></li></ol></nav>
 <article class="cuerpo"><h2 id="pruebalo">Pruébalo</h2>
 <p id="laboratorio">Dibuja una web, suelta surfistas y haz trampas.</p>
 <figure class="lamina" data-lab="pagerank"><p>Este laboratorio necesita JavaScript.</p></figure>
@@ -40,6 +40,33 @@
 python proyectos/pagina-mas-importante/pagerank.py ~/mis-apuntes   # cualquier carpeta con .md o .html
 python proyectos/pagina-mas-importante/pagerank.py --examen        # ¿cuadran las cuentas? ¿se puede hacer trampa?</code></pre>
 <p>Con este curso sale primero el módulo del <a href="../modulos/07-transformer.html">transformer</a>, con el 13,3 % de las visitas: casi todo lo que viene después lo da por leído.</p>
+<h2 id="lo-basico">Lo básico</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Lo básico"><table>
+<thead>
+<tr>
+<th scope="col">Pregunta</th>
+<th scope="col">Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿De quién es?</td>
+<td>El programa es nuestro. La idea es PageRank, con la que empezó Google. No hay ninguna red.</td>
+</tr>
+<tr>
+<td>¿Con qué aprendió?</td>
+<td>No aprende. Hace la cuenta con los enlaces que le des.</td>
+</tr>
+<tr>
+<td>¿Qué sabe hacer?</td>
+<td>Ordenar páginas según quién enlaza a quién.</td>
+</tr>
+<tr>
+<td>¿Por qué falla?</td>
+<td>No lee lo que dicen. Un enlace para criticar una página cuenta igual que uno para recomendarla.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="como-funciona">Cómo funciona</h2>
 <p><strong>Un surfista que pincha al azar.</strong> Imagina a alguien que abre una página, elige uno de sus enlaces al azar, lo pincha, y así sin parar. De vez en cuando, 15 de cada 100 clics, se aburre y salta a una página cualquiera. Tras muchísimos clics, ¿en qué página habrá pasado más tiempo? Esa es la más importante.</p>
 <p><strong>No hace falta soltar al surfista.</strong> La visita de cada página se reparte a partes iguales entre sus enlaces. Si empiezas con el mismo trozo para todas y repites el reparto, los números dejan de moverse tras unas decenas de vueltas: con este curso, 44. El examen suelta además un surfista de verdad, 200.000 clics, y la mayor diferencia con el cálculo es de 0,14 puntos.</p>
@@ -104,6 +131,6 @@ python proyectos/pagina-mas-importante/pagerank.py --examen        # ¿cuadran l
 <footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
 <p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
 <ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
-<ul><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
 <script type="module" src="../js/web.js"></script><script type="module" src="../labs/pagerank.js"></script>
 </body></html>

@@ -20,6 +20,15 @@ python proyectos/cuatro-en-raya/entrenar.py --minutos 45     # empieza de cero
 
 `entrenar.py` replaces the weights that come with the project. If you want to keep them, copy `pesos.npz` first.
 
+## The basics
+
+| Question | Answer |
+|---|---|
+| Whose is it? | Ours, trained from scratch with [`minia`](../../minia/README.en.md). The recipe is AlphaZero's, by DeepMind; the program and the network are not. |
+| What did it learn from? | From about 200,000 games against itself. It has seen none played by people, and it does not learn from yours. |
+| What can it do? | Say which column it likes and who is winning. Then it imagines moves to check. |
+| Why does it fail? | It imagines some moves, not all of them. A trap that lies beyond them gets past it. |
+
 ## How it works
 
 It is the recipe of [AlphaZero](https://arxiv.org/abs/1712.01815), the program that learned chess, shogi and Go by playing against itself, reduced to a small game. It has two pieces that teach each other.

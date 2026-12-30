@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empieza aquí | ia desde dentro</title>
+<meta name="description" content="Qué es la inteligencia artificial, cómo aprende y qué hay dentro de ChatGPT. Sin fórmulas ni código, en diez minutos.">
+<meta property="og:title" content="Empieza aquí | ia desde dentro"><meta property="og:description" content="Qué es la inteligencia artificial, cómo aprende y qué hay dentro de ChatGPT. Sin fórmulas ni código, en diez minutos.">
+<script>try{const t=localStorage.getItem("iadd-tema");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="icon" href="../estilo/icono.svg"><link rel="stylesheet" href="../estilo/tokens.css"><link rel="stylesheet" href="../estilo/componentes.css">
+<link rel="alternate" hreflang="es" href="https://xfloki.github.io/ia-desde-dentro/guias/empieza-aqui.html"><link rel="alternate" hreflang="en" href="https://xfloki.github.io/ia-desde-dentro/en/guias/empieza-aqui.html"><link rel="alternate" hreflang="x-default" href="https://xfloki.github.io/ia-desde-dentro/guias/empieza-aqui.html">
+</head>
+<body data-base="../">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra"><div class="ancho">
+  <a href="../index.html" class="marca"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</a>
+  <button class="abre-menu" type="button" popovertarget="menu">Menú</button>
+  <nav id="menu" popover aria-label="Secciones">
+  <a href="../index.html#temario" data-abre-temario>Temario</a>
+  <a href="../index.html#proyectos">Proyectos</a>
+  <a href="../guiados/index.html">Paso a paso</a>
+  <a href="../historia/index.html">Historia</a>
+  <a href="../casos/index.html">Casos</a>
+  <a href="../laboratorios.html">Laboratorios</a>
+  <a href="../glosario.html">Glosario</a>
+  <a href="https://github.com/xFloki/ia-desde-dentro">GitHub</a>
+  </nav>
+  <a class="idioma" href="../en/guias/empieza-aqui.html" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="oculto">Read this page in English</span></a>
+  <button class="tema" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main id="contenido">
+<header class="cabecera"><div class="ancho con-ventana"><div class="titular"><p class="numero">Guía</p><h1>Empieza aquí</h1>
+<p class="pregunta">Qué es la inteligencia artificial, cómo aprende y qué hay dentro de ChatGPT. Sin fórmulas ni código, en diez minutos.</p></div><div class="ventana noche" aria-hidden="true"><svg viewBox="0 0 240 140" aria-hidden="true"><rect class="f1" x="16" y="12" width="208" height="116" rx="6"/><rect class="f3" x="40" y="32" width="172" height="86" rx="6"/><rect class="f2" x="70" y="52" width="130" height="56" rx="6"/><rect class="fm" x="112" y="70" width="74" height="28" rx="5"/></svg></div></div></header>
+<div class="ancho leccion">
+<nav class="indice" aria-label="En esta guía"><ol><li><a href="#que-es-la-ia">Qué es la IA</a></li><li><a href="#reglas-o-ejemplos">Reglas o ejemplos</a></li><li><a href="#entrenar-no-es-usar">Entrenar no es usar</a></li><li><a href="#tres-formas-de-aprender">Tres formas de aprender</a></li><li><a href="#que-hay-dentro-de-chatgpt">Qué hay dentro de ChatGPT</a></li><li><a href="#dudas-que-tiene-casi-todo-el-mundo">Dudas que tiene casi todo el mundo</a></li><li><a href="#por-donde-seguir">Por dónde seguir</a></li></ol></nav>
+<article class="cuerpo"><h2 id="que-es-la-ia">Qué es la IA</h2>
+<p>Llamamos inteligencia artificial a los programas que hacen cosas que, hechas por una persona, diríamos que piden inteligencia: entender una frase, reconocer una cara, jugar bien al ajedrez.</p>
+<p>Es un nombre muy grande, y dentro caben cosas muy distintas. Unas están dentro de otras:</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Qué es la IA"><img class="solo-claro" src="../diagramas/guia-tipos-de-ia-claro.svg" alt="Cuatro recuadros, uno dentro de otro. Inteligencia artificial: también reglas escritas a mano, como un ajedrez clásico. Dentro, aprendizaje automático: aprende de ejemplos, como un filtro de correo basura. Dentro, redes neuronales: capas de cuentas sencillas, como la que adivina dibujos. Dentro, modelos de lenguaje: continúan un texto, como los que hay en ChatGPT." width="640" height="440" loading="lazy"><img class="solo-oscuro" src="../diagramas/guia-tipos-de-ia-oscuro.svg" alt="Cuatro recuadros, uno dentro de otro. Inteligencia artificial: también reglas escritas a mano, como un ajedrez clásico. Dentro, aprendizaje automático: aprende de ejemplos, como un filtro de correo basura. Dentro, redes neuronales: capas de cuentas sencillas, como la que adivina dibujos. Dentro, modelos de lenguaje: continúan un texto, como los que hay en ChatGPT." width="640" height="440" loading="lazy"></div></figure>
+<p>Cuando hoy alguien dice «la IA», casi siempre habla del recuadro más pequeño. Este curso los recorre todos.</p>
+<h2 id="reglas-o-ejemplos">Reglas o ejemplos</h2>
+<p>Imagina que quieres un programa que reconozca gatos dibujados. Puedes escribir las reglas tú: «si hay dos picos encima de un círculo, es un gato». Funciona hasta que alguien dibuja un gato de lado.</p>
+<p>La otra forma es no escribir ninguna regla. Le enseñas miles de dibujos, cada uno con su nombre, y dejas que ajuste solo sus cuentas hasta que acierte. Eso es <strong>aprender</strong>, y es lo que hacen casi todos los programas de este curso.</p>
+<fieldset class="pregunta-caja" data-correcta="b"><legend>Antes de seguir, apuesta. Una red ha aprendido con cincuenta cosas distintas y la letra A no es ninguna de ellas. Dibujas una A. ¿Qué contesta?</legend><div class="opciones"><label class="opcion"><input type="radio" name="p1" value="a"><span>Que no sabe lo que es</span></label><label class="opcion"><input type="radio" name="p1" value="b"><span>Una de las cincuenta que conoce</span></label><label class="opcion"><input type="radio" name="p1" value="c"><span>Que es una letra</span></label></div><div class="respuesta"><p>Solo puede contestar con lo que le enseñaron. Dirá, por ejemplo, «escalera», y puede decirlo muy segura. <a href="../proyectos/adivina-mi-dibujo.html">Pruébalo aquí</a>.</p></div></fieldset>
+<h2 id="entrenar-no-es-usar">Entrenar no es usar</h2>
+<p>Es la diferencia que más confunde, y la que más aclara cuando se ve.</p>
+<figure class="diagrama"><div class="diagrama-vista" tabindex="0" role="group" aria-label="Diagrama: Entrenar no es usar"><img class="solo-claro" src="../diagramas/guia-entrenar-y-usar-claro.svg" alt="Entrenar, una vez: muchos ejemplos pasan por la red, se mide cuánto falla, se corrigen sus números y se repite. El resultado es un archivo de números. Usar, cada vez: tu dibujo entra en la red, que usa ese archivo sin cambiarlo, y sale una respuesta." width="640" height="466" loading="lazy"><img class="solo-oscuro" src="../diagramas/guia-entrenar-y-usar-oscuro.svg" alt="Entrenar, una vez: muchos ejemplos pasan por la red, se mide cuánto falla, se corrigen sus números y se repite. El resultado es un archivo de números. Usar, cada vez: tu dibujo entra en la red, que usa ese archivo sin cambiarlo, y sale una respuesta." width="640" height="466" loading="lazy"></div></figure>
+<p>Una red es una cuenta muy larga con muchos números que se pueden ajustar, como ruedecitas. Se llaman <strong>parámetros</strong> o <strong>pesos</strong>.</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Entrenar no es usar"><table>
+<thead>
+<tr>
+<td></td>
+<th scope="col">Entrenar</th>
+<th scope="col">Usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué pasa</td>
+<td>Ve ejemplos, falla y corrige sus números</td>
+<td>Hace la cuenta con tus datos</td>
+</tr>
+<tr>
+<td>¿Cambian sus números?</td>
+<td>Sí, un poco en cada paso</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Cuánto tarda la de los dibujos</td>
+<td>35 minutos</td>
+<td>Un instante</td>
+</tr>
+<tr>
+<td>Qué necesita</td>
+<td>290.000 dibujos</td>
+<td>El tuyo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Por eso, cuando dibujas y falla, no aprende de ti. Sus números ya están fijos. Hay excepciones, porque a veces los dos pasos van juntos: <a href="../proyectos/ensena-tus-gestos.html">Enséñale tus gestos</a> se entrena delante de ti en segundo y medio.</p>
+<h2 id="tres-formas-de-aprender">Tres formas de aprender</h2>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla: Tres formas de aprender"><table>
+<thead>
+<tr>
+<th scope="col">Forma</th>
+<th scope="col">Qué recibe</th>
+<th scope="col">Pruébalo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Con la respuesta delante (supervisado)</td>
+<td>Ejemplos con su solución: este dibujo es un gato</td>
+<td><a href="../proyectos/adivina-mi-dibujo.html">Dibuja y lo adivina</a></td>
+</tr>
+<tr>
+<td>Sin respuestas (no supervisado)</td>
+<td>Solo datos. Busca qué se parece a qué</td>
+<td><a href="../proyectos/paleta-de-tu-foto.html">La paleta de tu foto</a></td>
+</tr>
+<tr>
+<td>Con premios (por refuerzo)</td>
+<td>Una nota después de actuar: bien o mal</td>
+<td><a href="../proyectos/serpiente-que-aprende.html">La serpiente que aprende</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los modelos de lenguaje mezclan varias. Al principio leen texto y tienen que adivinar cómo sigue. La respuesta correcta es la palabra que venía después, así que no hace falta que nadie la escriba.</p>
+<h2 id="que-hay-dentro-de-chatgpt">Qué hay dentro de ChatGPT</h2>
+<p>ChatGPT, Gemini o Claude son <strong>programas</strong>. Dentro llevan un <strong>modelo de lenguaje</strong>, que es la parte que aprendió. Alrededor hay más cosas: la pantalla, las normas de la empresa, un buscador, la posibilidad de leer tus archivos.</p>
+<p>El modelo hace una sola cosa: mira el texto que hay hasta ahora y calcula qué trocito de palabra puede venir después. Elige uno, lo añade y vuelve a empezar. Así, trozo a trozo, sale la respuesta entera.</p>
+<p>Para llegar ahí pasa por varias etapas:</p>
+<ol>
+<li><strong>Lee muchísimo.</strong> Con una cantidad enorme de texto aprende a continuar frases. De paso recoge gramática, datos y maneras de razonar, porque todo eso ayuda a adivinar cómo sigue un texto.</li>
+<li><strong>Aprende a contestar.</strong> Le enseñan ejemplos de preguntas con buenas respuestas. Antes de esto, a una pregunta podía seguirle con otra pregunta.</li>
+<li><strong>Se afina con notas.</strong> Se comparan respuestas, unas gustan más que otras, y se ajusta hacia esas.</li>
+</ol>
+<p>El <a href="../modulos/07-transformer.html">GPT de este curso</a> es la misma idea en diminuto: 356.256 parámetros y un solo libro, el Quijote. Los grandes tienen miles de millones y han leído una cantidad enorme de texto, en buena parte de internet.</p>
+<h2 id="dudas-que-tiene-casi-todo-el-mundo">Dudas que tiene casi todo el mundo</h2>
+<p><strong>¿Entiende lo que dice?</strong> Depende de qué llames entender, y los expertos no se ponen de acuerdo. Lo seguro es cómo trabaja: calcula qué texto encaja. Con eso resuelve problemas que nunca ha visto y también se equivoca en cosas sencillas.</p>
+<p><strong>¿Busca la respuesta en internet?</strong> El modelo solo, no: contesta con lo que quedó en sus números al entrenar. Muchos programas le añaden un buscador, y entonces lee lo que encuentra antes de responder.</p>
+<p><strong>¿Aprende de lo que le escribo?</strong> Mientras habláis, sus números no cambian. Se acuerda de lo que has dicho antes porque el programa le vuelve a pasar la conversación. Otra cosa es que la empresa guarde tus charlas y entrene con ellas una versión futura: depende del servicio y de tus ajustes. <a href="https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/">Así lo cuenta OpenAI</a> para ChatGPT.</p>
+<p><strong>¿Por qué dice cosas falsas tan tranquila?</strong> Porque busca lo que suena probable, y lo falso a veces suena muy bien. Compruébalo siempre que importe.</p>
+<p><strong>¿Hace falta un ordenador enorme?</strong> Para entrenar uno grande, sí. Para usarlo, depende del tamaño. Todas las redes de este curso se entrenan en un ordenador normal, y las de la web funcionan en tu navegador.</p>
+<h2 id="por-donde-seguir">Por dónde seguir</h2>
+<ul>
+<li><strong>Si quieres jugar primero,</strong> abre <a href="../index.html#proyectos">cualquier proyecto</a>. Todos funcionan en el navegador, y cada uno dice con qué aprendió y por qué falla.</li>
+<li><strong>Si quieres entenderlo sin programar,</strong> lee la parte «La idea» de cada módulo y toca su laboratorio. Empieza por <a href="../modulos/01-aprender-de-datos.html">Aprender de datos</a> y sigue con <a href="../guias/clasificar.html">Clasificar</a>.</li>
+<li><strong>Si quieres construirlo,</strong> haz el curso en orden. Se da por sabido algo de Python y las matemáticas de bachillerato.</li>
+</ul>
+<p>Si te cruzas con una palabra que no conoces, está en el <a href="../glosario.html">glosario</a>.</p></article></div>
+</main>
+<footer class="pie noche"><div class="ancho"><div><p class="lema"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h26v7H3zM3 13h17v7H3zM3 22h9v7H3z"/></svg>ia desde dentro</p>
+<p>Un curso abierto. Si encuentras un error o algo que no se entiende, <a href="https://github.com/xFloki/ia-desde-dentro/issues">cuéntalo en GitHub</a>.</p></div>
+<ul><li><a href="../index.html#temario">Temario</a></li><li><a href="../index.html#proyectos">Proyectos</a></li><li><a href="../guiados/index.html">Proyectos paso a paso</a></li><li><a href="../historia/index.html">Modo historia</a></li><li><a href="../casos/index.html">Casos</a></li><li><a href="../laboratorios.html">Laboratorios</a></li><li><a href="../glosario.html">Glosario</a></li></ul>
+<ul><li><a href="../guias/empieza-aqui.html">Empieza aquí</a></li><li><a href="../guias/proyecto-final.html">Proyecto final</a></li><li><a href="../guias/impacto-y-regulacion.html">Impacto y regulación</a></li><li><a href="https://github.com/xFloki/ia-desde-dentro">Código en GitHub</a></li></ul></div></footer>
+<script type="module" src="../js/web.js"></script>
+</body></html>
