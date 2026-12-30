@@ -437,7 +437,7 @@ def escena(m: re.Match, p: Pagina) -> str:
         clase = ' class="sigue"' if quien == anterior else ""
         salida.append(f"<p{clase}><strong>{quien}</strong> {p.en_linea(texto)}</p>")
         anterior = quien
-    return "\n\n" + p.guardar(f'<div class="escena">{"".join(salida)}</div>') + "\n\n"
+    return "\n\n" + p.guardar(f'<div class="dialogo">{"".join(salida)}</div>') + "\n\n"
 
 
 def sin_notas(texto: str) -> str:

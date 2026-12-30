@@ -11,10 +11,10 @@
 .pz.nueva .pz-brazo,.pz.nueva .pz-cable,.pz.nueva .pz-clavija,.pz.nueva .pz-mira{stroke:var(--marcador)}
 
 /* La escena: una conversación de oficina */
-.escena{margin:2.5rem 0;display:grid;gap:.9rem}
-.escena p{margin:0;padding:.7rem 1.1rem .8rem;background:var(--panel);border-radius:3px 14px 14px 14px;width:fit-content;max-width:32em;line-height:1.5}
-.escena strong{display:block;font:600 1rem/1.4 var(--fuente-titulo);color:var(--tinta-suave)}
-.escena p.sigue strong{display:none}
+.dialogo{margin:2.5rem 0;display:grid;gap:.9rem}
+.dialogo p{margin:0;padding:.7rem 1.1rem .8rem;background:var(--panel);border-radius:3px 14px 14px 14px;width:fit-content;max-width:32em;line-height:1.5}
+.dialogo strong{display:block;font:600 1rem/1.4 var(--fuente-titulo);color:var(--tinta-suave)}
+.dialogo p.sigue strong{display:none}
 
 /* Hablar con él */
 .charla{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;max-height:32rem;overflow-y:auto;overscroll-behavior:contain}
@@ -54,7 +54,7 @@
 .capitulos .toca .n{background:var(--marcador);color:var(--marcador-tinta)}
 .capitulos a:hover .t{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:5px;text-underline-offset:.2em}
 .cuerpo>.capitulos{max-width:46rem;margin-bottom:2rem}
-@media (max-width:40rem){.charla{max-height:26rem}.escena p{max-width:100%}}
+@media (max-width:40rem){.charla{max-height:26rem}.dialogo p{max-width:100%}}
 /* El asistente es más alto que los otros dibujos: en el móvil va más pequeño y el título empieza debajo */
 @media (max-width:55.99rem){
   .cabecera .con-ventana>.ventana:not(.letras){width:6.8rem}
