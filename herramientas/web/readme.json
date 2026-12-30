@@ -1,0 +1,23 @@
+{
+  "_": "Rejilla de proyectos del README: orden y una frase corta por proyecto. El GIF va en docs/readme/proyectos/<carpeta>.gif.",
+  "proyectos": [
+    ["coche-que-aprende", "Ochenta coches aprenden a dar la vuelta solos.", "Eighty cars learn to lap the track on their own."],
+    ["adivina-mi-dibujo", "Dibuja, y una red lo adivina antes de que acabes.", "Draw, and a network guesses it before you finish."],
+    ["serpiente-que-aprende", "Una serpiente aprende a jugar solo con premios.", "A snake learns to play from rewards alone."],
+    ["cuatro-en-raya", "Juega contra una red que aprendió sola.", "Play against a network that taught itself."],
+    ["compone-una-melodia", "Toca cuatro notas y un GPT sigue la canción.", "Play four notes and a GPT carries on the tune."],
+    ["descifra-el-mensaje", "Rompe un cifrado sin conocer la clave.", "Cracks a cipher without knowing the key."],
+    ["adivina-tu-animal", "Piensa en un animal: lo adivina en unas nueve preguntas.", "Think of an animal: it guesses it in about nine questions."],
+    ["inventa-cifras", "Una red saca cifras de una imagen de puro ruido.", "A network pulls digits out of pure noise."],
+    ["ensena-tus-gestos", "Enséñale tres gestos con la cámara y juega.", "Teach it three gestures on camera and play."],
+    ["pagina-mas-importante", "PageRank: qué página importa más, sin leerla.", "PageRank: which page matters most, without reading it."],
+    ["tu-propio-gpt", "Entrena un GPT con tu texto y mira si aprende o copia.", "Train a GPT on your text: does it learn or copy?"],
+    ["chat-con-documentos", "Pregunta a tus textos y te señala la frase exacta.", "Ask your texts and it points to the exact sentence."],
+    ["corrige-mis-faltas", "Corrige tus faltas sin saber gramática.", "Fixes your spelling without knowing grammar."],
+    ["adivina-el-idioma", "Adivina el idioma, entre 17, mientras escribes.", "Guesses the language, out of 17, as you type."],
+    ["paleta-de-tu-foto", "Saca los colores principales de tu foto.", "Finds the main colours of your photo."],
+    ["lee-tu-letra", "Escribe una cifra y la reconoce.", "Write a digit and it reads it."],
+    ["clasificador-de-mensajes", "Reparte mensajes entre equipos y avisa cuando duda.", "Routes messages to teams and warns when unsure."],
+    ["agente-de-archivos", "Un agente ordena tu carpeta, pide permiso y sabe deshacer.", "An agent tidies your folder, asks first and can undo."]
+  ]
+}

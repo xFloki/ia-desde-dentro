@@ -1,16 +1,77 @@
-# IA desde dentro
+<a href="https://xfloki.github.io/ia-desde-dentro/"><img src="docs/readme/cabecera.svg" width="100%" alt="IA desde dentro. Aprende inteligencia artificial construyéndola, pieza a pieza. 33 módulos, 18 proyectos y una web donde tocarlo todo. Al lado, el GPT del curso, entrenado con el Quijote, escribe «Respondió Sancho Panza, se le puso a volver a la venta,» letra a letra y enseña en cada paso las cuatro letras más probables."></a>
 
-[Read this in English](README.en.md)
+<p align="center">
+  <a href="https://xfloki.github.io/ia-desde-dentro/"><img src="docs/readme/boton-web.svg" height="52" alt="Abrir la web"></a>&nbsp;
+  <a href="https://xfloki.github.io/ia-desde-dentro/modulos/01-aprender-de-datos.html"><img src="docs/readme/boton-empezar.svg" height="52" alt="Empezar por el módulo 1"></a>&nbsp;
+  <a href="https://xfloki.github.io/ia-desde-dentro/historia/"><img src="docs/readme/boton-historia.svg" height="52" alt="Modo historia"></a>
+</p>
 
-Un curso abierto y en español para entender la inteligencia artificial construyéndola: 33 módulos, dieciocho proyectos para usar con tus datos y una web donde tocarlo todo. El código está escrito desde cero y los resultados, medidos.
+<p align="center"><a href="README.en.md">Read it in English</a></p>
 
-**[Abrir la web interactiva](https://xfloki.github.io/ia-desde-dentro/)** · [Proyectos](#proyectos) · [Temario](#temario) · [Rutas](#por-dónde-empezar) · [Laboratorios](https://xfloki.github.io/ia-desde-dentro/laboratorios.html) · [Glosario](https://xfloki.github.io/ia-desde-dentro/glosario.html)
+Un curso abierto y gratuito para entender la inteligencia artificial construyéndola desde cero: de una recta que aprende a un GPT que escribe como el Quijote, pasando por RAG, agentes y difusión. Cada idea se puede tocar en el navegador, sin instalar nada, y todo el código está aquí, escrito a mano y medido.
 
-## Proyectos
+## Pruébalo sin instalar nada
 
-Dieciocho programas completos que juntan varios módulos. Se prueban [en la web](https://xfloki.github.io/ia-desde-dentro/#proyectos), sin instalar nada y sin que tus datos salgan del navegador. La versión de Python es la que va en serio: archivos de verdad, textos largos y, si quieres, un modelo de lenguaje real.
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/historia/"><img src="docs/readme/historia.gif" width="100%" alt="El asistente del modo historia se va montando pieza a pieza: cara, ojos, voz, manos, memoria y un candado, uno por capítulo."></a>
+<h3>Construye tu propio asistente</h3>
+Once capítulos. En cada uno programas una pieza, hablas con él y le pasas el mismo examen. Al final te lo descargas y funciona.</td>
+<td width="50%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/modulos/01-aprender-de-datos.html#practica"><img src="docs/readme/editor.gif" width="100%" alt="En la página del módulo 1 se escribe la función del error de una recta, se pulsa Comprobar y salen las tres comprobaciones en verde."></a>
+<h3>Programa en la misma página</h3>
+66 ejercicios de Python que se corrigen solos en el navegador, con pista y solución. Python se descarga al pulsar el botón.</td>
+</tr>
+</table>
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/#temario"><img src="docs/readme/mapa.gif" width="100%" alt="El mapa del curso se va encendiendo en amarillo a medida que se marcan módulos como hechos, y dice cuál toca después."></a>
+<h3>Un mapa que se enciende</h3>
+Los 33 módulos unidos por lo que pide cada uno. Marca lo que llevas y te dice qué toca después.</td>
+<td width="50%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/modulos/06-atencion.html"><img src="docs/readme/animacion.gif" width="100%" alt="La animación de la atención, paso a paso: cada palabra lanza su consulta y reparte su atención entre las anteriores."></a>
+<h3>Cada idea, paso a paso</h3>
+Una animación por módulo, que avanzas tú, con algo que arrastrar y un reto. Y 51 laboratorios con controles de verdad.</td>
+</tr>
+</table>
 
-<img alt="Los proyectos en la web: ochenta coches aprenden a dar la vuelta a un circuito, una red adivina que el dibujo es una casa antes de que esté terminado, una serpiente pasa de no saber nada a comer una y otra vez, un programa adivina que piensas en una jirafa con ocho preguntas, cuatro cifras salen poco a poco de una imagen de ruido, unos surfistas recorren una web dibujada a mano y descubren su página más importante, aunque alguien intente hacer trampa, un atardecer se queda en seis colores que nadie ha elegido, y luego en tres, diez y dieciséis, y una carta cifrada se va leyendo sola sin conocer la clave." src="docs/proyectos.gif" width="800">
+## Dieciocho proyectos
+
+Programas completos que juntan varios módulos. Pulsa uno para probarlo en la web; el nombre lleva a su código y a cómo funciona. Tus datos no salen del navegador.
+
+<!-- galeria -->
+<table><tr>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/coche-que-aprende.html"><img src="docs/readme/proyectos/coche-que-aprende.gif" width="100%" alt="Coches que aprenden a conducir: Ochenta coches aprenden a dar la vuelta solos."></a><br><b><a href="proyectos/coche-que-aprende/README.md">Coches que aprenden a conducir</a></b><br>Ochenta coches aprenden a dar la vuelta solos.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-mi-dibujo.html"><img src="docs/readme/proyectos/adivina-mi-dibujo.gif" width="100%" alt="Dibuja y lo adivina: Dibuja, y una red lo adivina antes de que acabes."></a><br><b><a href="proyectos/adivina-mi-dibujo/README.md">Dibuja y lo adivina</a></b><br>Dibuja, y una red lo adivina antes de que acabes.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/serpiente-que-aprende.html"><img src="docs/readme/proyectos/serpiente-que-aprende.gif" width="100%" alt="La serpiente que aprende: Una serpiente aprende a jugar solo con premios."></a><br><b><a href="proyectos/serpiente-que-aprende/README.md">La serpiente que aprende</a></b><br>Una serpiente aprende a jugar solo con premios.</td>
+</tr></table>
+<table><tr>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/cuatro-en-raya.html"><img src="docs/readme/proyectos/cuatro-en-raya.gif" width="100%" alt="Cuatro en raya: Juega contra una red que aprendió sola."></a><br><b><a href="proyectos/cuatro-en-raya/README.md">Cuatro en raya</a></b><br>Juega contra una red que aprendió sola.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/compone-una-melodia.html"><img src="docs/readme/proyectos/compone-una-melodia.gif" width="100%" alt="Compone una melodía: Toca cuatro notas y un GPT sigue la canción."></a><br><b><a href="proyectos/compone-una-melodia/README.md">Compone una melodía</a></b><br>Toca cuatro notas y un GPT sigue la canción.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/descifra-el-mensaje.html"><img src="docs/readme/proyectos/descifra-el-mensaje.gif" width="100%" alt="Descifra el mensaje: Rompe un cifrado sin conocer la clave."></a><br><b><a href="proyectos/descifra-el-mensaje/README.md">Descifra el mensaje</a></b><br>Rompe un cifrado sin conocer la clave.</td>
+</tr></table>
+<table><tr>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-tu-animal.html"><img src="docs/readme/proyectos/adivina-tu-animal.gif" width="100%" alt="Adivina tu animal: Piensa en un animal: lo adivina en unas nueve preguntas."></a><br><b><a href="proyectos/adivina-tu-animal/README.md">Adivina tu animal</a></b><br>Piensa en un animal: lo adivina en unas nueve preguntas.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/inventa-cifras.html"><img src="docs/readme/proyectos/inventa-cifras.gif" width="100%" alt="Inventa cifras: Una red saca cifras de una imagen de puro ruido."></a><br><b><a href="proyectos/inventa-cifras/README.md">Inventa cifras</a></b><br>Una red saca cifras de una imagen de puro ruido.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/ensena-tus-gestos.html"><img src="docs/readme/proyectos/ensena-tus-gestos.gif" width="100%" alt="Enséñale tus gestos: Enséñale tres gestos con la cámara y juega."></a><br><b><a href="proyectos/ensena-tus-gestos/README.md">Enséñale tus gestos</a></b><br>Enséñale tres gestos con la cámara y juega.</td>
+</tr></table>
+<table><tr>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/pagina-mas-importante.html"><img src="docs/readme/proyectos/pagina-mas-importante.gif" width="100%" alt="La página más importante: PageRank: qué página importa más, sin leerla."></a><br><b><a href="proyectos/pagina-mas-importante/README.md">La página más importante</a></b><br>PageRank: qué página importa más, sin leerla.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/tu-propio-gpt.html"><img src="docs/readme/proyectos/tu-propio-gpt.gif" width="100%" alt="Tu propio GPT: Entrena un GPT con tu texto y mira si aprende o copia."></a><br><b><a href="proyectos/tu-propio-gpt/README.md">Tu propio GPT</a></b><br>Entrena un GPT con tu texto y mira si aprende o copia.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/chat-con-documentos.html"><img src="docs/readme/proyectos/chat-con-documentos.gif" width="100%" alt="Chat con tus documentos: Pregunta a tus textos y te señala la frase exacta."></a><br><b><a href="proyectos/chat-con-documentos/README.md">Chat con tus documentos</a></b><br>Pregunta a tus textos y te señala la frase exacta.</td>
+</tr></table>
+<table><tr>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/corrige-mis-faltas.html"><img src="docs/readme/proyectos/corrige-mis-faltas.gif" width="100%" alt="Corrige mis faltas: Corrige tus faltas sin saber gramática."></a><br><b><a href="proyectos/corrige-mis-faltas/README.md">Corrige mis faltas</a></b><br>Corrige tus faltas sin saber gramática.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/adivina-el-idioma.html"><img src="docs/readme/proyectos/adivina-el-idioma.gif" width="100%" alt="Adivina el idioma: Adivina el idioma, entre 17, mientras escribes."></a><br><b><a href="proyectos/adivina-el-idioma/README.md">Adivina el idioma</a></b><br>Adivina el idioma, entre 17, mientras escribes.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/paleta-de-tu-foto.html"><img src="docs/readme/proyectos/paleta-de-tu-foto.gif" width="100%" alt="La paleta de tu foto: Saca los colores principales de tu foto."></a><br><b><a href="proyectos/paleta-de-tu-foto/README.md">La paleta de tu foto</a></b><br>Saca los colores principales de tu foto.</td>
+</tr></table>
+<table><tr>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/lee-tu-letra.html"><img src="docs/readme/proyectos/lee-tu-letra.gif" width="100%" alt="Lee tu letra: Escribe una cifra y la reconoce."></a><br><b><a href="proyectos/lee-tu-letra/README.md">Lee tu letra</a></b><br>Escribe una cifra y la reconoce.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/clasificador-de-mensajes.html"><img src="docs/readme/proyectos/clasificador-de-mensajes.gif" width="100%" alt="Clasificador de mensajes: Reparte mensajes entre equipos y avisa cuando duda."></a><br><b><a href="proyectos/clasificador-de-mensajes/README.md">Clasificador de mensajes</a></b><br>Reparte mensajes entre equipos y avisa cuando duda.</td>
+<td width="33%" valign="top"><a href="https://xfloki.github.io/ia-desde-dentro/proyectos/agente-de-archivos.html"><img src="docs/readme/proyectos/agente-de-archivos.gif" width="100%" alt="Agente de archivos: Un agente ordena tu carpeta, pide permiso y sabe deshacer."></a><br><b><a href="proyectos/agente-de-archivos/README.md">Agente de archivos</a></b><br>Un agente ordena tu carpeta, pide permiso y sabe deshacer.</td>
+</tr></table>
+<!-- /galeria -->
+
+<details>
+<summary>Los dieciocho, con más detalle</summary>
 
 <!-- proyectos -->
 
@@ -37,41 +98,24 @@ Dieciocho programas completos que juntan varios módulos. Se prueban [en la web]
 
 <!-- /proyectos -->
 
-## Qué tiene de particular
-
-- **Funciona en cualquier ordenador.** Sin GPU, sin claves y sin pagar nada. Casi todo depende solo de NumPy, y casi todos los programas terminan en menos de un minuto.
-- **No hay cajas negras.** El motor que entrena las redes está en [`minia/`](minia), en menos de 400 líneas. Con él se entrena un GPT que ha leído el Quijote, y ese mismo modelo reaparece en otros cinco módulos y en la web.
-- **Se programa en la página.** Cada módulo tiene dos ejercicios de Python que se corrigen solos en el navegador, sin instalar nada.
-- **Tiene un modo historia.** En [once capítulos](historia/README.md) programas tu propio asistente, pieza a pieza. En cada uno hablas con él y le repites el mismo examen.
-- **Los números son de verdad.** Las tablas salen de ejecutar los programas, también cuando el resultado es incómodo. En el módulo de RAG, por ejemplo, la búsqueda híbrida pierde.
-- **Se puede tocar.** Cada módulo tiene su animación paso a paso, y hay laboratorios donde mover los controles.
-- **Cada módulo cuenta dónde falla.** Es la parte que suele faltar en los tutoriales.
-
-## Empezar
-
-Necesitas Python 3.10 o posterior.
-
-```bash
-git clone https://github.com/xFloki/ia-desde-dentro.git
-cd ia-desde-dentro
-python -m venv .venv
-source .venv/bin/activate        # en Windows: .venv\Scripts\activate
-pip install -e .
-python modulos/08-generacion/muestreo.py
-```
-
-En Windows, guardar la salida en un archivo (`python programa.py > salida.txt`) funciona desde `cmd`. En PowerShell 5, ejecuta antes `[Console]::OutputEncoding = [Text.Encoding]::UTF8` en esa ventana, o las tildes y los símbolos saldrán cambiados.
-
-El último comando pone a escribir al GPT del Quijote.
-
-Para ver la web en tu ordenador, sin internet, haz doble clic en [`abrir.py`](abrir.py) o ejecuta `python abrir.py`. No hace falta instalar nada más que Python.
+</details>
 
 ## Temario
 
+Siete bloques, de cómo aprende una máquina a los modelos que razonan, imaginan o miran dentro de sí mismos.
+
+<details>
+<summary>El mapa de los siete bloques</summary>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagramas/00-mapa-del-curso-oscuro.svg">
-  <img alt="Mapa de los 33 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción, Fronteras y Otros datos." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="640">
+  <img alt="Mapa de los 33 módulos en siete bloques: Fundamentos, Lenguaje, Construir con LLM, Más allá del texto, Llevarlo a producción, Fronteras y Otros datos." src="docs/diagramas/00-mapa-del-curso-claro.svg" width="100%">
 </picture>
+
+</details>
+
+<details>
+<summary>Los 33 módulos, con la pregunta que responde cada uno</summary>
 
 <!-- temario -->
 
@@ -159,7 +203,9 @@ Redes de amigos, catálogos, escenas, calendarios, hojas de cálculo y mundos qu
 
 <!-- /temario -->
 
-Hay también una guía de [impacto y regulación](guias/impacto-y-regulacion.md) y un [proyecto final](guias/proyecto-final.md) que junta varios módulos.
+</details>
+
+Cada módulo tiene la misma forma: una idea con un ejemplo, una apuesta para que te mojes, cómo funciona, el código con sus resultados, dónde falla, ejercicios que se corrigen solos y las fuentes originales. Hay también una guía de [impacto y regulación](guias/impacto-y-regulacion.md) y un [proyecto final](guias/proyecto-final.md).
 
 ## Por dónde empezar
 
@@ -172,13 +218,39 @@ Hay también una guía de [impacto y regulación](guias/impacto-y-regulacion.md)
 | Predecir y recomendar en una empresa | 1, 2, 5, 31, 32, 20, 28, 30 |
 | Asomarte a la investigación | 7, 10, 19, 33, 23, 24, 26 |
 
-Las rutas van a lo esencial. Si un módulo nombra algo que no conoces, al principio de cada uno pone cuáles conviene haber leído antes.
+Si no sabes nada, empieza por el 1 y sigue el orden. Se da por sabido algo de Python y las matemáticas de bachillerato, y cada fórmula viene explicada símbolo a símbolo.
 
-Si no sabes nada, empieza por el 1 y sigue el orden. Se da por sabido algo de Python y las matemáticas de bachillerato. Cada fórmula viene explicada símbolo a símbolo.
+## Qué tiene de particular
 
-Cada módulo tiene la misma forma: una idea con un ejemplo, una apuesta para que te mojes, cómo funciona, el código con sus resultados, dónde falla, ejercicios con pistas y las fuentes originales.
+- **Sin cajas negras.** El motor que entrena las redes está en [`minia/`](minia), en menos de 400 líneas. Con él se entrena el GPT de la cabecera.
+- **Funciona en cualquier ordenador.** Sin GPU, sin claves y sin pagar. Casi todo depende solo de NumPy y termina en menos de un minuto.
+- **Los números son de verdad.** Las tablas salen de ejecutar los programas, también cuando el resultado es incómodo. En el módulo de RAG, por ejemplo, la búsqueda híbrida pierde.
+- **Cada módulo cuenta dónde falla.** Es la parte que suele faltar en los tutoriales.
 
-## Con un modelo de verdad
+## En tu ordenador
+
+Necesitas Python 3.10 o posterior.
+
+```bash
+git clone https://github.com/xFloki/ia-desde-dentro.git
+cd ia-desde-dentro
+python -m venv .venv
+source .venv/bin/activate        # en Windows: .venv\Scripts\activate
+pip install -e .
+python modulos/08-generacion/muestreo.py   # el GPT del Quijote se pone a escribir
+```
+
+Para ver la web sin internet, haz doble clic en [`abrir.py`](abrir.py) o ejecuta `python abrir.py`.
+
+<details>
+<summary>En Windows, con PowerShell</summary>
+
+Guardar la salida en un archivo (`python programa.py > salida.txt`) funciona desde `cmd`. En PowerShell 5, ejecuta antes `[Console]::OutputEncoding = [Text.Encoding]::UTF8` en esa ventana, o las tildes y los símbolos saldrán cambiados.
+
+</details>
+
+<details>
+<summary>Con un modelo de lenguaje de verdad (Claude u Ollama)</summary>
 
 Los módulos 11, 13, 15 y 16 usan un modelo de lenguaje. Por defecto es uno **simulado**: reglas escritas a mano que siguen el guion, para que todo funcione sin red. Con `--claude` usan uno real.
 
@@ -196,7 +268,10 @@ También puedes usar uno local y gratuito con [Ollama](https://ollama.com), que 
 export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_MODELO=qwen3-coder
 ```
 
-## Cómo está organizado
+</details>
+
+<details>
+<summary>Cómo está organizado el repositorio</summary>
 
 | Carpeta | Contenido |
 |---|---|
@@ -207,8 +282,10 @@ export ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama IA_
 | [`datos/`](datos) | El Quijote, los documentos de una empresa inventada, vectores y pesos |
 | [`guias/`](guias) | Textos que cruzan varios módulos |
 | [`docs/`](docs) | La web, generada a partir de los README |
-| [`herramientas/`](herramientas) | Lo que genera la web, los diagramas y los datos |
+| [`herramientas/`](herramientas) | Lo que genera la web, los diagramas, los datos y las imágenes de esta página |
 | [`tests/`](tests) | Pruebas que comprueban lo que afirman los módulos |
+
+</details>
 
 ## Colaborar
 
