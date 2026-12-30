@@ -304,13 +304,16 @@ def armazon(titulo, descripcion, contenido, base="", modulo="", actual="", estil
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="ancho">
   {nav("index.html", MARCA + "ia desde dentro", ' class="marca"')}
+  <button class="abre-menu" type="button" popovertarget="menu">Menú</button>
+  <nav id="menu" popover aria-label="Secciones">
   <a href="{base}index.html#temario" data-abre-temario>Temario</a>
-  <a class="solo-ancho" href="{base}index.html#proyectos">Proyectos</a>
-  {nav("guiados/index.html", "Paso a paso", ' class="solo-ancho"')}
-  {nav("historia/index.html", "Historia", ' class="solo-ancho"')}
+  <a href="{base}index.html#proyectos">Proyectos</a>
+  {nav("guiados/index.html", "Paso a paso")}
+  {nav("historia/index.html", "Historia")}
   {nav("laboratorios.html", "Laboratorios")}
   {nav("glosario.html", "Glosario")}
-  <a class="solo-ancho" href="{GITHUB}">GitHub</a>
+  <a href="{GITHUB}">GitHub</a>
+  </nav>
   <button class="tema" type="button" aria-label="Cambiar tema"></button>
 </div></header>
 <main id="contenido">
@@ -617,7 +620,7 @@ def pagina_glosario(modulos: list[dict]) -> str:
 def pagina_laboratorios(modulos: list[dict], proyectos: list[dict]) -> str:
     textos = idiomas.traducir_todo(json.loads((PLANTILLAS / "laboratorios.json").read_text(encoding="utf-8")))
     filas, temas = [], {}
-    for m in modulos + proyectos:
+    for m in proyectos + modulos:  # primero lo más vistoso
         if m["lab"]:
             tema = next(b[0] for b in temario()["bloques"] if b[2] <= m["n"] <= b[3]) if "n" in m else idiomas.traducir("Proyectos")
             temas[tema] = temas.get(tema, 0) + 1
@@ -670,6 +673,18 @@ def mapa(modulos: list[dict]) -> str:
     return f'{dibujos}<ol class="nodos">{nodos}</ol>'
 
 
+def pared(portada: str) -> str:
+    """Los proyectos de la portada: una grabación de cada uno, con enlace a su página. portada.js los abre en el sitio."""
+    actos = re.findall(r'<section class="acto" id="([\w-]+)"[^>]*? data-nombre="([^"]+)" data-frase="([^"]+)">.*?href="proyectos/([\w-]+)\.html"', portada, re.S)
+    cuadros = []
+    for ancla, nombre, frase, slug in actos:
+        if faltan := [x for x in (f"clips/{slug}.mp4", f"clips/{slug}.jpg", f"en/clips/{slug}.mp4", f"en/clips/{slug}.jpg") if not (DOCS / x).exists()]:
+            raise SystemExit(f"Faltan grabaciones de {slug}: {faltan}. Las hace herramientas/grabar_clips.mjs")
+        cuadros.append(f'<li><a href="proyectos/{slug}.html" data-abre="{ancla}" data-clip="{slug}"><span class="cuadro"><img src="clips/{slug}.jpg" width="640" height="400" alt="" loading="lazy"></span>'
+                       f'<b>{nombre}</b><span class="frase">{frase}</span></a></li>')
+    return "".join(cuadros)
+
+
 def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
     contenido = (PLANTILLAS / "portada.html").read_text(encoding="utf-8")
     historia = PLANTILLAS / "historia.json"
@@ -681,8 +696,11 @@ def pagina_portada(modulos: list[dict], proyectos: list[dict]) -> str:
                  .replace("{{capitulos}}", str(len(capitulos))).replace("{{historia}}", html.escape(json.dumps(pasos))))
     contenido = contenido.replace("{{guiados}}", "".join(ficha_guiado(g, "guiados/", 3) for g in leer_guiados()))
     contenido = re.sub(r"\{\{dibujo: ([\w-]+)\}\}", lambda x: dibujo(x[1]), contenido)
-    # Cada proyecto lleva su dibujo, que portada.js pone en la pestaña.
-    contenido = re.sub(r'(<section class="acto"[^>]*>)(.*?data-lab="([\w-]+)")', lambda x: x[1] + dibujo(x[3]) + x[2], contenido, flags=re.S)
+    def construir(m):  # los que tienen versión guiada la enlazan debajo del laboratorio
+        guiado = GUIADO_DE.get(m[2])
+        return m[1] + (f'<p class="mas"><a class="boton" href="guiados/{guiado}.html">Constrúyelo paso a paso</a></p>' if guiado else "")
+    contenido = re.sub(r'(<p class="mas"><a href="proyectos/([\w-]+)\.html">.*?</p>)', construir, contenido)
+    contenido = contenido.replace("{{proyectos}}", str(len(proyectos))).replace("{{pared}}", pared(contenido))
     return armazon("ia desde dentro: aprende inteligencia artificial construyéndola",
                    f"{len(modulos)} módulos en español con explicaciones, laboratorios interactivos y código que se ejecuta en tu ordenador, sin claves ni servicios externos.",
                    contenido, actual="index.html", estilos=["labs", "portada", "mapa", *(["historia"] if capitulos else []), "guiado"], guiones=["js/portada.js", "js/guiados.js", "js/mapa.js", "js/visor.js"])

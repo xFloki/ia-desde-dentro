@@ -147,7 +147,8 @@ def compartir(pagina: str, texto: str, generados: set[str]) -> str:
         if not destino or re.match(r"[a-z]+:", destino):
             return m[0]
         ruta = posixpath.normpath(posixpath.join(carpeta, destino))
-        return m[0] if ruta in generados or ruta.startswith("diagramas/") else f"{m[1]}{base}../{ruta}{m[2][len(destino):]}{m[3]}"
+        propio = ruta in generados or ruta.startswith(("diagramas/", "clips/"))  # lo que tiene versión inglesa
+        return m[0] if propio else f"{m[1]}{base}../{ruta}{m[2][len(destino):]}{m[3]}"
     return re.sub(r'(\s(?:href|src)=")([^"]+)(")', url, texto)
 
 

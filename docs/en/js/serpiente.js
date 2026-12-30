@@ -1,5 +1,5 @@
 // El juego y la tabla de proyectos/serpiente-que-aprende/serpiente.py, en JavaScript.
-export const LADO = 12, GIROS = ["sigue", "izquierda", "derecha"], RUMBOS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+export const LADO = 12, GIROS = ["ahead", "left", "right"], RUMBOS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const igual = (a, b) => a[0] === b[0] && a[1] === b[1];
 export class Juego {
   constructor(azar) { this.azar = azar; const m = LADO / 2; this.cuerpo = [[m, m], [m, m + 1], [m, m + 2]]; Object.assign(this, { rumbo: 0, comidas: 0, pasos: 0, hambre: 0, vivo: true, muerte: "" }); this.ponerComida(); }

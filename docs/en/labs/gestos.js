@@ -37,7 +37,7 @@ function filas() {
     return q.fila = el("li", {}, q.mini, el("div", {}, nombre, el("span", { className: "pista-barra" }, q.barra), q.cuantos), q.valor, q.boton);
   })); cuentas();
 }
-const cuentas = () => gestos.forEach(q => { q.cuantos.textContent = q.x.length ? plural(q.x.length, "ejemplo", "ejemplos") : "No examples"; q.boton.classList.toggle("boton-principal", !q.x.length); });
+const cuentas = () => gestos.forEach(q => { q.cuantos.textContent = q.x.length ? plural(q.x.length, "example", "examples") : "No examples"; q.boton.classList.toggle("boton-principal", !q.x.length); });
 function ensenar(i) { if (fuente === "camara" && !flujo) return L.leer("Switch the camera on first."); acabaJuego(); ensenando = { i, n: 0, t: 0 }; V.c.scrollIntoView({ block: "nearest", behavior: quieto() ? "auto" : "smooth" }); L.leer(`Watching "${gestos[i].nombre}"… Move a little meanwhile: that way it learns the gesture and not a photo.`); }
 function aprender() { const e = gestos.flatMap((q, i) => q.x.map(v => [v, i])); cabeza = gestos.filter(q => q.x.length).length > 1 ? new Cabeza(e, gestos.length) : null; p = null; jugar.disabled = !gestos.slice(0, 3).every(q => q.x.length); }
 function estado() {

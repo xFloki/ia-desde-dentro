@@ -57,6 +57,10 @@ document.querySelector("[data-abre-temario]")?.addEventListener("click", ev => {
   d.showModal(); d.querySelector("[aria-current]")?.scrollIntoView({ block: "center" });
 });
 
+// El menú del móvil se cierra al elegir.
+const menu = document.getElementById("menu");
+menu?.addEventListener("click", e => { if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover(); });
+
 // Índice lateral: marca el apartado que se está leyendo.
 const enlaces = [...document.querySelectorAll(".indice a")];
 if (enlaces.length) {

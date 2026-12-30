@@ -1,5 +1,7 @@
 .portada .ancho{padding-block:clamp(2.2rem,5vw,4.2rem)}
 .portada h1{max-width:13em}
+.entradilla{margin-top:1.6rem}
+.entradilla p{margin:0 0 1.2rem;max-width:25em;font-size:1.25rem;line-height:1.45}
 .visor{display:grid;gap:1rem 0;margin-top:clamp(2rem,4.5vw,3.6rem);--linea-visor:clamp(2.7rem,6vw,4.4rem)}
 .visor-frase{margin:0;font:600 clamp(1.55rem,4.4vw,3.3rem)/var(--linea-visor) var(--fuente-texto);white-space:pre;overflow:hidden;display:flex;justify-content:flex-end;border-bottom:3px solid currentColor}
 .candidatas{list-style:none;margin:0;padding:0;font-family:var(--fuente-titulo)}
@@ -12,46 +14,66 @@
 .candidatas .v{font:500 1rem/1 var(--fuente-codigo);text-align:right;font-variant-numeric:tabular-nums}
 .visor-lado p{max-width:27em;margin-bottom:1rem}
 .portada .boton{background:none;color:inherit;border-color:currentColor}
-.portada .boton[aria-pressed=true]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
-.portada .todo{margin:1.8rem 0 0;font-size:1.15rem;max-width:44em;min-height:3.2em}
-.portada .todo mark{background:none;color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+.portada .boton-principal{background:var(--marcador-tinta);color:#fff;border-color:var(--marcador-tinta)}
+.candidatas .sale{background:var(--panel-2);border-radius:var(--radio)}.candidatas .sale .l{color:var(--marcador)}
+.portada .boton[aria-pressed=true]{background:none;color:inherit;border-color:currentColor}
 @media (min-width:56rem){
   .visor{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:var(--linea-visor) auto}
   .visor-frase{grid-area:1/1}
   .candidatas{grid-area:1/2/3/3}
   .candidatas li:first-child button{min-height:var(--linea-visor)}
   .visor-lado{grid-area:2/1;padding-top:1.4rem;padding-right:3rem}
+  .portada .ancho{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:end}
+  .entradilla{margin:0}.entradilla .fila{margin:0}.portada .visor{grid-column:1/-1}
 }
-.portada .ancho{padding-bottom:1.6rem}
 .vuela{position:fixed;z-index:9;font-family:var(--fuente-texto);font-weight:600;line-height:1;color:var(--marcador-tinta);pointer-events:none}
-.escena>h2{margin-top:clamp(2.4rem,5vw,3.6rem)}.escena>p{max-width:44em}
-.acto .mas{margin:1rem 0 0}.acto{min-width:0;margin-top:2rem}
-.escena .mini{min-height:33rem}
-.con-pestanas{display:grid;gap:1.2rem;margin-top:1.8rem}
-.con-pestanas .acto{margin:0}.con-pestanas .acto[hidden],.con-pestanas .acto>h3{display:none}
-.pestanas{position:relative;display:flex;gap:.3rem;overflow-x:auto;margin-inline:-1.25rem;padding:.3rem 1.25rem;scrollbar-width:none;scroll-padding:1.25rem}
-.pestanas button{position:relative;flex:none;min-height:2.9rem;padding:.4rem 1rem;border:0;background:none;color:var(--tinta);text-align:left;cursor:pointer;border-radius:var(--radio);font:500 1.05rem/1.3 var(--fuente-titulo)}
-.pestanas b{font-weight:600}.pestanas svg{display:block;width:6.6rem;height:auto;background:var(--panel);border-radius:4px;margin-bottom:.45rem}.pestanas [aria-selected=true] svg{background:var(--fondo)}
-.acto>svg{display:none}.pestanas button span{display:none}
-.pestanas button:hover b{text-decoration:underline;text-decoration-color:var(--marcador);text-decoration-thickness:4px;text-underline-offset:.2em}
-.pestanas [aria-selected=true]{color:var(--marcador-tinta)}.pestanas [aria-selected=true]:hover b{text-decoration:none}
-.pestanas button:focus-visible{outline-offset:-3px}
-.resalte{position:absolute;inset:0 auto auto 0;background:var(--marcador);border-radius:var(--radio)}
-.viva .resalte{transition:translate .28s cubic-bezier(.2,.8,.3,1),width .28s,height .28s}
-.pasar-proyecto{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:-.6rem;font:500 1.05rem/1.3 var(--fuente-titulo)}
-@media (min-width:64rem){
-  .pasar-proyecto{display:none}
-  .con-pestanas{grid-template-columns:19rem minmax(0,1fr);gap:0 1.2rem;align-items:start}
-  .pestanas{flex-direction:column;overflow:visible;margin:0;padding:0;position:sticky;top:5.5rem}
-  .pestanas button{display:grid;grid-template-columns:3.6rem minmax(0,1fr);column-gap:.8rem;align-items:center;min-height:2.75rem;padding:.25rem .5rem .25rem .3rem}.pestanas svg{width:3.6rem;margin:0;grid-row:1/3}.pestanas button:not([aria-selected=true]) b{grid-row:1/3}.pestanas b{display:block;font-size:1.08rem;line-height:1.12}.pestanas{gap:.1rem}
-  .pestanas button span{display:block;margin-top:.15rem;font:400 1rem/1.4 var(--fuente-texto);color:var(--tinta-suave)}.pestanas [aria-selected=true] span{color:inherit}
-  .escena [data-lab=raya] .lamina-vista{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:end}
-  .escena [data-lab=raya] .detalle{display:block;margin:0}.escena [data-lab=raya] .control.detalle{display:grid}.escena [data-lab=raya] .leyenda-lab{gap:.2rem 1rem}
+
+/* El muro de proyectos: grabaciones que se mueven por turnos, sobre la noche */
+.pared .ancho{padding-block:clamp(2.6rem,5vw,4.5rem) clamp(3rem,6vw,5.5rem)}
+.pared-titulo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.2rem 3rem;margin-bottom:2.2rem}
+.pared h2{margin:0 0 .8rem;font-size:clamp(2rem,1.4rem + 2.2vw,3.1rem)}
+.pared-titulo p{max-width:36em;margin:0}
+.muro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1rem}
+.muro li{margin:0}.muro a{display:block;color:var(--tinta);text-decoration:none}
+.cuadro{display:block;position:relative;aspect-ratio:8/5;overflow:hidden;border-radius:var(--radio);background:var(--panel);outline:3px solid transparent;transition:outline-color .15s}
+.cuadro>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cuadro video{opacity:0;transition:opacity .25s}.cuadro video.vivo{opacity:1}
+.muro a:hover .cuadro,.muro a:focus-visible .cuadro{outline-color:var(--marcador)}
+.muro a:focus-visible{outline:0}
+.muro b{display:block;margin-top:.7rem;font:600 1.1rem/1.2 var(--fuente-titulo)}
+.muro .frase{display:none;margin-top:.25rem;font-size:1rem;line-height:1.4;color:var(--tinta-suave)}
+.muro li:is(:nth-child(1),:nth-child(8)){grid-column:1/-1}
+.muro li:is(:nth-child(1),:nth-child(8)) .frase{display:block}
+.muro li:is(:nth-child(1),:nth-child(8)) b{font-size:1.45rem}
+@media (min-width:48rem){
+  .muro{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:2rem 1.4rem}
+  .muro .frase{display:block}
+  .muro li:is(:nth-child(1),:nth-child(8)){grid-column:span 2;grid-row:span 2}
+  .muro li:nth-child(8){grid-column:3/5}
+  .muro li:is(:nth-child(1),:nth-child(8)) a{display:flex;flex-direction:column;height:100%}
+  .muro li:is(:nth-child(1),:nth-child(8)) .cuadro{flex:1;aspect-ratio:auto}
 }
-/* Solo el proyecto elegido enseña su frase: así cabe la lista entera */
-@media (min-width:64rem){.pestanas button:not([aria-selected=true]) span{display:none}}
-@media (forced-colors:active){.resalte{display:none}.pestanas [aria-selected=true]{outline:2px solid}}
-@media (prefers-reduced-motion:reduce){.viva .resalte{transition:none}}
+@media (prefers-reduced-motion:reduce){.cuadro video{transition:none}}
+
+/* El taller: el proyecto, encima de la página */
+.taller{width:min(74rem,100vw - 2rem);max-width:none;height:min(60rem,100dvh - 2rem);max-height:none;padding:0;border:0;border-radius:10px;overflow:hidden;color:var(--tinta);background:var(--fondo)}
+.taller[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.taller::backdrop{background:rgb(10 16 36/.8)}
+.taller header{display:flex;align-items:center;gap:.6rem;padding:.7rem 1.4rem;border-bottom:1px solid var(--linea)}
+.taller h3{margin:0;font-size:1.35rem}
+#cual{margin-right:auto;padding-left:.5rem;color:var(--tinta-suave);font:500 1rem/1.2 var(--fuente-titulo);white-space:nowrap}
+.taller-dentro{overflow:hidden auto;overscroll-behavior:contain;padding:1.4rem}
+.acto{min-width:0}.acto>h3{display:none}.acto .mas{margin:1rem 0 0}
+@media (min-width:64rem){
+  .taller [data-lab=raya] .lamina-vista{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:end}
+  .taller [data-lab=raya] .detalle{display:block;margin:0}.taller [data-lab=raya] .control.detalle{display:grid}.taller [data-lab=raya] .leyenda-lab{gap:.2rem 1rem}
+}
+@media (max-width:40rem){
+  .taller{width:100vw;height:100dvh;margin:0;border-radius:0}
+  .taller header{display:grid;grid-template-columns:1fr auto auto;padding:.6rem 1.25rem}
+  .taller h3{grid-area:1/1/2/3}#cerrar{grid-area:1/3}#cual{padding:0}
+  .taller-dentro{padding:0 1.25rem 2rem}
+}
 .temario>h2{margin-top:5rem}
 /* Las guías, con su dibujo. El mapa del curso está en mapa.css */
 .guias{display:grid;gap:1.7rem 2.2rem}
@@ -71,9 +93,9 @@
 .ejecutar h2{margin-top:2rem}
 .ejecutar p{max-width:32em}
 @media (min-width:64rem){.ejecutar{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
-:root[data-theme=dark] .portada .candidatas .b{background:var(--marcador)}
+:root[data-theme=dark] .portada .boton-principal{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador)}
 :root[data-theme=dark] .portada .candidatas button:hover{background:var(--panel-2)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .portada .candidatas .b{background:var(--marcador)}:root:not([data-theme=light]) .portada .candidatas button:hover{background:var(--panel-2)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .portada .boton-principal{background:var(--marcador);color:var(--marcador-tinta);border-color:var(--marcador)}:root:not([data-theme=light]) .portada .candidatas button:hover{background:var(--panel-2)}}
 
 /* La ventana del visor: lo que el modelo tiene dentro */
 .candidatas{border-radius:var(--radio);padding:.9rem .8rem}
@@ -85,3 +107,5 @@
 
 /* La entrada lateral de un proyecto no ensancha la página; clip no rompe lo que se queda fijo */
 main{overflow-x:clip}
+.visor-frase{padding-right:.35em}
+@media (max-width:40rem){.entradilla .fila{gap:.5rem}.entradilla .boton{padding-inline:.6rem;font-size:.98rem}}

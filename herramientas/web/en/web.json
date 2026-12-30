@@ -611,5 +611,15 @@
  "Ver su camino en el mapa": "See its path on the map",
  "Cada módulo responde a una pregunta con una explicación, una animación paso a paso y un programa que puedes ejecutar. Las líneas unen cada módulo con los que conviene leer antes. Marca los que ya sepas y verás hasta dónde llegas.": "Each module answers one question with an explanation, a step-by-step animation and a program you can run. The lines join each module to the ones it is best to read first. Mark the ones you already know and you will see how far you can go.",
  "En el modo historia montas tu propio asistente en {n} capítulos. Cada uno le añade una pieza y se apoya en los módulos del mapa.": "In story mode you build your own assistant in {n} chapters. Each one adds a part and rests on the modules of the map.",
- "Modo historia, capítulo {n} de {total}": "Story mode, chapter {n} of {total}"
+ "Modo historia, capítulo {n} de {total}": "Story mode, chapter {n} of {total}",
+ "Menú": "Menu",
+ "Secciones": "Sections",
+ "Un curso gratis y abierto: {n} módulos, {p} proyectos y nada que instalar para empezar.": "A free and open course: {n} modules, {p} projects and nothing to install to get started.",
+ "Probar un proyecto": "Try a project",
+ "Empezar el curso": "Start the course",
+ "Este GPT diminuto aprendió a escribir con el Quijote y está funcionando en tu navegador. Reparte probabilidad entre las letras que pueden venir después, y sortea una. Elígela tú.": "This tiny GPT learned to write from Don Quixote, in Spanish, and it is running in your browser. It shares out probability among the letters that could come next, and draws one. Pick it yourself.",
+ "Lo que se mueve son grabaciones. Abre cualquiera y úsalo aquí mismo: funciona en tu navegador, y lo que escribas o dibujes no sale de él.": "What you see moving are recordings. Open any of them and use it right here: it runs in your browser, and what you write or draw does not leave it.",
+ "Parar los vídeos": "Stop the videos",
+ "Abrir uno al azar": "Open one at random",
+ "Cerrar": "Close"
 }

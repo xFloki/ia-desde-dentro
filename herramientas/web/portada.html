@@ -1,21 +1,29 @@
 <section class="cabecera portada" aria-labelledby="titulo"><div class="ancho">
   <h1 id="titulo">La inteligencia artificial se entiende mejor por dentro</h1>
+  <div class="entradilla"><p>Un curso gratis y abierto: {{modulos}} módulos, {{proyectos}} proyectos y nada que instalar para empezar.</p>
+  <p class="fila"><a class="boton boton-principal" href="#proyectos">Probar un proyecto</a><a class="boton" id="empezar" href="modulos/01-aprender-de-datos.html">Empezar el curso</a></p></div>
   <div class="visor" id="visor">
     <p class="visor-frase"><span class="oculto">Texto escrito hasta ahora: </span><span id="frase">En un lugar de la </span></p>
     <ul class="candidatas noche" id="candidatas" aria-label="Letras candidatas y su probabilidad"><li>Aquí un modelo elige letras. Necesita JavaScript y cargar 360 KB.</li></ul>
     <div class="visor-lado">
-      <p id="explica">Este GPT lo ha entrenado el módulo 7 con el Quijote. Es diminuto, funciona en tu navegador y solo sabe hacer una cosa: repartir probabilidad entre las letras que pueden venir después. Elige una.</p>
+      <p id="explica">Este GPT diminuto aprendió a escribir con el Quijote y está funcionando en tu navegador. Reparte probabilidad entre las letras que pueden venir después, y sortea una. Elígela tú.</p>
       <div class="fila"><button class="boton" id="solo" type="button" disabled aria-pressed="false">Que siga solo</button><button class="boton" id="reiniciar" type="button" disabled>Empezar de nuevo</button></div>
     </div>
   </div>
-  <p class="todo" id="todo"></p>
 </div></section>
 
-<section class="ancho escena" id="proyectos" aria-labelledby="t-proyectos">
-  <h2 id="t-proyectos">Proyectos para usar de verdad</h2>
-  <p>Pruébalos aquí mismo. Funcionan en tu navegador, y lo que escribas o dibujes no sale de él.</p>
-  <div class="tablado" id="tablado">
-    <section class="acto" id="proyecto-coches" data-nombre="Coches que aprenden solos" data-frase="Dibuja un circuito y míralos dejar de estrellarse.">
+<section class="pared noche" id="proyectos" aria-labelledby="t-proyectos"><div class="ancho">
+  <div class="pared-titulo">
+    <div><h2 id="t-proyectos">Proyectos para usar de verdad</h2>
+    <p>Lo que se mueve son grabaciones. Abre cualquiera y úsalo aquí mismo: funciona en tu navegador, y lo que escribas o dibujes no sale de él.</p></div>
+    <p class="fila"><button class="boton boton-principal" type="button" id="al-azar" hidden>Abrir uno al azar</button><button class="boton" type="button" id="mover" hidden>Parar los vídeos</button></p>
+  </div>
+  <ul class="muro" id="muro">{{pared}}</ul>
+</div></section>
+<dialog class="taller" id="taller" aria-labelledby="t-taller">
+  <header><h3 id="t-taller"></h3><span id="cual"></span><button class="boton" type="button" id="anterior">Anterior</button><button class="boton" type="button" id="siguiente">Siguiente</button><button class="boton" type="button" id="cerrar">Cerrar</button></header>
+  <div class="taller-dentro" id="tablado">
+    <section class="acto" id="proyecto-coches" data-arranca data-nombre="Coches que aprenden solos" data-frase="Dibuja un circuito y míralos dejar de estrellarse.">
       <h3>Coches que aprenden solos</h3>
       <figure class="lamina mini" data-lab="coches"><p>Ochenta coches aprenden a conducir en el circuito que dibujes. Aquí necesita JavaScript.</p></figure>
       <p class="mas"><a href="proyectos/coche-que-aprende.html">¿Saben conducir, o se saben el circuito?</a></p>
@@ -25,7 +33,7 @@
       <figure class="lamina mini" data-lab="adivina"><p>Te pide un dibujo y una red intenta adivinarlo. Aquí necesita JavaScript.</p></figure>
       <p class="mas"><a href="proyectos/adivina-mi-dibujo.html">¿Por qué no ha visto tu gato?</a></p>
     </section>
-    <section class="acto" id="proyecto-serpiente" data-nombre="La serpiente que aprende" data-frase="Sin reglas: solo premio al comer y castigo al chocar.">
+    <section class="acto" id="proyecto-serpiente" data-arranca data-nombre="La serpiente que aprende" data-frase="Sin reglas: solo premio al comer y castigo al chocar.">
       <h3>La serpiente que aprende</h3>
       <figure class="lamina mini" data-lab="serpiente"><p>Una serpiente aprende a jugar rellenando una tabla. Aquí necesita JavaScript.</p></figure>
       <p class="mas"><a href="proyectos/serpiente-que-aprende.html">¿Cómo aprende sin que nadie le diga las reglas?</a></p>
@@ -40,7 +48,7 @@
       <figure class="lamina mini" data-lab="gestos"><p>Aprende tres gestos con tu cámara, o con un muñeco. Aquí necesita JavaScript.</p></figure>
       <p class="mas"><a href="proyectos/ensena-tus-gestos.html">¿Y si el gesto lo hace otra persona?</a></p>
     </section>
-    <section class="acto" id="proyecto-inventar" data-nombre="Inventa cifras" data-frase="Pide un número y sale de puro ruido.">
+    <section class="acto" id="proyecto-inventar" data-arranca data-nombre="Inventa cifras" data-frase="Pide un número y sale de puro ruido.">
       <h3>Inventa cifras</h3>
       <figure class="lamina mini" data-lab="inventar"><p>Una red pequeña saca el número que pidas de una imagen de ruido. Aquí necesita JavaScript.</p></figure>
       <p class="mas"><a href="proyectos/inventa-cifras.html">Mira qué pasa si le dejas un solo paso</a></p>
@@ -90,12 +98,12 @@
       <figure class="lamina mini" data-lab="animal"><p>Piensa en un animal y contesta sí o no. Aquí necesita JavaScript.</p></figure>
       <p class="mas"><a href="proyectos/adivina-tu-animal.html">¿Cómo elige qué preguntar?</a></p>
     </section>
-    <section class="acto" id="proyecto-pagerank" data-nombre="La página más importante" data-frase="La que más visitaría quien pincha al azar.">
+    <section class="acto" id="proyecto-pagerank" data-arranca data-nombre="La página más importante" data-frase="La que más visitaría quien pincha al azar.">
       <h3>La página más importante</h3>
       <figure class="lamina mini" data-lab="pagerank"><p>Dibuja una web y mira qué página se lleva las visitas. Aquí necesita JavaScript.</p></figure>
       <p class="mas"><a href="proyectos/pagina-mas-importante.html">¿Por qué no basta con contar enlaces?</a></p>
     </section>
-    <section class="acto" id="proyecto-cifra" data-nombre="Descifra el mensaje" data-frase="Sin la clave: solo sabe qué letras van juntas.">
+    <section class="acto" id="proyecto-cifra" data-arranca data-nombre="Descifra el mensaje" data-frase="Sin la clave: solo sabe qué letras van juntas.">
       <h3>Descifra el mensaje</h3>
       <figure class="lamina mini" data-lab="cifra"><p>Cifra un mensaje y mira cómo lo descifra sin la clave. Aquí necesita JavaScript.</p></figure>
       <p class="mas"><a href="proyectos/descifra-el-mensaje.html">¿Cómo sabe que va por buen camino?</a></p>
@@ -106,7 +114,7 @@
       <p class="mas"><a href="proyectos/agente-de-archivos.html">Dáselo a una carpeta de verdad</a></p>
     </section>
   </div>
-</section>
+</dialog>
 
 <section class="ancho guiados" id="paso-a-paso" aria-labelledby="t-paso-a-paso">
   <h2 id="t-paso-a-paso">Constrúyelos tú, paso a paso</h2>

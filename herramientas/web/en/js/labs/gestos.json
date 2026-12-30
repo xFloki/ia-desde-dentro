@@ -37,5 +37,7 @@
  "Apagar la cámara": "Switch off the camera",
  "No me has dado permiso para la cámara. Puedes cambiarlo en la barra de direcciones, y mientras tanto usar el muñeco.": "You have not given me permission for the camera. You can change that in the address bar, and use the puppet in the meantime.",
  "No encuentro una cámara que pueda usar. Vuelvo al muñeco, que funciona igual.": "I can't find a camera I can use. Back to the puppet, which works just the same.",
- "Olvidarlo todo": "Forget everything"
+ "Olvidarlo todo": "Forget everything",
+ "ejemplo": "example",
+ "ejemplos": "examples"
 }

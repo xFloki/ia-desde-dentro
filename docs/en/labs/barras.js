@@ -1,6 +1,6 @@
 // Barras de probabilidad de la siguiente letra, compartidas por dos laboratorios.
 import { el, num } from "./base.js";
-export const visible = l => l === " " ? "espacio" : l === "\n" ? "salto" : l;
+export const visible = l => l === " " ? "space" : l === "\n" ? "newline" : l;
 const pct = x => x < .0005 ? "0 %" : num(x * 100, x < .1 ? 1 : 0) + "%";
 // filas: [{letra, original, caliente, final, dentro}]
 export function barras(ul, filas, { visibles = 10, marca = true, alElegir } = {}) {
